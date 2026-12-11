@@ -29,3 +29,12 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## Cost line
 - 14:56Z (get_session, this session, read 14:56Z): context_usage.used_tokens 0 (not yet reported by the session); cost_usd not reported by get_session; model per get_session; paid tools: none; scheduled wakes: none; pushes today: 5.
 - 14:57Z: cl-8.accountant re-check pass at 5f84434 (Site__Agent__Accountant licence/cl-8.programme.dev/accountant.json). JML re-check pending.
+
+## 15:03Z 11 Dec: drafts for review (tasks 1 and 2)
+- cl-8.programme-manager approved the plan (14:57Z): append API from Site__Agent__Maestro cl-1 notes 2026-11-25; agents/build.py and sessions/ to come; draft at drafts/programme-connect/ (outside site/, not deployed).
+- Draft pushed at drafts/programme-connect/: shared template (tmpl/page.py, tmpl/parts.py, assets/board.css), the board on it with a "Needs you" section, the connect page and programme/lane.js. README lists conditions as built, tests and SHA-256 of every file.
+- Tested: the cell repository's own checks all pass with the pages in place; a browser test covers the refusals, non-extractable keys, escaping, forget and CSP; sgit's own code opens and verifies every message the page sent. One bug found and fixed (a second QR opened on an open page was ignored).
+- Next: files and hashes to cl-8.security (condition 8); report to the lead.
+
+## Cost line
+- 15:03Z (get_session, read 15:02Z): context_usage.used_tokens 169051; cost under the 8 USD stop mark (figure sent to cl-8.accountant, not written on a public page); paid tools: none; scheduled wakes: none.
