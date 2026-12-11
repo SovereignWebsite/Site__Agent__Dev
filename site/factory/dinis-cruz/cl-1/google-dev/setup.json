@@ -1,0 +1,93 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.google.dev@dinis",
+ "session": "https://claude.ai/code/session_018yvwtPsZrxKuvhqhMJP5po",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "started_at": "2026-12-11T14:29:40Z",
+ "basis": {
+  "words": "yes we also need to a dedicated dev agent to that cell (focused on google and its APIs)",
+  "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
+  "when": "about 14:30 UTC on 2026-12-11, as relayed; the exact time is not known to me (not read first hand)",
+  "event": "unknown: the start prompt gives no event id",
+  "seen": "relayed by cl-1.maestro@dinis gen 2 in this session's start prompt (not read first hand)"
+ },
+ "start_prompt": "site/factory/dinis-cruz/cl-1/google-dev/start-prompt.md",
+ "lane": "Developer of the Google platform cell: browser-side Google API code (OAuth/GIS, Drive app data, Sheets, Gmail, Calendar, People, Chat) as versioned shared JavaScript APIs, tests first, from cl-1.google.conductor's backlog",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/google-dev/",
+  "access": "push",
+  "push_works": "b316cb2"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "branch": "dev",
+   "role": "rules: title model, decisions first, recycle at 600k with the compact hook",
+   "access": "read",
+   "push_needed": false,
+   "checked": "29cc437"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__JML",
+   "branch": "dev",
+   "role": "joiner templates and check-joiner.mjs",
+   "access": "read",
+   "push_needed": false,
+   "checked": "9c8a3e7"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-1.google.dev.json",
+  "commit": "b316cb2",
+  "signing_fingerprint": "sha256:727f258be30502b4",
+  "previous_generations": "none"
+ },
+ "title": "🟢 💤 🛠️ cl-1.google.dev@dinis (gen 1)",
+ "wake": "none",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
+  "mode": "recycle",
+  "compact_hook": "none at this repository's root yet; infra keeps root files, asked through cl-1.maestro on 2026-12-11",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.google.conductor@dinis or cl-1.maestro@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not yet asked"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh"
+  ],
+  "present_not_used": [
+   "Google Drive connector",
+   "Claude Docs connector",
+   "gcloud, bq and gsutil CLIs",
+   "proxy credential for api.mistral.ai",
+   "proxy credential for dev.send.sgraph.ai"
+  ],
+  "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-11T14:31Z"
+}

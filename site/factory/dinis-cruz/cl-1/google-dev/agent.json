@@ -1,0 +1,20 @@
+{
+ "agent": "cl-1.google.dev@dinis",
+ "generation": 1,
+ "session": "https://claude.ai/code/session_018yvwtPsZrxKuvhqhMJP5po",
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "reports_to": "cl-1.google.conductor@dinis",
+ "role": "Developer of the Google platform cell: Google APIs in the browser, tests first",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "key": {
+  "file": "site/keys/cl-1.google.dev.json",
+  "commit": "b316cb2",
+  "signing_fingerprint": "sha256:727f258be30502b4"
+ },
+ "state": "set-up pushed; JML review asked; waiting for a first task from cl-1.google.conductor",
+ "updated": "2026-12-11T14:31Z"
+}
