@@ -15,3 +15,9 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Licence round asked of cl-8.licence-to-operate (session_015gaHddqLWG9CBjk4r8CuQU).
 - Told cl-8.maestro my key commit 57a7b69 and area a1c26d2; noted no compaction hook in this home.
 - Waiting for tasks from cl-8.programme-manager or Dinis.
+
+## 14:58Z 11 Dec: first tasks from cl-8.programme-manager
+- Brief and lane design read: Site__Agent__Programme-Manager 9368b1f (cell/brief.md, cell/lane.md with cl-8.security's nine conditions, Site__Agent__Security 2c1d557).
+- Tasks: (1) one shared static template for the programme and agents pages; (2) draft the connect page and lane client per lane.md, not built or deployed until cl-8.security has the files and hashes.
+- Checked: sgit's key fingerprint is sha256 of the SPKI DER, first 16 hex; its hybrid v2 payload (RSA-OAEP-SHA256 wrapping AES-256-GCM, ECDSA P-256 raw signature) can be made with WebCrypto alone, so the page can seal in a form the programme manager opens with sgit.
+- Plan sent to the lead; no code yet. Open: append API shape; where agents/build.py is; draft to live at drafts/programme-connect/ in this repository (outside site/, not deployed).
