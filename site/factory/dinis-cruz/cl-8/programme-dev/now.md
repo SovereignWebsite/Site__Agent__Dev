@@ -43,3 +43,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - cl-8.security draft review (Site__Agent__Security 469192a): not yet a yes, seven conditions. v2 answers 1 to 6: confirmed only after a receipt signed by the programme manager (QR 2), controls off until then; no replacing an enrolled lane without Forget, lane hint and fingerprint shown first; sent log in memory only; nothing runs when framed; id and to sealed in every message, reader's rules written; append token public by design. Condition 7 (final files and the reply-lane code before first deploy) stands.
 - Added pm-side/lane_tool.py for the programme manager: connect code, receipt, reader with the rules. Browser test 18 of 18; reader rules tested incl. replay; the cell repository's checks pass.
 - 15:08Z: lead: v2 stays in drafts until cl-8.security clears it; no deploy with a send control before Dinis names who makes the lane; after v2's review, hold and report (round budget near its end).
+
+## 15:11Z 11 Dec: draft v3 for cl-8.security's re-check
+- Re-check (Site__Agent__Security 2bb49c2): conditions 1 to 7 met in lane.js; new 8 (reader not crashable: per-message try, object required, naive 'at' refused, state saved after each message) and 9 (single-use enrolment secret, confirmation only by hand, reader tests). Both done in pm-side/lane_tool.py; test/reader_test.py 15 of 15; browser test 18 of 18; deployed key path answers 200 with the expected fingerprints.
+- After this review: hold and report, as the lead asked (round budget near its end).

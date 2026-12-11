@@ -14,7 +14,9 @@
 #   2 its signature verifies with a device key from an enrol message whose secret matched and whose device
 #     fingerprint Dinis confirmed in my session (state.json 'confirmed');
 #   3 its 'id' was never seen before (state.json 'seen');
-#   4 its 'at' is no more than 24 hours old and no more than 5 minutes in the future.
+#   4 its 'at' is an ISO time with a zone, no more than 24 hours old and no more than 5 minutes in the future;
+#   5 an enrol is accepted once per enrolment secret (state.json 'used_secrets'). A device enters 'confirmed' only
+#     by hand, after Dinis reads its fingerprint in my session. Any message that fails to open or parse is material only.
 import argparse, base64, datetime, json, secrets, sys, time
 from cryptography.hazmat.primitives import serialization as s
 from sgit_ai.crypto.PKI__Crypto import PKI__Crypto
@@ -41,43 +43,57 @@ def receipt(a):
     print(URL + '#v=1&receipt=' + base64.b64encode(sig).decode().replace('+', '%2B').replace('/', '%2F').replace('=', '%3D'))
 
 
+def check(m, env, st, a, now):
+    """Apply the reader's rules to one opened message. Returns the reasons it is material only (empty: act on it)."""
+    if not isinstance(m, dict) or not isinstance(env, dict): return ['not an object']
+    why = []
+    if m.get('to') != a.me: why.append('wrong to')
+    if not isinstance(m.get('id'), str) or not m['id']: why.append('no id')
+    elif m['id'] in st['seen']: why.append('replayed id')
+    at = datetime.datetime.fromisoformat(str(m.get('at')).replace('Z', '+00:00'))   # raises on a non-ISO 'at'
+    if at.tzinfo is None: why.append('naive at')
+    elif now - at > datetime.timedelta(hours=24): why.append('stale at')
+    elif at - now > datetime.timedelta(minutes=5): why.append('future at')
+    if m.get('type') == 'enrol':
+        dk = m['device_keys']; dev = s.load_der_public_key(base64.b64decode(dk['sign_spki']))
+        if pk.compute_fingerprint(dev) != dk['sign_fp'] or dk['sign_fp'] != env.get('f'): why.append('device key mismatch')
+        if m.get('enrol_secret') != a.enrol_secret: why.append('wrong enrolment secret')
+        elif m.get('enrol_secret') in st['used_secrets']: why.append('enrolment secret already used')
+        pk.verify(dev, base64.b64decode(m['enrol_proof']), f"enrol:{m['enrol_secret']}:{dk['sign_fp']}".encode())
+        pk.verify(dev, base64.b64decode(env['s']), base64.b64decode(env['c']))
+        if not why:   # a device is only ever 'confirmed' by hand, after Dinis reads its fingerprint in the session
+            st['devices'][dk['sign_fp']] = dk['sign_spki']; st['used_secrets'].append(m['enrol_secret'])
+    else:
+        spki = st['devices'].get(env.get('f'))
+        if not spki: why.append('unknown device')
+        else:
+            pk.verify(s.load_der_public_key(base64.b64decode(spki)), base64.b64decode(env['s']), base64.b64decode(env['c']))
+            if env.get('f') not in st['confirmed']: why.append('device not confirmed by Dinis')
+    return why
+
+
 def read(a):
+    """Every message in its own try: anything that fails is material only, and state is saved after each one,
+    so a message written by anyone holding the public token can neither stop the reader nor reopen a replay."""
     key = priv(a.enc_key, a.pass_file)
     try: st = json.load(open(a.state))
-    except FileNotFoundError: st = {'devices': {}, 'confirmed': [], 'seen': []}
-    now = datetime.datetime.now(datetime.timezone.utc)
+    except FileNotFoundError: st = {}
+    for k in ('devices', 'confirmed', 'seen', 'used_secrets'): st.setdefault(k, {} if k == 'devices' else [])
     for line in sys.stdin:
         line = line.strip()
         if not line: continue
-        why = []
+        m = env = None
         try:
             env = json.loads(base64.b64decode(line)); m = json.loads(pk.hybrid_decrypt(key, line)['plaintext'])
+            why = check(m, env, st, a, datetime.datetime.now(datetime.timezone.utc))
         except Exception as e:
-            print(json.dumps({'result': 'unreadable', 'why': type(e).__name__})); continue
-        if m.get('to') != a.me: why.append('wrong to')
-        if m.get('id') in st['seen']: why.append('replayed id')
-        at = datetime.datetime.fromisoformat(str(m.get('at', '1970-01-01T00:00:00+00:00')).replace('Z', '+00:00'))
-        if now - at > datetime.timedelta(hours=24) or at - now > datetime.timedelta(minutes=5): why.append('stale at')
-        if m.get('type') == 'enrol':
-            dk = m.get('device_keys', {}); dev = s.load_der_public_key(base64.b64decode(dk['sign_spki']))
-            if pk.compute_fingerprint(dev) != dk['sign_fp'] or dk['sign_fp'] != env.get('f'): why.append('device key mismatch')
-            if m.get('enrol_secret') != a.enrol_secret: why.append('wrong enrolment secret')
-            try: pk.verify(dev, base64.b64decode(m['enrol_proof']), f"enrol:{m['enrol_secret']}:{dk['sign_fp']}".encode())
-            except Exception: why.append('bad enrolment proof')
-            signer = dev
-            if not why: st['devices'][dk['sign_fp']] = dk['sign_spki']
-        else:
-            spki = st['devices'].get(env.get('f'))
-            signer = s.load_der_public_key(base64.b64decode(spki)) if spki else None
-            if not signer: why.append('unknown device')
-            elif env.get('f') not in st['confirmed']: why.append('device not confirmed by Dinis')
-        if signer:
-            try: pk.verify(signer, base64.b64decode(env['s']), base64.b64decode(env['c']))
-            except Exception: why.append('bad signature')
-        if m.get('id'): st['seen'].append(m['id'])
-        print(json.dumps({'result': 'act' if not why else 'material only', 'why': why, 'type': m.get('type'),
-                          'item': m.get('item'), 'text': m.get('text'), 'device': env.get('f'), 'at': m.get('at')}))
-    json.dump(st, open(a.state, 'w'), indent=1)
+            why = ['refused: ' + type(e).__name__]
+        finally:
+            if isinstance(m, dict) and isinstance(m.get('id'), str) and m['id'] and m['id'] not in st['seen']: st['seen'].append(m['id'])
+            json.dump(st, open(a.state, 'w'), indent=1)
+        g = m if isinstance(m, dict) else {}
+        print(json.dumps({'result': 'act' if not why else 'material only', 'why': why, 'type': g.get('type'), 'item': g.get('item'),
+                          'text': g.get('text'), 'device': env.get('f') if isinstance(env, dict) else None, 'at': g.get('at')}))
 
 
 p = argparse.ArgumentParser(); sub = p.add_subparsers(dest='cmd', required=True)
