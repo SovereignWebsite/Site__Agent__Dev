@@ -7,7 +7,9 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 ## Open now (keep this block current)
 - JML review asked of cl-1.jml gen 3 (session_018yvwtMfaF7Q3TT3L9hfrmr); cl-1.licence-to-operate gen 4 told (session_018yvwtMuk2hgB66c4ojiTc6).
 - Compaction hook: Site__Agent__Dev has no .claude/settings.json or tools/after-compact.sh at its root; infra keeps root files, asked through cl-1.maestro.
-- First task: from cl-1.google.conductor (session_018yvwtLyoKnJyQtptKW6Nnv).
+- Role from Dinis (event c10c90ac, 14:32:33Z): support every google.* session that writes code; standard.md is the draft standard, for his review.
+- Conductor's suggested first task (14:30Z): PoC client library for charter steps 1 to 3 (GIS token model, WebCrypto key store in app data, Sheets via drive.file), against mocks; repository not yet chosen.
+- Dinis works in this session: compact, do not recycle.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:

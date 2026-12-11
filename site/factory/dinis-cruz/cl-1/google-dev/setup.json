@@ -17,7 +17,7 @@
   "seen": "relayed by cl-1.maestro@dinis gen 2 in this session's start prompt (not read first hand)"
  },
  "start_prompt": "site/factory/dinis-cruz/cl-1/google-dev/start-prompt.md",
- "lane": "Developer of the Google platform cell: browser-side Google API code (OAuth/GIS, Drive app data, Sheets, Gmail, Calendar, People, Chat) as versioned shared JavaScript APIs, tests first, from cl-1.google.conductor's backlog",
+ "lane": "Supports every google.* session that writes code so it is secure, API driven, compliant to our specs, well documented and easy to clone and use (standard.md); builds the shared Google API modules, tests first",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
  "home_repository": {
@@ -43,6 +43,22 @@
    "access": "read",
    "push_needed": false,
    "checked": "9c8a3e7"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Platform__Google",
+   "branch": "dev",
+   "role": "the cell's record: charter, map, backlog, members",
+   "access": "read",
+   "push_needed": false,
+   "checked": "697bace"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Google__Drive",
+   "branch": "dev",
+   "role": "precedent API and security tests the standard cites",
+   "access": "read",
+   "push_needed": false,
+   "checked": "1ff5fbd"
   }
  ],
  "key": {
@@ -51,7 +67,7 @@
   "signing_fingerprint": "sha256:727f258be30502b4",
   "previous_generations": "none"
  },
- "title": "🟢 💤 🛠️ cl-1.google.dev@dinis (gen 1)",
+ "title": "🟢 ▶️ 🛠️ cl-1.google.dev@dinis (gen 1)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -63,7 +79,7 @@
   "mark": 600000,
   "recycle_by": 600000,
   "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
-  "mode": "recycle",
+  "mode": "compact (a session Dinis works in)",
   "compact_hook": "none at this repository's root yet; infra keeps root files, asked through cl-1.maestro on 2026-12-11",
   "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
   "handover_file": "restart.md",
@@ -89,5 +105,12 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-11T14:31Z"
+ "updated_at": "2026-12-11T14:34Z",
+ "role_basis": {
+  "words": "so your role here is to support all the other sessions on this google.* that are going to create code and we need to make sure that it is * secure * api driven * complient to our specs * well documented * easy to use by other agents and humans (that should be able to just clone the repos)",
+  "where": "this session, session_018yvwtPsZrxKuvhqhMJP5po",
+  "when": "2026-12-11T14:32:33Z",
+  "event": "c10c90ac-6701-445a-ad1d-17e9ce5720f9",
+  "seen": "first hand"
+ }
 }
