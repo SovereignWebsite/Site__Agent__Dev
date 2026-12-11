@@ -28,3 +28,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 14:56Z (get_session, this session, read 14:56Z): context_usage.used_tokens 0 (not yet reported by the session); cost_usd not reported by get_session; model per get_session; paid tools: none; scheduled wakes: none; pushes today: 5.
+- 14:57Z: cl-8.accountant re-check pass at 5f84434 (Site__Agent__Accountant licence/cl-8.programme.dev/accountant.json). JML re-check pending.
