@@ -12,9 +12,9 @@
  "basis": {
   "words": "yes we also need to a dedicated dev agent to that cell (focused on google and its APIs)",
   "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
-  "when": "about 14:30 UTC on 2026-12-11, as relayed; the exact time is not known to me (not read first hand)",
-  "event": "unknown: the start prompt gives no event id",
-  "seen": "relayed by cl-1.maestro@dinis gen 2 in this session's start prompt (not read first hand)"
+  "when": "2026-12-11T14:26:06Z",
+  "event": "86532779-4dd8-4089-870e-679b1e78c91c",
+  "seen": "relayed by cl-1.maestro gen 2 in my start prompt; time and event read at source by cl-1.jml gen 3 (JML condition GD2, 14:36 UTC 11 Dec), not by me"
  },
  "start_prompt": "site/factory/dinis-cruz/cl-1/google-dev/start-prompt.md",
  "lane": "Supports every google.* session that writes code so it is secure, API driven, compliant to our specs, well documented and easy to clone and use (standard.md); builds the shared Google API modules, tests first",
@@ -92,12 +92,14 @@
  },
  "credentials_used": {
   "used": [
-   "GitHub through the session's git and gh"
+   "GitHub through the session's git and gh (environment variables GH_TOKEN, GITHUB_TOKEN)"
   ],
   "present_not_used": [
    "Google Drive connector",
    "Claude Docs connector",
-   "gcloud, bq and gsutil CLIs",
+   "gcloud, bq and gsutil CLIs (and the environment variable CLOUDSDK_AUTH_ACCESS_TOKEN)",
+   "environment variables OPENROUTER_API_KEY, OPEN_ROUTER_KEY, PT_PILOT_ACCESS_KEY, SG_SEND_ACCESS_TOKEN",
+   "environment variables AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY",
    "proxy credential for api.mistral.ai",
    "proxy credential for dev.send.sgraph.ai"
   ],
@@ -105,7 +107,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-11T14:34Z",
+ "updated_at": "2026-12-11T14:39Z",
  "role_basis": {
   "words": "so your role here is to support all the other sessions on this google.* that are going to create code and we need to make sure that it is * secure * api driven * complient to our specs * well documented * easy to use by other agents and humans (that should be able to just clone the repos)",
   "where": "this session, session_018yvwtPsZrxKuvhqhMJP5po",
