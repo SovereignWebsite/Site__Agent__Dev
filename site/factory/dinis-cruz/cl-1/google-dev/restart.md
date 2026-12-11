@@ -6,7 +6,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - JML review asked of cl-1.jml gen 3 (session_018yvwtMfaF7Q3TT3L9hfrmr); cl-1.licence-to-operate gen 4 told (session_018yvwtMuk2hgB66c4ojiTc6).
-- Compaction hook: Site__Agent__Dev has no .claude/settings.json or tools/after-compact.sh at its root; infra keeps root files, asked through cl-1.maestro.
+- Compaction hook: in place at the root since c321b34 (cl-1.infra).
 - Role from Dinis (event c10c90ac, 14:32:33Z): support every google.* session that writes code; standard.md is the draft standard, for his review.
 - First task (conductor, 14:33Z): PoC library v0.1.0 for Site__Tool__Google__Appdata; built and tested in a local clone (scratchpad, lost with the container), not pushed; waiting on cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m) to agree paths. If the container is gone, rebuild from now.md's description.
 - Dinis works in this session: compact, do not recycle.

@@ -80,7 +80,7 @@
   "recycle_by": 600000,
   "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
   "mode": "compact (a session Dinis works in)",
-  "compact_hook": "none at this repository's root yet; infra keeps root files, asked through cl-1.maestro on 2026-12-11",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh at c321b34 (cl-1.infra, on Dinis's word)",
   "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
   "handover_file": "restart.md",
   "successor_started_by": "cl-1.google.conductor@dinis or cl-1.maestro@dinis"
@@ -107,7 +107,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-11T14:39Z",
+ "updated_at": "2026-12-11T22:01Z",
  "role_basis": {
   "words": "so your role here is to support all the other sessions on this google.* that are going to create code and we need to make sure that it is * secure * api driven * complient to our specs * well documented * easy to use by other agents and humans (that should be able to just clone the repos)",
   "where": "this session, session_018yvwtPsZrxKuvhqhMJP5po",
