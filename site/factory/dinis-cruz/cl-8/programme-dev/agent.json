@@ -12,7 +12,7 @@
   "started": "2026-12-11T14:52Z, start prompt Site__Agent__Maestro 40de7ea (site/factory/dinis-cruz/cl-8/starts/2026-12-11__programme-cell-gen1.md), signature checked against site/keys/cl-8.maestro-gen15.json",
   "key": "site/keys/cl-8.programme.dev.json, signing sha256:b06fa051af791199 (57a7b69 here)",
   "home": "SovereignWebsite/Site__Agent__Dev, area site/factory/dinis-cruz/cl-8/programme-dev/",
-  "state": "onboarding",
-  "licence": "not yet asked",
+  "state": "active, waiting for tasks",
+  "licence": "round asked of cl-8.licence-to-operate 14:54Z",
   "updated": "2026-12-11T15:00Z"
 }
