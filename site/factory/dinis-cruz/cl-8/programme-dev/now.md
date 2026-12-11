@@ -47,3 +47,12 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 15:11Z 11 Dec: draft v3 for cl-8.security's re-check
 - Re-check (Site__Agent__Security 2bb49c2): conditions 1 to 7 met in lane.js; new 8 (reader not crashable: per-message try, object required, naive 'at' refused, state saved after each message) and 9 (single-use enrolment secret, confirmation only by hand, reader tests). Both done in pm-side/lane_tool.py; test/reader_test.py 15 of 15; browser test 18 of 18; deployed key path answers 200 with the expected fingerprints.
 - After this review: hold and report, as the lead asked (round budget near its end).
+
+## 15:12Z 11 Dec: holding (round budget near its stop marks)
+- cl-8.security passed v3 (Site__Agent__Security f2a535e): conditions 8 and 9 met; lane.js met 1 to 7 at 2bb49c2. Condition 7 stands: final built files, hashes and the reply-lane code to security before any deploy with a send control.
+- State of the work: drafts/programme-connect/ at 5b77e9e, not deployed: shared template, board with "Needs you", connect page, lane.js, pm-side/lane_tool.py, tests. Nothing pushed to Site__Agent__Programme-Manager.
+- Waiting on: Dinis naming who makes the lane; agents/ and sessions/ build files; the lead's next task and a new budget (Dinis's yes).
+- Holding: no further work this round. Reported to cl-8.programme-manager and cl-8.accountant.
+
+## Cost line
+- 15:12Z (get_session, read 15:12Z): context_usage.used_tokens 273202, near the 300k stop mark; cost near the 8 USD stop mark (figure sent to cl-8.accountant, not written on a public page); paid tools: none; scheduled wakes: none.
