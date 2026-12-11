@@ -1,0 +1,69 @@
+{
+  "agent": "cl-8.programme.dev@dinis",
+  "generation": 1,
+  "session": "session_015gaHddYgPjLynyU1ku7kua",
+  "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
+  "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc)",
+  "repositories": {
+    "agent": [
+      {
+        "repo": "SovereignWebsite/Site__Agent__Dev",
+        "access": "push",
+        "branch": "dev",
+        "area": "site/factory/dinis-cruz/cl-8/programme-dev/",
+        "why": "my home: key, area and state"
+      }
+    ],
+    "cell": [
+      {
+        "repo": "SovereignWebsite/Site__Agent__Programme-Manager",
+        "access": "read; push only by agreement with cl-8.programme-manager",
+        "branch": "dev",
+        "area": "site/factory/dinis-cruz/cl-8/ (programme/, cell/brief.md, cell/lane.md)",
+        "why": "the work: the programme pages and the feedback lane"
+      }
+    ],
+    "read_only": [
+      {
+        "repo": "SovereignWebsite/Site__Agent__Maestro",
+        "why": "rules (CLAUDE.md) and my start prompt"
+      }
+    ],
+    "how": "read-only work by git clone --depth 1; attach only to push"
+  },
+  "cell": "programme cell: cl-8.programme-manager (lead), cl-8.programme.designer, cl-8.programme.ux, cl-8.programme.dev (me), cl-8.programme.synthetic",
+  "lane": "build the programme pages as static files and the feedback lane per cell/lane.md; tasks only from cl-8.programme-manager or Dinis in this session",
+  "rules": [
+    "static files only: no server, no cookies, no tracking",
+    "every public page change goes to cl-8.security before push, as one reviewed commit",
+    "no spend figures, no live weaknesses, no private names",
+    "nothing pushed to Site__Agent__Programme-Manager except by agreement with the programme manager"
+  ],
+  "environment": {
+    "name": "Default (personal, cl-8), env_01SXbi2s3vpJYxREyCxBU5em",
+    "used_by_this_agent": ["GitHub (clone, push to dev)", "session messages"],
+    "R16": "presence is not permission: Drive, media and other connectors are present and not used"
+  },
+  "secrets": "none held; my signing key lives in this session only and is never printed or committed",
+  "secrets_incidents": [],
+  "credentials_used": "none: GitHub through the session's own access",
+  "vaults_held": [],
+  "budget": {
+    "owner": "Dinis Cruz",
+    "model": "read from get_session, never written here",
+    "wake": "none: I wake only on Dinis's messages and agents' replies",
+    "paid_tools": "none",
+    "polling": "none"
+  },
+  "recycle": {
+    "at_tokens": 600000,
+    "rule": "no new generation before 600k; after a compaction, reload from restart.md and now.md"
+  },
+  "memory": "never used",
+  "licence_questions": "go to cl-8.maestro",
+  "key": {
+    "file": "site/keys/cl-8.programme.dev.json",
+    "commit": "57a7b69",
+    "signing_fingerprint": "sha256:b06fa051af791199"
+  }
+}
