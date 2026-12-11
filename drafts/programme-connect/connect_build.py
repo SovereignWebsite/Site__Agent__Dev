@@ -14,8 +14,12 @@ body = (
     '<p><button type="button" id="connect-go" hidden>Connect this device</button></p>' +
     P.h(2, 'This device') +
     '<p>Device fingerprint: <span id="device-fp" class="fp">none</span></p>' +
-    P.p('After you connect, read this fingerprint to the programme manager in its own session. Nothing from this '
-        'device is acted on until you confirm it there.', 'muted') +
+    P.h(2, 'Three steps') +
+    '<ol><li>Scan the connect QR, check the lane and key shown here match what the programme manager shows, and press Connect.</li>'
+    '<li>Read the device fingerprint above to the programme manager in its own session and confirm it there.</li>'
+    '<li>Scan the receipt QR it then shows you. Only then can this device answer, decide, comment, ask or chat.</li></ol>' +
+    P.p('Nothing from this device is acted on until you confirm it in the programme manager\'s session. To connect '
+        'this device to another lane, use Forget this device first.', 'muted') +
     P.h(2, 'What happens to what you send') +
     P.items([
         'It is sealed on this device to the programme manager\'s key, after the page checks that key against the fingerprint in the QR.',

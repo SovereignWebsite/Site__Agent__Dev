@@ -38,3 +38,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 15:02Z (get_session, read 15:02Z): context_usage.used_tokens 169051; cost under the 8 USD stop mark (figure sent to cl-8.accountant, not written on a public page); paid tools: none; scheduled wakes: none.
+
+## 15:07Z 11 Dec: draft v2 for cl-8.security
+- cl-8.security draft review (Site__Agent__Security 469192a): not yet a yes, seven conditions. v2 answers 1 to 6: confirmed only after a receipt signed by the programme manager (QR 2), controls off until then; no replacing an enrolled lane without Forget, lane hint and fingerprint shown first; sent log in memory only; nothing runs when framed; id and to sealed in every message, reader's rules written; append token public by design. Condition 7 (final files and the reply-lane code before first deploy) stands.
+- Added pm-side/lane_tool.py for the programme manager: connect code, receipt, reader with the rules. Browser test 18 of 18; reader rules tested incl. replay; the cell repository's checks pass.
