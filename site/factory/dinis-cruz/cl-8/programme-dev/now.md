@@ -21,3 +21,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Tasks: (1) one shared static template for the programme and agents pages; (2) draft the connect page and lane client per lane.md, not built or deployed until cl-8.security has the files and hashes.
 - Checked: sgit's key fingerprint is sha256 of the SPKI DER, first 16 hex; its hybrid v2 payload (RSA-OAEP-SHA256 wrapping AES-256-GCM, ECDSA P-256 raw signature) can be made with WebCrypto alone, so the page can seal in a form the programme manager opens with sgit.
 - Plan sent to the lead; no code yet. Open: append API shape; where agents/build.py is; draft to live at drafts/programme-connect/ in this repository (outside site/, not deployed).
+
+## 14:57Z 11 Dec: licence conditions
+- cl-8.accountant gen 3 (Site__Agent__Accountant licence/cl-8.programme.dev/accountant.json): budget block now has quote_rule, cost_line and the cap (10 USD; stop and report at 8 USD or 300k tokens); cost line below; no paid tool, generation or recurring wake without a quote and Dinis's yes.
+- cl-8.jml gen 4 (Site__Agent__JML licence/cl-8.programme.dev-gen1/jml.json): J1 title and cell_map added to setup.json; J2 cost line below; J3 agent.json time corrected from date -u (it read 15:00Z, ahead of the clock); J4 noted: the root compact hook is infra's.
+
+## Cost line
+- 14:56Z (get_session, this session, read 14:56Z): context_usage.used_tokens 0 (not yet reported by the session); cost_usd not reported by get_session; model per get_session; paid tools: none; scheduled wakes: none; pushes today: 5.
