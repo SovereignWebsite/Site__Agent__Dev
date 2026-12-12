@@ -77,3 +77,4 @@
 - 2026-12-13 02:40 UTC: H23 landed (f727409). Reviewed PR #5 Digital Me adapter after landing (9df33bf): no findings.
 - 2026-12-13 02:45 UTC: G17 v0.5.0 landed on Appdata dev d6dc7ba (tree = my 6dda014, checked; Semgrep 9ed85f9). Told cl-1.google.gmail to re-vendor; cl-1.google.tools moves Calendar to account 'verified'. Patch removed.
 - 2026-12-13 02:50 UTC: Calendar 76b80c7 (G17 v0.5.0, account verified): pass, G9-L1 closed.
+- 2026-12-13 03:00 UTC: Digital Me viewer (6d1ddb5 inside 9df33bf) and da9cfca (on in the live rehearsal, off in Google mode) reviewed after landing: no findings.
