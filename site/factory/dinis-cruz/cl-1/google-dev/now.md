@@ -79,3 +79,4 @@
 - 2026-12-13 02:50 UTC: Calendar 76b80c7 (G17 v0.5.0, account verified): pass, G9-L1 closed.
 - 2026-12-13 03:00 UTC: Digital Me viewer (6d1ddb5 inside 9df33bf) and da9cfca (on in the live rehearsal, off in Google mode) reviewed after landing: no findings.
 - 2026-12-13 03:10 UTC: reviewed Gmail google-gmail/manage d6aeede (managing mail, v0.5.0, domain setting) for cl-1.google.gmail: pass, one nit.
+- 2026-12-13 03:15 UTC: Gmail managing mail landed (63a2c85; Semgrep pass); G28 is in dev; last pending patch removed. Nit follow-up to come from cl-1.google.gmail.
