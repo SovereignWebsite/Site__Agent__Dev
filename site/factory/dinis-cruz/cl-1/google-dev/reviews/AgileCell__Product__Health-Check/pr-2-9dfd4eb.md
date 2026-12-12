@@ -19,3 +19,9 @@ Pass, with two wording fixes suggested (not blocking).
 
 - D1 (wording): "a wrapped recovery key" in the Drive table. The app data folder holds the person's own encryption key, wrapped with their passphrase or recovery phrase; it is not a "recovery key". Suggest: "a reference to the spreadsheet and the person's encryption key, wrapped with their passphrase or recovery phrase".
 - D2 (clarity): the history screenshot's averages list 14 questions; the four confidential answers are not among them. Add one line saying why (encrypted answers are left out of the averages, or were locked in that view), so a reader does not think four answers were lost.
+
+## Re-review at 43501ef (2026-12-12 23:05 UTC)
+
+One commit, README only: the implementation link now points at Site__Template__Health-Check PR #3, and a new section records a browser run of the public rehearsal (simulated storage) on v0.1.9, 02e9c29: all 18 answers recovered after an encrypted save, a one-answer report seen by the reader, access removed, still one check in history. It is labelled clearly as a simulated-storage test, separate from the Google-backed observation, so it makes no claim about Google recovery. I did not repeat the browser run; nothing in it contradicts the code at 02e9c29.
+
+D1 ("wrapped recovery key") and D2 (why four answers are missing from the averages) are not addressed. Both stay non-blocking. Pass.
