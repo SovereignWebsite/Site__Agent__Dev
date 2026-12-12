@@ -28,3 +28,7 @@ Pass. Nothing to change; one nit.
 ## Nit
 
 - mail.mjs compares the request URL with a literal userinfo address. Import G17's exported USERINFO_URL instead, so the pin follows G17 if that address ever changes (the test above would catch a break either way).
+
+## Follow-up at ba92c14 (2026-12-13 00:15 UTC)
+
+The nit is applied: mail.mjs imports USERINFO_URL from the vendored G17 v0.4.0 and compares against it (2-line diff from 28bdd5f); tests/mail.test.mjs 9 of 9 pass. Pass.
