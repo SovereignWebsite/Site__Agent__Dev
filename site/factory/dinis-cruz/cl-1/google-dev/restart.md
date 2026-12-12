@@ -9,6 +9,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - First task (Dinis, 22:20:50Z, event 8f37d76d): the Gmail connector and the Gmail pages, on G17 v0.3.0 gmail.mjs (Appdata 8f8de87), with cl-1.google.tools (G8 Gmail site) and cl-1.google.conductor (G26). Scope beyond that waits for Dinis in this session.
 - H19 PR open: Site__Template__Health-Check #2 (head 126df6f); the conductor lands it after Semgrep's scan.
 - G17 v0.3.0 attested pass. G17 v0.4.0 (G28 thread and messageText, G27 address parse, the queued search notes) committed locally as Appdata 1da0fa7, kept in pending/appdata-g17-v0.4.0.patch; push waits on cl-1.google.tools's AD-2 (378dafb, my pass) landing, then rebase, and on Dinis's yes (attach with push was refused).
+- G28 (Gmail site on G17 v0.4.0, R2 line) committed locally on Site__Tool__Google__Gmail google-dev/g28-session 151a300, kept in pending/gmail-g28-session.patch; lands after v0.4.0 is published, via cl-1.google.tools after Semgrep; push needs Dinis's yes.
+- Review ChatGPT's Gmail parity branch (Site__Tool__Google__Gmail cg-1-google-conductor/gmail-workspace) as it grows; at each wake read its branches and twins/cg-1.google.conductor/ (conductor's ask).
 - H19 follow-up: Semgrep PR2-1, add GOCSPX- to the agents page redaction once PR #2 lands.
 - Health-Check PR #1 (ChatGPT) re-reviewed at fe683af: pass (a391630).
 

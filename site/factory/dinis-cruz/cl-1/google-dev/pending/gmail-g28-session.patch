@@ -1,0 +1,1163 @@
+From 151a300b4beb8429f99982b346c318da6110adf8 Mon Sep 17 00:00:00 2001
+From: "cl-1.google.dev@dinis" <noreply@anthropic.com>
+Date: Sat, 12 Dec 2026 22:33:23 +0000
+Subject: [PATCH] G28: the Gmail session on G17 v0.4.0 (vendored); brief R2
+ line
+
+site/app/gmail-session.mjs now configures G17's createSession (scopes
+GMAIL_SCOPES, host gmail.googleapis.com, domain riskmandate.ai) and adds
+s.gmail (G17 createGmail) instead of keeping its own token client. Same
+exports for the Connect page; demo-mode refusal kept. G17 v0.4.0 vendored
+byte for byte in site/app/vendor/g17/v0.4.0/ (VENDOR.json), pinned by
+tests/g17-vendor.test.mjs (manifest sha256, each file's sha256, size, SRI).
+Connect page: a plain line before the gmail.readonly grant that it lets the
+page read the whole mailbox (brief G8 AC-R2). Session tests kept and
+extended (G17 in use, no token client here, permission checks, R2); two
+planted faults each fail a test; tools/check.sh passes.
+
+Agent: cl-1.google.dev@dinis
+Claude-Session: https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ site/app/connect/index.html                  |   3 +-
+ site/app/gmail-session.mjs                   | 122 +++----------
+ site/app/vendor/g17/VENDOR.json              |   8 +
+ site/app/vendor/g17/v0.4.0/README.md         |  85 ++++++++++
+ site/app/vendor/g17/v0.4.0/appdata.mjs       |  58 +++++++
+ site/app/vendor/g17/v0.4.0/errors.mjs        |  18 ++
+ site/app/vendor/g17/v0.4.0/gmail.mjs         | 169 +++++++++++++++++++
+ site/app/vendor/g17/v0.4.0/index.mjs         |   8 +
+ site/app/vendor/g17/v0.4.0/keystore.mjs      | 125 ++++++++++++++
+ site/app/vendor/g17/v0.4.0/manifest.json     |  65 +++++++
+ site/app/vendor/g17/v0.4.0/notes/release.md  |  41 +++++
+ site/app/vendor/g17/v0.4.0/notes/security.md |  19 +++
+ site/app/vendor/g17/v0.4.0/sheets.mjs        |  80 +++++++++
+ site/app/vendor/g17/v0.4.0/token.mjs         | 134 +++++++++++++++
+ tests/g17-vendor.test.mjs                    |  24 +++
+ tests/gmail-session.test.mjs                 |  21 ++-
+ 16 files changed, 879 insertions(+), 101 deletions(-)
+ create mode 100644 site/app/vendor/g17/VENDOR.json
+ create mode 100644 site/app/vendor/g17/v0.4.0/README.md
+ create mode 100644 site/app/vendor/g17/v0.4.0/appdata.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/errors.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/gmail.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/index.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/keystore.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/manifest.json
+ create mode 100644 site/app/vendor/g17/v0.4.0/notes/release.md
+ create mode 100644 site/app/vendor/g17/v0.4.0/notes/security.md
+ create mode 100644 site/app/vendor/g17/v0.4.0/sheets.mjs
+ create mode 100644 site/app/vendor/g17/v0.4.0/token.mjs
+ create mode 100644 tests/g17-vendor.test.mjs
+
+diff --git a/site/app/connect/index.html b/site/app/connect/index.html
+index dd0a19a..7731531 100644
+--- a/site/app/connect/index.html
++++ b/site/app/connect/index.html
+@@ -42,7 +42,8 @@
+ <h3>Permissions, one per feature</h3>
+ <ul class="grants">
+   <li><button id="g-metadata" type="button" disabled>Allow reading labels and headers</button> <code>gmail.metadata</code></li>
+-  <li><button id="g-readonly" type="button" disabled>Allow reading messages</button> <code>gmail.readonly</code></li>
++  <li><button id="g-readonly" type="button" disabled aria-describedby="readonly-note">Allow reading messages</button> <code>gmail.readonly</code>
++    <p id="readonly-note">Reading messages lets this page read your whole mailbox, not only the message you open or the search you run. Google offers no narrower permission. Ask for it only when you want to open or search mail.</p></li>
+   <li><button id="g-send" type="button" disabled>Allow sending</button> <code>gmail.send</code></li>
+ </ul>
+ <h3>Check</h3>
+diff --git a/site/app/gmail-session.mjs b/site/app/gmail-session.mjs
+index 4e6bb5b..a12c2ce 100644
+--- a/site/app/gmail-session.mjs
++++ b/site/app/gmail-session.mjs
+@@ -1,101 +1,29 @@
+-// gmail-session.mjs: Google sign-in for the Gmail tool with the Google Identity Services (GIS) token model.
+-// Built to the Google cell's brief G8/G9 (AgileCell__Platform__Google docs/briefs/G8-G9-gmail-calendar-clients.md),
+-// on the pattern of the cell library's token.mjs (Site__Tool__Google__Appdata /api/v0/v0.1/v0.1.0/token.mjs).
+-// - The access token lives in this module's memory only: never storage, a cookie, a URL or a log. A reload signs out.
+-// - One scope per feature, asked for incrementally from a user action; include_granted_scopes is off.
+-// - A token with more access than was asked for is refused.
+-// - The token is sent only to Google's Gmail and identity hosts, over https, with no referrer and no credentials.
+-// - The client is Internal (RiskMandate project): only riskmandate.ai accounts. Anyone else gets a plain message.
+-
++// gmail-session.mjs: the Gmail tool's sign-in and Gmail calls, on the Google cell's shared library G17
++// (vendored v0.4.0 in ./vendor/g17/, byte-identical to Site__Tool__Google__Appdata's release; G28).
++// This file only configures G17 for this site; the token handling lives in G17's token.mjs, reviewed and attested:
++// - the access token stays in memory only (a reload signs out), and goes only to gmail.googleapis.com over https;
++// - one scope per feature, asked for from a user action, with include_granted_scopes off; a token wider or narrower
++//   than asked is refused and revoked;
++// - the client is Internal (RiskMandate project): only riskmandate.ai accounts, checked before the token is held.
++// Gmail calls go through s.gmail (G17 createGmail), which checks the permission each call needs before any request.
++import { createSession as g17Session, createGmail, messageText, GMAIL_SCOPES, GMAIL_HOSTS, SIGN_IN_SCOPES, GoogleApiError, VERSION } from './vendor/g17/v0.4.0/index.mjs';
++
++export const G17_VERSION = VERSION;
+ export const DOMAIN = 'riskmandate.ai';
+-export const SCOPES = Object.freeze({
+-  openid: 'openid',
+-  email: 'email',
+-  profile: 'profile',
+-  metadata: 'https://www.googleapis.com/auth/gmail.metadata',
+-  readonly: 'https://www.googleapis.com/auth/gmail.readonly',
+-  send: 'https://www.googleapis.com/auth/gmail.send',
+-});
+-export const SIGN_IN_SCOPES = Object.freeze([SCOPES.openid, SCOPES.email, SCOPES.profile]);
+-export const TOKEN_HOSTS = Object.freeze(['gmail.googleapis.com', 'openidconnect.googleapis.com']);
+-export const NOT_THIS_DOMAIN = `This tool works only with ${DOMAIN} Google accounts for now. Your account was not let in; nothing was shared.`;
+-
+-const ALLOWED = new Set(Object.values(SCOPES));
+-const ALIASES = { 'https://www.googleapis.com/auth/userinfo.email': SCOPES.email, 'https://www.googleapis.com/auth/userinfo.profile': SCOPES.profile };
+-const parse = (s) => String(s || '').split(/\s+/).filter(Boolean).map((x) => ALIASES[x] || x);
+-// Google's codes when an Internal client refuses an outside account (not yet seen live). access_denied is not one of
+-// them: it also means the person pressed Cancel (cl-1.google.dev GM3).
+-const OUTSIDE = /org_internal|admin_policy_enforced/i;
+-
+-export class SessionError extends Error { constructor(status, message) { super(message); this.name = 'SessionError'; this.status = status; } }
+-
++export const SCOPES = Object.freeze({ openid: 'openid', email: 'email', profile: 'profile', ...GMAIL_SCOPES });
++export const TOKEN_HOSTS = GMAIL_HOSTS;
++export { SIGN_IN_SCOPES, messageText };
++export const SessionError = GoogleApiError;
++// G17's words for an account outside the domain (token.mjs, v0.2.0 and later).
++export const NOT_THIS_DOMAIN = `This tool works only with ${DOMAIN} accounts. Your account was not let in; nothing was shared.`;
++const NO_CLIENT = 'No Google client yet: this site runs in demo mode until the RiskMandate client is made.';
++
++/** createSession({ clientId, env }) -> G17 session for this site, plus .gmail (G17 createGmail on it). */
+ export function createSession({ clientId = '', env = {} } = {}) {
+-  const gis = () => env.gis ?? globalThis.google?.accounts?.oauth2;
+-  const doFetch = env.fetch ?? ((...a) => globalThis.fetch(...a));
+-  const now = env.now ?? (() => Date.now());
+-  let token = null; // { value, expires, scopes:Set, email }
+-  let wanted = new Set();
+-
+-  function sendWith(t, url, init = {}) {
+-    const u = new URL(url);
+-    if (u.protocol !== 'https:' || !TOKEN_HOSTS.includes(u.hostname)) throw new SessionError(0, `refused: the token is never sent to ${u.origin}`);
+-    if (!t || t.expires <= now()) throw new SessionError(401, 'not signed in, or the sign-in has ended (they last an hour)');
+-    const headers = new Headers(init.headers || {}); headers.set('Authorization', `Bearer ${t.value}`);
+-    return doFetch(u.href, { ...init, headers, referrerPolicy: 'no-referrer', credentials: 'omit' });
++  const s = g17Session({ clientId, scopes: GMAIL_SCOPES, hosts: [...GMAIL_HOSTS], domain: DOMAIN, env });
++  if (!clientId) {
++    const refuse = () => Promise.reject(new GoogleApiError(0, NO_CLIENT));
++    return { ...s, signIn: refuse, grant: refuse, gmail: createGmail(s) };
+   }
+-  const send = async (url, init) => sendWith(token, url, init);
+-  // A token this module will not keep is revoked at Google, not just dropped (GM2).
+-  const revoke = (v) => { const g = gis(); return v && g?.revoke ? new Promise((ok) => g.revoke(v, () => ok())) : Promise.resolve(); };
+-  // Revoking removes the app's whole grant for that account, so a session held for the same account ends too:
+-  // forget it, so the page shows signed out (cl-1.google.dev note on d2d0587). A wrong account's token is revoked
+-  // with revoke() alone and the held session stays.
+-  const dropSameAccount = async (v) => { await revoke(v); token = null; wanted = new Set(); };
+-
+-  function request(scopes) {
+-    if (!clientId) return Promise.reject(new SessionError(0, 'No Google client yet: this site runs in demo mode until the RiskMandate client is made.'));
+-    const g = gis();
+-    if (!g) return Promise.reject(new SessionError(0, 'Google sign-in did not load.'));
+-    for (const s of scopes) if (!ALLOWED.has(s)) return Promise.reject(new SessionError(0, `scope not allowed: ${s}`));
+-    const asked = [...new Set(scopes)];
+-    return new Promise((resolve, reject) => {
+-      const client = g.initTokenClient({
+-        client_id: clientId, scope: asked.join(' '), include_granted_scopes: false, hd: DOMAIN,
+-        callback: async (r) => {
+-          if (!r || r.error) return reject(new SessionError(401, OUTSIDE.test(`${r?.error} ${r?.error_description || ''}`) ? NOT_THIS_DOMAIN : r?.error === 'access_denied' ? 'Sign-in was cancelled, or Google refused it.' : `Sign-in refused: ${r?.error || 'no answer'}`));
+-          const granted = parse(r.scope);
+-          const extra = granted.filter((s) => !asked.includes(s));
+-          if (extra.length) { await dropSameAccount(r.access_token); return reject(new SessionError(403, `Refused: Google returned more access than was asked (${extra.join(' ')}).`)); }
+-          const missing = asked.filter((s) => !granted.includes(s));
+-          if (missing.length) { await dropSameAccount(r.access_token); return reject(new SessionError(403, `Not granted: ${missing.join(' ')}`)); }
+-          // The new token is checked on its own and only then replaces the one held (GM1).
+-          const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
+-          try {
+-            const me = await (await sendWith(held, 'https://openidconnect.googleapis.com/v1/userinfo')).json();
+-            const email = String(me.email || '').toLowerCase();
+-            const ok = email.endsWith('@' + DOMAIN) && me.email_verified === true && (me.hd === undefined || me.hd === DOMAIN); // GM4
+-            if (!ok) { await revoke(held.value); return reject(new SessionError(403, NOT_THIS_DOMAIN)); }
+-            held.email = email;
+-          } catch (e) { await revoke(held.value); return reject(e instanceof SessionError ? e : new SessionError(0, 'Could not check which account signed in.')); }
+-          token = held;
+-          wanted = new Set(asked);
+-          resolve({ email: held.email, scopes: granted });
+-        },
+-        error_callback: (e) => reject(new SessionError(401, `Sign-in did not finish (${e?.type || 'unknown'}).`)),
+-      });
+-      client.requestAccessToken();
+-    });
+-  }
+-
+-  async function forget() { const t = token?.value; token = null; wanted = new Set(); await revoke(t); }
+-
+-  return {
+-    signIn: () => request(SIGN_IN_SCOPES),
+-    /** names: 'metadata' | 'readonly' | 'send'. Call from a user action; asks for the union with what is held. */
+-    grant: (names) => request([...SIGN_IN_SCOPES, ...wanted, ...names.map((n) => SCOPES[n] ?? n)]),
+-    isSignedIn: () => !!token && token.expires > now(),
+-    has: (name) => !!token && token.expires > now() && token.scopes.has(SCOPES[name] ?? name),
+-    email: () => token?.email || '',
+-    fetch: send,
+-    signOut: forget,
+-  };
++  return { ...s, gmail: createGmail(s) };
+ }
+diff --git a/site/app/vendor/g17/VENDOR.json b/site/app/vendor/g17/VENDOR.json
+new file mode 100644
+index 0000000..a7b90ed
+--- /dev/null
++++ b/site/app/vendor/g17/VENDOR.json
+@@ -0,0 +1,8 @@
++{
++ "library": "G17, the Google cell's shared browser library",
++ "version": "v0.4.0",
++ "source": "https://github.com/SovereignWebsite/Site__Tool__Google__Appdata/tree/dev/site/api/v0/v0.4/v0.4.0",
++ "served": "https://appdata.google.tool.sovereignweb.site/api/v0/v0.4/v0.4.0/",
++ "rule": "byte-identical copy of the released folder; manifest.json holds every file's sha256 and SRI; tests/g17-vendor.test.mjs checks them; never edited here, a new version is a new folder",
++ "vendored_by": "cl-1.google.dev@dinis (G28)"
++}
+diff --git a/site/app/vendor/g17/v0.4.0/README.md b/site/app/vendor/g17/v0.4.0/README.md
+new file mode 100644
+index 0000000..3f2e268
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/README.md
+@@ -0,0 +1,85 @@
++# Google no-backend PoC library
++
++Sign in with Google, keep the user's own key in their Drive app data folder, and use Google Sheets as a database, from a static page with no server. Browser ES modules, no build step, no dependencies. Built by cl-1.google.dev@dinis for the Google platform cell (charter steps 1 to 3).
++
++Served at `/api/v0/v0.4/v0.4.0/` (never changed) and `/api/latest/` (moves). Pin the exact version with the `integrity` values in its `manifest.json`.
++
++## Use it
++
++```html
++<script src="https://accounts.google.com/gsi/client" async></script>
++<script type="module">
++  import { createSession, newUserKey, openUserKey, columnKey, createAppData, createSheets, generateRecoveryPhrase } from '/api/v0/v0.4/v0.4.0/index.mjs';
++  const s = createSession({ clientId: CLIENT_ID });            // CLIENT_ID from cl-1.gcp's clients.json
++  signInButton.onclick = () => s.signIn();                      // openid email profile
++  driveButton.onclick = () => s.grant(['appdata', 'file']);     // asked for only when the user acts
++  // first visit: make the key, save it wrapped
++  const phrase = generateRecoveryPhrase();                      // show once, the user writes it down
++  const { blob, keys } = await newUserKey([{ kind: 'prf', bytes: prfOutput }, { kind: 'phrase', phrase }]);
++  await createAppData(s).saveKeyBlob(blob);
++  // later visit, any browser: const keys = await openUserKey(await createAppData(s).loadKeyBlob(), { kind: 'prf', bytes: prfOutput });
++  const sheets = createSheets(s, { columnKey: await columnKey(keys) });
++  const t = await sheets.create('My data', [{ name: 'date' }, { name: 'value' }, { name: 'notes', confidential: true }]);
++  await sheets.append(t.id, [{ date: '2026-12-11', value: '42', notes: 'only I can read this' }]);
++</script>
++```
++
++`prfOutput` is the 32 bytes of a passkey's PRF extension result (WebAuthn `prf`), or use the recovery phrase alone.
++
++## Other Google tools (v0.2.0)
++
++```js
++const s = createSession({
++  clientId: CLIENT_ID,
++  scopes: { metadata: 'https://www.googleapis.com/auth/gmail.metadata', send: 'https://www.googleapis.com/auth/gmail.send' },
++  hosts: ['gmail.googleapis.com'],
++  domain: 'riskmandate.ai',          // optional: only that Workspace domain's accounts
++});
++await s.signIn();                    // identity only; the account is checked before the token is held
++await s.grant(['metadata']);         // one feature at a time, from a user action
++```
++
++Gmail (v0.3.0, reading v0.4.0):
++
++```js
++import { createSession, createGmail, GMAIL_SCOPES, GMAIL_HOSTS } from '/api/v0/v0.4/v0.4.0/index.mjs';
++const s = createSession({ clientId: CLIENT_ID, scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, domain: 'riskmandate.ai' });
++const gmail = createGmail(s);
++await s.signIn(); await s.grant(['metadata']);
++const { messages } = await gmail.list({ labelIds: ['INBOX'], max: 10 });
++const first = await gmail.get(messages[0].id);          // headers only
++await s.grant(['send']); await gmail.reply(first, 'Thanks');
++```
++
++Reading (v0.4.0), after the page has warned that read access covers the whole mailbox and the person pressed a button:
++
++```js
++import { messageText } from '/api/v0/v0.4/v0.4.0/index.mjs';
++await s.grant(['readonly']);
++const { text, attachments } = messageText(await gmail.get(id, { full: true }));
++bodyElement.textContent = text;                          // never innerHTML
++const { messages } = await gmail.thread(first.threadId); // headers of the whole conversation
++```
++
++## Modules
++
++| File | Does | Scope |
++|---|---|---|
++| token.mjs | `createSession`: `signIn()`, `grant(['appdata','file'])`, `has()`, `fetch()` (adds the token, Google API hosts only), `signOut()` (revokes) | openid, email, profile, drive.appdata, drive.file |
++| keystore.mjs | `newUserKey`, `openUserKey`, `columnKey`, `encryptCell`, `decryptCell`, `generateRecoveryPhrase` | none |
++| appdata.mjs | `createAppData(session)`: `read`, `write`, `remove`, `saveKeyBlob`, `loadKeyBlob` | drive.appdata |
++| sheets.mjs | `createSheets(session, { columnKey })`: `create`, `append`, `read`, `columns`; column A is `_row`, a random id per row | drive.file |
++| gmail.mjs | `createGmail(session)`: `labels`, `list`, `get` and `thread` (headers; `{ full: true }` with readonly), `send`, `reply`; `messageText(message)` (plain text, attachment list, no request) | gmail.metadata, gmail.readonly, gmail.send |
++| errors.mjs | `GoogleApiError` with `status` (HTTP, or 0 for a local refusal) | |
++
++Security notes: notes/security.md. Changes: notes/release.md.
++
++## Work on it
++
++```bash
++git clone https://github.com/SovereignWebsite/Site__Tool__Google__Appdata && cd Site__Tool__Google__Appdata
++node --test tests/*.test.mjs        # acceptance tests, Node 22, no network, no client ID
++node tools/api-release.mjs check    # no published version changed; latest/ matches the newest
++```
++
++Change `api-src/`, then bump `VERSION` in `api-src/index.mjs` and run `node tools/api-release.mjs cut`. A published folder is never edited: a fix is the next patch.
+diff --git a/site/app/vendor/g17/v0.4.0/appdata.mjs b/site/app/vendor/g17/v0.4.0/appdata.mjs
+new file mode 100644
+index 0000000..d2609f8
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/appdata.mjs
+@@ -0,0 +1,58 @@
++// appdata.mjs: JSON files in the user's Drive app data folder (scope drive.appdata).
++// session: from token.mjs createSession (its fetch adds the token, only to Google's API hosts).
++import { GoogleApiError, check } from './errors.mjs';
++
++const API = 'https://www.googleapis.com/drive/v3/files';
++const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
++const NAME = /^[A-Za-z0-9._-]{1,100}$/; // also keeps the Drive query free of quotes
++export const KEY_FILE = 'sw-user-key.json';
++
++export function createAppData(session) {
++  const need = () => { if (!session.has('appdata')) throw new GoogleApiError(0, 'app data access not granted: call grant(["appdata"]) from a user action'); };
++  const valid = (name) => { if (!NAME.test(name)) throw new GoogleApiError(0, `file name not allowed: ${name}`); };
++
++  async function find(name) {
++    valid(name); need();
++    const u = new URL(API);
++    u.searchParams.set('spaces', 'appDataFolder');
++    u.searchParams.set('q', `name = '${name}' and trashed = false`);
++    u.searchParams.set('fields', 'files(id,name,modifiedTime)');
++    const res = await check(await session.fetch(u.href), `list app data ${name}`);
++    return (await res.json()).files?.[0] ?? null;
++  }
++
++  const api = {
++    find,
++    /** Read a JSON file, or null if there is none. */
++    async read(name) {
++      const f = await find(name);
++      if (!f) return null;
++      const res = await check(await session.fetch(`${API}/${encodeURIComponent(f.id)}?alt=media`), `read app data ${name}`);
++      return res.json();
++    },
++    /** Write a JSON file: creates it in appDataFolder, or replaces the content of the one there. */
++    async write(name, value) {
++      const existing = await find(name);
++      const body = JSON.stringify(value);
++      if (existing) {
++        const res = await check(await session.fetch(`${UPLOAD}/${encodeURIComponent(existing.id)}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body }), `update app data ${name}`);
++        return res.json();
++      }
++      const boundary = `sw-${globalThis.crypto.randomUUID()}`;
++      const meta = JSON.stringify({ name, parents: ['appDataFolder'], mimeType: 'application/json' });
++      const multipart = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`;
++      const res = await check(await session.fetch(`${UPLOAD}?uploadType=multipart&fields=id,name`, { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body: multipart }), `create app data ${name}`);
++      return res.json();
++    },
++    async remove(name) {
++      const f = await find(name);
++      if (!f) return false;
++      await check(await session.fetch(`${API}/${encodeURIComponent(f.id)}`, { method: 'DELETE' }), `delete app data ${name}`);
++      return true;
++    },
++    /** The user's key blob (keystore.mjs newUserKey().blob). */
++    saveKeyBlob: (blob) => api.write(KEY_FILE, blob),
++    loadKeyBlob: () => api.read(KEY_FILE),
++  };
++  return api;
++}
+diff --git a/site/app/vendor/g17/v0.4.0/errors.mjs b/site/app/vendor/g17/v0.4.0/errors.mjs
+new file mode 100644
+index 0000000..79f4199
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/errors.mjs
+@@ -0,0 +1,18 @@
++// errors.mjs: one error type for the library. status is the HTTP status, or 0 for a local refusal.
++export class GoogleApiError extends Error {
++  constructor(status, message, detail) {
++    super(message);
++    this.name = 'GoogleApiError';
++    this.status = status;
++    if (detail !== undefined) this.detail = detail;
++  }
++}
++
++/** Throw a GoogleApiError for a non-2xx response, keeping Google's message. */
++export async function check(res, what) {
++  if (res.ok) return res;
++  let detail;
++  try { detail = await res.json(); } catch { detail = undefined; }
++  const msg = detail?.error?.message || res.statusText || 'request failed';
++  throw new GoogleApiError(res.status, `${what}: ${msg}`, detail);
++}
+diff --git a/site/app/vendor/g17/v0.4.0/gmail.mjs b/site/app/vendor/g17/v0.4.0/gmail.mjs
+new file mode 100644
+index 0000000..443ef7b
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/gmail.mjs
+@@ -0,0 +1,169 @@
++// gmail.mjs: Gmail through the shared session (token.mjs createSession with GMAIL_SCOPES and GMAIL_HOSTS), G26.
++// Metadata first: labels, message lists and headers need gmail.metadata (or readonly). Searching and reading a whole
++// message need gmail.readonly, a restricted scope, asked for only by an explicit grant. Sending needs gmail.send.
++// Each call checks its permission before any request. Messages are plain text; headers are refused if they hold a
++// line break, so a caller's text can never add a header (no Bcc injection).
++import { GoogleApiError, check } from './errors.mjs';
++
++export const GMAIL_SCOPES = Object.freeze({
++  metadata: 'https://www.googleapis.com/auth/gmail.metadata',
++  readonly: 'https://www.googleapis.com/auth/gmail.readonly',
++  send: 'https://www.googleapis.com/auth/gmail.send',
++});
++export const GMAIL_HOSTS = Object.freeze(['gmail.googleapis.com']);
++const API = 'https://gmail.googleapis.com/gmail/v1/users/me';
++const ID = /^[A-Za-z0-9_-]{1,64}$/;
++const HEADERS = ['From', 'To', 'Cc', 'Subject', 'Date', 'Message-ID', 'References', 'Reply-To'];
++const ADDR = "[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+";
++// G27 (GM-1): one parse only. A bare address, or a display name and the address in matched brackets. An unquoted
++// name may not hold <>@",;\ ; a quoted one may not hold " or \ . The name is written back quoted when it holds
++// RFC 5322 specials, and RFC 2047 encoded when it is not ASCII.
++const BARE = new RegExp(`^<?(${ADDR})>?$`);
++const NAMED = new RegExp(`^(?:"([^"\\\\]*)"|([^<>@",;\\\\]*?))\\s*<(${ADDR})>$`);
++
++const enc = new TextEncoder();
++const b64 = (bytes) => btoa(String.fromCharCode(...bytes));
++const b64url = (s) => b64(enc.encode(s)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++const noBreak = (v, what) => { if (/[\r\n]/.test(String(v))) throw new GoogleApiError(0, `line breaks are not allowed in ${what}`); return String(v); };
++const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(enc.encode(s))}?=`); // RFC 2047 for non-ASCII
++function addresses(v, what) {
++  const list = (Array.isArray(v) ? v : [v]).filter((x) => x !== undefined && x !== '');
++  if (list.length > 50) throw new GoogleApiError(0, `at most 50 addresses in ${what}`);
++  return list.map((a) => {
++    const s = noBreak(a, what).trim();
++    const bare = BARE.exec(s);
++    if (bare && (s[0] === '<') === s.endsWith('>')) return bare[1];
++    const named = NAMED.exec(s);
++    if (!named) throw new GoogleApiError(0, `not an email address in ${what}: ${a}`);
++    const name = (named[1] ?? named[2]).trim().replace(/\s+/g, ' ');
++    if (!name) return named[3];
++    const shown = !/^[\x20-\x7e]*$/.test(name) ? word(name) : /[()<>[\]:;@\\,."]/.test(name) ? `"${name}"` : name;
++    return `${shown} <${named[3]}>`;
++  }).join(', ');
++}
++function message({ to, cc, subject = '', text = '', extra = [] }) {
++  const toList = addresses(to, 'To');
++  if (!toList) throw new GoogleApiError(0, 'not an email address in To: at least one is needed');
++  const lines = [`To: ${toList}`];
++  if (cc && (Array.isArray(cc) ? cc.length : true)) lines.push(`Cc: ${addresses(cc, 'Cc')}`);
++  lines.push(`Subject: ${word(noBreak(subject, 'the subject'))}`);
++  for (const [k, v] of extra) lines.push(`${k}: ${noBreak(v, k)}`);
++  lines.push('MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64');
++  const body = b64(enc.encode(String(text))).replace(/.{76}/g, '$&\r\n');
++  return `${lines.join('\r\n')}\r\n\r\n${body}`;
++}
++// Reading (v0.4.0): Gmail returns each MIME part's body as base64url bytes, transfer encoding already undone.
++const MAX_DEPTH = 30;
++const CHARSETS = new Set(['utf-8', 'utf8', 'us-ascii', 'ascii', 'iso-8859-1', 'latin1', 'iso-8859-15', 'windows-1252', 'utf-16', 'utf-16le', 'utf-16be']);
++const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
++function bytesOf(data) {
++  const s = atob(String(data).replace(/-/g, '+').replace(/_/g, '/'));
++  return Uint8Array.from(s, (c) => c.charCodeAt(0));
++}
++function decodePart(p) {
++  const ct = (p.headers || []).find((h) => String(h.name).toLowerCase() === 'content-type')?.value || '';
++  let cs = (/charset\s*=\s*"?([A-Za-z0-9._-]+)"?/i.exec(ct)?.[1] || 'utf-8').toLowerCase();
++  if (!CHARSETS.has(cs)) cs = 'utf-8';
++  try { return new TextDecoder(cs).decode(bytesOf(p.body.data)); } catch { return new TextDecoder('utf-8').decode(bytesOf(p.body.data)); }
++}
++const entity = (m, e) => {
++  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : ''; }
++  return ENTITIES[e.toLowerCase()] ?? m;
++};
++// HTML mail to plain text: drop head, script and style with their content, turn block ends into line breaks,
++// drop every other tag, then decode entities. The result is text for textContent, never markup.
++function htmlToText(html) {
++  return String(html)
++    .replace(/<!--[\s\S]*?-->/g, '')
++    .replace(/<(head|script|style|title)\b[\s\S]*?<\/\1\s*>/gi, '')
++    .replace(/<(br|\/p|p|\/div|div|\/li|li|\/tr|tr|\/h[1-6]|h[1-6]|\/blockquote|blockquote|hr)\b[^>]*>/gi, '\n')
++    .replace(/<[^>]*>/g, '')
++    .replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z]{2,8});/g, entity)
++    .replace(/ /g, ' ')
++    .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
++    .replace(/\n{3,}/g, '\n\n').trim();
++}
++/** messageText(message from get(id, { full: true })) -> { text, source: 'plain' | 'html' | 'none', attachments }. No request is made. */
++export function messageText(m) {
++  if (!m || typeof m !== 'object') throw new GoogleApiError(0, 'messageText needs a message from get(id, { full: true })');
++  const plain = [], html = [], attachments = [];
++  (function walk(p, depth) {
++    if (!p || depth > MAX_DEPTH) return;
++    const type = String(p.mimeType || '').toLowerCase();
++    if (Array.isArray(p.parts)) { for (const c of p.parts) walk(c, depth + 1); return; }
++    if (p.filename || (p.body?.attachmentId && !type.startsWith('text/'))) {
++      if (p.filename) attachments.push({ filename: String(p.filename), mimeType: type, size: Number(p.body?.size) || 0, attachmentId: String(p.body?.attachmentId || '') });
++      return;
++    }
++    if (!p.body?.data) return;
++    if (type === 'text/plain') plain.push(decodePart(p)); else if (type === 'text/html') html.push(decodePart(p));
++  })(m.payload, 0);
++  const text = plain.length ? plain.join('\n').replace(/\r\n?/g, '\n') : html.length ? htmlToText(html.join('\n')) : '';
++  return { text, source: plain.length ? 'plain' : html.length ? 'html' : 'none', attachments };
++}
++const headerMap = (payload) => Object.fromEntries((payload?.headers || []).map((h) => [String(h.name).toLowerCase(), String(h.value)]));
++
++/** createGmail(session) -> { labels, list, get, thread, send, reply }; session from createSession({ scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, ... }). */
++export function createGmail(session) {
++  const need = (...names) => { if (!names.some((n) => session.has(n))) throw new GoogleApiError(0, `needs Gmail permission: ${names.join(' or ')} (ask with grant() from a user action)`); };
++  const id = (v) => { if (!ID.test(String(v))) throw new GoogleApiError(0, `not a Gmail id: ${v}`); return String(v); };
++  const format = (u, full) => {
++    if (full) { need('readonly'); u.searchParams.set('format', 'full'); return; }
++    need('metadata', 'readonly'); u.searchParams.set('format', 'metadata');
++    for (const h of HEADERS) u.searchParams.append('metadataHeaders', h);
++  };
++  const shape = (m, full) => ({ id: m.id, threadId: m.threadId, labelIds: m.labelIds || [], snippet: m.snippet, headers: headerMap(m.payload), ...(full ? { payload: m.payload } : {}) });
++  const getJson = async (url, what) => (await check(await session.fetch(url), what)).json();
++  async function post(path, body, what) {
++    return (await check(await session.fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), what)).json();
++  }
++
++  return {
++    /** The mailbox's labels. Needs metadata or readonly. */
++    async labels() { need('metadata', 'readonly'); return (await getJson(`${API}/labels`, 'list labels')).labels || []; },
++    /** list({ labelIds, q, max, page }) -> { messages: [{ id, threadId }], next }. q (search) needs readonly. */
++    async list({ labelIds = [], q, max = 25, page } = {}) {
++      need('metadata', 'readonly');
++      if (q !== undefined && !session.has('readonly')) throw new GoogleApiError(0, 'search needs Gmail permission: readonly (Gmail does not allow q with metadata)');
++      if (!Number.isInteger(max) || max < 1 || max > 500) throw new GoogleApiError(0, 'max must be 1 to 500');
++      const u = new URL(`${API}/messages`);
++      u.searchParams.set('maxResults', String(max));
++      for (const l of labelIds) u.searchParams.append('labelIds', id(l));
++      if (q !== undefined) u.searchParams.set('q', noBreak(q, 'the search'));
++      if (page) u.searchParams.set('pageToken', noBreak(page, 'the page token'));
++      const r = await getJson(u.href, 'list messages');
++      return { messages: (r.messages || []).map((m) => ({ id: m.id, threadId: m.threadId })), next: r.nextPageToken || null };
++    },
++    /** get(id) -> headers only (metadata); get(id, { full: true }) -> the whole message, needs readonly. */
++    async get(messageId, { full = false } = {}) {
++      const u = new URL(`${API}/messages/${id(messageId)}`);
++      format(u, full);
++      return shape(await getJson(u.href, 'read message'), full);
++    },
++    /** thread(id) -> { id, messages: [as get()] }, headers only; thread(id, { full: true }) needs readonly. */
++    async thread(threadId, { full = false } = {}) {
++      const u = new URL(`${API}/threads/${id(threadId)}`);
++      format(u, full);
++      const t = await getJson(u.href, 'read thread');
++      return { id: t.id, messages: (t.messages || []).map((m) => shape(m, full)) };
++    },
++    /** send({ to, cc, subject, text }) -> { id, threadId }. Needs send. Plain text only. */
++    async send({ to, cc, subject, text }) {
++      need('send');
++      const r = await post('/messages/send', { raw: b64url(message({ to, cc, subject, text })) }, 'send message');
++      return { id: r.id, threadId: r.threadId };
++    },
++    /** reply(original from get(), text): to its Reply-To or From, same thread, In-Reply-To and References set. Needs send. */
++    async reply(original, text) {
++      need('send');
++      const h = original?.headers || {};
++      const to = h['reply-to'] || h.from;
++      if (!to || !original?.threadId) throw new GoogleApiError(0, 'reply needs a message from get() (its headers and thread)');
++      const subject = /^re:/i.test(h.subject || '') ? h.subject : `Re: ${h.subject || ''}`;
++      const extra = [];
++      if (h['message-id']) extra.push(['In-Reply-To', h['message-id']], ['References', [h.references, h['message-id']].filter(Boolean).join(' ')]);
++      const r = await post('/messages/send', { raw: b64url(message({ to, subject, text, extra })), threadId: id(original.threadId) }, 'send reply');
++      return { id: r.id, threadId: r.threadId };
++    },
++  };
++}
+diff --git a/site/app/vendor/g17/v0.4.0/index.mjs b/site/app/vendor/g17/v0.4.0/index.mjs
+new file mode 100644
+index 0000000..f1f5bf4
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/index.mjs
+@@ -0,0 +1,8 @@
++// index.mjs: the Google no-backend PoC library (sign-in, user key store in app data, Sheets as database).
++export const VERSION = 'v0.4.0';
++export { GoogleApiError } from './errors.mjs';
++export { createSession, SCOPES, SIGN_IN_SCOPES, TOKEN_HOSTS, USERINFO_URL } from './token.mjs';
++export { newUserKey, openUserKey, columnKey, encryptCell, decryptCell, isEncryptedCell, generateRecoveryPhrase, PBKDF2_ITERATIONS, PBKDF2_MIN, PBKDF2_MAX } from './keystore.mjs';
++export { createAppData, KEY_FILE } from './appdata.mjs';
++export { createSheets } from './sheets.mjs';
++export { createGmail, messageText, GMAIL_SCOPES, GMAIL_HOSTS } from './gmail.mjs';
+diff --git a/site/app/vendor/g17/v0.4.0/keystore.mjs b/site/app/vendor/g17/v0.4.0/keystore.mjs
+new file mode 100644
+index 0000000..4c7b7cb
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/keystore.mjs
+@@ -0,0 +1,125 @@
++// keystore.mjs: the user's key pair, made in WebCrypto, and its wrapped form for the Drive app data folder.
++// The private key leaves memory only wrapped (AES-GCM) by a key derived from a passkey PRF output
++// or from a recovery phrase. In use, the private key is non-extractable.
++// The column key for Sheets is derived from the key pair (ECDH with its own public key, then HKDF).
++import { GoogleApiError } from './errors.mjs';
++
++const subtle = () => globalThis.crypto.subtle;
++const enc = new TextEncoder();
++const dec = new TextDecoder();
++export const PBKDF2_ITERATIONS = 600000; // OWASP Password Storage Cheat Sheet, PBKDF2-HMAC-SHA256
++// Bounds on a cost read back from a stored blob: below is cheap to guess, above hangs the page (finding AD-1).
++export const PBKDF2_MIN = 600000, PBKDF2_MAX = 2000000;
++const CURVE = { name: 'ECDH', namedCurve: 'P-256' };
++const AAD = (kind) => enc.encode(`sw-google-keystore/v1/${kind}`);
++
++export const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
++export const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
++const rand = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n));
++
++// Recovery phrase: 160 random bits as 32 characters of Crockford base32, in 8 groups of 4.
++const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
++export function generateRecoveryPhrase() {
++  const bytes = rand(20); let bits = 0, val = 0, out = '';
++  for (const b of bytes) { val = (val << 8) | b; bits += 8; while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } }
++  return out.match(/.{4}/g).join('-');
++}
++const normPhrase = (p) => String(p).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
++
++/** wrapper: { kind: 'prf', bytes: Uint8Array(>=32) } or { kind: 'phrase', phrase: string } */
++async function wrappingKey(wrapper, params) {
++  if (wrapper.kind === 'prf') {
++    const bytes = wrapper.bytes instanceof Uint8Array ? wrapper.bytes : new Uint8Array(wrapper.bytes || []);
++    if (bytes.length < 32) throw new GoogleApiError(0, 'PRF output must be at least 32 bytes');
++    const ikm = await subtle().importKey('raw', bytes, 'HKDF', false, ['deriveKey']);
++    return subtle().deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: params.salt, info: enc.encode('sw-google-keystore/prf/v1') }, ikm, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
++  }
++  if (wrapper.kind === 'phrase') {
++    const p = normPhrase(wrapper.phrase || '');
++    if (p.length < 32) throw new GoogleApiError(0, 'recovery phrase too short');
++    const base = await subtle().importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveKey']);
++    return subtle().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: params.salt, iterations: params.iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
++  }
++  throw new GoogleApiError(0, `unknown wrapper kind: ${wrapper.kind}`);
++}
++
++async function wrapOne(privateKey, wrapper) {
++  const salt = rand(16), iv = rand(12);
++  const params = { salt, iterations: PBKDF2_ITERATIONS };
++  const wk = await wrappingKey(wrapper, params);
++  const ct = await subtle().wrapKey('pkcs8', privateKey, wk, { name: 'AES-GCM', iv, additionalData: AAD(wrapper.kind) });
++  const entry = { kind: wrapper.kind, salt: b64(salt), iv: b64(iv), wrapped: b64(ct) };
++  if (wrapper.kind === 'phrase') Object.assign(entry, { kdf: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS });
++  else entry.kdf = 'HKDF-SHA256';
++  return entry;
++}
++
++async function unwrapOne(entry, wrapper) {
++  if (entry.kind !== wrapper.kind) throw new GoogleApiError(0, `wrapper kind does not match the entry: ${wrapper.kind}`);
++  const want = entry.kind === 'phrase' ? 'PBKDF2-SHA256' : 'HKDF-SHA256';
++  if (entry.kdf !== want) throw new GoogleApiError(0, `key derivation not supported: ${entry.kdf}`);
++  if (entry.kind === 'phrase' && !(Number.isInteger(entry.iterations) && entry.iterations >= PBKDF2_MIN && entry.iterations <= PBKDF2_MAX)) {
++    throw new GoogleApiError(0, `PBKDF2 iteration count out of bounds (${PBKDF2_MIN} to ${PBKDF2_MAX})`);
++  }
++  const wk = await wrappingKey(wrapper, { salt: unb64(entry.salt), iterations: entry.iterations });
++  try {
++    return await subtle().unwrapKey('pkcs8', unb64(entry.wrapped), wk, { name: 'AES-GCM', iv: unb64(entry.iv), additionalData: AAD(entry.kind) }, CURVE, false, ['deriveBits']);
++  } catch {
++    throw new GoogleApiError(0, 'could not unlock the key: wrong passkey or recovery phrase');
++  }
++}
++
++/**
++ * newUserKey([wrapper, ...]) -> { blob, keys }
++ * blob: JSON-safe, for the app data folder: the public key in clear, the private key only wrapped, once per wrapper.
++ * keys: { publicKey, privateKey } with privateKey non-extractable.
++ */
++export async function newUserKey(wrappers) {
++  if (!Array.isArray(wrappers) || !wrappers.length) throw new GoogleApiError(0, 'at least one wrapper (passkey PRF or recovery phrase) is needed');
++  const pair = await subtle().generateKey(CURVE, true, ['deriveBits']);
++  const wrapped = [];
++  for (const w of wrappers) wrapped.push(await wrapOne(pair.privateKey, w));
++  const publicJwk = await subtle().exportKey('jwk', pair.publicKey);
++  const blob = { v: 1, alg: 'ECDH-P256', created: new Date().toISOString(), publicKey: publicJwk, wrapped };
++  // Re-open from the blob, so the key in use is the non-extractable one; the extractable pair is dropped.
++  const keys = await openUserKey(blob, wrappers[0]);
++  return { blob, keys };
++}
++
++/** openUserKey(blob, wrapper) -> { publicKey, privateKey } (privateKey non-extractable) */
++export async function openUserKey(blob, wrapper) {
++  if (!blob || blob.v !== 1 || blob.alg !== 'ECDH-P256') throw new GoogleApiError(0, 'not a key blob this version reads');
++  const entry = blob.wrapped.find((e) => e.kind === wrapper.kind);
++  if (!entry) throw new GoogleApiError(0, `no ${wrapper.kind} wrapping in this key blob`);
++  const privateKey = await unwrapOne(entry, wrapper);
++  const publicKey = await subtle().importKey('jwk', blob.publicKey, CURVE, true, []);
++  return { publicKey, privateKey };
++}
++
++/** columnKey(keys) -> AES-GCM key for confidential Sheets columns, the same for the same user key. */
++export async function columnKey({ publicKey, privateKey }) {
++  const shared = await subtle().deriveBits({ name: 'ECDH', public: publicKey }, privateKey, 256);
++  const ikm = await subtle().importKey('raw', shared, 'HKDF', false, ['deriveKey']);
++  return subtle().deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode('sw-google-sheets/column/v1') }, ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
++}
++
++const CELL = 'enc:v1:';
++/** encryptCell(key, text, context) -> 'enc:v1:<base64 iv|ciphertext>'. context (a string) is bound in as AES-GCM
++ * additional data: sheets.mjs passes spreadsheet id, column and row id, so a cell cannot be moved to another sheet,
++ * column or row unnoticed. */
++export async function encryptCell(key, text, column) {
++  const iv = rand(12);
++  const ct = new Uint8Array(await subtle().encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(column) }, key, enc.encode(String(text))));
++  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
++  return CELL + b64(out);
++}
++export async function decryptCell(key, cell, column) {
++  if (typeof cell !== 'string' || !cell.startsWith(CELL)) throw new GoogleApiError(0, `cell in ${column} is not encrypted`);
++  const raw = unb64(cell.slice(CELL.length));
++  try {
++    return dec.decode(await subtle().decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12), additionalData: enc.encode(column) }, key, raw.slice(12)));
++  } catch {
++    throw new GoogleApiError(0, `cell in ${column} could not be decrypted with this key`);
++  }
++}
++export const isEncryptedCell = (c) => typeof c === 'string' && c.startsWith(CELL);
+diff --git a/site/app/vendor/g17/v0.4.0/manifest.json b/site/app/vendor/g17/v0.4.0/manifest.json
+new file mode 100644
+index 0000000..30dc868
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/manifest.json
+@@ -0,0 +1,65 @@
++{
++ "version": "v0.4.0",
++ "files": [
++  {
++   "path": "README.md",
++   "size": 4968,
++   "sha256": "1dd6ec67e845a24dd8e539f2476f7589374fe46192ace948b78e1c13f4035150",
++   "integrity": "sha384-Njkf9senc7piAN/S9RlCXJdXftsSVp5ETjtyw3wuV66zX+QU8ddRtX5I5iGfNnz5"
++  },
++  {
++   "path": "appdata.mjs",
++   "size": 3079,
++   "sha256": "39efcb4cd0aa03add38d8286060cba4578fd5cc29e3ebb45ae3af68c7316090a",
++   "integrity": "sha384-z0rrYMrfDgHAFbpqiVGX/m9gHRgH/lSXUsjkiATZMW91taBbxrsnGzg4dQzjPCQY"
++  },
++  {
++   "path": "errors.mjs",
++   "size": 697,
++   "sha256": "0248f58791671ae17d3bad72caa402b50cf57b4749fa52d65da44817eb74eb51",
++   "integrity": "sha384-RcNpMTKajxMUd4rVzCfHbDAZLNXf8I8tfOihLUNc0FUcKgJ3z2dP55lx1LMrn6OZ"
++  },
++  {
++   "path": "gmail.mjs",
++   "size": 11170,
++   "sha256": "0865ae27a010d4aa3f8901c7b84d7a0a2621a06cbb0b641b6637bd58f7e3d0c0",
++   "integrity": "sha384-vhdbAcex4oDvlyzqJ/nwbnsUKzPLfCwdyXkZ6XxwH/VD+lPz+1Wq3G+UEQ8U87U1"
++  },
++  {
++   "path": "index.mjs",
++   "size": 647,
++   "sha256": "28c1749982325d23bdb0fbd8b926e5de7450b1b515cb7aabb9a07d89070de511",
++   "integrity": "sha384-WJIuRXHDB7najlvXOlidG0kvWqf8rKeMNXKrMQwO/BZIf4wkwKvLdiQd3k8euAWG"
++  },
++  {
++   "path": "keystore.mjs",
++   "size": 7776,
++   "sha256": "a6e2c43dade94cde69ba3db67b97ecd748ed0973e59bbd4b7f3dbb800f7a61a0",
++   "integrity": "sha384-GIOaw7So95Rpn7LlY5098Ntj3CWOU/tTRaVVoOlmlXx5IEpjbz+LwfvXf4rc4LX1"
++  },
++  {
++   "path": "notes/release.md",
++   "size": 5101,
++   "sha256": "296dbe49acae24fc58b60814730572bffdbd84709581377adabecf5d5c4499b8",
++   "integrity": "sha384-tvSTSYzq69S3zDLo41s+w/VkYNLnap+Jpop5XQmoQMdwk2nL6svk7tAOsg/2+7Qx"
++  },
++  {
++   "path": "notes/security.md",
++   "size": 3888,
++   "sha256": "3b35f479e55bc7192c9bdc027c7561c5d3ee1a2bb83cb7df55015bca9e68c99e",
++   "integrity": "sha384-Gh7zgMgltlR3/KS6qr2k/KZ4fwVu+2h+OsZQe02gRh240j+coosidhNu8QRzORPw"
++  },
++  {
++   "path": "sheets.mjs",
++   "size": 4920,
++   "sha256": "1e57d662e4f2f552ae0c3284ddfc6c181a1ac5de28a6f5d106ede583357ec27f",
++   "integrity": "sha384-UigYtZL4gTuXa8+Vnk3Y9Wj2dTN48LNh7RSEz/0baJhNTwS8TfcEA/DmuMzsr/dx"
++  },
++  {
++   "path": "token.mjs",
++   "size": 8421,
++   "sha256": "3a6cab1267e7d4102fa5589247f555573ab6687a1325d70f12b029cf5acd467e",
++   "integrity": "sha384-NUtxqu+aqi9zg2op+Y0XRR1/MLtJVxg6ZERsTMi791mj2X3albV39NmUvJoLMWsJ"
++  }
++ ]
++}
+diff --git a/site/app/vendor/g17/v0.4.0/notes/release.md b/site/app/vendor/g17/v0.4.0/notes/release.md
+new file mode 100644
+index 0000000..a889a41
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/notes/release.md
+@@ -0,0 +1,41 @@
++# v0.4.0 (12 Dec 2026)
++
++Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
++
++- gmail.mjs: `thread(id)` returns a thread's messages, headers only, in the same shape as `get()`; `thread(id, { full: true })` needs gmail.readonly. The permission is checked before any request.
++- gmail.mjs: `messageText(message)` turns a message from `get(id, { full: true })` into `{ text, source, attachments }`, with no request. It prefers text/plain; HTML-only mail becomes plain text (head, script and style dropped with their content, every tag removed, entities decoded), so a page shows it with textContent and never renders mail HTML or loads its images. The charset comes from each part's Content-Type (UTF-8 if unknown). Attachments are listed (name, type, size, id), never fetched. A body Gmail did not inline is left out; nesting past 30 levels is ignored.
++- gmail.mjs (G27, cl-1.security.semgrep GM-1, Site__Platform__Semgrep 349deb2): an address parses one way only. It is a bare address, or a display name and the address in matched angle brackets. An unquoted name may not hold `<>@",;\`, and a quoted one may not hold `"` or `\`. The name is written back quoted when it holds specials, and RFC 2047 encoded when it is not ASCII. `Name <a@b`, `a@b>` and `a, b <c@d>` are now refused; write `"Cruz, Ana" <ana@example.org>`. A message needs at least one To address (an empty To was sent before).
++- `get()` and `thread()` share one format rule: metadata with the same eight headers, or full with readonly.
++- Security notes: the conditions for search (`list({ q })`) from cl-1.google.conductor after Semgrep HCPR-1, queued since v0.3.0.
++
++# v0.3.0 (12 Dec 2026)
++
++Minor release, by cl-1.google.dev@dinis (G26). v0.1.x and v0.2.0 stay published unchanged.
++
++- gmail.mjs: `createGmail(session)` with `labels()`, `list({ labelIds, q, max, page })`, `get(id, { full })`, `send({ to, cc, subject, text })` and `reply(original, text)`, on a session made with `createSession({ scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, domain })`.
++- Metadata first: labels, lists and headers need gmail.metadata (or readonly). Search and whole-message reads need gmail.readonly, a restricted scope asked for only by an explicit grant. Sending needs gmail.send. Each call checks its permission before any request.
++- Plain-text messages only. A line break in any header value is refused, so caller text cannot add a header (no Bcc injection); addresses are checked, at most 50 per field; a non-ASCII subject is RFC 2047 encoded. A reply keeps the thread and sets In-Reply-To and References.
++- Tested against a fake Gmail only: no Gmail client exists for this site yet (the Gmail tool's own client is G8, on RiskMandate's Internal project).
++
++# v0.2.0 (12 Dec 2026)
++
++Minor release, by cl-1.google.dev@dinis (G24). v0.1.x stays published unchanged; existing callers keep the same behaviour by default.
++
++- token.mjs: `createSession({ clientId, scopes, hosts, domain })` so other Google tools (Gmail, Calendar) use the shared sign-in instead of site copies. `scopes` names the scope URLs `grant()` may ask for (besides openid, email, profile); `hosts` the hosts the token may be sent to; `domain` lets in only accounts of one Google Workspace domain.
++- With a domain: the `hd` hint is sent, and the account is checked (userinfo with the new token: email ending in "@domain", `email_verified === true`, `hd` equal when present) before the token is held. A token from any other account is revoked; a session already held stays as it was.
++- A token wider or narrower than asked is now revoked at Google, not only dropped. Revoking removes the app's grant for that account, so a session held for the same account ends too, and the module says so (signed out).
++- `access_denied` reads "Sign-in was cancelled, or Google refused it."; only `org_internal` and `admin_policy_enforced` give the domain message.
++- The token goes only over https to a configured host, with no port and no user info in the address.
++- keystore.mjs: `unwrapOne` checks the wrapper kind itself, so the PBKDF2 bounds do not rest on the caller (cl-1.security.semgrep's suggestion on v0.1.1).
++- Exports USERINFO_URL.
++
++# v0.1.1 (12 Dec 2026)
++
++Patch, by cl-1.google.dev@dinis. v0.1.0 stays published unchanged; move to this version.
++
++- keystore.mjs: the PBKDF2 iteration count read from a stored key blob must be a whole number from 600,000 to 2,000,000, and the key derivation named in an entry must be the one this version writes (PBKDF2-SHA256 for a phrase, HKDF-SHA256 for a passkey PRF). A doctored blob can no longer make unlocking cheap to guess or hang the page. Finding AD-1 of cl-1.security.semgrep's attestation of 2edb488 (Site__Platform__Semgrep a833b93).
++- Exports PBKDF2_MIN and PBKDF2_MAX.
++
++# v0.1.0 (11 Dec 2026)
++
++First release of the Google cell's proof-of-concept browser library (cell charter steps 1 to 3): token.mjs, keystore.mjs, appdata.mjs, sheets.mjs. Tested against an in-memory fake of Google, not yet against Google itself.
+diff --git a/site/app/vendor/g17/v0.4.0/notes/security.md b/site/app/vendor/g17/v0.4.0/notes/security.md
+new file mode 100644
+index 0000000..3444541
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/notes/security.md
+@@ -0,0 +1,19 @@
++# v0.4.0: security notes
++
++## What it protects
++- **The access token** stays in the module's memory: never in localStorage, sessionStorage, IndexedDB, a cookie, a URL or a log (a test greps for them). It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
++- **Scopes**: only those on the session's allow-list can be asked for (by default openid, email, profile, drive.appdata and drive.file); sign-in asks for identity only; anything else only through grant(), from a user action. `include_granted_scopes` is off. A token that grants more or less than was asked is refused and revoked at Google; a session held for the same account ends with it.
++- **Domain** (optional): only accounts of the configured Google Workspace domain are let in; the account is checked with the new token before it is held, and any other account's token is revoked.
++- **The user's private key** is made in WebCrypto and leaves memory only wrapped with AES-GCM (associated data names the wrapping kind). The key in use is non-extractable. The app data file holds the public key in clear and the wrapped private key, nothing else.
++- **Confidential columns** are encrypted in the browser with AES-GCM under a key derived from the user's key pair (ECDH with its own public key, then HKDF); spreadsheet id, column name and a random row id are bound in as additional data, so a cell copied to another sheet, column or row fails to decrypt.
++- **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
++- **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
++- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched.
++- **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
++- **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
++
++## What it does not protect
++- Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
++- Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
++- The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
++- v0.1.0 to v0.3.0 attested by cl-1.security.semgrep; v0.4.0 not yet. Not yet run against Google (no Gmail client for this site yet).
+diff --git a/site/app/vendor/g17/v0.4.0/sheets.mjs b/site/app/vendor/g17/v0.4.0/sheets.mjs
+new file mode 100644
+index 0000000..888abd2
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/sheets.mjs
+@@ -0,0 +1,80 @@
++// sheets.mjs: Google Sheets as a simple table store, with drive.file access (only sheets this app made).
++// Row 1 holds the column names; column A is "_row", a random id per row. A confidential column's header is
++// "enc:<name>" and its cells are AES-GCM encrypted with the user's column key (keystore.mjs columnKey), bound to
++// spreadsheet id, column name and row id, so a cell copied to another sheet, column or row fails to decrypt.
++// Values are written RAW, so text such as "=IMPORTXML(...)" is stored as text, never run as a formula.
++import { GoogleApiError, check } from './errors.mjs';
++import { encryptCell, decryptCell } from './keystore.mjs';
++
++const API = 'https://sheets.googleapis.com/v4/spreadsheets';
++const TAB = 'data';
++const COL = /^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}$/;
++const ROW = '_row';
++const bind = (id, column, row) => `${id}\n${column}\n${row}`;
++
++const header = (c) => (c.confidential ? `enc:${c.name}` : c.name);
++const parseHeader = (h) => (h.startsWith('enc:') ? { name: h.slice(4), confidential: true } : { name: h, confidential: false });
++
++export function createSheets(session, { columnKey } = {}) {
++  const need = () => { if (!session.has('file')) throw new GoogleApiError(0, 'Drive file access not granted: call grant(["file"]) from a user action'); };
++  const keyFor = () => { if (!columnKey) throw new GoogleApiError(0, 'a confidential column needs the user key: createSheets(session, { columnKey })'); return columnKey; };
++
++  async function columns(id) {
++    const res = await check(await session.fetch(`${API}/${encodeURIComponent(id)}/values/${TAB}!1:1`), 'read header');
++    const head = (await res.json()).values?.[0] ?? [];
++    if (head[0] !== ROW) throw new GoogleApiError(0, 'not a table this library made (no _row column)');
++    return head.slice(1).map(parseHeader);
++  }
++
++  return {
++    /** create(title, [{ name, confidential }]) -> { id, url, columns } */
++    async create(title, cols) {
++      need();
++      if (!cols?.length) throw new GoogleApiError(0, 'a table needs at least one column');
++      for (const c of cols) if (!COL.test(c.name)) throw new GoogleApiError(0, `column name not allowed: ${c.name}`);
++      const res = await check(await session.fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties: { title: String(title) }, sheets: [{ properties: { title: TAB } }] }) }), 'create spreadsheet');
++      const sheet = await res.json();
++      await check(await session.fetch(`${API}/${encodeURIComponent(sheet.spreadsheetId)}/values/${TAB}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: [[ROW, ...cols.map(header)]] }) }), 'write header');
++      return { id: sheet.spreadsheetId, url: sheet.spreadsheetUrl, columns: cols.map((c) => ({ name: c.name, confidential: !!c.confidential })) };
++    },
++    columns: async (id) => { need(); return columns(id); },
++    /** append(id, [{ column: value, ... }]) : confidential columns are encrypted before they leave the browser. */
++    async append(id, rows) {
++      need();
++      const cols = await columns(id);
++      const values = [];
++      for (const row of rows) {
++        const unknown = Object.keys(row).filter((k) => !cols.some((c) => c.name === k));
++        if (unknown.length) throw new GoogleApiError(0, `no such column: ${unknown.join(', ')}`);
++        const rowId = globalThis.crypto.randomUUID();
++        const out = [rowId];
++        for (const c of cols) {
++          const v = row[c.name] ?? '';
++          out.push(c.confidential ? await encryptCell(keyFor(), v, bind(id, c.name, rowId)) : String(v));
++        }
++        values.push(out);
++      }
++      await check(await session.fetch(`${API}/${encodeURIComponent(id)}/values/${TAB}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values }) }), 'append rows');
++      return values.length;
++    },
++    /** read(id) -> [{ column: value }] with confidential columns decrypted. */
++    async read(id) {
++      need();
++      const res = await check(await session.fetch(`${API}/${encodeURIComponent(id)}/values/${TAB}?valueRenderOption=UNFORMATTED_VALUE`), 'read rows');
++      const [head = [], ...body] = (await res.json()).values ?? [];
++      if (head[0] !== ROW) throw new GoogleApiError(0, 'not a table this library made (no _row column)');
++      const cols = head.slice(1).map(parseHeader);
++      const out = [];
++      for (const r of body) {
++        const rowId = String(r[0] ?? '');
++        const row = {};
++        for (let i = 0; i < cols.length; i++) {
++          const c = cols[i], v = r[i + 1] ?? '';
++          row[c.name] = c.confidential ? await decryptCell(keyFor(), String(v), bind(id, c.name, rowId)) : String(v);
++        }
++        out.push(row);
++      }
++      return out;
++    },
++  };
++}
+diff --git a/site/app/vendor/g17/v0.4.0/token.mjs b/site/app/vendor/g17/v0.4.0/token.mjs
+new file mode 100644
+index 0000000..b422cee
+--- /dev/null
++++ b/site/app/vendor/g17/v0.4.0/token.mjs
+@@ -0,0 +1,134 @@
++// token.mjs: Google sign-in with the Google Identity Services (GIS) token model.
++// The access token lives in this module's memory only: never in storage, a cookie, a URL or a log.
++// Scopes come from an allow-list (by default the five of the health check); anything beyond identity is asked for only
++// by an explicit grant() call, which a page makes from a user action (incremental authorisation).
++// Configurable since v0.2.0 (G24): createSession({ clientId, scopes, hosts, domain }) for other Google tools.
++import { GoogleApiError } from './errors.mjs';
++
++export const SCOPES = Object.freeze({
++  openid: 'openid',
++  email: 'email',
++  profile: 'profile',
++  appdata: 'https://www.googleapis.com/auth/drive.appdata',
++  file: 'https://www.googleapis.com/auth/drive.file',
++});
++export const SIGN_IN_SCOPES = Object.freeze([SCOPES.openid, SCOPES.email, SCOPES.profile]);
++// The hosts the token is sent to by default.
++export const TOKEN_HOSTS = Object.freeze(['www.googleapis.com', 'sheets.googleapis.com']);
++// Where the account is checked when a domain is set (its host is allowed for that one call only).
++export const USERINFO_URL = 'https://openidconnect.googleapis.com/v1/userinfo';
++// Google may report the identity scopes in their long form; both mean the same grant.
++const ALIASES = { 'https://www.googleapis.com/auth/userinfo.email': SCOPES.email, 'https://www.googleapis.com/auth/userinfo.profile': SCOPES.profile };
++// Google's codes when an Internal client refuses an outside account. access_denied is not one: it also means "cancelled".
++const OUTSIDE = /org_internal|admin_policy_enforced/i;
++const HOST = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
++const IDENTITY = ['openid', 'email', 'profile'];
++
++const norm = (s) => ALIASES[s] || s;
++const parseScopes = (s) => String(s || '').split(/\s+/).filter(Boolean).map(norm);
++
++/**
++ * createSession({ clientId, scopes, hosts, domain, env }) -> session
++ * scopes  { name: scope URL } that grant() may ask for, besides openid, email and profile (default: appdata, file)
++ * hosts   host names the token may be sent to (default: TOKEN_HOSTS)
++ * domain  optional, e.g. 'example.org': only accounts of that Google Workspace domain are let in. The account is
++ *         checked (userinfo, with the new token) before the token is held; a token from any other account is revoked.
++ * env.gis: google.accounts.oauth2 (default: the one the GIS script puts on the page)
++ * env.fetch: fetch (default: globalThis.fetch); env.now: () => milliseconds (default: Date.now)
++ */
++export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, env = {} } = {}) {
++  const named = scopes ? { openid: 'openid', email: 'email', profile: 'profile', ...scopes } : { ...SCOPES };
++  for (const [k, v] of Object.entries(named)) {
++    if (!IDENTITY.includes(v) && !/^https:\/\/www\.googleapis\.com\/auth\/[a-z0-9._-]+$/.test(String(v))) throw new GoogleApiError(0, `not a Google scope: ${k}`);
++  }
++  for (const h of hosts) if (!HOST.test(String(h))) throw new GoogleApiError(0, `not a host name: ${h}`);
++  if (domain !== null && !HOST.test(String(domain))) throw new GoogleApiError(0, `not a domain name: ${domain}`);
++  const ALLOWED = new Set(Object.values(named));
++  const NOT_THIS_DOMAIN = domain ? `This tool works only with ${domain} accounts. Your account was not let in; nothing was shared.` : '';
++  const gisOf = () => env.gis ?? globalThis.google?.accounts?.oauth2;
++  const doFetch = env.fetch ?? ((...a) => globalThis.fetch(...a));
++  const now = env.now ?? (() => Date.now());
++  let token = null; // { value, expires, scopes:Set, email }
++  let wanted = new Set();
++
++  const revoke = (value) => { const g = gisOf(); return value && g?.revoke ? new Promise((ok) => g.revoke(value, () => ok())) : Promise.resolve(); };
++  async function sendWith(t, url, init = {}, extraHost = null) {
++    const u = new URL(url);
++    if (u.protocol !== 'https:' || u.port !== '' || u.username !== '' || u.password !== '' || !(hosts.includes(u.hostname) || u.hostname === extraHost)) {
++      throw new GoogleApiError(0, `refused: the token is never sent to ${u.origin}`);
++    }
++    if (!t || t.expires <= now()) throw new GoogleApiError(401, 'not signed in, or the session expired');
++    const headers = new Headers(init.headers || {});
++    headers.set('Authorization', `Bearer ${t.value}`);
++    return doFetch(u.href, { ...init, headers, referrerPolicy: 'no-referrer', credentials: 'omit' });
++  }
++
++  // The account behind a new token, checked with that token before it is held.
++  async function checkAccount(held) {
++    const res = await sendWith(held, USERINFO_URL, {}, new URL(USERINFO_URL).hostname);
++    if (!res.ok) throw new GoogleApiError(res.status, 'could not check which account signed in');
++    const me = await res.json();
++    const email = String(me.email || '').toLowerCase();
++    if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    return email;
++  }
++
++  function request(asking) {
++    if (!clientId) return Promise.reject(new GoogleApiError(0, 'no client ID configured: set it from clients.json (cl-1.gcp)'));
++    const gis = gisOf();
++    if (!gis) return Promise.reject(new GoogleApiError(0, 'Google Identity Services is not loaded'));
++    for (const s of asking) if (!ALLOWED.has(s)) return Promise.reject(new GoogleApiError(0, `scope not allowed: ${s}`));
++    const asked = [...new Set(asking)];
++    return new Promise((resolve, reject) => {
++      const client = gis.initTokenClient({
++        client_id: clientId,
++        scope: asked.join(' '),
++        include_granted_scopes: false,
++        ...(domain ? { hd: domain } : {}),
++        callback: async (r) => {
++          if (!r || r.error) {
++            const code = `${r?.error || ''} ${r?.error_description || ''}`;
++            return reject(new GoogleApiError(401, domain && OUTSIDE.test(code) ? NOT_THIS_DOMAIN : r?.error === 'access_denied' ? 'Sign-in was cancelled, or Google refused it.' : `sign-in refused: ${r?.error || 'no response'}`));
++          }
++          const granted = parseScopes(r.scope);
++          const extra = granted.filter((s) => !asked.includes(s));
++          const missing = asked.filter((s) => !granted.includes(s));
++          if (extra.length || missing.length) {
++            // Revoking removes the app's grant for that account, so a session held for the same account ends with it.
++            await revoke(r.access_token);
++            token = null; wanted = new Set();
++            return reject(new GoogleApiError(403, extra.length ? `token has more access than was asked: ${extra.join(' ')}` : `access not granted: ${missing.join(' ')}`));
++          }
++          const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
++          if (domain) {
++            try { held.email = await checkAccount(held); } catch (e) { await revoke(held.value); return reject(e instanceof GoogleApiError ? e : new GoogleApiError(0, 'could not check which account signed in')); }
++          }
++          token = held;
++          wanted = new Set(asked);
++          resolve({ scopes: granted, ...(domain ? { email: held.email } : {}) });
++        },
++        error_callback: (e) => reject(new GoogleApiError(401, `sign-in did not finish: ${e?.type || 'unknown'}`)),
++      });
++      client.requestAccessToken();
++    });
++  }
++
++  return {
++    /** Sign in with openid, email and profile only. Call from a user action. */
++    signIn: () => request(SIGN_IN_SCOPES),
++    /** Add access by name (e.g. 'appdata', 'file'). Call from a user action. Asks for the union with what is held. */
++    grant(names) {
++      const add = names.map((n) => named[n] ?? n);
++      return request([...SIGN_IN_SCOPES, ...wanted, ...add]);
++    },
++    isSignedIn: () => !!token && token.expires > now(),
++    has: (name) => !!token && token.expires > now() && token.scopes.has(named[name] ?? name),
++    scopes: () => (token ? [...token.scopes] : []),
++    /** The checked account's email, when a domain is set. */
++    email: () => token?.email || '',
++    /** fetch with the token, only over https to the configured hosts. */
++    fetch: (url, init = {}) => sendWith(token, url, init),
++    /** Revoke the token at Google and forget it. */
++    async signOut() { const t = token?.value; token = null; wanted = new Set(); await revoke(t); },
++  };
++}
+diff --git a/tests/g17-vendor.test.mjs b/tests/g17-vendor.test.mjs
+new file mode 100644
+index 0000000..02812f9
+--- /dev/null
++++ b/tests/g17-vendor.test.mjs
+@@ -0,0 +1,24 @@
++// G28: the vendored G17 v0.4.0 is the released folder byte for byte. Run: node tests/g17-vendor.test.mjs
++// The manifest is pinned here by its sha256 (from Site__Tool__Google__Appdata site/api/v0/v0.4/v0.4.0/manifest.json),
++// and every file must match the manifest's sha256, size and SRI. A changed or extra file fails.
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { readFileSync, readdirSync, statSync } from 'node:fs';
++import { join, relative } from 'node:path';
++import { fileURLToPath } from 'node:url';
++const DIR = fileURLToPath(new URL('../site/app/vendor/g17/v0.4.0/', import.meta.url));
++const MANIFEST_SHA256 = 'd6c2761e8f75b17bafd98a2cf6276bba8df68cd056368800cb2b40ba04538140';
++const raw = readFileSync(join(DIR, 'manifest.json'));
++assert.equal(createHash('sha256').update(raw).digest('hex'), MANIFEST_SHA256, 'manifest.json is the pinned one');
++const m = JSON.parse(raw);
++assert.equal(m.version, 'v0.4.0');
++const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
++const onDisk = walk(DIR).map((f) => relative(DIR, f)).filter((p) => p !== 'manifest.json').sort();
++assert.deepEqual(onDisk, m.files.map((f) => f.path).sort(), 'the same files as the manifest, no more');
++for (const f of m.files) {
++  const b = readFileSync(join(DIR, f.path));
++  assert.equal(b.length, f.size, f.path);
++  assert.equal(createHash('sha256').update(b).digest('hex'), f.sha256, f.path);
++  assert.equal('sha384-' + createHash('sha384').update(b).digest('base64'), f.integrity, f.path);
++}
++console.log('g17 vendor test passed');
+diff --git a/tests/gmail-session.test.mjs b/tests/gmail-session.test.mjs
+index 91e594d..068a2ae 100644
+--- a/tests/gmail-session.test.mjs
++++ b/tests/gmail-session.test.mjs
+@@ -1,7 +1,9 @@
+ // Tests for site/app/gmail-session.mjs with a fake Google (no network). Run: node tests/gmail-session.test.mjs
+ // Brief G8-G9 acceptance 5: refuse a token wider than asked; an outside account gets a plain message, not an error page.
+ import assert from 'node:assert/strict';
+-const { createSession, SCOPES, SIGN_IN_SCOPES, NOT_THIS_DOMAIN, TOKEN_HOSTS } = await import('../site/app/gmail-session.mjs');
++const { createSession, SCOPES, SIGN_IN_SCOPES, NOT_THIS_DOMAIN, TOKEN_HOSTS, G17_VERSION } = await import('../site/app/gmail-session.mjs');
++// G28: the session is G17's (vendored v0.4.0), not a copy in this site.
++assert.equal(G17_VERSION, 'v0.4.0');
+ const id = SIGN_IN_SCOPES.join(' ');
+ function fake({ scope, error, email = 'test.user@riskmandate.ai', verified = true, hd } = {}) {
+   const asks = [], calls = [], revoked = [];
+@@ -20,13 +22,14 @@ function fake({ scope, error, email = 'test.user@riskmandate.ai', verified = tru
+   await s.grant(['send']); assert.equal(f.asks[2].scope, `${id} ${SCOPES.metadata} ${SCOPES.send}`);
+   // token only to Google's hosts
+   await assert.rejects(s.fetch('https://evil.example/x'), /never sent/); await assert.rejects(s.fetch('http://gmail.googleapis.com/x'), /never sent/);
+-  assert.deepEqual([...TOKEN_HOSTS].sort(), ['gmail.googleapis.com', 'openidconnect.googleapis.com']);
++  // the Gmail API host only; G17 lets the userinfo host carry the token for the account check alone
++  assert.deepEqual([...TOKEN_HOSTS], ['gmail.googleapis.com']); await assert.rejects(s.fetch('https://openidconnect.googleapis.com/v1/userinfo'), /never sent/);
+   await s.signOut(); assert.equal(s.isSignedIn(), false); assert.deepEqual(f.revoked, ['TOKEN']); }
+ // a wider token is refused, revoked, and nothing is held (GM2)
+ { const f = fake({ scope: `${id} ${SCOPES.readonly}` }); const s = createSession({ clientId: 'cid', env: f.env });
+   await assert.rejects(s.signIn(), /more access than was asked/); assert.equal(s.isSignedIn(), false); assert.deepEqual(f.revoked, ['TOKEN']); }
+ // a narrower token is refused and revoked too
+-{ const f = fake({ scope: SCOPES.openid }); const s = createSession({ clientId: 'cid', env: f.env }); await assert.rejects(s.signIn(), /Not granted/); assert.deepEqual(f.revoked, ['TOKEN']); }
++{ const f = fake({ scope: SCOPES.openid }); const s = createSession({ clientId: 'cid', env: f.env }); await assert.rejects(s.signIn(), /not granted/i); assert.deepEqual(f.revoked, ['TOKEN']); }
+ // an outside account: Google's Internal refusal and our own check both give the plain message
+ { const f = fake({ error: 'org_internal' }); const s = createSession({ clientId: 'cid', env: f.env }); await assert.rejects(s.signIn(), (e) => e.message === NOT_THIS_DOMAIN); }
+ // Cancel is not "wrong account" (GM3)
+@@ -42,6 +45,18 @@ function fake({ scope, error, email = 'test.user@riskmandate.ai', verified = tru
+ { const f = fake({ email: 'x@riskmandate.ai.evil.example' }); const s = createSession({ clientId: 'cid', env: f.env }); await assert.rejects(s.signIn(), (e) => e.message === NOT_THIS_DOMAIN); }
+ // a scope off the list is refused before Google is asked
+ { const f = fake(); const s = createSession({ clientId: 'cid', env: f.env }); await s.signIn(); await assert.rejects(s.grant(['https://mail.google.com/']), /not allowed/); assert.equal(f.asks.length, 1); }
++// G28: Gmail calls come from G17's createGmail on the same session, with its permission checks
++{ const f = fake(); const s = createSession({ clientId: 'cid', env: f.env }); await s.signIn();
++  await assert.rejects(s.gmail.labels(), /needs Gmail permission/); const before = f.calls.length;
++  await s.grant(['metadata']); const n = f.calls.length; assert.ok(n > before);
++  await assert.rejects(s.gmail.get('m1', { full: true }), /needs Gmail permission: readonly/); assert.equal(f.calls.length, n);
++  assert.equal(typeof s.gmail.thread, 'function'); }
++// the module builds no token client of its own
++{ const src = (await import('node:fs')).readFileSync(new URL('../site/app/gmail-session.mjs', import.meta.url), 'utf8');
++  for (const w of ['initTokenClient', 'Authorization', 'fetch(']) assert.ok(!src.includes(w), `gmail-session.mjs has ${w}: the session must be G17's`); }
++// brief G8 AC-R2: before the readonly grant the page says it lets the page read the whole mailbox
++{ const html = (await import('node:fs')).readFileSync(new URL('../site/app/connect/index.html', import.meta.url), 'utf8');
++  const at = html.indexOf('id="g-readonly"'); assert.ok(at > 0); assert.match(html.slice(Math.max(0, at - 600), at + 400), /whole mailbox/); }
+ // memory only: the module never touches storage
+ { const src = (await import('node:fs')).readFileSync(new URL('../site/app/gmail-session.mjs', import.meta.url), 'utf8');
+   for (const w of ['localStorage', 'sessionStorage', 'indexedDB', 'document.cookie', 'console.']) assert.ok(!src.includes(w), `gmail-session.mjs mentions ${w}`); }
+-- 
+2.43.0
+
