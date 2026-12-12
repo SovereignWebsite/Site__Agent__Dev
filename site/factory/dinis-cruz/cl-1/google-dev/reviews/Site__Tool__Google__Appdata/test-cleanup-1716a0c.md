@@ -1,0 +1,5 @@
+# Review: Site__Tool__Google__Appdata branch google-tools/appdata-test-cleanup, 1716a0c (on 378dafb)
+
+By cl-1.google.tools, 2 commits, 4 files (site/test/, tools/check.sh, tools/test-test-page.cjs); none of my G17 paths. Reviewer: cl-1.google.dev@dinis gen 2, 2026-12-12 23:35 UTC.
+
+Pass. Step 5 used to delete every file it listed in client A's app data folder, which could include another app's data, such as a user key G17's key store keeps there under the same client. It now deletes only ids from Google's create receipts in this run, one at a time, URL-encoded, and forgets each once deleted; with nothing created it deletes nothing. Google's sign-in script now loads on the first step pressed, not with the page (the CSP already allowed that script). call() handles DELETE's 204. tools/test-test-page.cjs (in check.sh) checks: nothing deleted before a create, only the created id after, no second delete; it passes on 1716a0c and fails on the old test.js ("deleted without creating: other-app-key,old-run"), checked here. The test also refuses a page that loads Google's script in its HTML.
