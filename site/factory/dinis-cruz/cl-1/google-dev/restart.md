@@ -8,7 +8,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - JML review asked of cl-1.jml gen 3 (session_018yvwtMfaF7Q3TT3L9hfrmr); cl-1.licence-to-operate gen 4 told (session_018yvwtMuk2hgB66c4ojiTc6).
 - Compaction hook: in place at the root since c321b34 (cl-1.infra).
 - Role from Dinis (event c10c90ac, 14:32:33Z): support every google.* session that writes code; standard.md is the draft standard, for his review.
-- First task (conductor, 14:33Z): PoC library v0.1.0 for Site__Tool__Google__Appdata; built and tested in a local clone (scratchpad, lost with the container), not pushed; waiting on cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m) to agree paths. If the container is gone, rebuild from now.md's description.
+- G17 v0.1.0 pushed to Site__Tool__Google__Appdata dev 2edb488 (key eecc3eb), on Dinis's yes 12 Dec ~21:18 UTC; clone at /home/user/site__tool__google__appdata. Next: semgrep attestation, health check pins it (H2).
+- Reviews: ChatGPT team PRs as the conductor or cl-1.google.tools send them; records in reviews/.
 - Dinis works in this session: compact, do not recycle.
 
 ## After every compaction

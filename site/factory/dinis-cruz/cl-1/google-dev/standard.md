@@ -16,7 +16,7 @@ Each rule carries its source. A rule marked **(proposed)** is mine and has no so
 | # | Rule | Source |
 |---|---|---|
 | S1 | Static and browser-only: no server of ours, no cookies, no tracking. | every repository's CLAUDE.md; cell charter, "The proof of concept" |
-| S2 | OAuth access tokens live in page memory only: never localStorage, sessionStorage, IndexedDB, a cookie, a URL we build, a log or Git. Short-lived OAuth `state` in sessionStorage is allowed, namespaced per module. | start prompt ("tokens in browser memory only"); Site__Tool__Google__Drive test-api-security.mjs item 9 (namespaced state) |
+| S2 | OAuth access tokens live in page memory only: never localStorage, sessionStorage, IndexedDB (encrypted or not), a cookie, a URL we build, a log or Git; a reload signs the user out. Short-lived OAuth `state` in sessionStorage is allowed for a redirect flow, namespaced per module. | Dinis, in cl-1.google.dev's session, 12 Dec 2026 ~21:18 UTC: "keep tokens memory only" (settles the question on Site__Tool__Google__Drive v0.3.0's encrypted IndexedDB token, G19); start prompt; Site__Tool__Google__Drive test-api-security.mjs item 9 |
 | S3 | Scopes: only openid, email, profile, drive.appdata, drive.file until Dinis says otherwise. Ask for exactly the scopes the module needs, never `include_granted_scopes`; refuse a token that grants more than was asked. | cell charter, "Rules for the estate"; Site__Tool__Google__Drive test-api-security.mjs items 2 |
 | S4 | No client secret, private key or token anywhere in a repository. Client IDs are public and come from cl-1.gcp's clients.json, never typed in by hand. | start prompt; CLAUDE.md; cell charter ("a client ID is public and recorded in clients.json") |
 | S5 | Every page has a meta Content-Security-Policy: `default-src 'none'`, exact hosts only (no `*`, no bare `https:`), `connect-src` limited to the Google API hosts the page calls, Google's own script only on a page that needs it; `<meta name="referrer" content="no-referrer">` on sign-in pages. | Site__Tool__Google__Drive tools/check-csp.mjs (security.b, 25 Nov 2026) |
@@ -69,7 +69,7 @@ Each rule carries its source. A rule marked **(proposed)** is mine and has no so
 
 ## Findings so far (not yet raised with owners)
 
-1. Site__Tool__Google__Drive's API v0.3.0 (the cell's closest precedent, at 1ff5fbd) keeps the token across reloads: AES-GCM ciphertext and expiry in IndexedDB under a non-extractable key (drive.mjs lines 38 to 51), never the plain token. Safer than plain storage, but not "memory only" (S2). Owner: cl-1.google.tools. To agree with Dinis (via cl-1.decisions) whether "memory only" means that literally.
+1. Decided (Dinis, 12 Dec ~21:18 UTC, memory only): Site__Tool__Google__Drive's API v0.3.0 (the cell's closest precedent, at 1ff5fbd) keeps the token across reloads: AES-GCM ciphertext and expiry in IndexedDB under a non-extractable key (drive.mjs lines 38 to 51), never the plain token. Safer than plain storage, but not "memory only" (S2). Owner: cl-1.google.tools. To agree with Dinis (via cl-1.decisions) whether "memory only" means that literally.
 2. Its versions are flat (`/api/v0.3.0/`), not nested (A2); the start prompt already calls this the older shape. A move is a new path, so old pins keep working.
 
 ## How I will use this

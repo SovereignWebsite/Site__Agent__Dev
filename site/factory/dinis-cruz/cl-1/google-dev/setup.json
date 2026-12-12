@@ -59,6 +59,15 @@
    "access": "read",
    "push_needed": false,
    "checked": "1ff5fbd"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Google__Appdata",
+   "branch": "dev",
+   "role": "G17 PoC library: api-src/, tests/, tools/api-release.mjs, site/api/ (paths agreed with its keeper cl-1.google.tools, 11 Dec 14:35 UTC)",
+   "access": "push",
+   "push_needed": true,
+   "checked": "2edb488",
+   "push_basis": "Dinis in this session, 12 Dec ~21:18 UTC: \"yes push it, and keep tokens memory only\""
   }
  ],
  "key": {
@@ -107,7 +116,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-11T22:01Z",
+ "updated_at": "2026-12-12T21:19Z",
  "role_basis": {
   "words": "so your role here is to support all the other sessions on this google.* that are going to create code and we need to make sure that it is * secure * api driven * complient to our specs * well documented * easy to use by other agents and humans (that should be able to just clone the repos)",
   "where": "this session, session_018yvwtPsZrxKuvhqhMJP5po",
