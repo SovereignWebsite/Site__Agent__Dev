@@ -10,3 +10,7 @@ Pass. One low for when v0.5.0 is published.
 - Both test files pass here (the keeper reports check.sh passing).
 
 Low, G9-L1: with no domain (External project), v0.4.0 does not check the account at all: no verified-email check, no email(), and a later grant from another account would replace the session. When G17 v0.5.0 is published, pass account: 'verified' to createSession and re-vendor; nothing else changes.
+
+## Follow-up: G9-L1 fixed at 76b80c7 (2026-12-13 02:50 UTC)
+
+Branch google-tools/calendar-g17-v0.5.0: G17 v0.5.0 vendored (identical to the release, v0.4.0 removed, pin moved); createSession(..., account: 'verified'); Connect shows the checked email; CSP connect-src adds openidconnect.googleapis.com, needed for the account check and nothing else; tests for an unverified email and for a later grant from another account. Both test files pass here. G9-L1 closed. Pass.
