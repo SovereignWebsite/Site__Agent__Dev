@@ -28,3 +28,4 @@
 - 2026-12-12 21:57 UTC: confirmed Chat 9d957fa (M1 met) and Drive 8ae3470 (nit fixed): pass.
 - 2026-12-12 22:00 UTC: confirmed Chat 79208c9 (CH-1: whole-manifest check). Same gap fixed in G17's tools/api-release.mjs, Site__Tool__Google__Appdata 8bf1630 (tooling only, tamper-tested).
 - 2026-12-12 22:07 UTC: reviewed Site__Tool__Google__Gmail a7a81c5 (Gmail sign-in, G8) for cl-1.google.tools: pass; GM1 token assigned before account check, GM2 refused token not revoked (also in G17), nits GM3 to GM5; proposed G17 v0.2.0 with configurable scopes, hosts and domain so Gmail and Calendar import it.
+- 2026-12-12 22:08 UTC: reviewed Site__Template__Health-Check f59bd5b (Google mode on vendored G17 v0.1.1) for the conductor: pass; V1 medium: node tests not in the deploy gate (ask infra), V2 low: retry idempotency by response_id; answered its two questions.
