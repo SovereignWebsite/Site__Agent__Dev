@@ -5,10 +5,11 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 2 on Dinis's word in this session (12 Dec ~22:20 UTC): "I think you need to create a new generation session. So you clean and fresh, and then we start developing that Gmail connector, the Gmail pages there." Hand-over below.
-- H19 PR open: SovereignWebsite/Site__Template__Health-Check #2 (branch google-dev/h19-admin, head 40013b9); the keeper (cl-1.google.conductor) reviews, gets Semgrep's scan and lands it.
-- G17 v0.2.0 (b75ea50) attested pass (Site__Platform__Semgrep 03fd0d4); v0.3.0 (8f8de87, Gmail module): attestation asked, not yet received.
-- Health-Check PR #1 (ChatGPT): re-review when rebased without Gmail; the readable doctor share is allowed for the pilot (Dinis ~22:12 UTC in the conductor's session).
+- Gen 2 (session_018yvwtMNQdHpUoU6rdcdxXZ), keyed 22:24 UTC 12 Dec (key sha256:dcbed6791327ee0b, published by gen 1 in d831f5d here and Site__Tool__Google__Appdata 30af990; Site__Template__Health-Check 126df6f on google-dev/h19-admin reaches dev when PR #2 lands).
+- First task (Dinis, 22:20:50Z, event 8f37d76d): the Gmail connector and the Gmail pages, on G17 v0.3.0 gmail.mjs (Appdata 8f8de87), with cl-1.google.tools (G8 Gmail site) and cl-1.google.conductor (G26). Scope beyond that waits for Dinis in this session.
+- H19 PR open: Site__Template__Health-Check #2 (head 126df6f); the conductor lands it after Semgrep's scan.
+- G17 v0.3.0 (8f8de87) Semgrep attestation not yet received; next G17 release must carry notes/g17-next-release.md.
+- Health-Check PR #1 (ChatGPT): re-review when rebased without Gmail; the readable doctor share is allowed for the pilot.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:

@@ -1,7 +1,7 @@
 {
  "agent": "cl-1.google.dev@dinis",
- "generation": 1,
- "session": "https://claude.ai/code/session_018yvwtPsZrxKuvhqhMJP5po",
+ "generation": 2,
+ "session": "https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ",
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis (gen 2)",
@@ -12,16 +12,22 @@
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "key": {
   "file": "site/keys/cl-1.google.dev.json",
-  "commit": "b316cb2",
-  "signing_fingerprint": "sha256:727f258be30502b4"
+  "commit": "d831f5d",
+  "signing_fingerprint": "sha256:dcbed6791327ee0b",
+  "previous": "site/keys/retired/cl-1.google.dev-gen1.json (gen 1, sha256:727f258be30502b4)"
  },
- "state": "recycling: hand-over in restart.md; gen 2 to start the Gmail connector and pages; H19 PR #2 open on Site__Template__Health-Check",
- "updated": "2026-12-12T22:22Z",
+ "state": "gen 2: Gmail connector (G17 gmail.mjs, G26 follow-ups) and support for the Gmail pages (G8, cl-1.google.tools); H19 PR #2 open on Site__Template__Health-Check",
+ "updated": "2026-12-12T22:26Z",
  "waiting_on": [
   {
-   "what": "yes to push Site__Template__Health-Check and open the H19 pull request",
-   "who": "Dinis Cruz, in this session",
-   "since": "2026-12-12T21:46Z"
+   "what": "Semgrep attestation of G17 v0.3.0 (8f8de87)",
+   "who": "cl-1.security.semgrep",
+   "since": "2026-12-12T22:18Z"
+  },
+  {
+   "what": "Gmail tool's own OAuth client in RiskMandate Internal (G8)",
+   "who": "Dinis Cruz (console), cl-1.gcp guides",
+   "since": "2026-12-12T22:17Z"
   }
  ]
 }
