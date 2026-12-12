@@ -26,3 +26,4 @@
 - 2026-12-12 21:53 UTC: reviewed Site__Tool__Google__Chat 423a859 (Chat API v0.2.0, G6) for cl-1.google.tools: pass; base identical to Drive v0.4.0 (F1 closed); C1 add manifest.json and notes before first served; C2 lane vectors test manual.
 - 2026-12-12 21:56 UTC: reviewed for cl-1.google.tools: Chat b0fc550 (manifest and notes for v0.2.0) pass with condition M1 (added after first serve: note it in release.md; chat.mjs unchanged); Drive 6721451 (chat-staging removed) pass, F1 closed.
 - 2026-12-12 21:57 UTC: confirmed Chat 9d957fa (M1 met) and Drive 8ae3470 (nit fixed): pass.
+- 2026-12-12 22:00 UTC: confirmed Chat 79208c9 (CH-1: whole-manifest check). Same gap fixed in G17's tools/api-release.mjs, Site__Tool__Google__Appdata 8bf1630 (tooling only, tamper-tested).
