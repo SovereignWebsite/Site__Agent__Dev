@@ -75,3 +75,4 @@
 - 2026-12-13 02:20 UTC: reviewed H23 (health check to G17 v0.2.0) f7499b0 for the conductor: pass.
 - 2026-12-13 02:30 UTC: reviewed Calendar G9 f0ac0bb for cl-1.google.tools: pass; G9-L1 (use account: 'verified' once v0.5.0 is out).
 - 2026-12-13 02:40 UTC: H23 landed (f727409). Reviewed PR #5 Digital Me adapter after landing (9df33bf): no findings.
+- 2026-12-13 02:45 UTC: G17 v0.5.0 landed on Appdata dev d6dc7ba (tree = my 6dda014, checked; Semgrep 9ed85f9). Told cl-1.google.gmail to re-vendor; cl-1.google.tools moves Calendar to account 'verified'. Patch removed.
