@@ -15,8 +15,8 @@
   "commit": "b316cb2",
   "signing_fingerprint": "sha256:727f258be30502b4"
  },
- "state": "working: G17 v0.2.0 pushed (G24, configurable sign-in), attestation asked; H19 agents page built and tested locally, push and PR wait on Dinis's yes; reviews of the cell's code on request",
- "updated": "2026-12-12T22:13Z",
+ "state": "working: G17 v0.3.0 (G26 Gmail module) and v0.2.0 (G24) pushed, attestations asked; H19 agents page ready locally, push and PR wait on Dinis's yes; reviews on request",
+ "updated": "2026-12-12T22:18Z",
  "waiting_on": [
   {
    "what": "yes to push Site__Template__Health-Check and open the H19 pull request",
