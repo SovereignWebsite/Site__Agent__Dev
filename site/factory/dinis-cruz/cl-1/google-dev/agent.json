@@ -15,8 +15,8 @@
   "commit": "b316cb2",
   "signing_fingerprint": "sha256:727f258be30502b4"
  },
- "state": "working: H19 agents admin page for the health check (local branch google-dev/h19-admin; push and PR wait on Dinis's yes); reviews of the cell's code on request",
- "updated": "2026-12-12T21:50Z",
+ "state": "working: G17 v0.2.0 pushed (G24, configurable sign-in), attestation asked; H19 agents page built and tested locally, push and PR wait on Dinis's yes; reviews of the cell's code on request",
+ "updated": "2026-12-12T22:13Z",
  "waiting_on": [
   {
    "what": "yes to push Site__Template__Health-Check and open the H19 pull request",
