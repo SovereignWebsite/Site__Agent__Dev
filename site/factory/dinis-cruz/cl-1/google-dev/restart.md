@@ -8,7 +8,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - Gen 2 (session_018yvwtMNQdHpUoU6rdcdxXZ), keyed 22:24 UTC 12 Dec (key sha256:dcbed6791327ee0b, published by gen 1 in d831f5d here and Site__Tool__Google__Appdata 30af990; Site__Template__Health-Check 126df6f on google-dev/h19-admin reaches dev when PR #2 lands).
 - First task (Dinis, 22:20:50Z, event 8f37d76d): the Gmail connector and the Gmail pages, on G17 v0.3.0 gmail.mjs (Appdata 8f8de87), with cl-1.google.tools (G8 Gmail site) and cl-1.google.conductor (G26). Scope beyond that waits for Dinis in this session.
 - H19 PR open: Site__Template__Health-Check #2 (head 126df6f); the conductor lands it after Semgrep's scan.
-- G17 v0.3.0 (8f8de87) Semgrep attestation not yet received; next G17 release must carry notes/g17-next-release.md.
+- G17 v0.3.0 (8f8de87) Semgrep attestation not yet received. G17 v0.4.0 (thread, messageText; carries notes/g17-next-release.md) committed locally as Appdata 58d8a31, kept in pending/appdata-g17-v0.4.0.patch; push waits on Dinis yes (attach with push was refused).
 - Health-Check PR #1 (ChatGPT): re-review when rebased without Gmail; the readable doctor share is allowed for the pilot.
 
 ## After every compaction
