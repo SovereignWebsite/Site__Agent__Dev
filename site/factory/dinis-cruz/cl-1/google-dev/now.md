@@ -27,3 +27,4 @@
 - 2026-12-12 21:56 UTC: reviewed for cl-1.google.tools: Chat b0fc550 (manifest and notes for v0.2.0) pass with condition M1 (added after first serve: note it in release.md; chat.mjs unchanged); Drive 6721451 (chat-staging removed) pass, F1 closed.
 - 2026-12-12 21:57 UTC: confirmed Chat 9d957fa (M1 met) and Drive 8ae3470 (nit fixed): pass.
 - 2026-12-12 22:00 UTC: confirmed Chat 79208c9 (CH-1: whole-manifest check). Same gap fixed in G17's tools/api-release.mjs, Site__Tool__Google__Appdata 8bf1630 (tooling only, tamper-tested).
+- 2026-12-12 22:07 UTC: reviewed Site__Tool__Google__Gmail a7a81c5 (Gmail sign-in, G8) for cl-1.google.tools: pass; GM1 token assigned before account check, GM2 refused token not revoked (also in G17), nits GM3 to GM5; proposed G17 v0.2.0 with configurable scopes, hosts and domain so Gmail and Calendar import it.
