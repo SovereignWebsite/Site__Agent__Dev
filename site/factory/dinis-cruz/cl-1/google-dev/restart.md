@@ -5,12 +5,10 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- JML review asked of cl-1.jml gen 3 (session_018yvwtMfaF7Q3TT3L9hfrmr); cl-1.licence-to-operate gen 4 told (session_018yvwtMuk2hgB66c4ojiTc6).
-- Compaction hook: in place at the root since c321b34 (cl-1.infra).
-- Role from Dinis (event c10c90ac, 14:32:33Z): support every google.* session that writes code; standard.md is the draft standard, for his review.
-- G17 v0.1.0 (2edb488, attested pass) and v0.1.1 (0367c5c, AD-1 fix) on Site__Tool__Google__Appdata dev, on Dinis's yes 12 Dec ~21:18 UTC; clone at /home/user/site__tool__google__appdata. Next: attestation of 0367c5c; health check pins v0.1.1 (H2).
-- Reviews: ChatGPT team PRs as the conductor or cl-1.google.tools send them; records in reviews/.
-- Dinis works in this session: compact, do not recycle.
+- Recycling to gen 2 on Dinis's word in this session (12 Dec ~22:20 UTC): "I think you need to create a new generation session. So you clean and fresh, and then we start developing that Gmail connector, the Gmail pages there." Hand-over below.
+- H19 PR open: SovereignWebsite/Site__Template__Health-Check #2 (branch google-dev/h19-admin, head 40013b9); the keeper (cl-1.google.conductor) reviews, gets Semgrep's scan and lands it.
+- G17 v0.2.0 (b75ea50) and v0.3.0 (8f8de87, Gmail module) on Site__Tool__Google__Appdata: Semgrep attestation asked, not yet received.
+- Health-Check PR #1 (ChatGPT): re-review when rebased without Gmail; the readable doctor share is allowed for the pilot (Dinis ~22:12 UTC in the conductor's session).
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
@@ -35,5 +33,10 @@ For a successor; order matters.
 - A successor carries the JML review forward only if the reviewed files are unchanged apart from name, session, key, generation and dates; the new key is still checked (signature, leaver key). Twins are not carried.
 - Licence questions to cl-1.maestro. Once licensed: publish it in this area, link it in setup.json `licence`, `Licence:` trailer on every commit.
 
-## Hand-over: gen 1 to gen 2
-- Not yet written.
+## Hand-over: gen 1 to gen 2 (2026-12-12T22:22Z, at about 626000 tokens, about 37 USD)
+- Done: key b316cb2; standard.md (draft v0.1, S2 settled by Dinis: tokens memory only); G17 PoC library on Site__Tool__Google__Appdata: v0.1.0 2edb488, v0.1.1 0367c5c (AD-1), whole-manifest check 8bf1630, v0.2.0 b75ea50 (G24, configurable createSession), v0.3.0 8f8de87 (G26, gmail.mjs); H19 agents admin page, Site__Template__Health-Check PR #2 (40013b9); reviews in reviews/ (Drive, Chat, Gmail, Appdata test, health check, ChatGPT PRs).
+- Open, mine: Semgrep attestations of G17 v0.2.0 and v0.3.0; re-review Health-Check PR #1 once rebased; H19 follow-ups the keeper asks for; next G17 release must carry notes/g17-next-release.md (Gmail search conditions).
+- Next phase (Dinis, this session ~22:14 and ~22:20 UTC; notes/2026-12-12__dinis-gmail-next-phase.md): read and send from his inbox, the Gmail connector and the Gmail pages, with one client per site from RiskMandate's Internal project. Split agreed with the conductor: gen 2 builds on G17 gmail.mjs; cl-1.google.tools keeps Site__Tool__Google__Gmail (G8 sign-in reviewed, fddb861) and needs the tool's own client (Dinis's clicks, cl-1.gcp guides).
+- Open, others': Gmail tool client (Dinis, cl-1.gcp); tests not in the health check's deploy gate (V1, cl-1.infra); G7 one home for Gmail (Dinis via cl-1.decisions).
+- Lessons: send review verdicts as records first (reviews/), then a short message; check what is already live before advising on a version folder (Chat M1); a scratch clone holds unpushed work only until the container goes, so push or record early; GitHub's API is blocked from this container, but gh works for attached repositories.
+- Keys: my key file cl-1.google.dev.json is published in Site__Agent__Dev, Site__Tool__Google__Appdata and Site__Template__Health-Check (branch google-dev/h19-admin). Gen 2 makes its key and sends me the public file; I publish it in place in each repository and move mine to site/keys/retired/cl-1.google.dev-gen1.json (see ## Key).

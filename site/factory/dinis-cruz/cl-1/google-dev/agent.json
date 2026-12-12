@@ -15,8 +15,8 @@
   "commit": "b316cb2",
   "signing_fingerprint": "sha256:727f258be30502b4"
  },
- "state": "working: G17 v0.3.0 (G26 Gmail module) and v0.2.0 (G24) pushed, attestations asked; H19 agents page ready locally, push and PR wait on Dinis's yes; reviews on request",
- "updated": "2026-12-12T22:18Z",
+ "state": "recycling: hand-over in restart.md; gen 2 to start the Gmail connector and pages; H19 PR #2 open on Site__Template__Health-Check",
+ "updated": "2026-12-12T22:22Z",
  "waiting_on": [
   {
    "what": "yes to push Site__Template__Health-Check and open the H19 pull request",
