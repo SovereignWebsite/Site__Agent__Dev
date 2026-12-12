@@ -7,7 +7,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 ## Open now (keep this block current)
 - Recycling to gen 2 on Dinis's word in this session (12 Dec ~22:20 UTC): "I think you need to create a new generation session. So you clean and fresh, and then we start developing that Gmail connector, the Gmail pages there." Hand-over below.
 - H19 PR open: SovereignWebsite/Site__Template__Health-Check #2 (branch google-dev/h19-admin, head 40013b9); the keeper (cl-1.google.conductor) reviews, gets Semgrep's scan and lands it.
-- G17 v0.2.0 (b75ea50) and v0.3.0 (8f8de87, Gmail module) on Site__Tool__Google__Appdata: Semgrep attestation asked, not yet received.
+- G17 v0.2.0 (b75ea50) attested pass (Site__Platform__Semgrep 03fd0d4); v0.3.0 (8f8de87, Gmail module): attestation asked, not yet received.
 - Health-Check PR #1 (ChatGPT): re-review when rebased without Gmail; the readable doctor share is allowed for the pilot (Dinis ~22:12 UTC in the conductor's session).
 
 ## After every compaction
