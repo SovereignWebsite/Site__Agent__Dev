@@ -1,53 +1,60 @@
-From bde362513f2e026703b272e6820ce28506c7561d Mon Sep 17 00:00:00 2001
+From 6dda014ab0ed816655bd6816f81bd15a11156f5a Mon Sep 17 00:00:00 2001
 From: "cl-1.google.dev@dinis" <noreply@anthropic.com>
 Date: Sat, 12 Dec 2026 23:36:47 +0000
 Subject: [PATCH] G17 v0.5.0: Gmail changes under gmail.modify; Cc and
- reply-all; G28-3
+ reply-all; verified-account mode; G28-3
 
-For the Gmail pages after Dinis's scope decision (2026-12-12 23:32Z,
-Site__Agent__GCP c26baba: metadata, readonly, send, modify). gmail.mjs:
-GMAIL_SCOPES.modify; a held modify also satisfies the read and send
-checks (Google lets that token do both). Under modify, permission-checked
-before any request: modifyLabels, modifyThread (at most 100 label ids, at
-least one), trash, untrash (no permanent delete), createLabel (plain
-name), createDraft, updateDraft, listDrafts, getDraft, sendDraft (plain
-text, same address and header rules as send). reply takes Cc; replyAll
-copies the original To and Cc without the signed-in address, parsing the
-sender's lists in one linear pass with a 16,000-character cap. G28-3:
-htmlToText lowercases ASCII only so positions keep their length. Tests
-first (tests/gmail-modify.test.mjs); three planted faults each fail a test;
-36 of 36 on api-src, v0.5.0 and latest/; release check and check.sh pass.
-v0.1.0 to v0.4.0 unchanged.
+For the Gmail pages after Dinis's decision (2026-12-12 23:32Z,
+Site__Agent__GCP c26baba: scopes metadata, readonly, send, modify; one
+External project). gmail.mjs: GMAIL_SCOPES.modify; a held modify also
+satisfies the read and send checks (Google lets that token do both).
+Under modify, permission-checked before any request: modifyLabels,
+modifyThread (at most 100 label ids, at least one), trash, untrash (no
+permanent delete), createLabel (plain name), createDraft, updateDraft,
+listDrafts, getDraft, sendDraft (plain text, same address and header
+rules as send). reply takes Cc; replyAll copies the original To and Cc
+without the signed-in address, parsing the sender's lists in one linear
+pass with a 16,000-character cap. token.mjs: createSession({ account:
+'verified' }) checks any Google account's token before holding it
+(verified email required, email() set, no hd); with a domain or a
+verified account, a later grant from another account is refused and
+revoked, the held session stays. G28-3: htmlToText lowercases ASCII only.
+Tests first (gmail-modify, session); five planted faults each fail a
+test; 39 of 39 on api-src, v0.5.0 and latest/; release check and
+check.sh pass. v0.1.0 to v0.4.0 unchanged.
 
 Agent: cl-1.google.dev@dinis
 Claude-Session: https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- api-src/README.md                         |  21 +-
+ api-src/README.md                         |  22 +-
  api-src/gmail.mjs                         | 129 ++++++++--
  api-src/index.mjs                         |   2 +-
- api-src/notes/release.md                  |   9 +
- api-src/notes/security.md                 |   5 +-
- site/api/latest/README.md                 |  21 +-
+ api-src/notes/release.md                  |  11 +
+ api-src/notes/security.md                 |   6 +-
+ api-src/token.mjs                         |  22 +-
+ site/api/latest/README.md                 |  22 +-
  site/api/latest/gmail.mjs                 | 129 ++++++++--
  site/api/latest/index.mjs                 |   2 +-
- site/api/latest/notes/release.md          |   9 +
- site/api/latest/notes/security.md         |   5 +-
- site/api/v0/v0.5/v0.5.0/README.md         |  94 +++++++
+ site/api/latest/notes/release.md          |  11 +
+ site/api/latest/notes/security.md         |   6 +-
+ site/api/latest/token.mjs                 |  22 +-
+ site/api/v0/v0.5/v0.5.0/README.md         |  95 +++++++
  site/api/v0/v0.5/v0.5.0/appdata.mjs       |  58 +++++
  site/api/v0/v0.5/v0.5.0/errors.mjs        |  18 ++
  site/api/v0/v0.5/v0.5.0/gmail.mjs         | 287 ++++++++++++++++++++++
  site/api/v0/v0.5/v0.5.0/index.mjs         |   8 +
  site/api/v0/v0.5/v0.5.0/keystore.mjs      | 125 ++++++++++
  site/api/v0/v0.5/v0.5.0/manifest.json     |  65 +++++
- site/api/v0/v0.5/v0.5.0/notes/release.md  |  51 ++++
- site/api/v0/v0.5/v0.5.0/notes/security.md |  20 ++
+ site/api/v0/v0.5/v0.5.0/notes/release.md  |  53 ++++
+ site/api/v0/v0.5/v0.5.0/notes/security.md |  21 ++
  site/api/v0/v0.5/v0.5.0/sheets.mjs        |  80 ++++++
- site/api/v0/v0.5/v0.5.0/token.mjs         | 134 ++++++++++
+ site/api/v0/v0.5/v0.5.0/token.mjs         | 148 +++++++++++
  site/api/versions.json                    |   7 +-
  tests/gmail-modify.test.mjs               | 145 +++++++++++
  tests/gmail.test.mjs                      |   4 +-
- 24 files changed, 1363 insertions(+), 65 deletions(-)
+ tests/session.test.mjs                    |  39 +++
+ 27 files changed, 1464 insertions(+), 73 deletions(-)
  create mode 100644 site/api/v0/v0.5/v0.5.0/README.md
  create mode 100644 site/api/v0/v0.5/v0.5.0/appdata.mjs
  create mode 100644 site/api/v0/v0.5/v0.5.0/errors.mjs
@@ -62,7 +69,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 tests/gmail-modify.test.mjs
 
 diff --git a/api-src/README.md b/api-src/README.md
-index 3f2e268..636c332 100644
+index 3f2e268..22ef246 100644
 --- a/api-src/README.md
 +++ b/api-src/README.md
 @@ -2,14 +2,14 @@
@@ -82,7 +89,13 @@ index 3f2e268..636c332 100644
    const s = createSession({ clientId: CLIENT_ID });            // CLIENT_ID from cl-1.gcp's clients.json
    signInButton.onclick = () => s.signIn();                      // openid email profile
    driveButton.onclick = () => s.grant(['appdata', 'file']);     // asked for only when the user acts
-@@ -39,10 +39,10 @@ await s.signIn();                    // identity only; the account is checked be
+@@ -34,15 +34,16 @@ const s = createSession({
+   scopes: { metadata: 'https://www.googleapis.com/auth/gmail.metadata', send: 'https://www.googleapis.com/auth/gmail.send' },
+   hosts: ['gmail.googleapis.com'],
+   domain: 'riskmandate.ai',          // optional: only that Workspace domain's accounts
++  // or account: 'verified',         // v0.5.0, External clients: any Google account with a verified address
+ });
+ await s.signIn();                    // identity only; the account is checked before the token is held
  await s.grant(['metadata']);         // one feature at a time, from a user action
  ```
  
@@ -95,7 +108,7 @@ index 3f2e268..636c332 100644
  const s = createSession({ clientId: CLIENT_ID, scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, domain: 'riskmandate.ai' });
  const gmail = createGmail(s);
  await s.signIn(); await s.grant(['metadata']);
-@@ -54,13 +54,22 @@ await s.grant(['send']); await gmail.reply(first, 'Thanks');
+@@ -54,13 +55,22 @@ await s.grant(['send']); await gmail.reply(first, 'Thanks');
  Reading (v0.4.0), after the page has warned that read access covers the whole mailbox and the person pressed a button:
  
  ```js
@@ -119,7 +132,7 @@ index 3f2e268..636c332 100644
  ## Modules
  
  | File | Does | Scope |
-@@ -69,7 +78,7 @@ const { messages } = await gmail.thread(first.threadId); // headers of the whole
+@@ -69,7 +79,7 @@ const { messages } = await gmail.thread(first.threadId); // headers of the whole
  | keystore.mjs | `newUserKey`, `openUserKey`, `columnKey`, `encryptCell`, `decryptCell`, `generateRecoveryPhrase` | none |
  | appdata.mjs | `createAppData(session)`: `read`, `write`, `remove`, `saveKeyBlob`, `loadKeyBlob` | drive.appdata |
  | sheets.mjs | `createSheets(session, { columnKey })`: `create`, `append`, `read`, `columns`; column A is `_row`, a random id per row | drive.file |
@@ -340,10 +353,10 @@ index f1f5bf4..d0dd624 100644
  export { createSession, SCOPES, SIGN_IN_SCOPES, TOKEN_HOSTS, USERINFO_URL } from './token.mjs';
  export { newUserKey, openUserKey, columnKey, encryptCell, decryptCell, isEncryptedCell, generateRecoveryPhrase, PBKDF2_ITERATIONS, PBKDF2_MIN, PBKDF2_MAX } from './keystore.mjs';
 diff --git a/api-src/notes/release.md b/api-src/notes/release.md
-index aaf7d6d..e6e5b2f 100644
+index aaf7d6d..db94344 100644
 --- a/api-src/notes/release.md
 +++ b/api-src/notes/release.md
-@@ -1,3 +1,12 @@
+@@ -1,3 +1,14 @@
 +# v0.5.0 (13 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2, for the Gmail pages after Dinis's scope decision (2026-12-12 23:32Z, recorded by cl-1.gcp in Site__Agent__GCP c26baba: Gmail scopes as the Email cell, metadata, readonly, send and modify; no gmail.compose). v0.1.0 to v0.4.0 stay published unchanged; v0.4.0 callers keep the same behaviour.
@@ -351,22 +364,28 @@ index aaf7d6d..e6e5b2f 100644
 +- GMAIL_SCOPES.modify (gmail.modify, restricted). Google lets a modify token also read the whole mailbox and send, so a held modify now satisfies the metadata, readonly and send checks; ask for it only from a user action, after saying so.
 +- Under modify, each permission-checked before any request: `modifyLabels(id, { add, remove })` and `modifyThread(id, { add, remove })` (label ids: read and unread via UNREAD, star via STARRED, archive by removing INBOX; at most 100 at a time, at least one); `trash(id)` and `untrash(id)` (no permanent delete); `createLabel(name)` (plain name, 1 to 225 characters, one line); drafts: `createDraft({ to, cc, subject, text })`, `updateDraft(id, {...})`, `listDrafts({ max, page })`, `getDraft(id)` (its text via messageText), `sendDraft(id)`; plain text with the same address and header rules as send.
 +- `reply(original, text, { cc })` takes Cc. `replyAll(original, text)` writes to the Reply-To or From and copies the original To and Cc, without the signed-in address, each once. The sender-controlled To and Cc are split in one linear pass, refused above 16,000 characters, and each address goes through the same single parse (at most 50).
++- token.mjs: `createSession({ account: 'verified' })` for External clients (any Google account): the account is checked with each new token before it is held, as with a domain but without one: a verified email address is required, `email()` is set, and `signIn()` returns it; no hd hint is sent.
++- token.mjs: with a domain or `account: 'verified'`, a later sign-in or grant from another account than the one held is refused and its token revoked, and the held session stays ("This page is signed in as ... Sign out first to use another account."). Before, with a domain, another account of the same domain replaced the session. Sign out first to switch.
 +- G28-3 (cl-1.security.semgrep aacda99, information): htmlToText lowercases ASCII only, so positions keep their length (U+0130 shifted them before; text output only).
 +
  # v0.4.0 (12 Dec 2026)
  
  Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
 diff --git a/api-src/notes/security.md b/api-src/notes/security.md
-index ac60432..86fd481 100644
+index ac60432..1985412 100644
 --- a/api-src/notes/security.md
 +++ b/api-src/notes/security.md
-@@ -1,4 +1,4 @@
+@@ -1,14 +1,16 @@
 -# v0.4.0: security notes
 +# v0.5.0: security notes
  
  ## What it protects
  - **The access token** stays in the module's memory: never in localStorage, sessionStorage, IndexedDB, a cookie, a URL or a log (a test greps for them). It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
-@@ -9,6 +9,7 @@
+ - **Scopes**: only those on the session's allow-list can be asked for (by default openid, email, profile, drive.appdata and drive.file); sign-in asks for identity only; anything else only through grant(), from a user action. `include_granted_scopes` is off. A token that grants more or less than was asked is refused and revoked at Google; a session held for the same account ends with it.
+ - **Domain** (optional): only accounts of the configured Google Workspace domain are let in; the account is checked with the new token before it is held, and any other account's token is revoked.
++- **Verified account** (optional, `account: 'verified'`, v0.5.0): for External clients, any Google account with a verified email address, checked the same way. With a domain or a verified account, a later grant from another account is refused and revoked, so one page never mixes two accounts' permissions.
+ - **The user's private key** is made in WebCrypto and leaves memory only wrapped with AES-GCM (associated data names the wrapping kind). The key in use is non-extractable. The app data file holds the public key in clear and the wrapped private key, nothing else.
+ - **Confidential columns** are encrypted in the browser with AES-GCM under a key derived from the user's key pair (ECDH with its own public key, then HKDF); spreadsheet id, column name and a random row id are bound in as additional data, so a cell copied to another sheet, column or row fails to decrypt.
  - **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
  - **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
  - **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched. That step and the address check run in linear time on hostile input (G28-1, G28-2): a crafted mail cannot hang the page.
@@ -374,14 +393,74 @@ index ac60432..86fd481 100644
  - **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
  - **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
  
-@@ -16,4 +17,4 @@
+@@ -16,4 +18,4 @@
  - Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
  - Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
  - The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
 -- v0.1.0 to v0.3.0 attested by cl-1.security.semgrep; v0.4.0 not yet. Not yet run against Google (no Gmail client for this site yet).
 +- v0.1.0 to v0.4.0 attested by cl-1.security.semgrep; v0.5.0 not yet. Not yet run against Google (no Gmail client for this site yet).
+diff --git a/api-src/token.mjs b/api-src/token.mjs
+index b422cee..3ed79ee 100644
+--- a/api-src/token.mjs
++++ b/api-src/token.mjs
+@@ -33,16 +33,21 @@ const parseScopes = (s) => String(s || '').split(/\s+/).filter(Boolean).map(norm
+  * hosts   host names the token may be sent to (default: TOKEN_HOSTS)
+  * domain  optional, e.g. 'example.org': only accounts of that Google Workspace domain are let in. The account is
+  *         checked (userinfo, with the new token) before the token is held; a token from any other account is revoked.
++ * account optional, 'verified' (v0.5.0, for External clients): any Google account with a verified email address,
++ *         checked the same way, without a domain. With domain or account set, a later grant from another account than
++ *         the one held is refused and its token revoked (the held session stays); sign out first to switch.
+  * env.gis: google.accounts.oauth2 (default: the one the GIS script puts on the page)
+  * env.fetch: fetch (default: globalThis.fetch); env.now: () => milliseconds (default: Date.now)
+  */
+-export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, env = {} } = {}) {
++export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, account = null, env = {} } = {}) {
+   const named = scopes ? { openid: 'openid', email: 'email', profile: 'profile', ...scopes } : { ...SCOPES };
+   for (const [k, v] of Object.entries(named)) {
+     if (!IDENTITY.includes(v) && !/^https:\/\/www\.googleapis\.com\/auth\/[a-z0-9._-]+$/.test(String(v))) throw new GoogleApiError(0, `not a Google scope: ${k}`);
+   }
+   for (const h of hosts) if (!HOST.test(String(h))) throw new GoogleApiError(0, `not a host name: ${h}`);
+   if (domain !== null && !HOST.test(String(domain))) throw new GoogleApiError(0, `not a domain name: ${domain}`);
++  if (account !== null && account !== 'verified') throw new GoogleApiError(0, 'account must be "verified" or left out');
++  const CHECK = Boolean(domain) || account === 'verified';
+   const ALLOWED = new Set(Object.values(named));
+   const NOT_THIS_DOMAIN = domain ? `This tool works only with ${domain} accounts. Your account was not let in; nothing was shared.` : '';
+   const gisOf = () => env.gis ?? globalThis.google?.accounts?.oauth2;
+@@ -69,7 +74,11 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+     if (!res.ok) throw new GoogleApiError(res.status, 'could not check which account signed in');
+     const me = await res.json();
+     const email = String(me.email || '').toLowerCase();
+-    if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    if (domain) {
++      if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    } else if (me.email_verified !== true || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
++      throw new GoogleApiError(403, 'Your Google account could not be verified (it needs a verified email address). Your account was not let in; nothing was shared.');
++    }
+     return email;
+   }
+ 
+@@ -100,12 +109,17 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+             return reject(new GoogleApiError(403, extra.length ? `token has more access than was asked: ${extra.join(' ')}` : `access not granted: ${missing.join(' ')}`));
+           }
+           const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
+-          if (domain) {
++          if (CHECK) {
+             try { held.email = await checkAccount(held); } catch (e) { await revoke(held.value); return reject(e instanceof GoogleApiError ? e : new GoogleApiError(0, 'could not check which account signed in')); }
+           }
++          // A later grant must come from the account already held (v0.5.0); sign out first to switch.
++          if (CHECK && token && token.expires > now() && token.email && held.email !== token.email) {
++            await revoke(held.value);
++            return reject(new GoogleApiError(403, `This page is signed in as ${token.email}. Sign out first to use another account.`));
++          }
+           token = held;
+           wanted = new Set(asked);
+-          resolve({ scopes: granted, ...(domain ? { email: held.email } : {}) });
++          resolve({ scopes: granted, ...(CHECK ? { email: held.email } : {}) });
+         },
+         error_callback: (e) => reject(new GoogleApiError(401, `sign-in did not finish: ${e?.type || 'unknown'}`)),
+       });
 diff --git a/site/api/latest/README.md b/site/api/latest/README.md
-index 3f2e268..636c332 100644
+index 3f2e268..22ef246 100644
 --- a/site/api/latest/README.md
 +++ b/site/api/latest/README.md
 @@ -2,14 +2,14 @@
@@ -401,7 +480,13 @@ index 3f2e268..636c332 100644
    const s = createSession({ clientId: CLIENT_ID });            // CLIENT_ID from cl-1.gcp's clients.json
    signInButton.onclick = () => s.signIn();                      // openid email profile
    driveButton.onclick = () => s.grant(['appdata', 'file']);     // asked for only when the user acts
-@@ -39,10 +39,10 @@ await s.signIn();                    // identity only; the account is checked be
+@@ -34,15 +34,16 @@ const s = createSession({
+   scopes: { metadata: 'https://www.googleapis.com/auth/gmail.metadata', send: 'https://www.googleapis.com/auth/gmail.send' },
+   hosts: ['gmail.googleapis.com'],
+   domain: 'riskmandate.ai',          // optional: only that Workspace domain's accounts
++  // or account: 'verified',         // v0.5.0, External clients: any Google account with a verified address
+ });
+ await s.signIn();                    // identity only; the account is checked before the token is held
  await s.grant(['metadata']);         // one feature at a time, from a user action
  ```
  
@@ -414,7 +499,7 @@ index 3f2e268..636c332 100644
  const s = createSession({ clientId: CLIENT_ID, scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, domain: 'riskmandate.ai' });
  const gmail = createGmail(s);
  await s.signIn(); await s.grant(['metadata']);
-@@ -54,13 +54,22 @@ await s.grant(['send']); await gmail.reply(first, 'Thanks');
+@@ -54,13 +55,22 @@ await s.grant(['send']); await gmail.reply(first, 'Thanks');
  Reading (v0.4.0), after the page has warned that read access covers the whole mailbox and the person pressed a button:
  
  ```js
@@ -438,7 +523,7 @@ index 3f2e268..636c332 100644
  ## Modules
  
  | File | Does | Scope |
-@@ -69,7 +78,7 @@ const { messages } = await gmail.thread(first.threadId); // headers of the whole
+@@ -69,7 +79,7 @@ const { messages } = await gmail.thread(first.threadId); // headers of the whole
  | keystore.mjs | `newUserKey`, `openUserKey`, `columnKey`, `encryptCell`, `decryptCell`, `generateRecoveryPhrase` | none |
  | appdata.mjs | `createAppData(session)`: `read`, `write`, `remove`, `saveKeyBlob`, `loadKeyBlob` | drive.appdata |
  | sheets.mjs | `createSheets(session, { columnKey })`: `create`, `append`, `read`, `columns`; column A is `_row`, a random id per row | drive.file |
@@ -659,10 +744,10 @@ index f1f5bf4..d0dd624 100644
  export { createSession, SCOPES, SIGN_IN_SCOPES, TOKEN_HOSTS, USERINFO_URL } from './token.mjs';
  export { newUserKey, openUserKey, columnKey, encryptCell, decryptCell, isEncryptedCell, generateRecoveryPhrase, PBKDF2_ITERATIONS, PBKDF2_MIN, PBKDF2_MAX } from './keystore.mjs';
 diff --git a/site/api/latest/notes/release.md b/site/api/latest/notes/release.md
-index aaf7d6d..e6e5b2f 100644
+index aaf7d6d..db94344 100644
 --- a/site/api/latest/notes/release.md
 +++ b/site/api/latest/notes/release.md
-@@ -1,3 +1,12 @@
+@@ -1,3 +1,14 @@
 +# v0.5.0 (13 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2, for the Gmail pages after Dinis's scope decision (2026-12-12 23:32Z, recorded by cl-1.gcp in Site__Agent__GCP c26baba: Gmail scopes as the Email cell, metadata, readonly, send and modify; no gmail.compose). v0.1.0 to v0.4.0 stay published unchanged; v0.4.0 callers keep the same behaviour.
@@ -670,22 +755,28 @@ index aaf7d6d..e6e5b2f 100644
 +- GMAIL_SCOPES.modify (gmail.modify, restricted). Google lets a modify token also read the whole mailbox and send, so a held modify now satisfies the metadata, readonly and send checks; ask for it only from a user action, after saying so.
 +- Under modify, each permission-checked before any request: `modifyLabels(id, { add, remove })` and `modifyThread(id, { add, remove })` (label ids: read and unread via UNREAD, star via STARRED, archive by removing INBOX; at most 100 at a time, at least one); `trash(id)` and `untrash(id)` (no permanent delete); `createLabel(name)` (plain name, 1 to 225 characters, one line); drafts: `createDraft({ to, cc, subject, text })`, `updateDraft(id, {...})`, `listDrafts({ max, page })`, `getDraft(id)` (its text via messageText), `sendDraft(id)`; plain text with the same address and header rules as send.
 +- `reply(original, text, { cc })` takes Cc. `replyAll(original, text)` writes to the Reply-To or From and copies the original To and Cc, without the signed-in address, each once. The sender-controlled To and Cc are split in one linear pass, refused above 16,000 characters, and each address goes through the same single parse (at most 50).
++- token.mjs: `createSession({ account: 'verified' })` for External clients (any Google account): the account is checked with each new token before it is held, as with a domain but without one: a verified email address is required, `email()` is set, and `signIn()` returns it; no hd hint is sent.
++- token.mjs: with a domain or `account: 'verified'`, a later sign-in or grant from another account than the one held is refused and its token revoked, and the held session stays ("This page is signed in as ... Sign out first to use another account."). Before, with a domain, another account of the same domain replaced the session. Sign out first to switch.
 +- G28-3 (cl-1.security.semgrep aacda99, information): htmlToText lowercases ASCII only, so positions keep their length (U+0130 shifted them before; text output only).
 +
  # v0.4.0 (12 Dec 2026)
  
  Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
 diff --git a/site/api/latest/notes/security.md b/site/api/latest/notes/security.md
-index ac60432..86fd481 100644
+index ac60432..1985412 100644
 --- a/site/api/latest/notes/security.md
 +++ b/site/api/latest/notes/security.md
-@@ -1,4 +1,4 @@
+@@ -1,14 +1,16 @@
 -# v0.4.0: security notes
 +# v0.5.0: security notes
  
  ## What it protects
  - **The access token** stays in the module's memory: never in localStorage, sessionStorage, IndexedDB, a cookie, a URL or a log (a test greps for them). It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
-@@ -9,6 +9,7 @@
+ - **Scopes**: only those on the session's allow-list can be asked for (by default openid, email, profile, drive.appdata and drive.file); sign-in asks for identity only; anything else only through grant(), from a user action. `include_granted_scopes` is off. A token that grants more or less than was asked is refused and revoked at Google; a session held for the same account ends with it.
+ - **Domain** (optional): only accounts of the configured Google Workspace domain are let in; the account is checked with the new token before it is held, and any other account's token is revoked.
++- **Verified account** (optional, `account: 'verified'`, v0.5.0): for External clients, any Google account with a verified email address, checked the same way. With a domain or a verified account, a later grant from another account is refused and revoked, so one page never mixes two accounts' permissions.
+ - **The user's private key** is made in WebCrypto and leaves memory only wrapped with AES-GCM (associated data names the wrapping kind). The key in use is non-extractable. The app data file holds the public key in clear and the wrapped private key, nothing else.
+ - **Confidential columns** are encrypted in the browser with AES-GCM under a key derived from the user's key pair (ECDH with its own public key, then HKDF); spreadsheet id, column name and a random row id are bound in as additional data, so a cell copied to another sheet, column or row fails to decrypt.
  - **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
  - **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
  - **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched. That step and the address check run in linear time on hostile input (G28-1, G28-2): a crafted mail cannot hang the page.
@@ -693,18 +784,78 @@ index ac60432..86fd481 100644
  - **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
  - **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
  
-@@ -16,4 +17,4 @@
+@@ -16,4 +18,4 @@
  - Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
  - Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
  - The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
 -- v0.1.0 to v0.3.0 attested by cl-1.security.semgrep; v0.4.0 not yet. Not yet run against Google (no Gmail client for this site yet).
 +- v0.1.0 to v0.4.0 attested by cl-1.security.semgrep; v0.5.0 not yet. Not yet run against Google (no Gmail client for this site yet).
+diff --git a/site/api/latest/token.mjs b/site/api/latest/token.mjs
+index b422cee..3ed79ee 100644
+--- a/site/api/latest/token.mjs
++++ b/site/api/latest/token.mjs
+@@ -33,16 +33,21 @@ const parseScopes = (s) => String(s || '').split(/\s+/).filter(Boolean).map(norm
+  * hosts   host names the token may be sent to (default: TOKEN_HOSTS)
+  * domain  optional, e.g. 'example.org': only accounts of that Google Workspace domain are let in. The account is
+  *         checked (userinfo, with the new token) before the token is held; a token from any other account is revoked.
++ * account optional, 'verified' (v0.5.0, for External clients): any Google account with a verified email address,
++ *         checked the same way, without a domain. With domain or account set, a later grant from another account than
++ *         the one held is refused and its token revoked (the held session stays); sign out first to switch.
+  * env.gis: google.accounts.oauth2 (default: the one the GIS script puts on the page)
+  * env.fetch: fetch (default: globalThis.fetch); env.now: () => milliseconds (default: Date.now)
+  */
+-export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, env = {} } = {}) {
++export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, account = null, env = {} } = {}) {
+   const named = scopes ? { openid: 'openid', email: 'email', profile: 'profile', ...scopes } : { ...SCOPES };
+   for (const [k, v] of Object.entries(named)) {
+     if (!IDENTITY.includes(v) && !/^https:\/\/www\.googleapis\.com\/auth\/[a-z0-9._-]+$/.test(String(v))) throw new GoogleApiError(0, `not a Google scope: ${k}`);
+   }
+   for (const h of hosts) if (!HOST.test(String(h))) throw new GoogleApiError(0, `not a host name: ${h}`);
+   if (domain !== null && !HOST.test(String(domain))) throw new GoogleApiError(0, `not a domain name: ${domain}`);
++  if (account !== null && account !== 'verified') throw new GoogleApiError(0, 'account must be "verified" or left out');
++  const CHECK = Boolean(domain) || account === 'verified';
+   const ALLOWED = new Set(Object.values(named));
+   const NOT_THIS_DOMAIN = domain ? `This tool works only with ${domain} accounts. Your account was not let in; nothing was shared.` : '';
+   const gisOf = () => env.gis ?? globalThis.google?.accounts?.oauth2;
+@@ -69,7 +74,11 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+     if (!res.ok) throw new GoogleApiError(res.status, 'could not check which account signed in');
+     const me = await res.json();
+     const email = String(me.email || '').toLowerCase();
+-    if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    if (domain) {
++      if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    } else if (me.email_verified !== true || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
++      throw new GoogleApiError(403, 'Your Google account could not be verified (it needs a verified email address). Your account was not let in; nothing was shared.');
++    }
+     return email;
+   }
+ 
+@@ -100,12 +109,17 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+             return reject(new GoogleApiError(403, extra.length ? `token has more access than was asked: ${extra.join(' ')}` : `access not granted: ${missing.join(' ')}`));
+           }
+           const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
+-          if (domain) {
++          if (CHECK) {
+             try { held.email = await checkAccount(held); } catch (e) { await revoke(held.value); return reject(e instanceof GoogleApiError ? e : new GoogleApiError(0, 'could not check which account signed in')); }
+           }
++          // A later grant must come from the account already held (v0.5.0); sign out first to switch.
++          if (CHECK && token && token.expires > now() && token.email && held.email !== token.email) {
++            await revoke(held.value);
++            return reject(new GoogleApiError(403, `This page is signed in as ${token.email}. Sign out first to use another account.`));
++          }
+           token = held;
+           wanted = new Set(asked);
+-          resolve({ scopes: granted, ...(domain ? { email: held.email } : {}) });
++          resolve({ scopes: granted, ...(CHECK ? { email: held.email } : {}) });
+         },
+         error_callback: (e) => reject(new GoogleApiError(401, `sign-in did not finish: ${e?.type || 'unknown'}`)),
+       });
 diff --git a/site/api/v0/v0.5/v0.5.0/README.md b/site/api/v0/v0.5/v0.5.0/README.md
 new file mode 100644
-index 0000000..636c332
+index 0000000..22ef246
 --- /dev/null
 +++ b/site/api/v0/v0.5/v0.5.0/README.md
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,95 @@
 +# Google no-backend PoC library
 +
 +Sign in with Google, keep the user's own key in their Drive app data folder, and use Google Sheets as a database, from a static page with no server. Browser ES modules, no build step, no dependencies. Built by cl-1.google.dev@dinis for the Google platform cell (charter steps 1 to 3).
@@ -741,6 +892,7 @@ index 0000000..636c332
 +  scopes: { metadata: 'https://www.googleapis.com/auth/gmail.metadata', send: 'https://www.googleapis.com/auth/gmail.send' },
 +  hosts: ['gmail.googleapis.com'],
 +  domain: 'riskmandate.ai',          // optional: only that Workspace domain's accounts
++  // or account: 'verified',         // v0.5.0, External clients: any Google account with a verified address
 +});
 +await s.signIn();                    // identity only; the account is checked before the token is held
 +await s.grant(['metadata']);         // one feature at a time, from a user action
@@ -1327,7 +1479,7 @@ index 0000000..4c7b7cb
 +export const isEncryptedCell = (c) => typeof c === 'string' && c.startsWith(CELL);
 diff --git a/site/api/v0/v0.5/v0.5.0/manifest.json b/site/api/v0/v0.5/v0.5.0/manifest.json
 new file mode 100644
-index 0000000..9a87169
+index 0000000..ec79ba0
 --- /dev/null
 +++ b/site/api/v0/v0.5/v0.5.0/manifest.json
 @@ -0,0 +1,65 @@
@@ -1336,9 +1488,9 @@ index 0000000..9a87169
 + "files": [
 +  {
 +   "path": "README.md",
-+   "size": 5539,
-+   "sha256": "668f7019cbca99794b74f15b2a60265741fa8d5c81dccdf94c61060b8840dd00",
-+   "integrity": "sha384-HPIlmm+DjPTqylXyoFiqcfkWb71Mh+Gx6UPC6CTP6XCDwgFtsYv+hSatZRVzoXR/"
++   "size": 5648,
++   "sha256": "afcde044e3e94033702dc4f343d465d00c6c325a27739bc8408ce4ee14d48005",
++   "integrity": "sha384-o7/iYB9CZJQFv40QAdL706BD7b0MFeRsFMHgvQHX9tL2FflbBwdeKuMUZilHpHAW"
 +  },
 +  {
 +   "path": "appdata.mjs",
@@ -1372,15 +1524,15 @@ index 0000000..9a87169
 +  },
 +  {
 +   "path": "notes/release.md",
-+   "size": 7443,
-+   "sha256": "a2c081a11c4aee4607ccdf3a7e1be6a58dd6695fe4dee80ac407386667c27783",
-+   "integrity": "sha384-7F/r3zjJYB++sJYl829S8j7r630aiMlD73lNCa1IDuDtbiD4jY/PBX0L/avV9//G"
++   "size": 8097,
++   "sha256": "c060debbad7f1ff9a33f907c4912740b2004db86f460102e6404401defd38be8",
++   "integrity": "sha384-WIr79ipWVq2vGcZcXOpprBMerS8CN/F6pVWTfiKRplpp1DM7VfObzv2l2JSo4aLV"
 +  },
 +  {
 +   "path": "notes/security.md",
-+   "size": 4502,
-+   "sha256": "aa98cce03b256ea1b2bc51d012c5d5d73331e41ae834f68a0fca43c9e4635611",
-+   "integrity": "sha384-esQ3nzGlQBQ5gK6Pprv57fE3zp1jV2RfOlP6pNJJtUQ6IhjxYJUUqmA6G2fwn4Lp"
++   "size": 4809,
++   "sha256": "c47f721035ac4b2d54d4760206f85addf8c58fb6403c0e6e37b5bc91514d5d12",
++   "integrity": "sha384-YVPdsWzGoReINKi+UG7RlyWRR/hTKfXtE5+zOB0RzkOy6BV0w7AS7YWBKgc2eSoR"
 +  },
 +  {
 +   "path": "sheets.mjs",
@@ -1390,18 +1542,18 @@ index 0000000..9a87169
 +  },
 +  {
 +   "path": "token.mjs",
-+   "size": 8421,
-+   "sha256": "3a6cab1267e7d4102fa5589247f555573ab6687a1325d70f12b029cf5acd467e",
-+   "integrity": "sha384-NUtxqu+aqi9zg2op+Y0XRR1/MLtJVxg6ZERsTMi791mj2X3albV39NmUvJoLMWsJ"
++   "size": 9632,
++   "sha256": "2849747dde86e343dde0bb6ccdb22ddd1ba05cd9e6211a978090de33e37dd862",
++   "integrity": "sha384-QaREc2Vz8JPIz+1q+odi829eMV0Tp/AioNrpfTIEPNlppIBjrACchOyeDsq4/jKU"
 +  }
 + ]
 +}
 diff --git a/site/api/v0/v0.5/v0.5.0/notes/release.md b/site/api/v0/v0.5/v0.5.0/notes/release.md
 new file mode 100644
-index 0000000..e6e5b2f
+index 0000000..db94344
 --- /dev/null
 +++ b/site/api/v0/v0.5/v0.5.0/notes/release.md
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,53 @@
 +# v0.5.0 (13 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2, for the Gmail pages after Dinis's scope decision (2026-12-12 23:32Z, recorded by cl-1.gcp in Site__Agent__GCP c26baba: Gmail scopes as the Email cell, metadata, readonly, send and modify; no gmail.compose). v0.1.0 to v0.4.0 stay published unchanged; v0.4.0 callers keep the same behaviour.
@@ -1409,6 +1561,8 @@ index 0000000..e6e5b2f
 +- GMAIL_SCOPES.modify (gmail.modify, restricted). Google lets a modify token also read the whole mailbox and send, so a held modify now satisfies the metadata, readonly and send checks; ask for it only from a user action, after saying so.
 +- Under modify, each permission-checked before any request: `modifyLabels(id, { add, remove })` and `modifyThread(id, { add, remove })` (label ids: read and unread via UNREAD, star via STARRED, archive by removing INBOX; at most 100 at a time, at least one); `trash(id)` and `untrash(id)` (no permanent delete); `createLabel(name)` (plain name, 1 to 225 characters, one line); drafts: `createDraft({ to, cc, subject, text })`, `updateDraft(id, {...})`, `listDrafts({ max, page })`, `getDraft(id)` (its text via messageText), `sendDraft(id)`; plain text with the same address and header rules as send.
 +- `reply(original, text, { cc })` takes Cc. `replyAll(original, text)` writes to the Reply-To or From and copies the original To and Cc, without the signed-in address, each once. The sender-controlled To and Cc are split in one linear pass, refused above 16,000 characters, and each address goes through the same single parse (at most 50).
++- token.mjs: `createSession({ account: 'verified' })` for External clients (any Google account): the account is checked with each new token before it is held, as with a domain but without one: a verified email address is required, `email()` is set, and `signIn()` returns it; no hd hint is sent.
++- token.mjs: with a domain or `account: 'verified'`, a later sign-in or grant from another account than the one held is refused and its token revoked, and the held session stays ("This page is signed in as ... Sign out first to use another account."). Before, with a domain, another account of the same domain replaced the session. Sign out first to switch.
 +- G28-3 (cl-1.security.semgrep aacda99, information): htmlToText lowercases ASCII only, so positions keep their length (U+0130 shifted them before; text output only).
 +
 +# v0.4.0 (12 Dec 2026)
@@ -1455,16 +1609,17 @@ index 0000000..e6e5b2f
 +First release of the Google cell's proof-of-concept browser library (cell charter steps 1 to 3): token.mjs, keystore.mjs, appdata.mjs, sheets.mjs. Tested against an in-memory fake of Google, not yet against Google itself.
 diff --git a/site/api/v0/v0.5/v0.5.0/notes/security.md b/site/api/v0/v0.5/v0.5.0/notes/security.md
 new file mode 100644
-index 0000000..86fd481
+index 0000000..1985412
 --- /dev/null
 +++ b/site/api/v0/v0.5/v0.5.0/notes/security.md
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +# v0.5.0: security notes
 +
 +## What it protects
 +- **The access token** stays in the module's memory: never in localStorage, sessionStorage, IndexedDB, a cookie, a URL or a log (a test greps for them). It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
 +- **Scopes**: only those on the session's allow-list can be asked for (by default openid, email, profile, drive.appdata and drive.file); sign-in asks for identity only; anything else only through grant(), from a user action. `include_granted_scopes` is off. A token that grants more or less than was asked is refused and revoked at Google; a session held for the same account ends with it.
 +- **Domain** (optional): only accounts of the configured Google Workspace domain are let in; the account is checked with the new token before it is held, and any other account's token is revoked.
++- **Verified account** (optional, `account: 'verified'`, v0.5.0): for External clients, any Google account with a verified email address, checked the same way. With a domain or a verified account, a later grant from another account is refused and revoked, so one page never mixes two accounts' permissions.
 +- **The user's private key** is made in WebCrypto and leaves memory only wrapped with AES-GCM (associated data names the wrapping kind). The key in use is non-extractable. The app data file holds the public key in clear and the wrapped private key, nothing else.
 +- **Confidential columns** are encrypted in the browser with AES-GCM under a key derived from the user's key pair (ECDH with its own public key, then HKDF); spreadsheet id, column name and a random row id are bound in as additional data, so a cell copied to another sheet, column or row fails to decrypt.
 +- **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
@@ -1567,10 +1722,10 @@ index 0000000..888abd2
 +}
 diff --git a/site/api/v0/v0.5/v0.5.0/token.mjs b/site/api/v0/v0.5/v0.5.0/token.mjs
 new file mode 100644
-index 0000000..b422cee
+index 0000000..3ed79ee
 --- /dev/null
 +++ b/site/api/v0/v0.5/v0.5.0/token.mjs
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,148 @@
 +// token.mjs: Google sign-in with the Google Identity Services (GIS) token model.
 +// The access token lives in this module's memory only: never in storage, a cookie, a URL or a log.
 +// Scopes come from an allow-list (by default the five of the health check); anything beyond identity is asked for only
@@ -1606,16 +1761,21 @@ index 0000000..b422cee
 + * hosts   host names the token may be sent to (default: TOKEN_HOSTS)
 + * domain  optional, e.g. 'example.org': only accounts of that Google Workspace domain are let in. The account is
 + *         checked (userinfo, with the new token) before the token is held; a token from any other account is revoked.
++ * account optional, 'verified' (v0.5.0, for External clients): any Google account with a verified email address,
++ *         checked the same way, without a domain. With domain or account set, a later grant from another account than
++ *         the one held is refused and its token revoked (the held session stays); sign out first to switch.
 + * env.gis: google.accounts.oauth2 (default: the one the GIS script puts on the page)
 + * env.fetch: fetch (default: globalThis.fetch); env.now: () => milliseconds (default: Date.now)
 + */
-+export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, env = {} } = {}) {
++export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, account = null, env = {} } = {}) {
 +  const named = scopes ? { openid: 'openid', email: 'email', profile: 'profile', ...scopes } : { ...SCOPES };
 +  for (const [k, v] of Object.entries(named)) {
 +    if (!IDENTITY.includes(v) && !/^https:\/\/www\.googleapis\.com\/auth\/[a-z0-9._-]+$/.test(String(v))) throw new GoogleApiError(0, `not a Google scope: ${k}`);
 +  }
 +  for (const h of hosts) if (!HOST.test(String(h))) throw new GoogleApiError(0, `not a host name: ${h}`);
 +  if (domain !== null && !HOST.test(String(domain))) throw new GoogleApiError(0, `not a domain name: ${domain}`);
++  if (account !== null && account !== 'verified') throw new GoogleApiError(0, 'account must be "verified" or left out');
++  const CHECK = Boolean(domain) || account === 'verified';
 +  const ALLOWED = new Set(Object.values(named));
 +  const NOT_THIS_DOMAIN = domain ? `This tool works only with ${domain} accounts. Your account was not let in; nothing was shared.` : '';
 +  const gisOf = () => env.gis ?? globalThis.google?.accounts?.oauth2;
@@ -1642,7 +1802,11 @@ index 0000000..b422cee
 +    if (!res.ok) throw new GoogleApiError(res.status, 'could not check which account signed in');
 +    const me = await res.json();
 +    const email = String(me.email || '').toLowerCase();
-+    if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    if (domain) {
++      if (!email.endsWith(`@${domain}`) || me.email_verified !== true || (me.hd !== undefined && me.hd !== domain)) throw new GoogleApiError(403, NOT_THIS_DOMAIN);
++    } else if (me.email_verified !== true || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
++      throw new GoogleApiError(403, 'Your Google account could not be verified (it needs a verified email address). Your account was not let in; nothing was shared.');
++    }
 +    return email;
 +  }
 +
@@ -1673,12 +1837,17 @@ index 0000000..b422cee
 +            return reject(new GoogleApiError(403, extra.length ? `token has more access than was asked: ${extra.join(' ')}` : `access not granted: ${missing.join(' ')}`));
 +          }
 +          const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
-+          if (domain) {
++          if (CHECK) {
 +            try { held.email = await checkAccount(held); } catch (e) { await revoke(held.value); return reject(e instanceof GoogleApiError ? e : new GoogleApiError(0, 'could not check which account signed in')); }
++          }
++          // A later grant must come from the account already held (v0.5.0); sign out first to switch.
++          if (CHECK && token && token.expires > now() && token.email && held.email !== token.email) {
++            await revoke(held.value);
++            return reject(new GoogleApiError(403, `This page is signed in as ${token.email}. Sign out first to use another account.`));
 +          }
 +          token = held;
 +          wanted = new Set(asked);
-+          resolve({ scopes: granted, ...(domain ? { email: held.email } : {}) });
++          resolve({ scopes: granted, ...(CHECK ? { email: held.email } : {}) });
 +        },
 +        error_callback: (e) => reject(new GoogleApiError(401, `sign-in did not finish: ${e?.type || 'unknown'}`)),
 +      });
@@ -1889,6 +2058,53 @@ index f994739..13dc788 100644
    assert.deepEqual([...GMAIL_HOSTS], ['gmail.googleapis.com']);
  });
  
+diff --git a/tests/session.test.mjs b/tests/session.test.mjs
+index ef6c5c7..65716e3 100644
+--- a/tests/session.test.mjs
++++ b/tests/session.test.mjs
+@@ -113,3 +113,42 @@ test('configuration is checked: scope URLs only, hosts as plain names, a domain
+   assert.throws(() => createSession({ clientId: 'c', hosts: ['*.googleapis.com'] }), /host/);
+   assert.throws(() => createSession({ clientId: 'c', domain: '@example.org' }), /domain/);
+ });
++
++// v0.5.0, for External clients (any Google account; Dinis 2026-12-12 23:32Z): check the account without a domain.
++const anyAccount = (f) => createSession({ clientId: 'cid', scopes: GMAIL, hosts: ['gmail.googleapis.com'], account: 'verified', env: { gis: f.gis, fetch: f.fetch } });
++
++test('account "verified": any verified Google account, checked before the token is held; no hd hint', async () => {
++  const f = fake({ who: [{ email: 'Someone@Gmail.com', email_verified: true }] });
++  const s = anyAccount(f);
++  assert.deepEqual(await s.signIn(), { scopes: ID, email: 'someone@gmail.com' });
++  assert.equal(f.log.inits[0].hd, undefined);
++  assert.equal(f.log.calls[0].url, USERINFO);
++  assert.equal(s.email(), 'someone@gmail.com');
++  for (const who of [{ email: 'x@gmail.com', email_verified: false }, { email: 'x@gmail.com' }, { email_verified: true }, { email: 'not-an-address', email_verified: true }]) {
++    const g = fake({ who: [who] });
++    const t = anyAccount(g);
++    await assert.rejects(t.signIn(), /could not be verified|not let in/i, JSON.stringify(who));
++    assert.equal(t.isSignedIn(), false);
++    assert.deepEqual(g.log.revoked, ['tok-1']);
++  }
++});
++
++test('a later grant from another account is refused and its token revoked; the held session stays (domain or verified)', async () => {
++  for (const make of [anyAccount, (f) => gmail(f)]) {
++    const f = fake({ who: [{ email: 'one@example.org', email_verified: true }, { email: 'two@example.org', email_verified: true }] });
++    const s = make(f);
++    await s.signIn();
++    await assert.rejects(s.grant(['send']), /signed in as one@example\.org/);
++    assert.deepEqual(f.log.revoked, ['tok-2']);
++    assert.equal(s.isSignedIn(), true); assert.equal(s.email(), 'one@example.org'); assert.equal(s.has('send'), false);
++    await s.signOut();
++    const g = fake({ who: [{ email: 'two@example.org', email_verified: true }] });
++    const t = make(g);
++    await t.signIn();
++    assert.equal(t.email(), 'two@example.org', 'after sign-out another account may sign in');
++  }
++});
++
++test('account must be "verified" or left out', () => {
++  assert.throws(() => createSession({ clientId: 'cid', account: 'any' }), /account/);
++});
 -- 
 2.43.0
 
