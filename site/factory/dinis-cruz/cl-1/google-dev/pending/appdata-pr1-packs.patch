@@ -1,15 +1,15 @@
-From 8bcfdedf915f824d51c1ec3184454e0fb796d1d5 Mon Sep 17 00:00:00 2001
+From 33574a705e4a608ef4f84e2728d7a0339e23e3ce Mon Sep 17 00:00:00 2001
 From: "cl-1.google.dev@dinis" <noreply@anthropic.com>
-Date: Sat, 12 Dec 2026 23:08:14 +0000
+Date: Sat, 12 Dec 2026 23:13:10 +0000
 Subject: [PATCH] Design packs: escape names, directions, tokens, rules and
  file names
 
-packs.js put pack names, directions, theme names, colour tokens, shared
-rules and asset file names into HTML raw (aims, moods, do and avoid
-already went through txt). All are bundled constants with no markup
-characters today; escape them so a changed brief cannot become markup.
-New test marks every brief, name and rule and renders all five packs; it
-fails on 34a63d9 and passes here.
+Same fix as Site__Template__Health-Check PR #4: packs.js put pack names,
+directions, theme names, colour tokens, shared rules and asset file names
+into HTML raw. Bundled constants with no markup characters today; escape
+them so a changed brief cannot become markup. New test marks every brief,
+name and rule and renders all five packs; it fails on 50ad54e and passes
+here.
 
 Agent: cl-1.google.dev@dinis
 Claude-Session: https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ
@@ -20,24 +20,24 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/design/lab/ui.test.cjs b/design/lab/ui.test.cjs
-index a31176f..a1b972d 100644
+index 31c6f5e..f10573a 100644
 --- a/design/lab/ui.test.cjs
 +++ b/design/lab/ui.test.cjs
-@@ -145,3 +145,16 @@ test('HC4-L1: schema labels, units and options are escaped before they reach HTM
-  assert.ok(!/<img|<i>|<b>|<u>/.test(html),'raw markup from the schema reached the page')
-  assert.ok(html.includes('&lt;img src=x onerror=1&gt;'))
+@@ -120,3 +120,16 @@ test('Admin design pack routes use the authored palette, sample-free exports and
+   assert.doesNotMatch(ui('JSON.stringify(packData('+i+'))'),/"answers":|"files":|"events":/)
+  }
  })
 +
 +test('Design packs escape every brief, name, rule and token before they reach HTML',()=>{
 + const ui=page('?pack=1')
-+ ui("const mark=v=>typeof v==='string'?'<s>'+v:Array.isArray(v)?v.map(mark):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,mark(x)])):v;"+
-+  "briefs.forEach((b,i)=>{const m=mark(b);for(const k of Object.keys(b))if(k!=='references')b[k]=m[k]});"+
-+  "concepts.forEach(c=>{c[0]='<s>'+c[0]});sharedRules.forEach(r=>{r[0]='<s>'+r[0];r[1]='<s>'+r[1]})")
++ ui("const mark=v=>typeof v==='string'?'<x-s>'+v:Array.isArray(v)?v.map(mark):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,mark(x)])):v;"+
++  "briefs.forEach(b=>{const m=mark(b);for(const k of Object.keys(b))if(k!=='references')b[k]=m[k]});"+
++  "concepts.forEach(c=>{c[0]='<x-s>'+c[0]});sharedRules.forEach(r=>{r[0]='<x-s>'+r[0];r[1]='<x-s>'+r[1]})")
 + for(let i=0;i<5;i++){
 +  ui('openPack('+i+')')
 +  const html=ui('root.innerHTML')
-+  assert.doesNotMatch(html,/<s>/,'raw markup in pack '+(i+1))
-+  assert.match(html,/&lt;s&gt;/)
++  assert.doesNotMatch(html,/<x-s>/,'raw markup in pack '+(i+1))
++  assert.match(html,/&lt;x-s&gt;/)
 + }
 +})
 diff --git a/site/designs/lab/packs.js b/site/designs/lab/packs.js
