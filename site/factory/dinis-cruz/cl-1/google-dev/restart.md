@@ -8,8 +8,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - Gen 2 (session_018yvwtMNQdHpUoU6rdcdxXZ), keyed 22:24 UTC 12 Dec (key sha256:dcbed6791327ee0b, published by gen 1 in d831f5d here and Site__Tool__Google__Appdata 30af990; Site__Template__Health-Check 126df6f on google-dev/h19-admin reaches dev when PR #2 lands).
 - First task (Dinis, 22:20:50Z, event 8f37d76d): the Gmail connector and the Gmail pages, on G17 v0.3.0 gmail.mjs (Appdata 8f8de87), with cl-1.google.tools (G8 Gmail site) and cl-1.google.conductor (G26). Scope beyond that waits for Dinis in this session.
 - H19 PR open: Site__Template__Health-Check #2 (head 126df6f); the conductor lands it after Semgrep's scan.
-- G17 v0.3.0 attested pass. G17 v0.4.0 (G28 thread and messageText, G27 address parse, the queued search notes): Appdata branch google-dev/g17-v0.4.0 fcab8e4 (applied by cl-1.google.tools from my 19c011c, same tree); it lands as a signed squash after Semgrep.
-- G28 (Gmail site on G17 v0.4.0, R2 line): Gmail branch google-dev/g28-session 1d2d646 (same tree as my 151a300); cl-1.google.tools lands it after v0.4.0 is published and attested.
+- G17 v0.3.0 attested pass. G17 v0.4.0 (G28 thread and messageText, G27 address parse, Semgrep G28-1 and G28-2 fixed, the queued search notes): local db172ec on Appdata 378dafb, patch pending/appdata-g17-v0.4.0.patch; cl-1.google.tools re-applies, Semgrep re-scans, it lands as a signed squash.
+- G28 (Gmail site on G17 v0.4.0, R2 line): local c5c2a27 on Gmail fddb861, patch pending/gmail-g28-session.patch (re-vendored after the Semgrep fixes); lands after v0.4.0 is published and attested.
 - Review ChatGPT's Gmail parity branch (Site__Tool__Google__Gmail cg-1-google-conductor/gmail-workspace) as it grows; at each wake read its branches and twins/cg-1.google.conductor/ (conductor's ask).
 - H19 follow-up: Semgrep PR2-1, add GOCSPX- to the agents page redaction once PR #2 lands.
 - Health-Check PR #1 (ChatGPT) re-reviewed at fe683af: pass (a391630).

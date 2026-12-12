@@ -1,4 +1,4 @@
-From 19c011cd7d5c8ff355d67d4f1ae9874fe2135236 Mon Sep 17 00:00:00 2001
+From db172ec6b32c0b0153477526e86a5296d19ca9ae Mon Sep 17 00:00:00 2001
 From: "cl-1.google.dev@dinis" <noreply@anthropic.com>
 Date: Sat, 12 Dec 2026 22:27:51 +0000
 Subject: [PATCH] G17 v0.4.0 (G28, G27): reading mail for the Gmail pages; one
@@ -6,45 +6,47 @@ Subject: [PATCH] G17 v0.4.0 (G28, G27): reading mail for the Gmail pages; one
 
 gmail.mjs: thread(id) (headers, or full with readonly; permission checked
 first) and messageText(message): plain text from a full message, text/plain
-preferred, HTML mail reduced to text (head, script, style dropped, tags
-removed, entities decoded), charset per part, attachments listed and never
-fetched, nesting bounded. G27 (Semgrep GM-1): addresses parse one way only
-(matched brackets; unquoted names without specials; names re-quoted or
-RFC 2047 encoded on output); an empty To is refused. Security notes carry
-the Gmail search conditions queued since v0.3.0. Tests first
-(tests/gmail-read.test.mjs, tests/gmail-address.test.mjs); four planted
-faults each fail a test; 25 of 25 pass on api-src, v0.4.0 and latest/.
-v0.1.0 to v0.3.0 unchanged.
+preferred, HTML mail reduced to text in one linear pass (comments, head,
+script, style dropped; tags removed; entities decoded; an unclosed block
+drops the rest), charset per part, attachments listed and never fetched,
+nesting bounded. G27 (Semgrep GM-1): addresses parse one way only (matched
+brackets; unquoted names without specials; names re-quoted or RFC 2047
+encoded on output); an empty To is refused. Semgrep's pre-release scan
+(e527aa8): G28-1 quadratic HTML patterns replaced by a linear pass; G28-2
+addresses over 320 characters refused before any pattern. Security notes
+carry the Gmail search conditions queued since v0.3.0. Tests first; six
+planted faults each fail a test; 27 of 27 pass on api-src, v0.4.0 and
+latest/, hostile 2 MB inputs under a time bound. v0.1.0 to v0.3.0 unchanged.
 
 Agent: cl-1.google.dev@dinis
 Claude-Session: https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  api-src/README.md                         |  20 ++-
- api-src/gmail.mjs                         |  96 ++++++++++--
+ api-src/gmail.mjs                         | 129 ++++++++++++--
  api-src/index.mjs                         |   4 +-
- api-src/notes/release.md                  |  10 ++
+ api-src/notes/release.md                  |  11 ++
  api-src/notes/security.md                 |   7 +-
  site/api/latest/README.md                 |  20 ++-
- site/api/latest/gmail.mjs                 |  96 ++++++++++--
+ site/api/latest/gmail.mjs                 | 129 ++++++++++++--
  site/api/latest/index.mjs                 |   4 +-
- site/api/latest/notes/release.md          |  10 ++
+ site/api/latest/notes/release.md          |  11 ++
  site/api/latest/notes/security.md         |   7 +-
- site/api/v0/v0.4/v0.4.0/README.md         |  85 +++++++++++
- site/api/v0/v0.4/v0.4.0/appdata.mjs       |  58 ++++++++
- site/api/v0/v0.4/v0.4.0/errors.mjs        |  18 +++
- site/api/v0/v0.4/v0.4.0/gmail.mjs         | 169 ++++++++++++++++++++++
+ site/api/v0/v0.4/v0.4.0/README.md         |  85 +++++++++
+ site/api/v0/v0.4/v0.4.0/appdata.mjs       |  58 +++++++
+ site/api/v0/v0.4/v0.4.0/errors.mjs        |  18 ++
+ site/api/v0/v0.4/v0.4.0/gmail.mjs         | 202 ++++++++++++++++++++++
  site/api/v0/v0.4/v0.4.0/index.mjs         |   8 +
- site/api/v0/v0.4/v0.4.0/keystore.mjs      | 125 ++++++++++++++++
- site/api/v0/v0.4/v0.4.0/manifest.json     |  65 +++++++++
- site/api/v0/v0.4/v0.4.0/notes/release.md  |  41 ++++++
- site/api/v0/v0.4/v0.4.0/notes/security.md |  19 +++
- site/api/v0/v0.4/v0.4.0/sheets.mjs        |  80 ++++++++++
- site/api/v0/v0.4/v0.4.0/token.mjs         | 134 +++++++++++++++++
+ site/api/v0/v0.4/v0.4.0/keystore.mjs      | 125 +++++++++++++
+ site/api/v0/v0.4/v0.4.0/manifest.json     |  65 +++++++
+ site/api/v0/v0.4/v0.4.0/notes/release.md  |  42 +++++
+ site/api/v0/v0.4/v0.4.0/notes/security.md |  19 ++
+ site/api/v0/v0.4/v0.4.0/sheets.mjs        |  80 +++++++++
+ site/api/v0/v0.4/v0.4.0/token.mjs         | 134 ++++++++++++++
  site/api/versions.json                    |   7 +-
- tests/gmail-address.test.mjs              |  40 +++++
- tests/gmail-read.test.mjs                 |  88 +++++++++++
- 24 files changed, 1168 insertions(+), 43 deletions(-)
+ tests/gmail-address.test.mjs              |  49 ++++++
+ tests/gmail-read.test.mjs                 | 104 +++++++++++
+ 24 files changed, 1295 insertions(+), 43 deletions(-)
  create mode 100644 site/api/v0/v0.4/v0.4.0/README.md
  create mode 100644 site/api/v0/v0.4/v0.4.0/appdata.mjs
  create mode 100644 site/api/v0/v0.4/v0.4.0/errors.mjs
@@ -120,7 +122,7 @@ index 8e32039..3f2e268 100644
  
  Security notes: notes/security.md. Changes: notes/release.md.
 diff --git a/api-src/gmail.mjs b/api-src/gmail.mjs
-index de9051b..443ef7b 100644
+index de9051b..5438071 100644
 --- a/api-src/gmail.mjs
 +++ b/api-src/gmail.mjs
 @@ -14,7 +14,12 @@ export const GMAIL_HOSTS = Object.freeze(['gmail.googleapis.com']);
@@ -137,13 +139,14 @@ index de9051b..443ef7b 100644
  
  const enc = new TextEncoder();
  const b64 = (bytes) => btoa(String.fromCharCode(...bytes));
-@@ -24,11 +29,22 @@ const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(enc.encode(
+@@ -24,11 +29,23 @@ const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(enc.encode(
  function addresses(v, what) {
    const list = (Array.isArray(v) ? v : [v]).filter((x) => x !== undefined && x !== '');
    if (list.length > 50) throw new GoogleApiError(0, `at most 50 addresses in ${what}`);
 -  for (const a of list) { noBreak(a, what); if (!ADDRESS.test(String(a).trim())) throw new GoogleApiError(0, `not an email address in ${what}: ${a}`); }
 -  return list.map((a) => String(a).trim()).join(', ');
 +  return list.map((a) => {
++    if (String(a).length > 320) throw new GoogleApiError(0, `not an email address in ${what}: too long`); // G28-2: before any pattern
 +    const s = noBreak(a, what).trim();
 +    const bare = BARE.exec(s);
 +    if (bare && (s[0] === '<') === s.endsWith('>')) return bare[1];
@@ -163,7 +166,7 @@ index de9051b..443ef7b 100644
    if (cc && (Array.isArray(cc) ? cc.length : true)) lines.push(`Cc: ${addresses(cc, 'Cc')}`);
    lines.push(`Subject: ${word(noBreak(subject, 'the subject'))}`);
    for (const [k, v] of extra) lines.push(`${k}: ${noBreak(v, k)}`);
-@@ -36,12 +52,67 @@ function message({ to, cc, subject = '', text = '', extra = [] }) {
+@@ -36,12 +53,99 @@ function message({ to, cc, subject = '', text = '', extra = [] }) {
    const body = b64(enc.encode(String(text))).replace(/.{76}/g, '$&\r\n');
    return `${lines.join('\r\n')}\r\n\r\n${body}`;
  }
@@ -173,7 +176,9 @@ index de9051b..443ef7b 100644
 +const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 +function bytesOf(data) {
 +  const s = atob(String(data).replace(/-/g, '+').replace(/_/g, '/'));
-+  return Uint8Array.from(s, (c) => c.charCodeAt(0));
++  const b = new Uint8Array(s.length);
++  for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k);
++  return b;
 +}
 +function decodePart(p) {
 +  const ct = (p.headers || []).find((h) => String(h.name).toLowerCase() === 'content-type')?.value || '';
@@ -185,16 +190,46 @@ index de9051b..443ef7b 100644
 +  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : ''; }
 +  return ENTITIES[e.toLowerCase()] ?? m;
 +};
-+// HTML mail to plain text: drop head, script and style with their content, turn block ends into line breaks,
-+// drop every other tag, then decode entities. The result is text for textContent, never markup.
++// HTML mail to plain text, in one linear pass (G28-1: no backtracking patterns on sender-controlled input).
++// Comments, and head, script, style and title with their content, are dropped; block tags become line breaks; every
++// other tag is dropped; entities are decoded. An unclosed comment, block or tag drops the rest of the mail, so nothing
++// hidden is shown and nothing is scanned twice. A "<" that starts no tag is text, as in HTML. The result is text for
++// textContent, never markup.
++const MAX_HTML = 2000000;
++const SKIP = new Set(['head', 'script', 'style', 'title']);
++const BLOCK = new Set(['br', 'p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr']);
 +function htmlToText(html) {
-+  return String(html)
-+    .replace(/<!--[\s\S]*?-->/g, '')
-+    .replace(/<(head|script|style|title)\b[\s\S]*?<\/\1\s*>/gi, '')
-+    .replace(/<(br|\/p|p|\/div|div|\/li|li|\/tr|tr|\/h[1-6]|h[1-6]|\/blockquote|blockquote|hr)\b[^>]*>/gi, '\n')
-+    .replace(/<[^>]*>/g, '')
++  const s = String(html).slice(0, MAX_HTML), low = s.toLowerCase();
++  const out = [];
++  let i = 0, j = 0; // i: start of the text not yet kept; j: where to look for the next "<"
++  for (;;) {
++    const lt = s.indexOf('<', j);
++    if (lt < 0) { out.push(s.slice(i)); break; }
++    const c = low[lt + 1] || '';
++    if (!(c >= 'a' && c <= 'z') && c !== '/' && c !== '!' && c !== '?') { j = lt + 1; continue; } // text, quickly
++    const tag = /^<(\/?)([a-z][a-z0-9]{0,15})?/.exec(low.slice(lt, lt + 18));
++    const comment = low.startsWith('<!--', lt);
++    if (!comment && !tag[2] && !tag[1] && low[lt + 1] !== '!' && low[lt + 1] !== '?') { j = lt + 1; continue; } // text
++    out.push(s.slice(i, lt));
++    let next;
++    if (comment) { const end = s.indexOf('-->', lt + 4); next = end < 0 ? -1 : end + 3; } else {
++      const gt = s.indexOf('>', lt + 1);
++      const name = tag[2] || '';
++      if (gt >= 0 && !tag[1] && SKIP.has(name)) {
++        const close = low.indexOf(`</${name}`, gt + 1);
++        const cg = close < 0 ? -1 : s.indexOf('>', close);
++        next = cg < 0 ? -1 : cg + 1;
++      } else {
++        next = gt < 0 ? -1 : gt + 1;
++        if (gt >= 0 && BLOCK.has(name)) out.push('\n');
++      }
++    }
++    if (next < 0) break; // unclosed: drop the rest
++    i = j = next;
++  }
++  return out.join('')
 +    .replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z]{2,8});/g, entity)
-+    .replace(/ /g, ' ')
++    .replace(/\u00a0/g, ' ')
 +    .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
 +    .replace(/\n{3,}/g, '\n\n').trim();
 +}
@@ -232,7 +267,7 @@ index de9051b..443ef7b 100644
    const getJson = async (url, what) => (await check(await session.fetch(url), what)).json();
    async function post(path, body, what) {
      return (await check(await session.fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), what)).json();
-@@ -66,12 +137,15 @@ export function createGmail(session) {
+@@ -66,12 +170,15 @@ export function createGmail(session) {
      /** get(id) -> headers only (metadata); get(id, { full: true }) -> the whole message, needs readonly. */
      async get(messageId, { full = false } = {}) {
        const u = new URL(`${API}/messages/${id(messageId)}`);
@@ -270,10 +305,10 @@ index 1819a57..f1f5bf4 100644
 -export { createGmail, GMAIL_SCOPES, GMAIL_HOSTS } from './gmail.mjs';
 +export { createGmail, messageText, GMAIL_SCOPES, GMAIL_HOSTS } from './gmail.mjs';
 diff --git a/api-src/notes/release.md b/api-src/notes/release.md
-index ea8aa43..a889a41 100644
+index ea8aa43..aaf7d6d 100644
 --- a/api-src/notes/release.md
 +++ b/api-src/notes/release.md
-@@ -1,3 +1,13 @@
+@@ -1,3 +1,14 @@
 +# v0.4.0 (12 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
@@ -281,6 +316,7 @@ index ea8aa43..a889a41 100644
 +- gmail.mjs: `thread(id)` returns a thread's messages, headers only, in the same shape as `get()`; `thread(id, { full: true })` needs gmail.readonly. The permission is checked before any request.
 +- gmail.mjs: `messageText(message)` turns a message from `get(id, { full: true })` into `{ text, source, attachments }`, with no request. It prefers text/plain; HTML-only mail becomes plain text (head, script and style dropped with their content, every tag removed, entities decoded), so a page shows it with textContent and never renders mail HTML or loads its images. The charset comes from each part's Content-Type (UTF-8 if unknown). Attachments are listed (name, type, size, id), never fetched. A body Gmail did not inline is left out; nesting past 30 levels is ignored.
 +- gmail.mjs (G27, cl-1.security.semgrep GM-1, Site__Platform__Semgrep 349deb2): an address parses one way only. It is a bare address, or a display name and the address in matched angle brackets. An unquoted name may not hold `<>@",;\`, and a quoted one may not hold `"` or `\`. The name is written back quoted when it holds specials, and RFC 2047 encoded when it is not ASCII. `Name <a@b`, `a@b>` and `a, b <c@d>` are now refused; write `"Cruz, Ana" <ana@example.org>`. A message needs at least one To address (an empty To was sent before).
++- Before release, cl-1.security.semgrep's scan (Site__Platform__Semgrep e527aa8) found two slow paths on sender-controlled input, both fixed in this version. G28-1 (medium): the HTML to text step used backtracking patterns that were quadratic on unclosed `<script`, `<style`, `<head`, `<title` or `<!--`. It is now one linear pass, which drops the rest of the mail at an unclosed comment, block or tag, and reads at most 2,000,000 characters. G28-2 (low): an address longer than 320 characters is refused before any pattern runs, since `reply()` reads the sender's From or Reply-To. Tests feed both their inputs under a time bound.
 +- `get()` and `thread()` share one format rule: metadata with the same eight headers, or full with readonly.
 +- Security notes: the conditions for search (`list({ q })`) from cl-1.google.conductor after Semgrep HCPR-1, queued since v0.3.0.
 +
@@ -288,7 +324,7 @@ index ea8aa43..a889a41 100644
  
  Minor release, by cl-1.google.dev@dinis (G26). v0.1.x and v0.2.0 stay published unchanged.
 diff --git a/api-src/notes/security.md b/api-src/notes/security.md
-index 8e0f7c6..3444541 100644
+index 8e0f7c6..ac60432 100644
 --- a/api-src/notes/security.md
 +++ b/api-src/notes/security.md
 @@ -1,4 +1,4 @@
@@ -302,7 +338,7 @@ index 8e0f7c6..3444541 100644
  - **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
  - **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
 -- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Messages are plain text; nothing renders HTML mail.
-+- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched.
++- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched. That step and the address check run in linear time on hostile input (G28-1, G28-2): a crafted mail cannot hang the page.
 +- **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
  - **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
  
@@ -373,7 +409,7 @@ index 8e32039..3f2e268 100644
  
  Security notes: notes/security.md. Changes: notes/release.md.
 diff --git a/site/api/latest/gmail.mjs b/site/api/latest/gmail.mjs
-index de9051b..443ef7b 100644
+index de9051b..5438071 100644
 --- a/site/api/latest/gmail.mjs
 +++ b/site/api/latest/gmail.mjs
 @@ -14,7 +14,12 @@ export const GMAIL_HOSTS = Object.freeze(['gmail.googleapis.com']);
@@ -390,13 +426,14 @@ index de9051b..443ef7b 100644
  
  const enc = new TextEncoder();
  const b64 = (bytes) => btoa(String.fromCharCode(...bytes));
-@@ -24,11 +29,22 @@ const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(enc.encode(
+@@ -24,11 +29,23 @@ const word = (s) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(enc.encode(
  function addresses(v, what) {
    const list = (Array.isArray(v) ? v : [v]).filter((x) => x !== undefined && x !== '');
    if (list.length > 50) throw new GoogleApiError(0, `at most 50 addresses in ${what}`);
 -  for (const a of list) { noBreak(a, what); if (!ADDRESS.test(String(a).trim())) throw new GoogleApiError(0, `not an email address in ${what}: ${a}`); }
 -  return list.map((a) => String(a).trim()).join(', ');
 +  return list.map((a) => {
++    if (String(a).length > 320) throw new GoogleApiError(0, `not an email address in ${what}: too long`); // G28-2: before any pattern
 +    const s = noBreak(a, what).trim();
 +    const bare = BARE.exec(s);
 +    if (bare && (s[0] === '<') === s.endsWith('>')) return bare[1];
@@ -416,7 +453,7 @@ index de9051b..443ef7b 100644
    if (cc && (Array.isArray(cc) ? cc.length : true)) lines.push(`Cc: ${addresses(cc, 'Cc')}`);
    lines.push(`Subject: ${word(noBreak(subject, 'the subject'))}`);
    for (const [k, v] of extra) lines.push(`${k}: ${noBreak(v, k)}`);
-@@ -36,12 +52,67 @@ function message({ to, cc, subject = '', text = '', extra = [] }) {
+@@ -36,12 +53,99 @@ function message({ to, cc, subject = '', text = '', extra = [] }) {
    const body = b64(enc.encode(String(text))).replace(/.{76}/g, '$&\r\n');
    return `${lines.join('\r\n')}\r\n\r\n${body}`;
  }
@@ -426,7 +463,9 @@ index de9051b..443ef7b 100644
 +const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 +function bytesOf(data) {
 +  const s = atob(String(data).replace(/-/g, '+').replace(/_/g, '/'));
-+  return Uint8Array.from(s, (c) => c.charCodeAt(0));
++  const b = new Uint8Array(s.length);
++  for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k);
++  return b;
 +}
 +function decodePart(p) {
 +  const ct = (p.headers || []).find((h) => String(h.name).toLowerCase() === 'content-type')?.value || '';
@@ -438,16 +477,46 @@ index de9051b..443ef7b 100644
 +  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : ''; }
 +  return ENTITIES[e.toLowerCase()] ?? m;
 +};
-+// HTML mail to plain text: drop head, script and style with their content, turn block ends into line breaks,
-+// drop every other tag, then decode entities. The result is text for textContent, never markup.
++// HTML mail to plain text, in one linear pass (G28-1: no backtracking patterns on sender-controlled input).
++// Comments, and head, script, style and title with their content, are dropped; block tags become line breaks; every
++// other tag is dropped; entities are decoded. An unclosed comment, block or tag drops the rest of the mail, so nothing
++// hidden is shown and nothing is scanned twice. A "<" that starts no tag is text, as in HTML. The result is text for
++// textContent, never markup.
++const MAX_HTML = 2000000;
++const SKIP = new Set(['head', 'script', 'style', 'title']);
++const BLOCK = new Set(['br', 'p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr']);
 +function htmlToText(html) {
-+  return String(html)
-+    .replace(/<!--[\s\S]*?-->/g, '')
-+    .replace(/<(head|script|style|title)\b[\s\S]*?<\/\1\s*>/gi, '')
-+    .replace(/<(br|\/p|p|\/div|div|\/li|li|\/tr|tr|\/h[1-6]|h[1-6]|\/blockquote|blockquote|hr)\b[^>]*>/gi, '\n')
-+    .replace(/<[^>]*>/g, '')
++  const s = String(html).slice(0, MAX_HTML), low = s.toLowerCase();
++  const out = [];
++  let i = 0, j = 0; // i: start of the text not yet kept; j: where to look for the next "<"
++  for (;;) {
++    const lt = s.indexOf('<', j);
++    if (lt < 0) { out.push(s.slice(i)); break; }
++    const c = low[lt + 1] || '';
++    if (!(c >= 'a' && c <= 'z') && c !== '/' && c !== '!' && c !== '?') { j = lt + 1; continue; } // text, quickly
++    const tag = /^<(\/?)([a-z][a-z0-9]{0,15})?/.exec(low.slice(lt, lt + 18));
++    const comment = low.startsWith('<!--', lt);
++    if (!comment && !tag[2] && !tag[1] && low[lt + 1] !== '!' && low[lt + 1] !== '?') { j = lt + 1; continue; } // text
++    out.push(s.slice(i, lt));
++    let next;
++    if (comment) { const end = s.indexOf('-->', lt + 4); next = end < 0 ? -1 : end + 3; } else {
++      const gt = s.indexOf('>', lt + 1);
++      const name = tag[2] || '';
++      if (gt >= 0 && !tag[1] && SKIP.has(name)) {
++        const close = low.indexOf(`</${name}`, gt + 1);
++        const cg = close < 0 ? -1 : s.indexOf('>', close);
++        next = cg < 0 ? -1 : cg + 1;
++      } else {
++        next = gt < 0 ? -1 : gt + 1;
++        if (gt >= 0 && BLOCK.has(name)) out.push('\n');
++      }
++    }
++    if (next < 0) break; // unclosed: drop the rest
++    i = j = next;
++  }
++  return out.join('')
 +    .replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z]{2,8});/g, entity)
-+    .replace(/ /g, ' ')
++    .replace(/\u00a0/g, ' ')
 +    .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
 +    .replace(/\n{3,}/g, '\n\n').trim();
 +}
@@ -485,7 +554,7 @@ index de9051b..443ef7b 100644
    const getJson = async (url, what) => (await check(await session.fetch(url), what)).json();
    async function post(path, body, what) {
      return (await check(await session.fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), what)).json();
-@@ -66,12 +137,15 @@ export function createGmail(session) {
+@@ -66,12 +170,15 @@ export function createGmail(session) {
      /** get(id) -> headers only (metadata); get(id, { full: true }) -> the whole message, needs readonly. */
      async get(messageId, { full = false } = {}) {
        const u = new URL(`${API}/messages/${id(messageId)}`);
@@ -523,10 +592,10 @@ index 1819a57..f1f5bf4 100644
 -export { createGmail, GMAIL_SCOPES, GMAIL_HOSTS } from './gmail.mjs';
 +export { createGmail, messageText, GMAIL_SCOPES, GMAIL_HOSTS } from './gmail.mjs';
 diff --git a/site/api/latest/notes/release.md b/site/api/latest/notes/release.md
-index ea8aa43..a889a41 100644
+index ea8aa43..aaf7d6d 100644
 --- a/site/api/latest/notes/release.md
 +++ b/site/api/latest/notes/release.md
-@@ -1,3 +1,13 @@
+@@ -1,3 +1,14 @@
 +# v0.4.0 (12 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
@@ -534,6 +603,7 @@ index ea8aa43..a889a41 100644
 +- gmail.mjs: `thread(id)` returns a thread's messages, headers only, in the same shape as `get()`; `thread(id, { full: true })` needs gmail.readonly. The permission is checked before any request.
 +- gmail.mjs: `messageText(message)` turns a message from `get(id, { full: true })` into `{ text, source, attachments }`, with no request. It prefers text/plain; HTML-only mail becomes plain text (head, script and style dropped with their content, every tag removed, entities decoded), so a page shows it with textContent and never renders mail HTML or loads its images. The charset comes from each part's Content-Type (UTF-8 if unknown). Attachments are listed (name, type, size, id), never fetched. A body Gmail did not inline is left out; nesting past 30 levels is ignored.
 +- gmail.mjs (G27, cl-1.security.semgrep GM-1, Site__Platform__Semgrep 349deb2): an address parses one way only. It is a bare address, or a display name and the address in matched angle brackets. An unquoted name may not hold `<>@",;\`, and a quoted one may not hold `"` or `\`. The name is written back quoted when it holds specials, and RFC 2047 encoded when it is not ASCII. `Name <a@b`, `a@b>` and `a, b <c@d>` are now refused; write `"Cruz, Ana" <ana@example.org>`. A message needs at least one To address (an empty To was sent before).
++- Before release, cl-1.security.semgrep's scan (Site__Platform__Semgrep e527aa8) found two slow paths on sender-controlled input, both fixed in this version. G28-1 (medium): the HTML to text step used backtracking patterns that were quadratic on unclosed `<script`, `<style`, `<head`, `<title` or `<!--`. It is now one linear pass, which drops the rest of the mail at an unclosed comment, block or tag, and reads at most 2,000,000 characters. G28-2 (low): an address longer than 320 characters is refused before any pattern runs, since `reply()` reads the sender's From or Reply-To. Tests feed both their inputs under a time bound.
 +- `get()` and `thread()` share one format rule: metadata with the same eight headers, or full with readonly.
 +- Security notes: the conditions for search (`list({ q })`) from cl-1.google.conductor after Semgrep HCPR-1, queued since v0.3.0.
 +
@@ -541,7 +611,7 @@ index ea8aa43..a889a41 100644
  
  Minor release, by cl-1.google.dev@dinis (G26). v0.1.x and v0.2.0 stay published unchanged.
 diff --git a/site/api/latest/notes/security.md b/site/api/latest/notes/security.md
-index 8e0f7c6..3444541 100644
+index 8e0f7c6..ac60432 100644
 --- a/site/api/latest/notes/security.md
 +++ b/site/api/latest/notes/security.md
 @@ -1,4 +1,4 @@
@@ -555,7 +625,7 @@ index 8e0f7c6..3444541 100644
  - **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
  - **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
 -- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Messages are plain text; nothing renders HTML mail.
-+- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched.
++- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched. That step and the address check run in linear time on hostile input (G28-1, G28-2): a crafted mail cannot hang the page.
 +- **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
  - **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
  
@@ -746,10 +816,10 @@ index 0000000..79f4199
 +}
 diff --git a/site/api/v0/v0.4/v0.4.0/gmail.mjs b/site/api/v0/v0.4/v0.4.0/gmail.mjs
 new file mode 100644
-index 0000000..443ef7b
+index 0000000..5438071
 --- /dev/null
 +++ b/site/api/v0/v0.4/v0.4.0/gmail.mjs
-@@ -0,0 +1,169 @@
+@@ -0,0 +1,202 @@
 +// gmail.mjs: Gmail through the shared session (token.mjs createSession with GMAIL_SCOPES and GMAIL_HOSTS), G26.
 +// Metadata first: labels, message lists and headers need gmail.metadata (or readonly). Searching and reading a whole
 +// message need gmail.readonly, a restricted scope, asked for only by an explicit grant. Sending needs gmail.send.
@@ -782,6 +852,7 @@ index 0000000..443ef7b
 +  const list = (Array.isArray(v) ? v : [v]).filter((x) => x !== undefined && x !== '');
 +  if (list.length > 50) throw new GoogleApiError(0, `at most 50 addresses in ${what}`);
 +  return list.map((a) => {
++    if (String(a).length > 320) throw new GoogleApiError(0, `not an email address in ${what}: too long`); // G28-2: before any pattern
 +    const s = noBreak(a, what).trim();
 +    const bare = BARE.exec(s);
 +    if (bare && (s[0] === '<') === s.endsWith('>')) return bare[1];
@@ -810,7 +881,9 @@ index 0000000..443ef7b
 +const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 +function bytesOf(data) {
 +  const s = atob(String(data).replace(/-/g, '+').replace(/_/g, '/'));
-+  return Uint8Array.from(s, (c) => c.charCodeAt(0));
++  const b = new Uint8Array(s.length);
++  for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k);
++  return b;
 +}
 +function decodePart(p) {
 +  const ct = (p.headers || []).find((h) => String(h.name).toLowerCase() === 'content-type')?.value || '';
@@ -822,16 +895,46 @@ index 0000000..443ef7b
 +  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x110000 && !(n >= 0xd800 && n < 0xe000) ? String.fromCodePoint(n) : ''; }
 +  return ENTITIES[e.toLowerCase()] ?? m;
 +};
-+// HTML mail to plain text: drop head, script and style with their content, turn block ends into line breaks,
-+// drop every other tag, then decode entities. The result is text for textContent, never markup.
++// HTML mail to plain text, in one linear pass (G28-1: no backtracking patterns on sender-controlled input).
++// Comments, and head, script, style and title with their content, are dropped; block tags become line breaks; every
++// other tag is dropped; entities are decoded. An unclosed comment, block or tag drops the rest of the mail, so nothing
++// hidden is shown and nothing is scanned twice. A "<" that starts no tag is text, as in HTML. The result is text for
++// textContent, never markup.
++const MAX_HTML = 2000000;
++const SKIP = new Set(['head', 'script', 'style', 'title']);
++const BLOCK = new Set(['br', 'p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr']);
 +function htmlToText(html) {
-+  return String(html)
-+    .replace(/<!--[\s\S]*?-->/g, '')
-+    .replace(/<(head|script|style|title)\b[\s\S]*?<\/\1\s*>/gi, '')
-+    .replace(/<(br|\/p|p|\/div|div|\/li|li|\/tr|tr|\/h[1-6]|h[1-6]|\/blockquote|blockquote|hr)\b[^>]*>/gi, '\n')
-+    .replace(/<[^>]*>/g, '')
++  const s = String(html).slice(0, MAX_HTML), low = s.toLowerCase();
++  const out = [];
++  let i = 0, j = 0; // i: start of the text not yet kept; j: where to look for the next "<"
++  for (;;) {
++    const lt = s.indexOf('<', j);
++    if (lt < 0) { out.push(s.slice(i)); break; }
++    const c = low[lt + 1] || '';
++    if (!(c >= 'a' && c <= 'z') && c !== '/' && c !== '!' && c !== '?') { j = lt + 1; continue; } // text, quickly
++    const tag = /^<(\/?)([a-z][a-z0-9]{0,15})?/.exec(low.slice(lt, lt + 18));
++    const comment = low.startsWith('<!--', lt);
++    if (!comment && !tag[2] && !tag[1] && low[lt + 1] !== '!' && low[lt + 1] !== '?') { j = lt + 1; continue; } // text
++    out.push(s.slice(i, lt));
++    let next;
++    if (comment) { const end = s.indexOf('-->', lt + 4); next = end < 0 ? -1 : end + 3; } else {
++      const gt = s.indexOf('>', lt + 1);
++      const name = tag[2] || '';
++      if (gt >= 0 && !tag[1] && SKIP.has(name)) {
++        const close = low.indexOf(`</${name}`, gt + 1);
++        const cg = close < 0 ? -1 : s.indexOf('>', close);
++        next = cg < 0 ? -1 : cg + 1;
++      } else {
++        next = gt < 0 ? -1 : gt + 1;
++        if (gt >= 0 && BLOCK.has(name)) out.push('\n');
++      }
++    }
++    if (next < 0) break; // unclosed: drop the rest
++    i = j = next;
++  }
++  return out.join('')
 +    .replace(/&(#\d{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z]{2,8});/g, entity)
-+    .replace(/ /g, ' ')
++    .replace(/\u00a0/g, ' ')
 +    .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n')
 +    .replace(/\n{3,}/g, '\n\n').trim();
 +}
@@ -1066,7 +1169,7 @@ index 0000000..4c7b7cb
 +export const isEncryptedCell = (c) => typeof c === 'string' && c.startsWith(CELL);
 diff --git a/site/api/v0/v0.4/v0.4.0/manifest.json b/site/api/v0/v0.4/v0.4.0/manifest.json
 new file mode 100644
-index 0000000..30dc868
+index 0000000..ff4029c
 --- /dev/null
 +++ b/site/api/v0/v0.4/v0.4.0/manifest.json
 @@ -0,0 +1,65 @@
@@ -1093,9 +1196,9 @@ index 0000000..30dc868
 +  },
 +  {
 +   "path": "gmail.mjs",
-+   "size": 11170,
-+   "sha256": "0865ae27a010d4aa3f8901c7b84d7a0a2621a06cbb0b641b6637bd58f7e3d0c0",
-+   "integrity": "sha384-vhdbAcex4oDvlyzqJ/nwbnsUKzPLfCwdyXkZ6XxwH/VD+lPz+1Wq3G+UEQ8U87U1"
++   "size": 12885,
++   "sha256": "a8fd1ac8d30dcf1e263832dc2cd5483c091d3815a25f7cc956b0765cf9dedf94",
++   "integrity": "sha384-Q0IdKVKa4yjsLpAdpe+WINPbLC7KP1FXFyLGKhMDp1MdYmGTGNE2nL6tcIiw+TQR"
 +  },
 +  {
 +   "path": "index.mjs",
@@ -1111,15 +1214,15 @@ index 0000000..30dc868
 +  },
 +  {
 +   "path": "notes/release.md",
-+   "size": 5101,
-+   "sha256": "296dbe49acae24fc58b60814730572bffdbd84709581377adabecf5d5c4499b8",
-+   "integrity": "sha384-tvSTSYzq69S3zDLo41s+w/VkYNLnap+Jpop5XQmoQMdwk2nL6svk7tAOsg/2+7Qx"
++   "size": 5733,
++   "sha256": "5fde76b881aa8bdccee336bd4579a67d3156a74ff1857a2cf30184f5b6108e2c",
++   "integrity": "sha384-VYW92WXl0CPh3L6GqmAs5hD2GAngcgI/vhzzFSFHeLCqa2sGJrQa2KhuY3VfJtBD"
 +  },
 +  {
 +   "path": "notes/security.md",
-+   "size": 3888,
-+   "sha256": "3b35f479e55bc7192c9bdc027c7561c5d3ee1a2bb83cb7df55015bca9e68c99e",
-+   "integrity": "sha384-Gh7zgMgltlR3/KS6qr2k/KZ4fwVu+2h+OsZQe02gRh240j+coosidhNu8QRzORPw"
++   "size": 4009,
++   "sha256": "3217267b5f27748d1516558f983a499862fbb0872d7ddd0cfb0f96884e163aa0",
++   "integrity": "sha384-iuEgpMZdMzf7L/3MePxSNB2Q4bIOLupiR9AjDPUIAYn3sd4VBmWYDxZyEzD2DAjB"
 +  },
 +  {
 +   "path": "sheets.mjs",
@@ -1137,10 +1240,10 @@ index 0000000..30dc868
 +}
 diff --git a/site/api/v0/v0.4/v0.4.0/notes/release.md b/site/api/v0/v0.4/v0.4.0/notes/release.md
 new file mode 100644
-index 0000000..a889a41
+index 0000000..aaf7d6d
 --- /dev/null
 +++ b/site/api/v0/v0.4/v0.4.0/notes/release.md
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,42 @@
 +# v0.4.0 (12 Dec 2026)
 +
 +Minor release, by cl-1.google.dev@dinis gen 2 (G26 follow-up: reading mail for the Gmail pages). v0.1.x to v0.3.0 stay published unchanged; v0.3.0 callers keep the same behaviour.
@@ -1148,6 +1251,7 @@ index 0000000..a889a41
 +- gmail.mjs: `thread(id)` returns a thread's messages, headers only, in the same shape as `get()`; `thread(id, { full: true })` needs gmail.readonly. The permission is checked before any request.
 +- gmail.mjs: `messageText(message)` turns a message from `get(id, { full: true })` into `{ text, source, attachments }`, with no request. It prefers text/plain; HTML-only mail becomes plain text (head, script and style dropped with their content, every tag removed, entities decoded), so a page shows it with textContent and never renders mail HTML or loads its images. The charset comes from each part's Content-Type (UTF-8 if unknown). Attachments are listed (name, type, size, id), never fetched. A body Gmail did not inline is left out; nesting past 30 levels is ignored.
 +- gmail.mjs (G27, cl-1.security.semgrep GM-1, Site__Platform__Semgrep 349deb2): an address parses one way only. It is a bare address, or a display name and the address in matched angle brackets. An unquoted name may not hold `<>@",;\`, and a quoted one may not hold `"` or `\`. The name is written back quoted when it holds specials, and RFC 2047 encoded when it is not ASCII. `Name <a@b`, `a@b>` and `a, b <c@d>` are now refused; write `"Cruz, Ana" <ana@example.org>`. A message needs at least one To address (an empty To was sent before).
++- Before release, cl-1.security.semgrep's scan (Site__Platform__Semgrep e527aa8) found two slow paths on sender-controlled input, both fixed in this version. G28-1 (medium): the HTML to text step used backtracking patterns that were quadratic on unclosed `<script`, `<style`, `<head`, `<title` or `<!--`. It is now one linear pass, which drops the rest of the mail at an unclosed comment, block or tag, and reads at most 2,000,000 characters. G28-2 (low): an address longer than 320 characters is refused before any pattern runs, since `reply()` reads the sender's From or Reply-To. Tests feed both their inputs under a time bound.
 +- `get()` and `thread()` share one format rule: metadata with the same eight headers, or full with readonly.
 +- Security notes: the conditions for search (`list({ q })`) from cl-1.google.conductor after Semgrep HCPR-1, queued since v0.3.0.
 +
@@ -1184,7 +1288,7 @@ index 0000000..a889a41
 +First release of the Google cell's proof-of-concept browser library (cell charter steps 1 to 3): token.mjs, keystore.mjs, appdata.mjs, sheets.mjs. Tested against an in-memory fake of Google, not yet against Google itself.
 diff --git a/site/api/v0/v0.4/v0.4.0/notes/security.md b/site/api/v0/v0.4/v0.4.0/notes/security.md
 new file mode 100644
-index 0000000..3444541
+index 0000000..ac60432
 --- /dev/null
 +++ b/site/api/v0/v0.4/v0.4.0/notes/security.md
 @@ -0,0 +1,19 @@
@@ -1198,7 +1302,7 @@ index 0000000..3444541
 +- **Confidential columns** are encrypted in the browser with AES-GCM under a key derived from the user's key pair (ECDH with its own public key, then HKDF); spreadsheet id, column name and a random row id are bound in as additional data, so a cell copied to another sheet, column or row fails to decrypt.
 +- **Sheets input is RAW**: text that looks like a formula is stored as text, never evaluated.
 +- **Stored key blobs are checked before use**: a PBKDF2 cost outside 600,000 to 2,000,000, or a key derivation this version does not write, is refused (AD-1).
-+- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched.
++- **Gmail** (gmail.mjs): the module checks the permission each call needs before any request, so a restricted read (gmail.readonly) happens only after the person granted it from a user action. Header values with a line break are refused, so caller text cannot add a header. Addresses parse one way only (matched brackets; a display name with specials is quoted on output), so a To or Cc header cannot read as a different list of recipients (G27). Messages are plain text; nothing renders HTML mail. `messageText()` turns HTML mail into text for textContent (script, style and head dropped, all tags removed), so mail markup, scripts and tracking images never reach the page; attachments are listed, never fetched. That step and the address check run in linear time on hostile input (G28-1, G28-2): a crafted mail cannot hang the page.
 +- **Gmail search** (`list({ q })`, cl-1.google.conductor 12 Dec 2026 22:19Z after Semgrep HCPR-1): kept, because once gmail.readonly is held the token can already read the whole mailbox, so search adds no privilege. Conditions for any page using it: readonly is granted only on an explicit user action, never at load; the module never asks for scopes itself; before the grant, the page says that readonly lets it read the whole mailbox.
 +- **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
 +
@@ -1453,10 +1557,10 @@ index 3dab232..ffda423 100644
     "path": "/api/v0/v0.3/v0.3.0/",
 diff --git a/tests/gmail-address.test.mjs b/tests/gmail-address.test.mjs
 new file mode 100644
-index 0000000..f18318f
+index 0000000..5a71e07
 --- /dev/null
 +++ b/tests/gmail-address.test.mjs
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,49 @@
 +// G27 (cl-1.security.semgrep GM-1, Site__Platform__Semgrep 349deb2): addresses parse one way only.
 +// Matched angle brackets; a display name with a comma or other specials must be quoted; output is re-quoted.
 +import { test } from 'node:test';
@@ -1497,12 +1601,21 @@ index 0000000..f18318f
 +  assert.match(await to('José <jose@example.org>'), /^=\?UTF-8\?B\?[A-Za-z0-9+/=]+\?= <jose@example\.org>$/);
 +  assert.equal(await to(['a@example.org', '"Cruz, Ana" <ana@example.org>']), 'a@example.org, "Cruz, Ana" <ana@example.org>');
 +});
++
++test('G28-2: a long address (sender-controlled From or Reply-To in reply()) is refused fast, before the pattern runs', async () => {
++  const to = await sender();
++  for (const bad of [' '.repeat(32000) + '<a@example.org>', 'A' + ' '.repeat(32000) + 'B <a@example.org>', 'a'.repeat(400) + '@example.org']) {
++    const t = performance.now();
++    await assert.rejects(() => to(bad), /not an email address|too long/);
++    assert.ok(performance.now() - t < 200, `took ${Math.round(performance.now() - t)} ms`);
++  }
++});
 diff --git a/tests/gmail-read.test.mjs b/tests/gmail-read.test.mjs
 new file mode 100644
-index 0000000..9100028
+index 0000000..2780a33
 --- /dev/null
 +++ b/tests/gmail-read.test.mjs
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,104 @@
 +// G17 v0.4.0: reading mail for the Gmail pages. messageText() and thread(). node --test tests/*.test.mjs, no network.
 +import { test } from 'node:test';
 +import assert from 'node:assert/strict';
@@ -1590,6 +1703,22 @@ index 0000000..9100028
 +  const full = await r.g.thread('t1', { full: true });
 +  assert.equal(new URL(r.calls.at(-1).url).searchParams.get('format'), 'full');
 +  assert.equal(messageText(full.messages[0]).text, 'first');
++});
++
++// G28-1 and G28-2 (cl-1.security.semgrep, Site__Platform__Semgrep e527aa8): hostile mail stays linear.
++// The bound catches quadratic time (8 s on 313 KB before the fix, minutes on these 2 MB inputs), not speed.
++const fast = (fn, ms = 1500) => { const t = performance.now(); const r = fn(); const took = performance.now() - t; assert.ok(took < ms, `took ${Math.round(took)} ms`); return r; };
++test('G28-1: unclosed <script, <style, <head, <title, comments and tags in HTML mail are handled in linear time', () => {
++  const html = (s) => ({ payload: part('text/html', s) });
++  for (const s of ['<script'.repeat(300000), '<style'.repeat(300000), '<head '.repeat(300000), '<title'.repeat(300000), '<!--'.repeat(500000),
++    '<br'.repeat(600000), '<'.repeat(2000000), '<a href="'.repeat(200000), 'x<script>' + 'a'.repeat(1500000)]) {
++    const t = fast(() => messageText(html(s)));
++    assert.ok(!/script|style|<!--/.test(t.text.slice(0, 1000)), s.slice(0, 12));
++  }
++  // an unclosed block drops the rest, never shows it; text before it stays
++  assert.equal(messageText(html('<p>kept</p><script>alert(1)')).text, 'kept');
++  assert.equal(messageText(html('<p>kept</p><!-- hidden')).text, 'kept');
++  assert.equal(messageText(html('a < b and c > d')).text, 'a < b and c > d', 'a < that starts no tag is text, as in HTML');
 +});
 -- 
 2.43.0
