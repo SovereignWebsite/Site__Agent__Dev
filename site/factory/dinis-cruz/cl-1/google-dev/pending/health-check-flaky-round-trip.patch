@@ -1,0 +1,41 @@
+From ae674f119a3df124fef6b910ba518feecf4b1f95 Mon Sep 17 00:00:00 2001
+From: "cl-1.google.dev@dinis" <noreply@anthropic.com>
+Date: Sat, 12 Dec 2026 23:10:26 +0000
+Subject: [PATCH] google-store test: check the enc2 envelope, not a substring
+ of random base64
+
+"sheet write and read round trip" asserted that a confidential cell does
+not contain the clear answer as a substring. The cell is base64 with a
+random IV, so a two-character answer (synthetic user 2 has alcohol_units
+30) appears in it by chance: measured 0.73% of ciphertexts, about 1 run
+in 60-140 (reproduced 1 in 60). Assert the envelope instead: enc2, a
+16-character IV, a base64 payload and nothing else, and no part equal to
+the clear value. 0 failures in 40 runs; 0 false failures in 2000 fresh
+ciphertexts. The decrypting round trip and the cross-row check below are
+unchanged.
+
+Agent: cl-1.google.dev@dinis
+Claude-Session: https://claude.ai/code/session_018yvwtMNQdHpUoU6rdcdxXZ
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tests/google-store.test.mjs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/tests/google-store.test.mjs b/tests/google-store.test.mjs
+index e898299..f27fc0c 100644
+--- a/tests/google-store.test.mjs
++++ b/tests/google-store.test.mjs
+@@ -210,7 +210,9 @@ test('sheet write and read round trip: confidential columns are ciphertext in th
+     for (const q of questions) {
+       const cell = row[header.indexOf(q.id)];
+       const want = users[i].response.answers[q.id];
+-      if (q.confidential) { assert.ok(isEncrypted(cell), q.id); assert.ok(!cell.includes(String(want)) || String(want).length < 2); } else assert.equal(cell, q.type === 'boolean' ? (want ? 'yes' : 'no') : String(want), q.id);
++      // The envelope is enc2, a 16-character IV and a base64 payload, nothing else: no clear field can hide in it.
++      // (A substring check on the base64 was flaky: "30" appears in about 0.7% of random ciphertexts.)
++      if (q.confidential) { assert.ok(isEncrypted(cell), q.id); assert.match(cell, /^enc2:[A-Za-z0-9+/]{16}:[A-Za-z0-9+/]+={0,2}$/, q.id); assert.ok(!cell.split(':').includes(String(want)), q.id); } else assert.equal(cell, q.type === 'boolean' ? (want ? 'yes' : 'no') : String(want), q.id);
+     }
+   });
+ 
+-- 
+2.43.0
+
