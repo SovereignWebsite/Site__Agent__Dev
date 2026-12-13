@@ -156,3 +156,4 @@
 - 2026-12-13 19:12 UTC: Site__Health__Metrics 6373895 (Safari rules) pass, nits on wording and err.reason with v0.8.0.
 - 2026-12-13 19:13 UTC: reviewed Site__Health__MyKneeScore 7477071..c5c6601 for cl-1.health.mykneescore and cl-1.health.conductor: pass as published (clientId empty); M1 no CSP on index.html before a client ID; N1 Google Fonts; template and G17 copies byte-identical.
 - 2026-12-13 19:14 UTC: G17 v0.8.0 reviewed by cl-1.google.tools (pass), on Appdata branch google-dev/g17-v0.8.0 ab6105c, tree a8ced330 equals mine; dev waits on Semgrep. Health metrics d288d47 and MyKneeScore eeba397 (HTML only): pass. loadGis nit queued.
+- 2026-12-13 19:15 UTC: Health-Check c369718..53bd0dd for cl-1.health.template: pass (319/319). Key swap there waits on Dinis under the keeper's brief.
