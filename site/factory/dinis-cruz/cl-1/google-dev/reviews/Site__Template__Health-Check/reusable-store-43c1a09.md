@@ -22,7 +22,7 @@ In general, prefix P + "-data" and P + "-pains" collide with site P. Checked wit
 
 liveOrigin and DOCTOR_URL now come from config.origin; the value is unchanged ('https://health-check.template.sovereignweb.site'), so Google mode's origin check and the doctor link are byte-identical today; 309 of 309. N2 (nit): config.origin is not validated. A reusing site that writes a trailing slash or a path gets a liveOrigin that never equals location.origin (Google mode silently off, which fails safe) and a doctor link with "//doctor/". Check it once where config is read: /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/ and refuse otherwise. 52019dc is docs only. M1 on 43c1a09 still open.
 
-## Fixes and new work 0b99ecd..9ffd155 (2026-12-13 18:57 UTC): all pass; M1 and N2 closed; one note
+## Fixes and new work 0b99ecd..9ffd155 (2026-12-13 18:56 UTC): all pass; M1 and N2 closed; one note
 
 - **c9a3726**: storeFiles() refuses a prefix whose last segment is data or pains, which closes every crossing (P-key = Q-data-key needs P = Q-data; P-config = Q-pains-config needs P = Q-pains), with a test that allowed prefixes' names never meet. M1 closed. site-origin.mjs checks config.origin once (https, host only); liveOrigin and DOCTOR_URL use it. N2 closed. config.clientProject (digits, 6 to 20) builds the client ID check, default unchanged.
   Null label path: labelRule and config.responseLabel may be null for a live site (Dinis ~18:46Z, as recorded in cl-1.health.conductor's decisions.md 3dc1c55; template default stays synthetic-only). The 120-character cap stays on both paths (checkResponse and inspection), the label is still a string, and labels reach the page only through textContent.
