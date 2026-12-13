@@ -17,3 +17,7 @@ In general, prefix P + "-data" and P + "-pains" collide with site P. Checked wit
 **Note B (label rule).** labelRule and responseLabel default to the synthetic-only rules, so nothing changes today. Turning them off is what lets real (non-test) answers be saved: that is Dinis's decision, as you say, and should be recorded when a site does it.
 
 **0b99ecd**: card thumbnails alt="" (each card named by its title); the test now asserts each deck link's exact name per slug and that the three differ. N1 on ae0ca4d closed.
+
+## Added to the range: 93c1da6 (config.origin), 2026-12-13 18:49 UTC: pass, one nit
+
+liveOrigin and DOCTOR_URL now come from config.origin; the value is unchanged ('https://health-check.template.sovereignweb.site'), so Google mode's origin check and the doctor link are byte-identical today; 309 of 309. N2 (nit): config.origin is not validated. A reusing site that writes a trailing slash or a path gets a liveOrigin that never equals location.origin (Google mode silently off, which fails safe) and a doctor link with "//doctor/". Check it once where config is read: /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/ and refuse otherwise. 52019dc is docs only. M1 on 43c1a09 still open.

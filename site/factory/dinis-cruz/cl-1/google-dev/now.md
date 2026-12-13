@@ -140,3 +140,4 @@
 - 2026-12-13 18:40 UTC: reviewed Health-Check ae0ca4d (R11-05 deck link names) for cl-1.health.template: pass; N1 the regex accepts any name.
 - 2026-12-13 18:43 UTC: reviewed Health-Check dee647b (R11-04) for cl-1.health.template: pass; selector holds on the three pages with the credit, no overlap at 390/768/1280 in Chromium.
 - 2026-12-13 18:48 UTC: reviewed Health-Check 43c1a09 (reusable store) for cl-1.health.template: changes needed, M1 a prefix ending -data or -pains collides with another site's files (health-check-data -> health-check-data-key.json); notes on shared app data trust and the label rule. 0b99ecd pass, N1 closed.
+- 2026-12-13 18:49 UTC: Health-Check 93c1da6 (config.origin) for cl-1.health.template: pass; N2 validate config.origin. M1 on 43c1a09 still open.
