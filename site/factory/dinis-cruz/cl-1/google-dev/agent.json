@@ -17,12 +17,6 @@
   "previous": "site/keys/retired/cl-1.google.dev-gen3.json (gen 3, sha256:d5be6afb29532016)"
  },
  "state": "gen 4 running; keyed in Site__Agent__Dev 68f670e, Site__Tool__Google__Appdata cb4c10f, Site__Template__Health-Check 17492e0",
- "updated": "2026-12-13T23:16Z",
- "waiting_on": [
-  {
-   "what": "Dinis: G17 token in tab storage (A opt-in sessionStorage, or B memory only)",
-   "request": "site/decisions/requests/2026-12-13__g17-token-in-tab-storage.json",
-   "interim": "B (cl-1.decisions)"
-  }
- ]
+ "updated": "2026-12-13T23:30Z",
+ "waiting_on": []
 }

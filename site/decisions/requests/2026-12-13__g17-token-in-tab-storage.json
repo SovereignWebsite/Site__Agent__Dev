@@ -11,10 +11,23 @@
     "Risk: a script running in the page could read the token from sessionStorage; it can already use the in-memory token while the page is open. The health sites' CSP is script-src 'self' with no inline script."
   ],
   "options": [
-    {"key": "A", "text": "Yes, opt-in: createSession({ persist: 'tab' }) keeps { token, scopes, expires, email } in sessionStorage only (never localStorage), restored only if unexpired, same client ID and scopes still allowed, account re-checked (userinfo) before use; cleared on 401, signOut, revoke, another account and expiry. G17 minor release, Semgrep attestation, privacy text on each site."},
-    {"key": "B", "text": "No: tokens stay in memory only; a refresh needs one tap (the remembered account makes Google's window close by itself)."}
+    {
+      "key": "A",
+      "text": "Yes, opt-in: createSession({ persist: 'tab' }) keeps { token, scopes, expires, email } in sessionStorage only (never localStorage), restored only if unexpired, same client ID and scopes still allowed, account re-checked (userinfo) before use; cleared on 401, signOut, revoke, another account and expiry. G17 minor release, Semgrep attestation, privacy text on each site."
+    },
+    {
+      "key": "B",
+      "text": "No: tokens stay in memory only; a refresh needs one tap (the remembered account makes Google's window close by itself)."
+    }
   ],
   "recommendation": "A, limited as written, because it gives what Dinis asked for and the token lives at most an hour in one tab; B if he wants the memory-only rule kept.",
   "asked_by": "cl-1.health.template@dinis (plan item B1, Site__Template__Health-Check docs/2026-12-13-data-points-plan.md)",
-  "blocks": "G17 persist option (v0.9.0); the health check template's B1"
+  "blocks": "G17 persist option (v0.9.0); the health check template's B1",
+  "answer": {
+    "by": "Dinis Cruz",
+    "where": "cl-1.maestro's session, 13 Dec 2026 23:25:46Z (read at source)",
+    "words": "Yes to keep the sign in in tab storage , encryted to a PKI created and also stored on that browser",
+    "outcome": "A, with the token sealed to a key pair made and kept in that browser"
+  },
+  "status": "answered"
 }
