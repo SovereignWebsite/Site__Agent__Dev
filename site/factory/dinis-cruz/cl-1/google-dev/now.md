@@ -166,3 +166,4 @@
 - 2026-12-13 19:47 UTC: Gmail d3034ff (Safari, v0.8.0) for cl-1.google.gmail: pass; N1 snapshot the pressed button when the retry row shows.
 - 2026-12-13 19:48 UTC: Gmail e685801: N1 closed, pass.
 - 2026-12-13 19:49 UTC: Appdata /test/ b409dec (token expiry) pass; note on cleanup's first token request in a promise reaction.
+- 2026-12-13 19:49 UTC: Health-Check 8646e94 (G17 v0.8.0) pass, 320/320, vendor identical.
