@@ -165,3 +165,4 @@
 - 2026-12-13 19:46 UTC: Safari reviews for cl-1.google.tools: Calendar 56fb834 pass (vendor identical to v0.8.0), Appdata /test/ 5c8ae5b pass.
 - 2026-12-13 19:47 UTC: Gmail d3034ff (Safari, v0.8.0) for cl-1.google.gmail: pass; N1 snapshot the pressed button when the retry row shows.
 - 2026-12-13 19:48 UTC: Gmail e685801: N1 closed, pass.
+- 2026-12-13 19:49 UTC: Appdata /test/ b409dec (token expiry) pass; note on cleanup's first token request in a promise reaction.
