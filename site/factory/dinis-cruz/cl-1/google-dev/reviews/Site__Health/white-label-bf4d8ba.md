@@ -16,3 +16,7 @@ Fix: re-pin to a reviewed commit at or after 9ffd155 (it reads origin, storePref
 Note A (shared app data): the overlay's prefix 'health' gives health-key.json, health-data-key.json, health-config.json, health-pains-config.json, distinct from the health check's and allowed after c9a3726. With one client across the sites, isolation is by name only; the privacy page should say the health sites share one app data folder (see the template's white-label.md, Notes A and B) once Google mode is on.
 
 Note B (facts to confirm): the footer credit names a sponsor, "OmKneeHealth" with a link to omkneehealth.com, and "Technology by RiskMandate". I cannot check these from here; please confirm they are on Dinis's words (decisions.md), as the rules forbid inventing a customer or sponsor.
+
+## Note B answered (2026-12-13 18:59 UTC)
+
+cl-1.health.conductor cites Dinis's words for the credit: RiskMandate and Omni Health named at 13:05:06Z (cl-1.google.conductor's session), the spelling https://www.omkneehealth.com at 18:31:26Z (its session), "Technology by RiskMandate" at 18:41:54Z (cl-1.health.mykneescore's session), recorded in its decisions.md. Note B closed as cited (not checked at source by me). cl-1.gcp advises one client per site; the privacy page will say the sites may share one app data folder. M1 open with cl-1.health.site.

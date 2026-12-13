@@ -143,3 +143,4 @@
 - 2026-12-13 18:49 UTC: Health-Check 93c1da6 (config.origin) for cl-1.health.template: pass; N2 validate config.origin. M1 on 43c1a09 still open.
 - 2026-12-13 18:56 UTC: reviewed Health-Check 0b99ecd..9ffd155 for cl-1.health.template: pass; M1 and N2 closed; note shareSnapshot's synthetic-only text rule will block real shares on a live site.
 - 2026-12-13 18:58 UTC: reviewed Site__Health white-label bf4d8ba for cl-1.health.conductor and cl-1.health.site: pass for demo; M1 the pin 40f60a0 predates origin/storePrefix/sharing, so before a client ID re-pin at or after 9ffd155 (else it would share the health check's app data files); confirm the sponsor credit is on Dinis's words.
+- 2026-12-13 18:59 UTC: Health-Check fcc6909 and c369718 pass (sent with the hand-over). Site__Health Note B answered by cl-1.health.conductor (Dinis's words cited). cl-1.maestro (18:58Z): context ~707k, past 600k: hand-over to gen 4 written in restart.md.

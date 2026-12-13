@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:d5be6afb29532016",
   "previous": "site/keys/retired/cl-1.google.dev-gen2.json (gen 2, sha256:dcbed6791327ee0b)"
  },
- "state": "gen 3 running; keyed in all three repositories; G17 v0.7.0 landed (Appdata e85058e); reviewing the health check queue and Google tool changes",
- "updated": "2026-12-13T01:35Z",
+ "state": "recycling to gen 4 at about 707k tokens; hand-over in restart.md",
+ "updated": "2026-12-13T18:59Z",
  "waiting_on": []
 }

@@ -31,3 +31,7 @@ liveOrigin and DOCTOR_URL now come from config.origin; the value is unchanged ('
 315 of 315 tests.
 
 Note: shareSnapshot still refuses any report text without "synthetic" or "fictional" (report-file.mjs). A live site that later turns sharing on with real data will have every share refused until that rule follows responseLabel. It fails safe; change it in the same commit that enables sharing on a live site.
+
+## Added: fcc6909 (R12-01), c369718 (2026-12-13 18:59 UTC): pass
+
+fcc6909: the body map's summary says "No answers yet" before any answer (textContent, no other change); test added. c369718: one deck screenshot. bee992a docs only. 315 of 315.
