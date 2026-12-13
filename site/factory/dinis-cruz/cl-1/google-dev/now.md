@@ -122,3 +122,4 @@
 - 2026-12-13 07:22 UTC: reviewed Health-Check round 6 (1079b1c to 54a90ce) for the conductor: pass, no findings.
 - 2026-12-13 08:22 UTC: reviewed Health-Check round 7 (40ed3cd to bb006a4): pass. Conductor recycling: results now to gen 4 (session_018yvwtQGsLPzzFzLvMmsN8D).
 - 2026-12-13 10:17 UTC: reviewed Health-Check 89e7c9c (older accounts save with a fresh data key, no passphrase) for the conductor gen 4: pass; L1 a damaged new row now reads as 'Locked (older format)' instead of failing closed; note two keys kept for good.
+- 2026-12-13 10:22 UTC: reviewed Health-Check 38c331c, /admin/digital-me/ (e73009f..ea86729) and 388e773 for conductor gen 4: pass; L1 closed; L2 privacy page to mention health.mapping.v1 and the admin drive.appdata sign-in.
