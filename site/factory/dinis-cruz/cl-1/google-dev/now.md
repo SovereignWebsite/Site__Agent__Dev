@@ -117,3 +117,4 @@
 - 2026-12-13 02:25 UTC: reviewed Health-Check 680e47a (R1-02 screen only) for the conductor: pass; nit reportValue lacks the answered() guard (unreachable today).
 - 2026-12-13 03:24 UTC: reviewed Health-Check round 2 (b5a7b49 to eef5948) for the conductor: pass; my disclaimer and reportValue notes closed.
 - 2026-12-13 04:30 UTC: reviewed Health-Check round 3 (271800c to 7a424f2) for the conductor: pass, no findings.
+- 2026-12-13 05:25 UTC: reviewed Health-Check round 4 (e4df9f8 to c66bcab) for the conductor: pass, no findings (privacy and terms text checked; notices moved, not lost).
