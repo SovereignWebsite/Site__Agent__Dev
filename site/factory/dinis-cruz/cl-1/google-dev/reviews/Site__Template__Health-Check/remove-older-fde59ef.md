@@ -14,3 +14,9 @@ What holds:
 Notes:
 1. Order: rows are deleted before the count check in drive-store (removed must equal the older rows listed). A mismatch then aborts with the rows already gone and the wrapped key kept: safe (the key alone opens nothing), but the message will say the record is invalid. Acceptable; recorded.
 2. A second tab appending a check between the read and the batchUpdate does not shift the rows being deleted (appends go below them), but the byte-identical read-back then fails and reports an invalid record after a correct deletion. Rare; recorded.
+
+## Follow-up da85cdc (2026-12-13 11:29 UTC, Semgrep HC25-1): pass; one low
+
+The sheet is read again just before the batchUpdate; each target is found once by its _row id and must match the first read in every cell (missing, repeated or changed stops with nothing deleted and the wrapped key kept); indexes come from that fresh read; kept rows are byte-checked afterwards. drive-store matches newer checks by id, so a check saved from another tab meanwhile no longer reads as an invalid record (my note 2 closed). The window left is the round trip between the fresh read and the batchUpdate. 270 of 270 tests.
+
+L1 (low, wording): the confirm text now says deleted rows can be restored from the spreadsheet's version history. The rows can, but the old passphrase key file in app data is deleted too and has no version history, so restored rows stay unreadable. Say so: "... restored from version history, but they will stay locked: the old key is removed with them."
