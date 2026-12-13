@@ -193,3 +193,4 @@
 - 2026-12-13 23:37 UTC: MyKneeScore 0d93442 (sign in at start, auto-save): changes asked, M1 no retry once signed in (user set before grantDrive; button returns when user set).
 - 2026-12-13 23:38 UTC: Health-Check 334e01f (known(), delta save, no second tap) pass.
 - 2026-12-13 23:39 UTC: Site__Health__Supplements f26f1b4..2f1a13d (static home, CSS) for cl-1.health.supplements (new keeper, session_018yvwtM24zpDLUJA5ZcCUL7): pass.
+- 2026-12-13 23:40 UTC: cl-1.health.template relayed Dinis (B1/B2, its session) describing the encrypted token in 'local storage'. Answered: tab-only per his 23:25Z words; localStorage gains little since tokens last an hour (a later return needs a tap anyway; remember makes it consent-free); a localStorage option needs his explicit words. Context ~470k.
