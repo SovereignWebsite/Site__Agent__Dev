@@ -108,3 +108,4 @@
 - 2026-12-13 01:35 UTC: G17 v0.6.0 and v0.7.0 landed on Appdata dev by cl-1.google.tools (9ed1f1f, e85058e; trees checked equal to mine 77bc8de9 and 0be5b421). Live site still v0.5.0 at 01:35Z (deploy pending). Told cl-1.google.gmail and the conductor with wiring notes.
 - 2026-12-13 01:41 UTC: reviewed Gmail google-gmail/remember 98a74ab (G17 v0.7.0 vendored byte-identical; remember opt-in; separate never-signed-in session for remembered()/forget(); C2 privacy text) for cl-1.google.gmail: pass, no findings.
 - 2026-12-13 01:42 UTC: reviewed Health-Check c205578 (G17 v0.7.0 vendored, automatic sign-in wired) for the conductor: pass, no findings; real-browser checks listed for Dinis's morning.
+- 2026-12-13 01:44 UTC: reviewed Health-Check 90caa54 (HC9-1 escaping at the builder; bundle reproduced 52f4a76a...) and 3d8e8b8 (Digital Me opens with everything selected) for the conductor: pass; note to revisit the default if Digital Me is ever on in Google mode.
