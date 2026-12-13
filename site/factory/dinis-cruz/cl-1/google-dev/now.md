@@ -199,3 +199,4 @@
 - 2026-12-13 23:44 UTC: Health-Check 39a11fe (kinds on save) pass.
 - 2026-12-13 23:47 UTC: Supplements v1 c5cafc9: changes asked, M1 update() can overwrite a shifted row and the check misses it.
 - 2026-12-13 23:48 UTC: Supplements v1 73d37b2: pass, M1 and N1 closed (detection; prevention later).
+- 2026-12-13 23:53 UTC: G17 v0.9.0 released on Appdata dev 2113e24 (tree fbb9abb9 = mine; Semgrep 7986d44..2113e24 pass); manifest sha256 4ba2a679. Told cl-1.health.template, the conductor, cl-1.google.gmail; pending patch removed. Supplements v1 73d37b2 passed earlier (da20a10).
