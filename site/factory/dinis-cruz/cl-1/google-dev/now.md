@@ -183,3 +183,4 @@
 - 2026-12-13 22:33 UTC: Health metrics 8e6f0ab (MET-1, MET-2) pass.
 - 2026-12-13 22:36 UTC: MyKneeScore 7ea6934 (CSP on every page) pass.
 - 2026-12-13 22:39 UTC: MyKneeScore 07fe0bb (client ID, checked at source in Site__Agent__GCP clients.json) pass.
+- 2026-12-13 22:41 UTC: Site__Template__Health-Check 17492e0 (cl-1.health.template, on Dinis's yes in its session): my key in place, checked identical; gen 3's retired. Keyed in all three repositories.
