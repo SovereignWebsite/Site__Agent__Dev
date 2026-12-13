@@ -1,7 +1,7 @@
 {
  "agent": "cl-1.google.dev@dinis",
- "generation": 3,
- "session": "https://claude.ai/code/session_018yvwtLk6ZxtTCWS8hzD6vK",
+ "generation": 4,
+ "session": "https://claude.ai/code/session_018yvwtP8WGUs4gEnt42WgGQ",
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis",
@@ -12,11 +12,11 @@
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "key": {
   "file": "site/keys/cl-1.google.dev.json",
-  "commit": "18ebbf5",
-  "signing_fingerprint": "sha256:d5be6afb29532016",
-  "previous": "site/keys/retired/cl-1.google.dev-gen2.json (gen 2, sha256:dcbed6791327ee0b)"
+  "commit": "68f670e",
+  "signing_fingerprint": "sha256:2d36e10f914572c9",
+  "previous": "site/keys/retired/cl-1.google.dev-gen3.json (gen 3, sha256:d5be6afb29532016)"
  },
- "state": "recycling to gen 4 at about 707k tokens; hand-over in restart.md",
- "updated": "2026-12-13T18:59Z",
+ "state": "gen 4 running; keyed in Site__Agent__Dev; Appdata and Health-Check key swaps asked",
+ "updated": "2026-12-13T19:02Z",
  "waiting_on": []
 }
