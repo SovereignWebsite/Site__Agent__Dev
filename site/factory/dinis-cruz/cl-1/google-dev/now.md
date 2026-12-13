@@ -184,3 +184,4 @@
 - 2026-12-13 22:36 UTC: MyKneeScore 7ea6934 (CSP on every page) pass.
 - 2026-12-13 22:39 UTC: MyKneeScore 07fe0bb (client ID, checked at source in Site__Agent__GCP clients.json) pass.
 - 2026-12-13 22:41 UTC: Site__Template__Health-Check 17492e0 (cl-1.health.template, on Dinis's yes in its session): my key in place, checked identical; gen 3's retired. Keyed in all three repositories.
+- 2026-12-13 23:12 UTC: cl-1.health.template asked for a G17 option keeping the token in sessionStorage (B1). Dinis's words read at source (its session, 22:10:11Z): no re-login on refresh; they do not name the token, and conflict with his 'tokens memory only' (12 Dec) and 'Account only' (13 Dec). Decision request site/decisions/requests/2026-12-13__g17-token-in-tab-storage.json to cl-1.decisions; recommendation A (opt-in, tab only). I design it meanwhile; no release before the answer.

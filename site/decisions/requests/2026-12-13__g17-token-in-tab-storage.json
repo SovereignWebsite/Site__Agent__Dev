@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13__g17-token-in-tab-storage",
+  "from": "cl-1.google.dev@dinis",
+  "to": "cl-1.decisions@dinis",
+  "asked": "2026-12-13T23:12Z",
+  "question": "May G17 keep the Google access token in the tab's sessionStorage (opt-in), so a page refresh does not need a new sign-in tap?",
+  "why_a_decision": "It changes a rule Dinis set twice: 'keep tokens memory only' (cl-1.google.dev session, 12 Dec 2026 ~21:18Z, standard.md S2) and 'Account only' for G17 v0.7.0 remember (13 Dec ~01:19Z, keeping the token across reloads declined). His newer words (cl-1.health.template session, 13 Dec 22:10:11Z, read at source) ask for no new login on refresh or a short return: 'you should also be storing on the user's sort of tab that that information or the information needed, so that when I refresh the page or I come back to the page after a little bit, I don't have to log in again'. They do not name the token, so whether they lift the earlier rule is his call.",
+  "facts": [
+    "With the token model, a fresh Drive token always needs Google's window opened from a tap; G17 v0.7.0 remember already makes that window close by itself (login_hint), so today a refresh costs one tap and no consent screen.",
+    "Avoiding the tap means keeping the token (valid at most one hour) somewhere that survives a reload: sessionStorage is per tab and is cleared when the tab closes.",
+    "Risk: a script running in the page could read the token from sessionStorage; it can already use the in-memory token while the page is open. The health sites' CSP is script-src 'self' with no inline script."
+  ],
+  "options": [
+    {"key": "A", "text": "Yes, opt-in: createSession({ persist: 'tab' }) keeps { token, scopes, expires, email } in sessionStorage only (never localStorage), restored only if unexpired, same client ID and scopes still allowed, account re-checked (userinfo) before use; cleared on 401, signOut, revoke, another account and expiry. G17 minor release, Semgrep attestation, privacy text on each site."},
+    {"key": "B", "text": "No: tokens stay in memory only; a refresh needs one tap (the remembered account makes Google's window close by itself)."}
+  ],
+  "recommendation": "A, limited as written, because it gives what Dinis asked for and the token lives at most an hour in one tab; B if he wants the memory-only rule kept.",
+  "asked_by": "cl-1.health.template@dinis (plan item B1, Site__Template__Health-Check docs/2026-12-13-data-points-plan.md)",
+  "blocks": "G17 persist option (v0.9.0); the health check template's B1"
+}
