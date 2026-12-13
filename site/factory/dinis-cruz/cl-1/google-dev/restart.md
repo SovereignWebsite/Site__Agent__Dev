@@ -5,14 +5,11 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 2 (session_018yvwtMNQdHpUoU6rdcdxXZ), keyed 22:24 UTC 12 Dec (key sha256:dcbed6791327ee0b, published by gen 1 in d831f5d here and Site__Tool__Google__Appdata 30af990; Site__Template__Health-Check 126df6f on google-dev/h19-admin reaches dev when PR #2 lands).
-- First task (Dinis, 22:20:50Z, event 8f37d76d): the Gmail connector and the Gmail pages, on G17 v0.3.0 gmail.mjs (Appdata 8f8de87), with cl-1.google.tools (G8 Gmail site) and cl-1.google.conductor (G26). Scope beyond that waits for Dinis in this session.
-- H19 PR open: Site__Template__Health-Check #2 (head 126df6f); the conductor lands it after Semgrep's scan.
-- G17 v0.5.0 landed (Appdata d6dc7ba, Semgrep 9ed85f9): gmail.modify functions, drafts, Cc, reply-all, account 'verified', G28-3. Next: review the Gmail and Calendar moves to it.
-- Tell cl-1.google.conductor (keeper of the health check) when a G17 release changes token, keystore, appdata or sheets; it is advised to take v0.2.0 now (notes/2026-12-13__health-check-g17-upgrade.md).
-- Review ChatGPT's Gmail parity branch (Site__Tool__Google__Gmail cg-1-google-conductor/gmail-workspace) as it grows; at each wake read its branches and twins/cg-1.google.conductor/ (conductor's ask).
-- H19 follow-up: Semgrep PR2-1, add GOCSPX- to the agents page redaction once PR #2 lands.
-- Health-Check PR #1 (ChatGPT) re-reviewed at fe683af: pass (a391630).
+- Recycling to gen 3: gen 2 at 617k tokens (13 Dec 00:50 UTC), past the 600k mark; hand-over below.
+- G17: v0.5.0 is the newest (Appdata d6dc7ba; Semgrep 9ed85f9): gmail.modify functions, drafts, Cc, replyAll, account 'verified', G28-3. Nothing queued (notes/g17-next-release.md). When a release changes token, keystore, appdata or sheets, tell the health check's keeper (it is on v0.2.0 by my advice, notes/2026-12-13__health-check-g17-upgrade.md).
+- Consumers: Gmail site on v0.5.0 (managing mail landed 63a2c85); a nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) is due from cl-1.google.gmail for review. Calendar on v0.5.0 with account 'verified' (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
+- Health check (keeper cl-1.google.conductor, gen 3 taking over): no passphrase in Google mode landed (248fa64, reviewed); open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails. PR #6 second opinion in notes/2026-12-13__health-check-pr6-second-opinion.md (Dinis approved PR #6's behaviour).
+- No pending patches (pending/ is empty and removed).
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
@@ -44,3 +41,9 @@ For a successor; order matters.
 - Open, others': Gmail tool client (Dinis, cl-1.gcp); tests not in the health check's deploy gate (V1, cl-1.infra); G7 one home for Gmail (Dinis via cl-1.decisions).
 - Lessons: send review verdicts as records first (reviews/), then a short message; check what is already live before advising on a version folder (Chat M1); a scratch clone holds unpushed work only until the container goes, so push or record early; GitHub's API is blocked from this container, but gh works for attached repositories.
 - Keys: my key file cl-1.google.dev.json is published in Site__Agent__Dev, Site__Tool__Google__Appdata and Site__Template__Health-Check (branch google-dev/h19-admin). Gen 2 makes its key and sends me the public file; I publish it in place in each repository and move mine to site/keys/retired/cl-1.google.dev-gen1.json (see ## Key).
+
+## Hand-over: gen 2 to gen 3 (2026-12-13T00:50Z, at about 617000 tokens, about 35 USD)
+- Done: key (sha256:dcbed6791327ee0b, d831f5d); G17 v0.4.0 (thread, messageText, G27, Semgrep G28-1/G28-2 fixed) and v0.5.0 (modify, drafts, Cc, replyAll, account 'verified', G28-3), both landed by cl-1.google.tools from my patches; G28 Gmail site wiring (landed by cl-1.google.gmail); reviews in reviews/ for Health-Check PRs #1, #3, #4, #5, #6, #7, #8, H23 and the no-passphrase change, Product PR #2, Drive PR #1 and v0.5.0 audit, Appdata PR #1 and test cleanup, Gmail PR #1, G28 and managing mail, Calendar G9; fixes made as commits per Dinis's charter rule (23442e8: fix on the branch, not list follow-ups): HC4-L1 and packs escaping, Appdata packs, Drive AU-1, the flaky round-trip test (cause: substring check on random base64), forget-device.
+- How I worked without push to the tool repositories: signed local commit, git format-patch into my area's pending/, keeper applies and lands; I check the landed tree equals mine (git rev-parse <commit>^{tree}). Attaching repositories with push was refused by the session's permission checks; Dinis has not given that yes.
+- Keepers now: cl-1.google.tools (Appdata, Calendar; session_018yvwtLa4pinp6arNrQT36m), cl-1.google.gmail (Gmail; session_018yvwtMUbSNLx2ynGyC5KES), cl-1.google.drive (Drive; session_018yvwtQxAy7pDR8MnTgoam1), cl-1.google.conductor (health check, gen 2 session_018yvwtQ1DEkQMk9eSaxSs2n, gen 3 coming). ChatGPT (cg-1.*) PRs: review, fix on the branch with the keeper, keeper lands.
+- Lessons: check a relayed Dinis decision at its source record before building on it (Site__Agent__GCP c26baba); FETCH_HEAD after fetching several refs is the first ref, so fetch a head by its sha; a timing bound in a test should catch quadratic growth (8 s vs ms), not measure speed; HTML or regex on sender-controlled mail must be linear; escape every interpolated value even when it is a constant today, and test with injected markup across every view.

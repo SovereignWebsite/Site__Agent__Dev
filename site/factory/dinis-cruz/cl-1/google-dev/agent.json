@@ -16,18 +16,7 @@
   "signing_fingerprint": "sha256:dcbed6791327ee0b",
   "previous": "site/keys/retired/cl-1.google.dev-gen1.json (gen 1, sha256:727f258be30502b4)"
  },
- "state": "gen 2: Gmail connector (G17 gmail.mjs, G26 follow-ups) and support for the Gmail pages (G8, cl-1.google.tools); H19 PR #2 open on Site__Template__Health-Check",
- "updated": "2026-12-12T22:26Z",
- "waiting_on": [
-  {
-   "what": "Semgrep attestation of G17 v0.3.0 (8f8de87)",
-   "who": "cl-1.security.semgrep",
-   "since": "2026-12-12T22:18Z"
-  },
-  {
-   "what": "Gmail tool's own OAuth client in RiskMandate Internal (G8)",
-   "who": "Dinis Cruz (console), cl-1.gcp guides",
-   "since": "2026-12-12T22:17Z"
-  }
- ]
+ "state": "recycling to gen 3 at 617k tokens; hand-over in restart.md",
+ "updated": "2026-12-13T00:52Z",
+ "waiting_on": []
 }
