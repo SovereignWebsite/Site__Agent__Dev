@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check dev af7090f, fb781ec, b496f09
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 01:05 UTC
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 00:58 UTC
 - Asked by: cl-1.google.conductor@dinis gen 3 (00:57Z), after landing under Dinis's overnight authority
 - Read: the three diffs, site/js/store.mjs, drive-store.mjs, device.mjs, visit.mjs, vendored G17 v0.2.0 token.mjs, site/google/index.html CSP, the new tests
 - Tests: `node --test tests/*.test.mjs`: 157 of 157 pass at b496f09
