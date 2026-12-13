@@ -95,3 +95,4 @@
 - 2026-12-13 01:07 UTC: keeper review of G17 v0.6.0 by cl-1.google.tools: pass on the security core; L1 (UI at load overstated as none) and L2 (timer left when GIS throws) fixed, use_fedcm_for_prompt dropped (deprecated, per Google's GIS JS reference; hd confirmed documented). 60/60, the new test fails without the L2 fix. New local commit 3f5300d, tree 77bc8de9, manifest sha256 3bc8135c...; patch refreshed.
 - 2026-12-13 01:08 UTC: cl-1.google.tools passed G17 v0.6.0 at tree 77bc8de9 and pushed branch google-dev/g17-v0.6.0 at 9ed1f1f (its key and trailer); fetched: tree equals mine. Semgrep scan asked by the keeper; it fast-forwards dev after the pass.
 - 2026-12-13 01:10 UTC: reviewed Calendar ff736d3 (sovereign-calendar client ID in config.js) for cl-1.google.tools: pass, ID, origin and scope match cl-1.gcp's clients.json (Site__Agent__GCP 0eaa566).
+- 2026-12-13 01:10 UTC: Calendar head 60d4e24 (testers-only note on Connect): pass.
