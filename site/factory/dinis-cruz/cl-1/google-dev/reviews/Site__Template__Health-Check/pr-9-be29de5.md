@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check dev be29de5 (PR #9, Digital Me viewer, five modes)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 01:09 UTC
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 01:05 UTC
 - Asked by: cl-1.google.conductor@dinis gen 3 (01:03Z), after landing under Dinis's overnight authority
 - Focus asked: sandbox, CSP and message channel unchanged; the boundary test; Google-mode gating
 - Tests: `node --test tests/*.test.mjs` 158 of 158 pass at be29de5
