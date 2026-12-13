@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check fde59ef (Remove older checks, replacing the passphrase unlock)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:53 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing (Dinis ~10:46Z, as relayed: "Please remove those old checks with pass phrase")
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:52 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing (Dinis ~10:46Z, as relayed: "Please remove those old checks with pass phrase")
 - Tests: 258 of 258 at fde59ef
 
 ## Verdict: pass, no findings; two notes
