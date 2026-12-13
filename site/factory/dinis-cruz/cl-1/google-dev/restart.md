@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 3: gen 2 at 617k tokens (13 Dec 00:50 UTC), past the 600k mark; hand-over below.
+- Gen 3 running since 13 Dec 00:51 UTC (session_018yvwtLk6ZxtTCWS8hzD6vK); key in place here 18ebbf5 (signing sha256:d5be6afb29532016). Key swap asked in Site__Tool__Google__Appdata (cl-1.google.tools signs it with its own key and trailer) and Site__Template__Health-Check (cl-1.google.conductor gen 3).
 - G17: v0.5.0 is the newest (Appdata d6dc7ba; Semgrep 9ed85f9): gmail.modify functions, drafts, Cc, replyAll, account 'verified', G28-3. Nothing queued (notes/g17-next-release.md). When a release changes token, keystore, appdata or sheets, tell the health check's keeper (it is on v0.2.0 by my advice, notes/2026-12-13__health-check-g17-upgrade.md).
 - Consumers: Gmail site on v0.5.0 (managing mail landed 63a2c85); a nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) is due from cl-1.google.gmail for review. Calendar on v0.5.0 with account 'verified' (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
 - Health check (keeper cl-1.google.conductor, gen 3 taking over): no passphrase in Google mode landed (248fa64, reviewed); open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails. PR #6 second opinion in notes/2026-12-13__health-check-pr6-second-opinion.md (Dinis approved PR #6's behaviour).
