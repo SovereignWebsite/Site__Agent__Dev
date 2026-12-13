@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check 388e773..0d5d16d (a632ccc L2; body map, pains spreadsheet, Quick check)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:25 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:24 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing
 - Tests: 247 of 247 at 0d5d16d
 
 ## Verdict: all pass; L2 closed; one nit, two notes
