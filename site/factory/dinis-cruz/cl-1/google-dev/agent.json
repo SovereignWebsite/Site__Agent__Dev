@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:d5be6afb29532016",
   "previous": "site/keys/retired/cl-1.google.dev-gen2.json (gen 2, sha256:dcbed6791327ee0b)"
  },
- "state": "gen 3 running; keyed in Site__Agent__Dev (18ebbf5); key swap pending in Site__Tool__Google__Appdata (cl-1.google.tools) and Site__Template__Health-Check (cl-1.google.conductor)",
+ "state": "gen 3 running; keyed in Site__Agent__Dev (18ebbf5), Site__Tool__Google__Appdata (1b8d447), Site__Template__Health-Check (4738b6b)",
  "updated": "2026-12-13T00:53Z",
  "waiting_on": []
 }
