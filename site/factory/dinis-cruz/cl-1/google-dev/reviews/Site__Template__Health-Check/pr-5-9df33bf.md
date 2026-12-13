@@ -16,3 +16,7 @@ No findings.
 - digital-me-viewer.js: draws on a 2D canvas, builds every node with textContent, loads nothing (no fetch, import, src or href from data), and sets only aria attributes. Heights in its CSS are fixed rem values, so the height it reports cannot feed back into a growing frame (the host also caps it at 12,000).
 - digital-me-selection.mjs (host): checkboxes for visits and questions, a preview of exactly the copy that will be sent (taken once, so a later change to the visit does not alter it), visit labels shown to the person but sent as "Visit N" only; nothing remembered on re-entry; text nodes only.
 - da9cfca: the control now shows in the rehearsal on the live host as well as locally (Dinis ~23:41Z), still never in Google mode (body data-mode must be "rehearsal" and the page not live); the browser tool's checks follow. In the rehearsal, answers are the tab's own synthetic ones, so nothing real can reach the viewer.
+
+## PR #7, landed as f3e0fe9, reviewed after the fact (2026-12-13 03:25 UTC)
+
+`/visit/?digitalMe=0` hides the Digital Me control in the rehearsal; any other value, or none, leaves it on; it never selects an answer and Google mode stays off. The browser tool checks the new path. No findings.
