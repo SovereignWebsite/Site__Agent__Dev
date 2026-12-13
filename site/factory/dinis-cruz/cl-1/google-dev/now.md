@@ -161,3 +161,4 @@
 - 2026-12-13 19:25 UTC: Health metrics 369edad pass; dev 369edad all reviewed.
 - 2026-12-13 19:28 UTC: Health-Check 53bd0dd..7d249d9 pass (320/320).
 - 2026-12-13 19:32 UTC: MyKneeScore GIS under the CSP tested by its keeper: works; GIS inline style blocked harmlessly; keep style-src 'self'.
+- 2026-12-13 19:44 UTC: G17 v0.8.0 released on Appdata dev ab6105c (tree a8ced330 = mine; Semgrep ac7dec8 pass). manifest sha256 1967dc0d49158cee. Told cl-1.google.gmail, the conductor and cl-1.health.template; pending patch removed.
