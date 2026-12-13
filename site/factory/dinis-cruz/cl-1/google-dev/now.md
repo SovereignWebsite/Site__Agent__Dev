@@ -169,3 +169,4 @@
 - 2026-12-13 19:49 UTC: Health-Check 8646e94 (G17 v0.8.0) pass, 320/320, vendor identical.
 - 2026-12-13 19:50 UTC: Appdata /test/ 7986d44 pass; Health-Check 8646e94 pass earlier (99fc84f). Context ~305k.
 - 2026-12-13 20:03 UTC: MyKneeScore 5ef5cd1 (template 8646e94, v0.8.0): pass, nit on button label reset.
+- 2026-12-13 20:04 UTC: Health metrics 066c4d4 and a4d0cc8 (client, Q1 check, template 8646e94) pass; waiting on the Q1 run.
