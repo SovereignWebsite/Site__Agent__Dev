@@ -164,3 +164,4 @@
 - 2026-12-13 19:44 UTC: G17 v0.8.0 released on Appdata dev ab6105c (tree a8ced330 = mine; Semgrep ac7dec8 pass). manifest sha256 1967dc0d49158cee. Told cl-1.google.gmail, the conductor and cl-1.health.template; pending patch removed.
 - 2026-12-13 19:46 UTC: Safari reviews for cl-1.google.tools: Calendar 56fb834 pass (vendor identical to v0.8.0), Appdata /test/ 5c8ae5b pass.
 - 2026-12-13 19:47 UTC: Gmail d3034ff (Safari, v0.8.0) for cl-1.google.gmail: pass; N1 snapshot the pressed button when the retry row shows.
+- 2026-12-13 19:48 UTC: Gmail e685801: N1 closed, pass.
