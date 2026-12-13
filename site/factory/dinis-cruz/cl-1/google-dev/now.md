@@ -174,3 +174,4 @@
 - 2026-12-13 20:05 UTC: Health metrics 7741622 (q1 panel text: what stays in Drive): pass, note closed; waiting on the Q1 report.
 - 2026-12-13 20:06 UTC: Gmail acbad45 (Bin view, restore) for cl-1.google.gmail gen 2 (session_018yvwtNbi74PUADj1Wmekj9): pass.
 - 2026-12-13 20:08 UTC: Gmail 070f36f (Cc on new and forward): pass.
+- 2026-12-13 20:14 UTC: Gmail 3959cda (drafts): changes asked, M1 editing a Gmail-written draft drops attachments and HTML; rest passes.
