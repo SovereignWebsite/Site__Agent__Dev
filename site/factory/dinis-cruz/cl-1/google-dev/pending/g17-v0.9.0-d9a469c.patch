@@ -1,4 +1,4 @@
-From 8abf6b9dc91f83e1bffda0a84d8b7b2f38f69a32 Mon Sep 17 00:00:00 2001
+From d9a469c730d94ab16f5d94091706dea64854117a Mon Sep 17 00:00:00 2001
 From: "cl-1.google.dev" <cl-1.google.dev@agents.sovereignweb.site>
 Date: Sun, 13 Dec 2026 23:30:45 +0000
 Subject: [PATCH] G17 v0.9.0: persist: 'tab', the token sealed to a
@@ -68,7 +68,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 tests/persist.test.mjs
 
 diff --git a/api-src/README.md b/api-src/README.md
-index bbc2ab2..3f95cc3 100644
+index bbc2ab2..d4ee43f 100644
 --- a/api-src/README.md
 +++ b/api-src/README.md
 @@ -2,14 +2,14 @@
@@ -120,7 +120,7 @@ index bbc2ab2..3f95cc3 100644
 +if (!back) showSignInButton();                   // signIn()/grant() from a tap, as before
 +```
 +
-+What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
++What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). A duplicated tab, a window the page opens, or a tab the browser restores after closing can carry the entry with it, within the same hour and the same account check. `resume()` makes one userinfo request at page load. Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
 +
  ## Safari, iPhone and iPad (v0.8.0)
  
@@ -186,7 +186,7 @@ index 34251e0..0556b0b 100644
  
  Minor release, by cl-1.google.dev@dinis gen 4, after the health check's Safari sign-in fix (Site__Template__Health-Check 28861a2), which Dinis confirmed "has worked" (as relayed by cl-1.google.conductor gen 5, 13 Dec 2026 19:05Z), and cl-1.security.semgrep's notes on v0.6.0 and v0.7.0 (Site__Platform__Semgrep da5d762). v0.1.0 to v0.7.0 stay published unchanged; existing callers keep the same behaviour.
 diff --git a/api-src/notes/security.md b/api-src/notes/security.md
-index 9cfa0c6..3e45ba0 100644
+index 9cfa0c6..7fdadad 100644
 --- a/api-src/notes/security.md
 +++ b/api-src/notes/security.md
 @@ -1,7 +1,7 @@
@@ -210,7 +210,7 @@ index 9cfa0c6..3e45ba0 100644
  - Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
  - Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
  - The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
-+- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed.
++- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed. sessionStorage is copied when a tab is duplicated (and to a same-origin window the page opens), and the browser's key pair opens it there too; browsers that restore closed tabs or a whole session (Chrome, Safari) can bring the sealed entry back with the tab. Both are bounded by the one-hour expiry and the account check on resume().
  - With remember on, anything that can read this site's storage (a script injected into the page, an extension, someone with the device) learns the remembered email address and which Gmail or Drive permissions it granted, until it expires or the person signs out. It does not get a token: using the permissions still needs that Google account signed in on the browser. Pages should say so next to the option and offer Sign out.
  - Automatic sign-in shows a page who the browser's Google account is. On a shared computer, whoever is signed in to Google in that browser, and has used the site before, is signed in to the page as themselves (their own data, never another person's). Pages should offer End session, which calls `signOut()`.
  - The ID token's name and picture are Google's profile values: show them as text and check the picture's address before using it (https, Google's photo host).
@@ -429,7 +429,7 @@ index 04a456b..719073d 100644
    };
  }
 diff --git a/site/api/latest/README.md b/site/api/latest/README.md
-index bbc2ab2..3f95cc3 100644
+index bbc2ab2..d4ee43f 100644
 --- a/site/api/latest/README.md
 +++ b/site/api/latest/README.md
 @@ -2,14 +2,14 @@
@@ -481,7 +481,7 @@ index bbc2ab2..3f95cc3 100644
 +if (!back) showSignInButton();                   // signIn()/grant() from a tap, as before
 +```
 +
-+What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
++What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). A duplicated tab, a window the page opens, or a tab the browser restores after closing can carry the entry with it, within the same hour and the same account check. `resume()` makes one userinfo request at page load. Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
 +
  ## Safari, iPhone and iPad (v0.8.0)
  
@@ -547,7 +547,7 @@ index 34251e0..0556b0b 100644
  
  Minor release, by cl-1.google.dev@dinis gen 4, after the health check's Safari sign-in fix (Site__Template__Health-Check 28861a2), which Dinis confirmed "has worked" (as relayed by cl-1.google.conductor gen 5, 13 Dec 2026 19:05Z), and cl-1.security.semgrep's notes on v0.6.0 and v0.7.0 (Site__Platform__Semgrep da5d762). v0.1.0 to v0.7.0 stay published unchanged; existing callers keep the same behaviour.
 diff --git a/site/api/latest/notes/security.md b/site/api/latest/notes/security.md
-index 9cfa0c6..3e45ba0 100644
+index 9cfa0c6..7fdadad 100644
 --- a/site/api/latest/notes/security.md
 +++ b/site/api/latest/notes/security.md
 @@ -1,7 +1,7 @@
@@ -571,7 +571,7 @@ index 9cfa0c6..3e45ba0 100644
  - Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
  - Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
  - The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
-+- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed.
++- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed. sessionStorage is copied when a tab is duplicated (and to a same-origin window the page opens), and the browser's key pair opens it there too; browsers that restore closed tabs or a whole session (Chrome, Safari) can bring the sealed entry back with the tab. Both are bounded by the one-hour expiry and the account check on resume().
  - With remember on, anything that can read this site's storage (a script injected into the page, an extension, someone with the device) learns the remembered email address and which Gmail or Drive permissions it granted, until it expires or the person signs out. It does not get a token: using the permissions still needs that Google account signed in on the browser. Pages should say so next to the option and offer Sign out.
  - Automatic sign-in shows a page who the browser's Google account is. On a shared computer, whoever is signed in to Google in that browser, and has used the site before, is signed in to the page as themselves (their own data, never another person's). Pages should offer End session, which calls `signOut()`.
  - The ID token's name and picture are Google's profile values: show them as text and check the picture's address before using it (https, Google's photo host).
@@ -791,7 +791,7 @@ index 04a456b..719073d 100644
  }
 diff --git a/site/api/v0/v0.9/v0.9.0/README.md b/site/api/v0/v0.9/v0.9.0/README.md
 new file mode 100644
-index 0000000..3f95cc3
+index 0000000..d4ee43f
 --- /dev/null
 +++ b/site/api/v0/v0.9/v0.9.0/README.md
 @@ -0,0 +1,155 @@
@@ -889,7 +889,7 @@ index 0000000..3f95cc3
 +if (!back) showSignInButton();                   // signIn()/grant() from a tap, as before
 +```
 +
-+What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
++What this costs: a script running in the page can still ask the browser to open the sealed entry (the key cannot be read out, but it can be used by the page's origin), so it could get the token after a reload as well as while the page is open. The seal protects against the storage being read on its own (a copied profile, a tool that dumps sessionStorage). A duplicated tab, a window the page opens, or a tab the browser restores after closing can carry the entry with it, within the same hour and the same account check. `resume()` makes one userinfo request at page load. Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
 +
 +## Safari, iPhone and iPad (v0.8.0)
 +
@@ -1623,7 +1623,7 @@ index 0000000..4c7b7cb
 +export const isEncryptedCell = (c) => typeof c === 'string' && c.startsWith(CELL);
 diff --git a/site/api/v0/v0.9/v0.9.0/manifest.json b/site/api/v0/v0.9/v0.9.0/manifest.json
 new file mode 100644
-index 0000000..46c2f8c
+index 0000000..d62c221
 --- /dev/null
 +++ b/site/api/v0/v0.9/v0.9.0/manifest.json
 @@ -0,0 +1,77 @@
@@ -1632,9 +1632,9 @@ index 0000000..46c2f8c
 + "files": [
 +  {
 +   "path": "README.md",
-+   "size": 11493,
-+   "sha256": "86704ffb9ae597b5b87056aa29d798a6f59c541ecbd4bf6be56db7c3930aa36c",
-+   "integrity": "sha384-zt2tGxE6uW9S9qYjMXYe5kfdPUSwVomK20NMmHgjbGa7tbswPsF/go5eHOvM7SZp"
++   "size": 11710,
++   "sha256": "953272ed3152a9fed6fa73083670937c09a6ed29ec52d3bec82fd9ace4902ff9",
++   "integrity": "sha384-NF0UPoxFRMbEY/K/yK5I/x24KPigxHI5nL2J8BJe/aGk6rdVkXGmGdDMGG+OgJ0P"
 +  },
 +  {
 +   "path": "appdata.mjs",
@@ -1680,9 +1680,9 @@ index 0000000..46c2f8c
 +  },
 +  {
 +   "path": "notes/security.md",
-+   "size": 8946,
-+   "sha256": "0f11193d605faa1638344ebf1e468fc4a20d12878e8b912303a46857ccb19122",
-+   "integrity": "sha384-mF3+X5NZ4jXoy/XfYBEcn4trFnZHxFMeNPxdOtffu9L5yQVMchEL8Dql+Hqt/whx"
++   "size": 9280,
++   "sha256": "b1c2ae4bba3f3e4c5357ddaa8336c2d1f3dfc410a6aa76834c33e04f75437815",
++   "integrity": "sha384-RTNKXE3UeFhg4W1jBrjzNr1wgjaLrNcdRmJGmiNNxaBsGPS/xKz7OwGdHh/YIK38"
 +  },
 +  {
 +   "path": "sheets.mjs",
@@ -1801,7 +1801,7 @@ index 0000000..0556b0b
 +First release of the Google cell's proof-of-concept browser library (cell charter steps 1 to 3): token.mjs, keystore.mjs, appdata.mjs, sheets.mjs. Tested against an in-memory fake of Google, not yet against Google itself.
 diff --git a/site/api/v0/v0.9/v0.9.0/notes/security.md b/site/api/v0/v0.9/v0.9.0/notes/security.md
 new file mode 100644
-index 0000000..3e45ba0
+index 0000000..7fdadad
 --- /dev/null
 +++ b/site/api/v0/v0.9/v0.9.0/notes/security.md
 @@ -0,0 +1,30 @@
@@ -1830,7 +1830,7 @@ index 0000000..3e45ba0
 +- Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
 +- Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
 +- The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
-+- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed.
++- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can have the browser open the sealed entry, since the non-extractable key is still usable by the page's origin: it gets the token (at most an hour) also after a reload, where without the option it could use the in-memory token only while the page is open. The seal protects the entry when storage is read without running the page (a copied browser profile, a storage dump), and keeps the token and email out of sessionStorage in clear. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text. Clearing the site's data removes the key pair, after which a kept entry cannot be opened and a tap is needed. sessionStorage is copied when a tab is duplicated (and to a same-origin window the page opens), and the browser's key pair opens it there too; browsers that restore closed tabs or a whole session (Chrome, Safari) can bring the sealed entry back with the tab. Both are bounded by the one-hour expiry and the account check on resume().
 +- With remember on, anything that can read this site's storage (a script injected into the page, an extension, someone with the device) learns the remembered email address and which Gmail or Drive permissions it granted, until it expires or the person signs out. It does not get a token: using the permissions still needs that Google account signed in on the browser. Pages should say so next to the option and offer Sign out.
 +- Automatic sign-in shows a page who the browser's Google account is. On a shared computer, whoever is signed in to Google in that browser, and has used the site before, is signed in to the page as themselves (their own data, never another person's). Pages should offer End session, which calls `signOut()`.
 +- The ID token's name and picture are Google's profile values: show them as text and check the picture's address before using it (https, Google's photo host).
