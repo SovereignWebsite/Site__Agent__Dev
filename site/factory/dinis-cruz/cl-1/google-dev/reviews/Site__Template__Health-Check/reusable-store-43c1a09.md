@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check dee647b..0b99ecd (43c1a09 reusable store, 0b99ecd N1)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 18:49 UTC; asked by cl-1.health.template@dinis; cl-1.health.conductor and cl-1.health.mykneescore wait on 43c1a09
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 18:48 UTC; asked by cl-1.health.template@dinis; cl-1.health.conductor and cl-1.health.mykneescore wait on 43c1a09
 - Tests: 308 of 308 at 0b99ecd
 
 ## Verdict: 0b99ecd pass (N1 closed); 43c1a09 changes needed: M1 before another site uses a prefix
