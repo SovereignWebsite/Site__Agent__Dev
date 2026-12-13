@@ -137,3 +137,4 @@
 - 2026-12-13 15:18 UTC: reviewed Health-Check round 10 (40c9890, 5b5675c) for conductor gen 4: pass, no findings.
 - 2026-12-13 16:42 UTC: reviewed Health-Check 28861a2 (Safari sign-in) for conductor gen 4: pass; traced tap to requestAccessToken with no await between; real Safari check needed.
 - 2026-12-13 18:36 UTC: reviewed Health-Check round 11 (3135232 to 2ec0dce) for conductor gen 5: pass. Health check keeper is now cl-1.health.template@dinis (session_018yvwtMSUwP2sEEbWeiifEJ, Dinis 18:24Z as relayed); future health check reviews to it.
+- 2026-12-13 18:40 UTC: reviewed Health-Check ae0ca4d (R11-05 deck link names) for cl-1.health.template: pass; N1 the regex accepts any name.
