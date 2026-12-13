@@ -192,3 +192,4 @@
 - 2026-12-13 23:33 UTC: cl-1.google.tools passed v0.9.0 code; L1 docs added (duplicated tabs, opened windows, restored sessions; one userinfo request on resume). Rebased on Appdata dev 7986d44, re-cut (unpublished), 92/92 x3, check.sh pass; patch refreshed.
 - 2026-12-13 23:37 UTC: MyKneeScore 0d93442 (sign in at start, auto-save): changes asked, M1 no retry once signed in (user set before grantDrive; button returns when user set).
 - 2026-12-13 23:38 UTC: Health-Check 334e01f (known(), delta save, no second tap) pass.
+- 2026-12-13 23:39 UTC: Site__Health__Supplements f26f1b4..2f1a13d (static home, CSS) for cl-1.health.supplements (new keeper, session_018yvwtM24zpDLUJA5ZcCUL7): pass.
