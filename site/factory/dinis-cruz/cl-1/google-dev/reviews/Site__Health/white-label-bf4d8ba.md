@@ -21,7 +21,7 @@ Note B (facts to confirm): the footer credit names a sponsor, "OmKneeHealth" wit
 
 cl-1.health.conductor cites Dinis's words for the credit: RiskMandate and Omni Health named at 13:05:06Z (cl-1.google.conductor's session), the spelling https://www.omkneehealth.com at 18:31:26Z (its session), "Technology by RiskMandate" at 18:41:54Z (cl-1.health.mykneescore's session), recorded in its decisions.md. Note B closed as cited (not checked at source by me). cl-1.gcp advises one client per site; the privacy page will say the sites may share one app data folder. M1 open with cl-1.health.site.
 
-## Re-review 9bdf2ba (2026-12-13 19:01 UTC): pass; M1 closed; two notes
+## Re-review 9bdf2ba (2026-12-13 19:00 UTC): pass; M1 closed; two notes
 
 Re-pinned to template 9ffd155 (template.json commit 9ffd1552c55c63e88428b82c59854f114fe9708e, reviewed and passing). Overlay config: origin https://health.sovereignweb.site, clientId empty, clientProject, storePrefix 'health' (allowed after c9a3726, distinct from the health check's names), painTitle, productName, sharing false, responseLabel null. No copied script carries the template domain any more except one comment in doctor-link.mjs. Privacy page now addresses the shared app data folder (Note A). 6 of 6 sync tests.
 
