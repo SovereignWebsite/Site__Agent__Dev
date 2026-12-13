@@ -181,3 +181,4 @@
 - 2026-12-13 22:11 UTC: MyKneeScore 15b4595 (HTML/CSS) pass; noted a 0-byte Pages serve fixed by re-run.
 - 2026-12-13 22:14 UTC: Health metrics eaf5575 (HTML/CSS) pass.
 - 2026-12-13 22:33 UTC: Health metrics 8e6f0ab (MET-1, MET-2) pass.
+- 2026-12-13 22:36 UTC: MyKneeScore 7ea6934 (CSP on every page) pass.
