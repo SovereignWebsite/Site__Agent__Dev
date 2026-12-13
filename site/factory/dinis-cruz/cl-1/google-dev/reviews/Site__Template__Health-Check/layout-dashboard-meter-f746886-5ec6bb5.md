@@ -11,3 +11,7 @@
 - **f746886, e9f69bb**: CSS and markup only.
 
 **L1 (low, privacy accuracy)**: the privacy page says the Google visit "keeps one item in this browser's local storage, health.signed-in.v1 ... and nothing else". The visit now also keeps health.layout.v1 (navigation collapsed and width), and the meter's ledger is described separately. Add a sentence: the visit also remembers the navigation's layout (collapsed or not, and its width) under health.layout.v1, nothing about you; Clearing site data removes it. The "nothing else" is otherwise no longer true.
+
+## Follow-up 4e0a681 (2026-12-13 01:53 UTC): L1 closed, one wording nit
+
+The new paragraph names health.layout.v1, what it holds and when it goes. Nit: the paragraph before still opens "The Google visit keeps one item in this browser's local storage, health.signed-in.v1"; with the layout preference now listed, "one item" reads as a count. Suggest "keeps a sign-in item".
