@@ -1,6 +1,6 @@
 # Review: Site__Template__Health-Check 0d5d16d..095514b (4af2388 N1, 71ffacc, 1b41483, e39a30a doctor link, 095514b one consent)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:55 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing for Dinis's demo
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 10:51 UTC; asked by cl-1.google.conductor@dinis gen 4, after landing for Dinis's demo
 - Tests: 256 of 256 at 095514b
 
 ## Verdict: pass with one medium finding (M1, informed consent on the doctor link); N1 closed
