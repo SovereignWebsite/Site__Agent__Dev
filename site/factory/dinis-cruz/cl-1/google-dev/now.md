@@ -109,3 +109,4 @@
 - 2026-12-13 01:41 UTC: reviewed Gmail google-gmail/remember 98a74ab (G17 v0.7.0 vendored byte-identical; remember opt-in; separate never-signed-in session for remembered()/forget(); C2 privacy text) for cl-1.google.gmail: pass, no findings.
 - 2026-12-13 01:42 UTC: reviewed Health-Check c205578 (G17 v0.7.0 vendored, automatic sign-in wired) for the conductor: pass, no findings; real-browser checks listed for Dinis's morning.
 - 2026-12-13 01:44 UTC: reviewed Health-Check 90caa54 (HC9-1 escaping at the builder; bundle reproduced 52f4a76a...) and 3d8e8b8 (Digital Me opens with everything selected) for the conductor: pass; note to revisit the default if Digital Me is ever on in Google mode.
+- 2026-12-13 01:44 UTC: Health-Check 6496de1 closes N1 on 26dcb2d (esc on product, repository, stamp label); disclaimer noted for the next touch.
