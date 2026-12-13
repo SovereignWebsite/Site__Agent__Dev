@@ -195,3 +195,4 @@
 - 2026-12-13 23:39 UTC: Site__Health__Supplements f26f1b4..2f1a13d (static home, CSS) for cl-1.health.supplements (new keeper, session_018yvwtM24zpDLUJA5ZcCUL7): pass.
 - 2026-12-13 23:40 UTC: cl-1.health.template relayed Dinis (B1/B2, its session) describing the encrypted token in 'local storage'. Answered: tab-only per his 23:25Z words; localStorage gains little since tokens last an hour (a later return needs a tap anyway; remember makes it consent-free); a localStorage option needs his explicit words. Context ~470k.
 - 2026-12-13 23:41 UTC: MyKneeScore eb5fdcd (sign-in-first fixes) pass.
+- 2026-12-13 23:43 UTC: Health-Check 3bb2bb7 (kinds per area) pass, nit save-side check.
