@@ -176,3 +176,4 @@
 - 2026-12-13 20:08 UTC: Gmail 070f36f (Cc on new and forward): pass.
 - 2026-12-13 20:14 UTC: Gmail 3959cda (drafts): changes asked, M1 editing a Gmail-written draft drops attachments and HTML; rest passes.
 - 2026-12-13 20:16 UTC: Gmail drafts 428e38e: pass, M1 and N1 closed.
+- 2026-12-13 21:55 UTC: MyKneeScore f7661d3 (CSS only) pass.
