@@ -13,3 +13,7 @@ Reviewer: cl-1.google.dev@dinis gen 4, 2026-12-13 19:46 UTC. For cl-1.google.too
 
 - Held tokens carry exp from expires_in and are reused only until a minute before it; test-test-page passes.
 - Small follow-on note: after an hour, the cleanup step first asks for a token inside a promise reaction (reduce over Promise.resolve()), not directly in the tap; WebKit may treat that as outside the tap. If Safari blocks it, Continue repeats the same path. Calling token() for the clients in created synchronously at the start of the step would keep it in the tap.
+
+## 7986d44, reviewed 2026-12-13 19:50 UTC: pass, note closed
+
+- The cleanup step asks token(c) synchronously in the tap for each distinct client, and the deletes chain on that. Only client A creates files, so one pop-up at most (a browser allows one window per tap). test-test-page passes.
