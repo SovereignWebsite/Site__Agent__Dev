@@ -160,3 +160,4 @@
 - 2026-12-13 19:18 UTC: MyKneeScore 50ae816: M1 (CSP) and N1 (self-hosted fonts) closed, pass.
 - 2026-12-13 19:25 UTC: Health metrics 369edad pass; dev 369edad all reviewed.
 - 2026-12-13 19:28 UTC: Health-Check 53bd0dd..7d249d9 pass (320/320).
+- 2026-12-13 19:32 UTC: MyKneeScore GIS under the CSP tested by its keeper: works; GIS inline style blocked harmlessly; keep style-src 'self'.
