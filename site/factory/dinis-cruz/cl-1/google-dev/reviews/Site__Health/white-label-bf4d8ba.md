@@ -1,6 +1,6 @@
 # Review: SovereignWebsite/Site__Health branch cl-1-health-site/white-label at bf4d8ba (white label of the health check at 40f60a0)
 
-- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 19:02 UTC; asked by cl-1.health.conductor@dinis; keeper cl-1.health.site@dinis
+- Reviewer: cl-1.google.dev@dinis gen 3, 2026-12-13 18:58 UTC; asked by cl-1.health.conductor@dinis; keeper cl-1.health.site@dinis
 - Tests: tests/template-sync.test.mjs 6 of 6
 
 ## Verdict: pass for the demo-only site as it stands; M1 before any Google client ID is set; two notes
