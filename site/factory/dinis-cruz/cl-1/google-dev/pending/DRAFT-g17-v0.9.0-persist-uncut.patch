@@ -1,0 +1,463 @@
+From e32e0013b5be811eda95318e6d1eb7d2cfe5e2b5 Mon Sep 17 00:00:00 2001
+From: "cl-1.google.dev" <cl-1.google.dev@agents.sovereignweb.site>
+Date: Sun, 13 Dec 2026 23:15:16 +0000
+Subject: [PATCH] G17 v0.9.0 (uncut draft): persist: 'tab' and resume(),
+ waiting on cl-1.decisions
+
+Agent: cl-1.google.dev@dinis
+Claude-Session: https://claude.ai/code/session_018yvwtP8WGUs4gEnt42WgGQ
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ api-src/README.md         |  26 +++++---
+ api-src/index.mjs         |   2 +-
+ api-src/notes/release.md  |   8 +++
+ api-src/notes/security.md |   8 ++-
+ api-src/token.mjs         |  64 ++++++++++++++++++--
+ tests/api.test.mjs        |   5 +-
+ tests/persist.test.mjs    | 123 ++++++++++++++++++++++++++++++++++++++
+ tests/remember.test.mjs   |   8 ++-
+ tests/safari.test.mjs     |   2 +-
+ 9 files changed, 224 insertions(+), 22 deletions(-)
+ create mode 100644 tests/persist.test.mjs
+
+diff --git a/api-src/README.md b/api-src/README.md
+index bbc2ab2..b9493f8 100644
+--- a/api-src/README.md
++++ b/api-src/README.md
+@@ -2,14 +2,14 @@
+ 
+ Sign in with Google, keep the user's own key in their Drive app data folder, and use Google Sheets as a database, from a static page with no server. Browser ES modules, no build step, no dependencies. Built by cl-1.google.dev@dinis for the Google platform cell (charter steps 1 to 3).
+ 
+-Served at `/api/v0/v0.8/v0.8.0/` (never changed) and `/api/latest/` (moves). Pin the exact version with the `integrity` values in its `manifest.json`.
++Served at `/api/v0/v0.9/v0.9.0/` (never changed) and `/api/latest/` (moves). Pin the exact version with the `integrity` values in its `manifest.json`.
+ 
+ ## Use it
+ 
+ ```html
+ <script src="https://accounts.google.com/gsi/client" async></script>   <!-- at page load, never in a click (Safari) -->
+ <script type="module">
+-  import { createSession, newUserKey, openUserKey, columnKey, createAppData, createSheets, generateRecoveryPhrase } from '/api/v0/v0.8/v0.8.0/index.mjs';
++  import { createSession, newUserKey, openUserKey, columnKey, createAppData, createSheets, generateRecoveryPhrase } from '/api/v0/v0.9/v0.9.0/index.mjs';
+   const s = createSession({ clientId: CLIENT_ID });            // CLIENT_ID from cl-1.gcp's clients.json
+   signInButton.onclick = () => s.signIn();                      // openid email profile
+   driveButton.onclick = () => s.grant(['appdata', 'file']);     // asked for only when the user acts
+@@ -43,7 +43,7 @@ await s.grant(['metadata']);         // one feature at a time, from a user actio
+ Gmail (v0.3.0, reading v0.4.0, changes v0.5.0):
+ 
+ ```js
+-import { createSession, createGmail, GMAIL_SCOPES, GMAIL_HOSTS } from '/api/v0/v0.8/v0.8.0/index.mjs';
++import { createSession, createGmail, GMAIL_SCOPES, GMAIL_HOSTS } from '/api/v0/v0.9/v0.9.0/index.mjs';
+ const s = createSession({ clientId: CLIENT_ID, scopes: GMAIL_SCOPES, hosts: GMAIL_HOSTS, domain: 'riskmandate.ai' });
+ const gmail = createGmail(s);
+ await s.signIn(); await s.grant(['metadata']);
+@@ -55,7 +55,7 @@ await s.grant(['send']); await gmail.reply(first, 'Thanks');
+ Reading (v0.4.0), after the page has warned that read access covers the whole mailbox and the person pressed a button:
+ 
+ ```js
+-import { messageText } from '/api/v0/v0.8/v0.8.0/index.mjs';
++import { messageText } from '/api/v0/v0.9/v0.9.0/index.mjs';
+ await s.grant(['readonly']);
+ const { text, attachments } = messageText(await gmail.get(id, { full: true }));
+ bodyElement.textContent = text;                          // never innerHTML
+@@ -82,6 +82,18 @@ signInButton.onclick = () => s.signIn();         // still from a click: the pop-
+ forgetButton.onclick = () => s.forget();         // or s.signOut(), which also forgets
+ ```
+ 
++## Stay signed in across a reload, in this tab (v0.9.0)
++
++Opt-in, with a checked account (`domain` or `account: 'verified'`). Keeps `{ token, scopes, expires, email }` in this tab's `sessionStorage` (never `localStorage`): gone when the tab closes, and the token itself lasts at most an hour. After a reload, `resume()` takes it back with no pop-up, once the entry checks (unexpired with over a minute left, only permissions on the session's list) and the account checks again with Google as the same email; otherwise it clears the entry and resolves `null`. A 401 from Google, `signOut()`, a refused grant or expiry clears it.
++
++```js
++const s = createSession({ clientId: CLIENT_ID, account: 'verified', persist: 'tab' });
++const back = await s.resume();                   // { scopes, email } or null: at page load, no click needed
++if (!back) showSignInButton();                   // signIn()/grant() from a tap, as before
++```
++
++What this costs: a script running in the page could read the token from the tab's storage (it could already use the in-memory token while the page is open). Keep a strict Content-Security-Policy (script-src 'self', no inline script) and say so in the site's privacy text.
++
+ ## Safari, iPhone and iPad (v0.8.0)
+ 
+ Safari opens Google's window only when the token request runs in the tap itself. `signIn()` and `grant()` ask Google before they return, with nothing awaited, so:
+@@ -91,7 +103,7 @@ Safari opens Google's window only when the token request runs in the tap itself.
+ - Branch on `err.reason`, not the message: `popup_blocked` (show "Continue with Google"; its tap asks again), `popup_closed` and `cancelled` (the person stopped), `gis_missing` (not loaded: check the connection), `not_this_domain`, `refused`, `unknown`.
+ 
+ ```js
+-import { createSession, loadGis } from '/api/v0/v0.8/v0.8.0/index.mjs';
++import { createSession, loadGis } from '/api/v0/v0.9/v0.9.0/index.mjs';
+ loadGis().catch(() => {});                                        // at page load
+ const s = createSession({ clientId: CLIENT_ID });
+ button.onclick = () => s.signIn().then(start, (err) => {           // first thing in the tap
+@@ -106,7 +118,7 @@ button.onclick = () => s.signIn().then(start, (err) => {           // first thin
+ Who is signed in, without a click or a pop-up window, where Google allows it (one Google session that has approved this client). Otherwise Google shows its own UI on the page at load, before any click: the One Tap card or the browser's FedCM account chooser. A page that wants no UI at all at load must not call `autoSignIn()` then. Identity only: no access token.
+ 
+ ```js
+-import { createIdentity } from '/api/v0/v0.8/v0.8.0/index.mjs';
++import { createIdentity } from '/api/v0/v0.9/v0.9.0/index.mjs';
+ const identity = createIdentity({ clientId: CLIENT_ID });     // same client ID as createSession
+ try {
+   const me = await identity.autoSignIn();                     // { sub, email, name, picture, hd }
+@@ -121,7 +133,7 @@ The first time, Google or the browser shows "Continue as ..." (on the page, not
+ 
+ | File | Does | Scope |
+ |---|---|---|
+-| token.mjs | `loadGis()` (v0.8.0); `createSession`: `signIn()`, `grant(['appdata','file'])`, `has()`, `fetch()` (adds the token, Google API hosts only), `signOut()` (revokes) | openid, email, profile, drive.appdata, drive.file |
++| token.mjs | `loadGis()` (v0.8.0); `createSession`: `resume()` (v0.9.0, persist: 'tab'), `signIn()`, `grant(['appdata','file'])`, `has()`, `fetch()` (adds the token, Google API hosts only), `signOut()` (revokes) | openid, email, profile, drive.appdata, drive.file |
+ | keystore.mjs | `newUserKey`, `openUserKey`, `columnKey`, `encryptCell`, `decryptCell`, `generateRecoveryPhrase` | none |
+ | appdata.mjs | `createAppData(session)`: `read`, `write`, `remove`, `saveKeyBlob`, `loadKeyBlob` | drive.appdata |
+ | sheets.mjs | `createSheets(session, { columnKey })`: `create`, `append`, `read`, `columns`; column A is `_row`, a random id per row | drive.file |
+diff --git a/api-src/index.mjs b/api-src/index.mjs
+index 76a61b8..c93484d 100644
+--- a/api-src/index.mjs
++++ b/api-src/index.mjs
+@@ -1,5 +1,5 @@
+ // index.mjs: the Google no-backend PoC library (sign-in, user key store in app data, Sheets as database).
+-export const VERSION = 'v0.8.0';
++export const VERSION = 'v0.9.0';
+ export { GoogleApiError } from './errors.mjs';
+ export { createSession, loadGis, GIS_URL, SCOPES, SIGN_IN_SCOPES, TOKEN_HOSTS, USERINFO_URL } from './token.mjs';
+ export { newUserKey, openUserKey, columnKey, encryptCell, decryptCell, isEncryptedCell, generateRecoveryPhrase, PBKDF2_ITERATIONS, PBKDF2_MIN, PBKDF2_MAX } from './keystore.mjs';
+diff --git a/api-src/notes/release.md b/api-src/notes/release.md
+index 34251e0..cf3ac98 100644
+--- a/api-src/notes/release.md
++++ b/api-src/notes/release.md
+@@ -1,3 +1,11 @@
++# v0.9.0 (13 Dec 2026)
++
++Minor release, by cl-1.google.dev@dinis gen 4, for the health check's plan item B1 (cl-1.health.template), after Dinis's ask in its session (13 Dec 2026 22:10:11Z): "when I refresh the page or I come back to the page after a little bit, I don't have to log in again". DECISION: (to fill in from cl-1.decisions before the cut). v0.1.0 to v0.8.0 stay published unchanged; without the new option nothing changes.
++
++- token.mjs: `createSession({ persist: 'tab' })`, off by default, and only with `domain` or `account: 'verified'`. Each held token is kept with its scopes, expiry and checked email in this tab's sessionStorage (never localStorage).
++- `session.resume()` takes it back after a reload with no pop-up, only if the entry is exactly that shape, has over a minute left and at most an hour, names only permissions on the session's list, and the account checks again (userinfo) as the same email. Anything else clears the entry and resolves null. A sign-in that finishes meanwhile wins.
++- `session.fetch()`: a 401 from Google drops the token from memory and the tab. `signOut()`, a refused or wider/narrower grant, and a failed account check clear the tab too.
++
+ # v0.8.0 (13 Dec 2026)
+ 
+ Minor release, by cl-1.google.dev@dinis gen 4, after the health check's Safari sign-in fix (Site__Template__Health-Check 28861a2), which Dinis confirmed "has worked" (as relayed by cl-1.google.conductor gen 5, 13 Dec 2026 19:05Z), and cl-1.security.semgrep's notes on v0.6.0 and v0.7.0 (Site__Platform__Semgrep da5d762). v0.1.0 to v0.7.0 stay published unchanged; existing callers keep the same behaviour.
+diff --git a/api-src/notes/security.md b/api-src/notes/security.md
+index 9cfa0c6..90a4aef 100644
+--- a/api-src/notes/security.md
++++ b/api-src/notes/security.md
+@@ -1,7 +1,7 @@
+-# v0.8.0: security notes
++# v0.9.0: security notes
+ 
+ ## What it protects
+-- **The access token** stays in the module's memory: never in localStorage, sessionStorage, IndexedDB, a cookie, a URL or a log (a test greps for them). It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
++- **The access token** stays in the module's memory: never in localStorage, IndexedDB, a cookie, a URL or a log (a test greps for them); in sessionStorage only with the opt-in `persist: 'tab'` (v0.9.0), see below. It is sent only over https to the configured hosts (by default www.googleapis.com and sheets.googleapis.com), with no port or user info in the address, with no referrer and no credentials. A page reload signs the user out.
+ - **Scopes**: only those on the session's allow-list can be asked for (by default openid, email, profile, drive.appdata and drive.file); sign-in asks for identity only; anything else only through grant(), from a user action. `include_granted_scopes` is off. A token that grants more or less than was asked is refused and revoked at Google; a session held for the same account ends with it.
+ - **Domain** (optional): only accounts of the configured Google Workspace domain are let in; the account is checked with the new token before it is held, and any other account's token is revoked.
+ - **Verified account** (optional, `account: 'verified'`, v0.5.0): for External clients, any Google account with a verified email address, checked the same way. With a domain or a verified account, a later grant from another account is refused and revoked, so one page never mixes two accounts' permissions.
+@@ -16,13 +16,15 @@
+ - **Automatic sign-in** (identity.mjs, v0.6.0): an ID token is believed only after its RS256 signature checks against Google's published keys and its issuer, audience (and azp), expiry, issue time, nonce (fresh per attempt, so a token captured earlier cannot be replayed into a new attempt), subject and verified email check; any other alg is refused before a key is used. It carries identity only, never an access token or a scope, so it cannot reach any API. The raw token is not kept or returned. Nothing goes to storage. `signOut()` turns Google's automatic sign-in off for the site.
+ - **Sign-in from the tap** (v0.8.0): `signIn()` and `grant()` call GIS requestAccessToken before returning, with nothing awaited (a test holds them to it), so Safari opens Google's window. `loadGis()` adds one script tag for https://accounts.google.com/gsi/client only. `err.reason` is a fixed word, never text from Google.
+ - **A late ID token** (v0.8.0, AD6-1): a credential whose nonce is not the current attempt's is ignored before settling, so a token left over from a timed-out attempt can neither be believed nor end the next attempt.
++- **Tab persistence** (v0.9.0, opt-in `persist: 'tab'`, only with a checked account): the token, its scopes, expiry and checked email in this tab's sessionStorage, never localStorage; gone with the tab; at most an hour. `resume()` believes it only after the shape, expiry, scope list and a fresh account check (userinfo, same email); any failure clears it. A 401, signOut, a refused grant or a failed check clears it.
+ - **Drive queries** take only file names matching `[A-Za-z0-9._-]{1,100}`, so a name cannot change the query.
+ 
+ ## What it does not protect
+ - Anything running in the same page (a hostile script, a browser extension) can use the token and the open key while the page is open. The page's Content-Security-Policy is the defence there: `default-src 'none'`, Google's script only from accounts.google.com, connect-src only to the two API hosts.
+ - Google can read the clear columns and the metadata of every sheet and app data file; it cannot read the encrypted columns or the private key without the passkey or the phrase.
+ - The recovery phrase is 160 random bits; anyone who has it can open the key. Losing both the passkey and the phrase loses the key and every encrypted cell.
++- With `persist: 'tab'`, a script running in the page (an injected script, an extension) can read the token from the tab's storage, for at most an hour, and also after the page that held it has reloaded; without it, the same script could use the in-memory token only while the page is open. Use it only with a strict CSP (script-src 'self', no inline script) and say so in the site's privacy text.
+ - With remember on, anything that can read this site's storage (a script injected into the page, an extension, someone with the device) learns the remembered email address and which Gmail or Drive permissions it granted, until it expires or the person signs out. It does not get a token: using the permissions still needs that Google account signed in on the browser. Pages should say so next to the option and offer Sign out.
+ - Automatic sign-in shows a page who the browser's Google account is. On a shared computer, whoever is signed in to Google in that browser, and has used the site before, is signed in to the page as themselves (their own data, never another person's). Pages should offer End session, which calls `signOut()`.
+ - The ID token's name and picture are Google's profile values: show them as text and check the picture's address before using it (https, Google's photo host).
+-- v0.1.0 to v0.7.0 attested by cl-1.security.semgrep (v0.5.0: Site__Platform__Semgrep 9ed85f9; v0.6.0 and v0.7.0: da5d762); v0.8.0 not yet. identity.mjs is tested against a stand-in for google.accounts.id and keys made in the test, not yet against Google.
++- v0.1.0 to v0.7.0 attested by cl-1.security.semgrep (v0.5.0: Site__Platform__Semgrep 9ed85f9; v0.6.0 and v0.7.0: da5d762); v0.8.0: ac7dec8; v0.9.0 not yet. identity.mjs is tested against a stand-in for google.accounts.id and keys made in the test, not yet against Google.
+diff --git a/api-src/token.mjs b/api-src/token.mjs
+index 04a456b..1adbdd4 100644
+--- a/api-src/token.mjs
++++ b/api-src/token.mjs
+@@ -69,7 +69,7 @@ const parseScopes = (s) => String(s || '').split(/\s+/).filter(Boolean).map(norm
+  * env.fetch: fetch (default: globalThis.fetch); env.now: () => milliseconds (default: Date.now)
+  * env.storage: a Storage for remember (default: the browser's local storage)
+  */
+-export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, account = null, remember = null, env = {} } = {}) {
++export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, domain = null, account = null, remember = null, persist = null, env = {} } = {}) {
+   const named = scopes ? { openid: 'openid', email: 'email', profile: 'profile', ...scopes } : { ...SCOPES };
+   for (const [k, v] of Object.entries(named)) {
+     if (!IDENTITY.includes(v) && !/^https:\/\/www\.googleapis\.com\/auth\/[a-z0-9._-]+$/.test(String(v))) throw new GoogleApiError(0, `not a Google scope: ${k}`);
+@@ -82,6 +82,10 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+     if (!remember || !Number.isInteger(remember.days) || remember.days < 1 || remember.days > 7) throw new GoogleApiError(0, 'remember.days must be a whole number from 1 to 7');
+     if (!CHECK) throw new GoogleApiError(0, 'remember needs domain or account: \'verified\', so the remembered account is checked');
+   }
++  if (persist !== null) {
++    if (persist !== 'tab') throw new GoogleApiError(0, 'persist must be "tab" or left out');
++    if (!CHECK) throw new GoogleApiError(0, 'persist needs domain or account: \'verified\', so the kept token\'s account is checked again');
++  }
+   const ALLOWED = new Set(Object.values(named));
+   const NOT_THIS_DOMAIN = domain ? `This tool works only with ${domain} accounts. Your account was not let in; nothing was shared.` : '';
+   const gisOf = () => env.gis ?? globalThis.google?.accounts?.oauth2;
+@@ -119,6 +123,33 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+     try { store()?.setItem(KEY, JSON.stringify({ email, scopes, expires })); } catch { /* storage unavailable: not remembered */ }
+   }
+ 
++  // persist: 'tab' (v0.9.0): the token, its scopes, expiry and checked email in this tab's sessionStorage, never in
++  // localStorage; gone when the tab closes. Read back only by resume(), which checks it and the account again.
++  const TAB_KEY = `g17.tab.v1.${clientId}`;
++  const tabStore = () => (persist ? env.tabStorage ?? globalThis.sessionStorage : null);
++  function dropTab() { try { tabStore()?.removeItem(TAB_KEY); } catch { /* storage unavailable: nothing kept */ } }
++  function saveTab(t) {
++    if (!persist) return;
++    try { tabStore()?.setItem(TAB_KEY, JSON.stringify({ token: t.value, scopes: [...t.scopes], expires: t.expires, email: t.email })); } catch { /* not kept */ }
++  }
++  function readTab() {
++    let raw;
++    try { raw = tabStore()?.getItem(TAB_KEY); } catch { return null; }
++    if (raw == null) return null;
++    try {
++      const v = JSON.parse(raw);
++      const keys = v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().join() : '';
++      if (keys === 'email,expires,scopes,token' && typeof v.token === 'string' && /^[A-Za-z0-9._~+\/=-]{10,4096}$/.test(v.token)
++        && typeof v.email === 'string' && v.email.length <= 320 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)
++        && Array.isArray(v.scopes) && v.scopes.length <= 20 && v.scopes.every((x) => typeof x === 'string' && ALLOWED.has(x))
++        && Number.isFinite(v.expires) && v.expires > now() + 60000 && v.expires <= now() + 3600 * 1000) {
++        return { value: v.token, expires: v.expires, scopes: new Set(v.scopes), email: v.email };
++      }
++    } catch { /* not JSON: removed below */ }
++    dropTab();
++    return null;
++  }
++
+   const revoke = (value) => { const g = gisOf(); return value && g?.revoke ? new Promise((ok) => g.revoke(value, () => ok())) : Promise.resolve(); };
+   async function sendWith(t, url, init = {}, extraHost = null) {
+     const u = new URL(url);
+@@ -160,7 +191,7 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+         ...(hint ? { login_hint: hint } : {}),
+         callback: async (r) => {
+           if (!r || r.error) {
+-            forget();
++            forget(); if (!token) dropTab();
+             const code = `${r?.error || ''} ${r?.error_description || ''}`;
+             return reject(new GoogleApiError(401, domain && OUTSIDE.test(code) ? NOT_THIS_DOMAIN : r?.error === 'access_denied' ? 'Sign-in was cancelled, or Google refused it.' : `sign-in refused: ${r?.error || 'no response'}`,
+               undefined, domain && OUTSIDE.test(code) ? 'not_this_domain' : r?.error === 'access_denied' ? 'cancelled' : 'refused'));
+@@ -171,7 +202,7 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+           if (extra.length || missing.length) {
+             // Revoking removes the app's grant for that account, so a session held for the same account ends with it.
+             await revoke(r.access_token);
+-            token = null; wanted = new Set(); forget();
++            token = null; wanted = new Set(); forget(); dropTab();
+             return reject(new GoogleApiError(403, extra.length ? `token has more access than was asked: ${extra.join(' ')}` : `access not granted: ${missing.join(' ')}`));
+           }
+           const held = { value: r.access_token, expires: now() + (Number(r.expires_in) || 0) * 1000, scopes: new Set(granted), email: '' };
+@@ -190,6 +221,7 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+             return reject(new GoogleApiError(403, 'Another Google account than the remembered one signed in. Nothing was shared; the remembered account was forgotten. Sign in again.'));
+           }
+           token = held;
++          saveTab(held);
+           wanted = new Set(asked);
+           keep(held.email, asked);
+           resolve({ scopes: granted, ...(CHECK ? { email: held.email } : {}) });
+@@ -222,8 +254,30 @@ export function createSession({ clientId = '', scopes, hosts = TOKEN_HOSTS, doma
+     /** The checked account's email, when a domain is set. */
+     email: () => token?.email || '',
+     /** fetch with the token, only over https to the configured hosts. */
+-    fetch: (url, init = {}) => sendWith(token, url, init),
++    fetch: async (url, init = {}) => {
++      const held = token;
++      const res = await sendWith(held, url, init);
++      // v0.9.0: Google no longer accepts this token (revoked elsewhere, or expired early): drop it here and in the tab.
++      if (res.status === 401 && token === held) { token = null; dropTab(); }
++      return res;
++    },
++    /**
++     * v0.9.0, with persist: 'tab': take back the token this tab kept, after a reload, if it is unexpired (over a minute
++     * left), names only permissions on this session's list, and its account checks again (userinfo) as the same
++     * email. Resolves { scopes, email } or null (then show Sign in). Makes no pop-up, so it can run at page load.
++     */
++    async resume() {
++      if (!persist || token) return token ? { scopes: [...token.scopes], email: token.email } : null;
++      const kept = readTab();
++      if (!kept) return null;
++      let email;
++      try { email = await checkAccount(kept); } catch { dropTab(); return null; }
++      if (token) return { scopes: [...token.scopes], email: token.email }; // a sign-in finished meanwhile: it wins
++      if (email !== kept.email) { dropTab(); return null; }
++      token = kept; wanted = new Set(kept.scopes);
++      return { scopes: [...kept.scopes], email };
++    },
+     /** Revoke the token at Google and forget it. */
+-    async signOut() { const t = token?.value; token = null; wanted = new Set(); forget(); await revoke(t); },
++    async signOut() { const t = token?.value; token = null; wanted = new Set(); forget(); dropTab(); await revoke(t); },
+   };
+ }
+diff --git a/tests/api.test.mjs b/tests/api.test.mjs
+index 17c950c..151159f 100644
+--- a/tests/api.test.mjs
++++ b/tests/api.test.mjs
+@@ -148,8 +148,9 @@ test('5 grep: no localStorage, sessionStorage, document.cookie or indexedDB in t
+   for (const f of files) {
+     let src = readFileSync(dir + f, 'utf8');
+     if (f === 'token.mjs') {
+-      assert.equal((src.match(/localStorage/g) || []).length, 1, 'token.mjs names localStorage once, as the remember default');
+-      src = src.replace('globalThis.localStorage', '');
++      assert.equal((src.match(/localStorage/g) || []).length, 2, 'token.mjs names localStorage as the remember default, and in a comment');
++      assert.equal((src.match(/sessionStorage/g) || []).length, 2, 'v0.9.0: sessionStorage only as the persist: tab default, and in a comment');
++      src = src.replace(/globalThis\.localStorage|globalThis\.sessionStorage|sessionStorage, never in\n  \/\/ localStorage/g, '');
+     }
+     for (const bad of [/localStorage/, /sessionStorage/, /document\.cookie/, /indexedDB/i]) assert.ok(!bad.test(src), `${f} uses ${bad}`);
+   }
+diff --git a/tests/persist.test.mjs b/tests/persist.test.mjs
+new file mode 100644
+index 0000000..8f8086b
+--- /dev/null
++++ b/tests/persist.test.mjs
+@@ -0,0 +1,123 @@
++// v0.9.0: createSession({ persist: 'tab' }) keeps the token in this tab's sessionStorage, so a reload need not open
++// Google's window. Opt-in, only with a checked account; resume() checks the kept entry and the account again.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++
++const SRC = new URL(`../${process.env.API_DIR || 'api-src'}/`, import.meta.url);
++const { createSession, GoogleApiError, VERSION } = await import(new URL('index.mjs', SRC).href);
++const USERINFO = 'https://openidconnect.googleapis.com/v1/userinfo';
++const KEY = 'g17.tab.v1.cid';
++const APPDATA = 'https://www.googleapis.com/auth/drive.appdata';
++
++function memoryStorage(initial = {}) {
++  const m = new Map(Object.entries(initial));
++  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), map: m };
++}
++// who(token) -> the account behind a token; status(url, token) -> HTTP status for API calls.
++function fake({ who = () => 'ana@example.org', status = () => 200 } = {}) {
++  const log = { inits: [], revoked: [], userinfo: 0 };
++  let n = 0;
++  const gis = {
++    initTokenClient(cfg) {
++      log.inits.push(cfg);
++      return { requestAccessToken() { queueMicrotask(() => cfg.callback({ access_token: `tok-${++n}-abcdefgh`, expires_in: 3599, scope: cfg.scope })); } };
++    },
++    revoke(t, cb) { log.revoked.push(t); cb(); },
++  };
++  const fetch = async (url, init = {}) => {
++    const t = new Headers(init.headers).get('Authorization').slice(7);
++    if (url === USERINFO) { log.userinfo++; const e = who(t); return e ? { ok: true, status: 200, json: async () => ({ email: e, email_verified: true }) } : { ok: false, status: 401, json: async () => ({}) }; }
++    const s = status(url, t);
++    return { ok: s < 300, status: s, json: async () => ({}) };
++  };
++  return { gis, fetch, log };
++}
++let clock = Date.UTC(2026, 11, 13, 23, 0);
++const make = (f, tabStorage, extra = {}) => createSession({ clientId: 'cid', account: 'verified', persist: 'tab', env: { gis: f.gis, fetch: f.fetch, tabStorage, now: () => clock }, ...extra });
++
++test('version is v0.9.0', () => assert.equal(VERSION, 'v0.9.0'));
++
++test('persist is opt-in, only "tab", and only with a checked account', () => {
++  assert.throws(() => createSession({ clientId: 'cid', persist: 'tab' }), /needs domain or account/);
++  assert.throws(() => createSession({ clientId: 'cid', account: 'verified', persist: 'local' }), /persist must be "tab"/);
++  const tab = memoryStorage();
++  const s = createSession({ clientId: 'cid', account: 'verified', env: { gis: fake().gis, fetch: fake().fetch, tabStorage: tab } });
++  return s.signIn().then(() => assert.equal(tab.map.size, 0, 'without persist nothing is kept'));
++});
++
++test('a grant keeps { token, scopes, expires, email } in the tab; a reload resumes with no pop-up after the account checks again', async () => {
++  const f = fake(), tab = memoryStorage();
++  const s1 = make(f, tab);
++  await s1.signIn(); await s1.grant(['appdata']);
++  const kept = JSON.parse(tab.map.get(KEY));
++  assert.deepEqual(Object.keys(kept).sort(), ['email', 'expires', 'scopes', 'token']);
++  assert.equal(kept.email, 'ana@example.org');
++  assert.ok(kept.scopes.includes(APPDATA));
++  const inits = f.log.inits.length, checks = f.log.userinfo;
++  const s2 = make(f, tab); // the page reloaded
++  assert.equal(s2.isSignedIn(), false, 'nothing is used before resume()');
++  assert.deepEqual(await s2.resume(), { scopes: kept.scopes, email: 'ana@example.org' });
++  assert.equal(f.log.inits.length, inits, 'no pop-up');
++  assert.equal(f.log.userinfo, checks + 1, 'the account was checked again');
++  assert.equal(s2.has('appdata'), true);
++  assert.equal((await s2.fetch('https://www.googleapis.com/drive/v3/files')).status, 200);
++});
++
++test('nothing is written to localStorage, and the token is never in the remember entry', async () => {
++  const local = memoryStorage(), tab = memoryStorage(), f = fake();
++  const s = createSession({ clientId: 'cid', account: 'verified', persist: 'tab', remember: { days: 1 }, env: { gis: f.gis, fetch: f.fetch, tabStorage: tab, storage: local, now: () => clock } });
++  await s.signIn();
++  for (const v of local.map.values()) assert.equal(v.includes('tok-'), false);
++  assert.match(readFileSync(new URL('token.mjs', SRC), 'utf8'), /env\.tabStorage \?\? globalThis\.sessionStorage/);
++});
++
++test('resume() refuses and clears: expired or under a minute left, too long a life, unknown scope, bad shape, other account', async () => {
++  const good = { token: 'tok-9-abcdefgh', scopes: ['openid', 'email', 'profile'], expires: clock + 30 * 60000, email: 'ana@example.org' };
++  for (const [name, entry, who] of [
++    ['expired', { ...good, expires: clock - 1 }],
++    ['under a minute left', { ...good, expires: clock + 30000 }],
++    ['over an hour', { ...good, expires: clock + 2 * 3600 * 1000 }],
++    ['scope not on the list', { ...good, scopes: ['https://www.googleapis.com/auth/gmail.readonly'] }],
++    ['extra field', { ...good, refresh: 'x' }],
++    ['not JSON', '{nope'],
++    ['another account now', good, () => 'eve@example.org'],
++    ['token no longer accepted', good, () => ''],
++  ]) {
++    const tab = memoryStorage({ [KEY]: typeof entry === 'string' ? entry : JSON.stringify(entry) });
++    const s = make(fake({ who: who ?? (() => 'ana@example.org') }), tab);
++    assert.equal(await s.resume(), null, name);
++    assert.equal(s.isSignedIn(), false, name);
++    assert.equal(tab.map.has(KEY), false, `${name}: cleared`);
++  }
++});
++
++test('a 401 from Google drops the token from memory and the tab; signOut clears the tab and revokes', async () => {
++  let dead = false;
++  const f = fake({ status: () => (dead ? 401 : 200) }), tab = memoryStorage();
++  const s = make(f, tab);
++  await s.signIn();
++  dead = true;
++  assert.equal((await s.fetch('https://www.googleapis.com/drive/v3/files')).status, 401);
++  assert.equal(s.isSignedIn(), false);
++  assert.equal(tab.map.has(KEY), false);
++  dead = false;
++  await s.signIn();
++  assert.equal(tab.map.has(KEY), true);
++  await s.signOut();
++  assert.equal(tab.map.has(KEY), false);
++  assert.equal(f.log.revoked.length, 1);
++});
++
++test('a refused grant (narrower than asked) clears the tab; storage that throws is survived', async () => {
++  const tab = memoryStorage(), f = fake();
++  const s = make(f, tab);
++  await s.signIn();
++  f.gis.initTokenClient = (cfg) => ({ requestAccessToken() { queueMicrotask(() => cfg.callback({ access_token: 'tok-x-abcdefgh', expires_in: 3599, scope: 'openid' })); } });
++  await assert.rejects(s.grant(['appdata']), GoogleApiError);
++  assert.equal(tab.map.has(KEY), false);
++  const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() { throw new Error('denied'); } };
++  const s2 = make(fake(), broken);
++  await s2.signIn();
++  assert.equal(await make(fake(), broken).resume(), null);
++});
+diff --git a/tests/remember.test.mjs b/tests/remember.test.mjs
+index d0c5237..c1fcff6 100644
+--- a/tests/remember.test.mjs
++++ b/tests/remember.test.mjs
+@@ -177,10 +177,12 @@ test('remember needs a checked account (domain or verified), and keys per client
+   assert.equal(other.remembered(), null);
+ });
+ 
+-test('the token is never written anywhere by token.mjs', () => {
++test('the token is written only to the tab store, and only by saveTab (persist: tab, v0.9.0)', () => {
+   const src = readFileSync(new URL('token.mjs', SRC), 'utf8');
+   const writes = [...src.matchAll(/setItem\(([^)]*)\)/g)].map((m) => m[1]);
+-  assert.equal(writes.length, 1);
++  assert.equal(writes.length, 2);
+   assert.match(writes[0], /^KEY, JSON\.stringify\(\{ email, scopes, expires \}$/);
+-  assert.equal(/sessionStorage|indexedDB|document\.cookie/.test(src), false);
++  assert.match(writes[1], /^TAB_KEY, JSON\.stringify\(\{ token: t\.value/);
++  assert.match(src, /tabStore\(\)\?\.setItem\(TAB_KEY/);
++  assert.equal(/indexedDB|document\.cookie/.test(src), false);
+ });
+diff --git a/tests/safari.test.mjs b/tests/safari.test.mjs
+index c2a496c..4d05bea 100644
+--- a/tests/safari.test.mjs
++++ b/tests/safari.test.mjs
+@@ -28,7 +28,7 @@ function gis({ errorType = null, error = null } = {}) {
+ }
+ const fetchNone = async () => { throw new Error('no network in this test'); };
+ 
+-test('version is v0.8.0', () => assert.equal(VERSION, 'v0.8.0'));
++test('version is v0.8.0 or later', () => assert.match(VERSION, /^v0\.(8|9)\.\d+$/));
+ 
+ test('AD8-3: signIn() and grant() reach requestAccessToken before returning, with nothing awaited', async () => {
+   const g = gis();
+-- 
+2.43.0
+
