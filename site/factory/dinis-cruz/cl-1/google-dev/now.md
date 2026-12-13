@@ -198,3 +198,4 @@
 - 2026-12-13 23:43 UTC: Health-Check 3bb2bb7 (kinds per area) pass, nit save-side check.
 - 2026-12-13 23:44 UTC: Health-Check 39a11fe (kinds on save) pass.
 - 2026-12-13 23:47 UTC: Supplements v1 c5cafc9: changes asked, M1 update() can overwrite a shifted row and the check misses it.
+- 2026-12-13 23:48 UTC: Supplements v1 73d37b2: pass, M1 and N1 closed (detection; prevention later).
