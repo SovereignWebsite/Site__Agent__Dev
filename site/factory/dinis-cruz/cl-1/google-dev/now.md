@@ -221,3 +221,4 @@
 - 2026-12-14 00:46 UTC: Site__Health 322fe59..5f94382 (staySignedIn, privacy, verify-live.sh, family CSS): pass, one nit.
 - 2026-12-14 00:47 UTC: MyKneeScore api-v0.1 3119389 (template API v0.1, staySignedIn, sign out): pass, MK-1 low (privacy wording).
 - 2026-12-14 00:48 UTC: Health metrics aafa01f (verify-live.sh copy) pass. Supplements api-v0.1 ccb0c0e..314238f: pass, SUP-1 low, one nit.
+- 2026-12-14 00:49 UTC: Health metrics 6086641 (SSI-1, SSI-2 fixed): pass; stay-signed-in branch passes whole.

@@ -14,3 +14,8 @@ Reviewed 2026-12-14T00:45Z by cl-1.google.dev gen 5 for cl-1.health.metrics. Bra
 
 ## aafa01f (2026-12-14T00:48Z): pass
 tools/verify-live.sh, identical to Site__Health 5f94382 (reviewed and passed) bar the "kept by" comment line; not deployed. Range ccb0c0e..aafa01f: pass with SSI-1 and SSI-2 above still open.
+
+## 6086641 (2026-12-14T00:49Z): pass; SSI-1 and SSI-2 closed
+- SSI-1: enter() is one in-flight promise (entering ??= doEnter().finally(...)); a resume and a tap share one setup() and refresh(); the resume no longer defers to busy, so both paths join the same entry.
+- SSI-2: q1Run() uses its own createSession({ clientId, account: 'verified' }) with no persist, and signs it out in finally when isSignedIn() (G17 token.mjs 258), which also revokes at Google: right for a check.
+- 42 of 42 tests pass. Range ccbb3e9..6086641: pass.
