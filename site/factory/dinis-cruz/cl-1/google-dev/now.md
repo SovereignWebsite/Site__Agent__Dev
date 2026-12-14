@@ -229,3 +229,4 @@
 - 2026-12-14 00:59 UTC: Health-Check 550a1a7 (HC51-4 residual): pass; all HC51 closed.
 - 2026-12-14 00:59 UTC: Health metrics 1dcf450 and Supplements 066079f (privacy rebuilt, /terms/): pass.
 - 2026-12-14 01:00 UTC: Health metrics eae1eb9 (seed post-deploy check, identical to IaC e45458a site-template): pass.
+- 2026-12-14 01:01 UTC: Supplements 9f5746d (seed post-deploy check, identical to IaC e45458a): pass.
