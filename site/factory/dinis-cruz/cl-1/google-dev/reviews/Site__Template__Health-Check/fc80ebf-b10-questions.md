@@ -29,3 +29,8 @@ The data key sits in the same app data folder, so encrypting the questions file 
 ### New
 - HC63-1 low, site/api/v0/v0.4/store.mjs:1066-1068: the version check and the write are two steps, so two saves at the same instant both pass: two first writes create two files (the newer, holding B's question, is never read), and with a file present A's question is overwritten; both devices show saved. Each device puts its question back only on its next save; a reload before then loses the definition (answers show as "Your own question (id)"). After each write, read back and check this page's changes are present; if not, merge and write once more.
 - HC63-2 nit, question-overrides.mjs:83: still accepted: U+061C, U+2060 to U+2064, U+00AD, U+180E. Use a broader class (for example \p{Cf}).
+
+## 95b9005 (2026-12-14T07:00Z): HC63-1 and HC63-2 closed, pass
+- HC63-1: after each write the controller reads back and compares, per touched id, what this page wrote (carries()); if missing, merges and writes again, at most three tries; a test races another device's whole-file write between write and read-back and fails without the fix (keeper's claim; the test is present).
+- HC63-2: HIDDEN_CHARS is /[\p{Cf}\u180e]/u; checked here: U+00AD, U+061C, U+2060, U+2064, U+180E, U+200B, U+202E, U+FEFF all refused.
+- 530 of 530 tests; api check ok.
