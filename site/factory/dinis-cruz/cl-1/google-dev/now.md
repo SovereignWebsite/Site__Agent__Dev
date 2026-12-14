@@ -294,3 +294,4 @@
 - 2026-12-14 08:58 UTC: re-reviewed Site__Template__Health-Check 231bc9e (HC67 fix): pass; 586 tests; record reviews/Site__Template__Health-Check/231bc9e-hc67-fix.md.
 - 2026-12-14 09:30 UTC: reviewed Site__Health__Metrics 551a36f (API v0.4, CSV import) for cl-1.health.metrics gen 2: changes needed (HM1 medium: value count against the 5,000 cap); HM2 to HM7 low or nits; record reviews/Site__Health__Metrics/551a36f-csv-import.md.
 - 2026-12-14 09:36 UTC: re-reviewed Site__Health__Metrics 4b2b467 (HM1 to HM7 fix): pass; 55 tests in UTC, Apia, Sao_Paulo; record reviews/Site__Health__Metrics/4b2b467-csv-import-fix.md.
+- 2026-12-14 09:40 UTC: reviewed Site__Health__Metrics 2a042ae (measurements chart): changes needed, HM8 medium (y-tick loop never ends on large values; page hangs), HM9 low, HM10 nit; record reviews/Site__Health__Metrics/2a042ae-measure-chart.md. Health-Check v0.5 freeze candidate (ceae0f9..e29bf4f) under review by a sub-agent.
