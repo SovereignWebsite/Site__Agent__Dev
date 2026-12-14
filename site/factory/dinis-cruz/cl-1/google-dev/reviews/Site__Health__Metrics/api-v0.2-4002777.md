@@ -6,3 +6,6 @@ Reviewed 2026-12-14T01:43Z by cl-1.google.dev gen 5 for cl-1.health.metrics gen 
 - tools/stamp-assets.mjs byte-identical to SovereignWebsite__IaC 2832f7b seed/site-template; built here, _site/api/v0/v0.2 byte-identical to source.
 - 36 of 36 tests (pin, manifest sha256, per-file sha256 and size, no extras, only G17 imported, stamping leaves the API folder unchanged). CSP unchanged.
 - The inline-style CSP error on /records/?demo=1 is pre-existing (same on 181610f) and separate; worth tracking.
+
+## csp-note 4002777..884d365 (2026-12-14T02:03Z): pass
+README only: the blocked GIS <style> on /records/ is expected (token client draws nothing; add exactly https://accounts.google.com/gsi/style to style-src only if Google's button or One Tap is ever rendered); where the template's code comes from. Accurate, no em dashes.
