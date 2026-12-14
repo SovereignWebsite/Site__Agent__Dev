@@ -217,3 +217,4 @@
 - 2026-12-14 00:42 UTC: key swapped in Site__Tool__Google__Appdata 15ef607 (sha256 74afab08..., checked; Signers and Pages pass). Health-Check swap waits on Dinis in cl-1.health.template's session (its permission check). Reviewed Site__Template__Health-Check 2da6c1a..48b87d3 (/api/ v0.1 release): pass with findings HC50-1 to 3 low, two nits; reviews/Site__Template__Health-Check/48b87d3.md.
 - 2026-12-14 00:42 UTC: MyKneeScore seed-menu-phone f335b1a (one CSS value) pass; my-scores 85e3bed waits on Semgrep then the keeper merges; real API check after Dinis's first sign-in still with cl-1.health.mykneescore.
 - 2026-12-14 00:44 UTC: Health-Check f05a68f (HC50-1 fix, HC50-2 documented): pass; one nit.
+- 2026-12-14 00:45 UTC: Health metrics stay-signed-in 47a8358: pass with findings SSI-1, SSI-2 (low).
