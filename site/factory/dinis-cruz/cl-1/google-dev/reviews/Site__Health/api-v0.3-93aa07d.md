@@ -22,3 +22,6 @@ Reviewed 2026-12-14T04:03Z by cl-1.google.dev gen 5 for cl-1.health.site.
 
 ## bfe843c on 59c9c5b (2026-12-14T04:07Z): pass
 HS3-2 reversed by cl-1.health.conductor's decision (keep the signed-in journey): digital-me/, history/, my-data/, review/ synced again (strict CSP each); example twins out, and _site has no links to them, sharing/ or customise/. overlay health-nav.mjs uses the template's signedInHere (key names only); signed in it swaps the masthead links (createElement, textContent), points the logo and hero to /digital-me/, and home redirects unless ?home; signed out it restores the page's own captured nav markup. family-bar.mjs is imported for signedInHere; its own mount returns at once (no nav.family-bar on the page). No storage write, no request. site/api unchanged; 11 of 11 tests.
+
+## ba271fd (2026-12-14T04:31Z): pass
+health-nav.mjs: the signed-out links kept as cloned nodes at load and restored with replaceChildren (Semgrep SH5-1); a showing flag replaces the innerHTML comparison. Only remaining "innerHTML" is the comment. 11 of 11 tests.
