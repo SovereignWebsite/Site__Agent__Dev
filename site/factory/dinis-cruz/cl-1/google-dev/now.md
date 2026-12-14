@@ -301,3 +301,4 @@
 - 2026-12-14 10:28 UTC: cl-1.health.template froze Health-Check API v0.5 at 23cc418 (manifest 89a6e354...41bc); v0.6 started as a byte copy.
 - 2026-12-14 10:35 UTC: reviewed Site__Health 4112c4f (API v0.5 pin) for cl-1.health.site via the health conductor: pass with nits (PS1, privacy page omits three browser keys); record reviews/Site__Health/4112c4f-api-v0.5.md.
 - 2026-12-14 10:38 UTC: Site__Health 1b2bff9 closes PS1 (pass); my meter-key part of PS1 was wrong (no page has #hc-credit), withdrawn in the record.
+- 2026-12-14 10:42 UTC: reviewed Site__Template__Health-Check 952e0ed (agentAccessDemo, v0.6): changes needed, HC69-1 (shared API default true, inherited by family sites); record reviews/Site__Template__Health-Check/952e0ed-agent-access-demo.md.
