@@ -12,3 +12,7 @@
   4. forgetEarlierVersions() runs inside resume, not history; its failures are caught, so it is not this.
   The error code now shown on My area will tell which.
 - Advice: keep the error code visible on the home page too (heroLine still swallows it). When the read fails after a resume, consider leaving the person signed in with the error shown, rather than returning null: returning null hides the cause again on pages that do not print it, and leaves the drive store holding a user that the page treats as signed out.
+
+## Follow-up, 2026-12-14T12:45Z: 0519be6, pass
+- If grantDrive() fails after a resume, the site signs out (drive-store signOut: forgetDevice, forgetIdentity, clear(), which is store.endSession, local only with no revoke) and keeps the error in resumeError. The home page (heroLine) and My area show the error with its code. Nothing is left half signed in. 29 tests pass.
+- Signing out rather than staying signed in is a reasonable choice: cases (1) and (2) are dead tokens, and the kept entry is removed without revoking at Google, so a fresh Continue with Google is all it takes.
