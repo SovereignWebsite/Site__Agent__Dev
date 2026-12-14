@@ -298,3 +298,4 @@
 - 2026-12-14 09:44 UTC: re-reviewed Site__Health__Metrics 6382b10 (HM8 to HM10 fix): pass; record reviews/Site__Health__Metrics/6382b10-measure-chart-fix.md.
 - 2026-12-14 09:50 UTC: reviewed Site__Template__Health-Check ceae0f9..e29bf4f (API v0.5 freeze candidate): pass with nits; fix HC68-1 (grants invisible and unrevocable when off) and HC68-2 before freeze; record reviews/Site__Template__Health-Check/e29bf4f-v0.5-freeze.md.
 - 2026-12-14 10:10 UTC: re-reviewed Site__Template__Health-Check e27c723 (HC68 fixes, v0.5 freeze candidate): pass; record reviews/Site__Template__Health-Check/e27c723-v0.5-hc68-fix.md.
+- 2026-12-14 10:28 UTC: cl-1.health.template froze Health-Check API v0.5 at 23cc418 (manifest 89a6e354...41bc); v0.6 started as a byte copy.
