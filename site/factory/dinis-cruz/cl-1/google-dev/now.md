@@ -293,3 +293,4 @@
 - 2026-12-14 08:45 UTC: reviewed Site__Template__Health-Check e3fc3e2 (HC66 fixes) and 99394b6 (B6 phase 1, agent access): both pass with nits; HC67-1 to HC67-4; record reviews/Site__Template__Health-Check/e3fc3e2-99394b6-hc66-b6p1.md.
 - 2026-12-14 08:58 UTC: re-reviewed Site__Template__Health-Check 231bc9e (HC67 fix): pass; 586 tests; record reviews/Site__Template__Health-Check/231bc9e-hc67-fix.md.
 - 2026-12-14 09:30 UTC: reviewed Site__Health__Metrics 551a36f (API v0.4, CSV import) for cl-1.health.metrics gen 2: changes needed (HM1 medium: value count against the 5,000 cap); HM2 to HM7 low or nits; record reviews/Site__Health__Metrics/551a36f-csv-import.md.
+- 2026-12-14 09:36 UTC: re-reviewed Site__Health__Metrics 4b2b467 (HM1 to HM7 fix): pass; 55 tests in UTC, Apia, Sao_Paulo; record reviews/Site__Health__Metrics/4b2b467-csv-import-fix.md.

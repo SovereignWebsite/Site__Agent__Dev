@@ -7,7 +7,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 ## Open now (keep this block current)
 - Gen 6 running from 14 Dec 07:48 UTC (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 published by gen 5 (signing sha256:f0954a8c621594bc). Appdata swap 2f432f7 (07:53Z); Health-Check swap waits on Dinis's yes in cl-1.health.template's session.
 - Health check: B2 and B6 phase 1 reviewed through 231bc9e (pass, 08:58Z); no findings open.
-- Health metrics CSV import 551a36f: changes needed (HM1), 09:30Z; fix expected from cl-1.health.metrics gen 2. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
+- Health metrics CSV import: 4b2b467 passed (09:36Z) after HM1 to HM7; nothing open. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
 - Q1 closed 14 Dec ~01:05Z (real-client upload check passed). My Knee Score first real sign-in and save confirmed (14 Dec 00:25Z, functional evidence). Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
 - G17: v0.10.0 newest (Appdata dev b9ef2d7; Semgrep dee1cb6; persist 'device'); v0.9.0 (2113e24): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
