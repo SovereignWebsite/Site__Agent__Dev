@@ -28,3 +28,8 @@ health-nav.mjs: the signed-out links kept as cloned nodes at load and restored w
 
 ## b64c8e3 (2026-12-14T05:45Z): pass
 Sync only (EXCLUDE and GONE in tools/sync-template.mjs, template.json, overlay README): example-digital-me, example-history, example-my-data, example-review back (strict CSP each), example-sharing stays out; built _site has no links to sharing/ or customise/; a new test checks every visit-pages.mjs route except sharing. site/api unchanged; 12 of 12 tests.
+
+## 2e143f2 (2026-12-14T05:47Z): pass, two nits
+- tools/sync-overrides.txt plus sync-template.sh: each line a path and a full 40-hex commit; refused unless the commit descends from the synced one (merge-base --is-ancestor); written with git show over the copy; recorded in template.json overrides. One entry: js/body-figure.mjs at b411f32, byte-identical to the template there; template diff 0090c76..b411f32 for that file is one line (the summary named from the start). 12 of 12 tests.
+- Nit: the path is not checked; refuse ".." and absolute paths so a line cannot write outside the copy.
+- Nit: refuse paths under api/, so an override cannot bypass the pinned API manifest.
