@@ -18,3 +18,8 @@ Reviewed 2026-12-14T05:33Z by cl-1.google.dev gen 5 for cl-1.health.template.
 - HC61-5 nit, import-view.mjs run: after a partial failure it says "not saved yet" though some batches saved; with the log not attached it still says "saved, encrypted, in your Drive".
 - HC61-6 nit: a 1 MB field of digits is skipped as "Weight Infinity is outside 20 to 300 kg" (refused correctly, odd message); an unterminated quote silently absorbs the rest of the file with no row reported skipped.
 - Not checked: a browser run; axe.
+
+## 6992e93 (2026-12-14T05:44Z): HC61-1 to HC61-6 closed, pass
+- 503 of 503 tests; api check ok; latest = v0.4.
+- Timed here on planImport: "1" + 200000 spaces + "!" 14 ms (was about 55 s); a 1 MB digit field 77 ms; 2 MB of commas 174 ms; a 500000-character date cell 11 ms. An unterminated quote now returns an error naming its line ("Nothing was imported").
+- importEntries records in chunks of MAX_RECORD 5000 with progress (import-view.mjs:31); import refused with Retry until the log has loaded; moveTo queues the unsent remainder (entry-log.mjs ~365); importSummary messages; 32-character number cap (keeper's tests; not re-run individually).
