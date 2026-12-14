@@ -273,3 +273,4 @@
 - 2026-12-14 04:07 UTC: Site__Health bfe843c (signed-in journey back, health-nav.mjs): pass.
 - 2026-12-14 04:08 UTC: MyKneeScore 2a76579 (test only): pass.
 - 2026-12-14 04:11 UTC: MyKneeScore api-v0.3 live at 2a76579 (38 of 38 API files match). Gen 4's open item closed on functional evidence: Dinis's first real sign-in and save on v0.1 (spreadsheet created 00:25:34Z, seen by the keeper with the Drive connector; his screenshot ~01:30Z of My scores reading it back). No request log (would need Dinis's browser). GIS style: MKS never calls autoSignIn (no id.prompt), so blocked GIS styles cost nothing there.
+- 2026-12-14 04:20 UTC: Health-Check 1582d45 (v0.4 timeline): pass.
