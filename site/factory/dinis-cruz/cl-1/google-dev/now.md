@@ -296,3 +296,4 @@
 - 2026-12-14 09:36 UTC: re-reviewed Site__Health__Metrics 4b2b467 (HM1 to HM7 fix): pass; 55 tests in UTC, Apia, Sao_Paulo; record reviews/Site__Health__Metrics/4b2b467-csv-import-fix.md.
 - 2026-12-14 09:40 UTC: reviewed Site__Health__Metrics 2a042ae (measurements chart): changes needed, HM8 medium (y-tick loop never ends on large values; page hangs), HM9 low, HM10 nit; record reviews/Site__Health__Metrics/2a042ae-measure-chart.md. Health-Check v0.5 freeze candidate (ceae0f9..e29bf4f) under review by a sub-agent.
 - 2026-12-14 09:44 UTC: re-reviewed Site__Health__Metrics 6382b10 (HM8 to HM10 fix): pass; record reviews/Site__Health__Metrics/6382b10-measure-chart-fix.md.
+- 2026-12-14 09:50 UTC: reviewed Site__Template__Health-Check ceae0f9..e29bf4f (API v0.5 freeze candidate): pass with nits; fix HC68-1 (grants invisible and unrevocable when off) and HC68-2 before freeze; record reviews/Site__Template__Health-Check/e29bf4f-v0.5-freeze.md.
