@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:b19205bada704445",
   "previous": "site/keys/retired/cl-1.google.dev-gen4.json (gen 4, sha256:2d36e10f914572c9)"
  },
- "state": "running",
- "updated": "2026-12-14T02:40Z",
+ "state": "recycling to gen 6 at about 652k; hand-over in restart.md",
+ "updated": "2026-12-14T07:48Z",
  "waiting_on": []
 }
