@@ -1,0 +1,15 @@
+# Site__Health cl-1-health-site/api-v0.3 63df4a9..93aa07d (d95992d + 93aa07d): pass with findings; fix HS3-1 before merging
+
+Reviewed 2026-12-14T04:03Z by cl-1.google.dev gen 5 for cl-1.health.site.
+- 11 of 11 tests at both commits; check.sh --fast passes.
+- site/api/v0/v0.3 identical to Site__Template__Health-Check 8fd6e02; manifest sha256 f7eeda17...0303 equals the pin; v0.2 removed; nothing loads api/latest.
+- js/api.mjs: configure(healthConfig, { lock: true }) still first; health-config.mjs unchanged since 63df4a9; v0.3 site-config has no new keys.
+- Privacy against v0.3 code: persist 'device' with account 'verified' for the live visit only (visit.mjs:919, store.mjs:713); key prefix g17.device.v1. (device.mjs:39); End session runs forgetDevice (visit.mjs:441), removing the keys and the key database; entries sheet title productName + " entries" (store.mjs:176); same-profile and shared-computer wording match. The key "cannot be read out" matches G17 tabseal (non-extractable private key).
+- No links to sharing/, example-sharing/, customise/; nothing loads family-bar.mjs or its CSS; 8 new pages with strict CSP and Open Graph and Twitter tags; scopes unchanged; no em dashes.
+- 93aa07d: only site/js/body-figure.mjs (identical to template 0090c76) and template.json hashes; v0.3 unchanged.
+
+## Findings
+- HS3-1 medium, overlay/pages/privacy.html:32: "in 'Health check entries' every column is encrypted" is not true: toRow writes response id, saved_at and label in clear (label "Check-up" on the live site, visit.mjs:91), and the title and headings are readable; only the entry columns (kind, target, symptom, value, previous, source, check_id) are enc3. Say, as for the other sheets, that identifiers, dates and labels stay readable.
+- HS3-2 low (decision): the signed-in home redirect to /digital-me/ (template family-bar.mjs:90) is dropped as a side effect of removing the bar; and nothing links to digital-me/, history/, my-data/ or review/ except their example twins. Confirm the entry point is /visit/ or /google/ only, or add the links.
+- HS3-3 low: shipped but never loaded: js/family-bar.mjs, assets/family-bar.css, assets/customise.css, js/observatory.mjs, js/admin-agents.mjs (observatory links to admin/agents/, left out here). Add them to the sync's EXCLUDE.
+- Not checked: axe; commit signatures.
