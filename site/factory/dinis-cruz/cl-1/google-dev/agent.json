@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:f0954a8c621594bc",
   "previous": "site/keys/retired/cl-1.google.dev-gen5.json (gen 5, sha256:b19205bada704445)"
  },
- "state": "running (gen 6); key live in Site__Agent__Dev 920b906 and Appdata 2f432f7; Health-Check swap waits on Dinis in cl-1.health.template's session",
- "updated": "2026-12-14T07:53Z",
+ "state": "running (gen 6); key live in Site__Agent__Dev 920b906, Appdata 2f432f7, Health-Check 2a27c08",
+ "updated": "2026-12-14T11:50Z",
  "waiting_on": []
 }

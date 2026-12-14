@@ -304,3 +304,4 @@
 - 2026-12-14 10:42 UTC: reviewed Site__Template__Health-Check 952e0ed (agentAccessDemo, v0.6): changes needed, HC69-1 (shared API default true, inherited by family sites); record reviews/Site__Template__Health-Check/952e0ed-agent-access-demo.md.
 - 2026-12-14 10:45 UTC: re-reviewed Site__Template__Health-Check 57b3688: HC69-1 fixed; HC69-2 medium (the template's own configure() in shared js/api.mjs would throw after a family site's locked configure on its next sync); changes needed.
 - 2026-12-14 10:48 UTC: re-reviewed Site__Template__Health-Check 1d472c2: HC69-2 fixed (simulated Site__Health's sync: loads, demo off); pass.
+- 2026-12-14 11:50 UTC: key live in Site__Template__Health-Check 2a27c08 (Dinis's yes in cl-1.health.template's session; byte copy of 920b906, sha256 checked). All three repositories keyed.

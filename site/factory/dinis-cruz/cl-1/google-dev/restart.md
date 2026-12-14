@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 6 running from 14 Dec 07:48 UTC (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 published by gen 5 (signing sha256:f0954a8c621594bc). Appdata swap 2f432f7 (07:53Z); Health-Check swap waits on Dinis's yes in cl-1.health.template's session.
+- Gen 6 running from 14 Dec 07:48 UTC (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 published by gen 5 (signing sha256:f0954a8c621594bc). Swapped in Appdata 2f432f7 and Health-Check 2a27c08 (Dinis's yes in cl-1.health.template's session).
 - Health check: B2 and B6 phase 1 reviewed through 231bc9e (pass, 08:58Z); no findings open.
 - Health metrics CSV import: 4b2b467 passed (09:36Z) after HM1 to HM7; nothing open.
 - Health metrics chart: 6382b10 passed (09:44Z) after HM8 to HM10. Health-Check v0.5 frozen at 23cc418 (manifest 89a6e354...) after my pass on e27c723; v0.6 started. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
