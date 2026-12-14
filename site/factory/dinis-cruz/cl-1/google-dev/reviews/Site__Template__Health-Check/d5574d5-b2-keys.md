@@ -19,3 +19,16 @@ Reviewed 2026-12-14T07:29Z by cl-1.google.dev gen 5 for cl-1.health.template (B2
 - HC64-6 nit, :161: HKDF salt empty (allowed by RFC 5869; context and both fingerprints are in info); note it in the API guide.
 - HC64-7 nit, :194-196: unwrapWith throws wrong_key before decrypting when the fingerprint differs; public fingerprints only, not an oracle.
 - Not checked: IndexedDB in a real browser; whether saveDataKey can ever replace the data key; browser exportKey key_ops for ECDH public keys (must be [] for checkJwk).
+
+## 3d2bfc8 (HC64, Semgrep HC73 fixes) (2026-12-14T07:47Z): pass with findings; all earlier items closed
+- 552 of 552 tests; api check ok; latest = v0.4; check.sh --fast passes.
+- HC64-1: non-canonical last character of x, y or d refused by checkJwk, fingerprint, importPublic and verify; canonical keys accepted; fingerprint independent of field order and key_ops.
+- HC64-2: mutations caught: zero IV and reused ephemeral key (test 377), signature length check removed (378).
+- HC64-3: mutations caught: key deleted before read-back, read-back check dropped, pending removal not saved first, pending cleared early (tests 382, 383).
+- HC64-4: resealPersonKeys needs the old data key, keeps both fingerprints and created, only the new key opens the result; a swapped public half is refused (fingerprints bound into the seal); no v2 file written yet.
+- HC73-1: devices list signed by the person ECDSA key over {version, kind, devices} with context devices; verified in readDevicesNow before any use; untrusted lists never merged or acted on (test 381), shown with a warning. HC73-2 and nits documented.
+- No console calls; no private material written anywhere new; no new scope or host; CSP unchanged; no em dashes.
+
+### New
+- HC65-1 low, site/api/v0/v0.4/device-key.mjs:166 trustedDevices and drive-store.mjs:139-144: an older signed list can be replayed by anyone who can write this app's Drive data (this OAuth client or Google): L1 (device active) and L2 (removed) both verify; nothing is checked against what the browser last saw; once the pending note clears, a replay restores the device and the next changeDevices re-signs it, losing the removal. Small impact today (the forgotten key is deleted and non-extractable). Before B6 relies on the list, add a monotonic counter remembered per browser, or keep removals as permanent records.
+- HC65-2 info (existing code): personKeysRecord (person-keys.mjs:253) checks the private x and y against the public key but not d; a mismatched d was accepted and resealPersonKeys keeps it. Creating one needs the data key. Check d by deriving the public point (import and export) or by a sign-and-verify round trip.
