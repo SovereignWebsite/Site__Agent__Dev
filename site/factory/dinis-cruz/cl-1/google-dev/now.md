@@ -319,3 +319,4 @@
 - 2026-12-14 13:00 UTC: G17 v0.11.0 branch google-dev/g17-v0.11.0 now c53a50e + 9a022cd (113 tests, manifest c029d0f1...); Semgrep asked for 2f432f7..9a022cd; dev fast-forwards after the gate (cl-1.google.tools).
 - 2026-12-14 13:05 UTC: reviewed Site__Template__Health-Check 8160fa8..92fd50e (timeline recorder): pass with nits; HC73-1 (id heuristic gaps), HC73-2 (clone buffering for size), HC73-3 (on by default); record reviews/Site__Template__Health-Check/92fd50e-timeline-recorder.md.
 - 2026-12-14 13:12 UTC: re-reviewed Site__Template__Health-Check 39fad75 (HC73 fixes): pass; fit to freeze v0.6.
+- 2026-12-14 13:15 UTC: reviewed Site__Health 934ae52 (v0.5.1 page patch override): pass; record reviews/Site__Health/934ae52-v0.5.1-visit.md.
