@@ -6,7 +6,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607 and Site__Template__Health-Check 75a54c6.
-- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). Waits on others: (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
+- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). My Knee Score first real sign-in and save confirmed (14 Dec 00:25Z, functional evidence). Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
 - G17: v0.10.0 newest (Appdata dev b9ef2d7; Semgrep dee1cb6; persist 'device'); v0.9.0 (2113e24): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
 - Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
