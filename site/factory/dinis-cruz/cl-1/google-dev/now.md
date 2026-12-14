@@ -328,3 +328,4 @@
 - 2026-12-14 14:58 UTC: reviewed Site__Health__MyKneeScore 0a0d582..5b560cd (smooth UX, test Options): pass with nit MKS-5 (past day saved at UTC noon, read as local day); record reviews/Site__Health__MyKneeScore/5b560cd-smooth-ux.md.
 - 2026-12-14 15:08 UTC: reviewed Site__Health a9a5f82 (API v0.7): pass; record reviews/Site__Health/a9a5f82-api-v0.7.md.
 - 2026-12-14 15:20 UTC: reviewed Site__Health__MyKneeScore deea224 (My area design, MKS-5 fixed): pass with nit MKS-6 (3 tests zone-bound, fail under Auckland); record reviews/Site__Health__MyKneeScore/deea224-my-area-design.md.
+- 2026-12-14 15:16 UTC: reviewed Health Metrics 7a5e0fb (retired key status): pass; MyKneeScore f044dd6: pass (MKS-6 open).
