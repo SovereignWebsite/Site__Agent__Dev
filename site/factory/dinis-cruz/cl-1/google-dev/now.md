@@ -311,3 +311,4 @@
 - 2026-12-14 12:25 UTC: reviewed Site__Health__MyKneeScore 4dea413 (profile): pass with nits; MKS-2 (facts/loadProfile mutual recursion when sheet() throws), MKS-3 (stale profile across a person change), MKS-4 nit; record reviews/Site__Health__MyKneeScore/4dea413-profile.md.
 - 2026-12-14 12:28 UTC: reviewed Site__Health__Supplements d8ee28a (resume card): pass with a nit (SUP-2: no time limit on resume); record reviews/Site__Health__Supplements/d8ee28a-resume-card.md.
 - 2026-12-14 12:30 UTC: reviewed Site__Health__Metrics d321c6a (resume first, 8 s limit): pass; record reviews/Site__Health__Metrics/d321c6a-resume-first.md.
+- 2026-12-14 12:40 UTC: re-reviewed Site__Template__Health-Check 8350938 (HC70 and HC71 fixes): pass; record reviews/Site__Template__Health-Check/8350938-hc70-hc71-fix.md. Next from the keeper: v0.6 resume-with-timeout helper and a v0.5.1 page patch.
