@@ -255,3 +255,4 @@
 - 2026-12-14 02:03 UTC: Health metrics csp-note 884d365 (README only: expected GIS style CSP line, code provenance): pass. Advised leaving gsi/style blocked (token client draws nothing).
 - 2026-12-14 02:14 UTC: Health-Check 7e4354a (B14 entry log) and d6da433 (family bar): pass with findings; HC54-1 medium (duplicate after re-sign-in breaks the log) before v0.3 freezes.
 - 2026-12-14 02:14 UTC: HC54 accepted by cl-1.health.template (fixes before v0.3 freeze); HC54-6 kept by Dinis's ask, revisit with a G17 expiry hint (notes/g17-next-release.md).
+- 2026-12-14 02:24 UTC: Health-Check cea8870 (agent observatory): pass with findings HC55-1 (GOCSPX redaction), HC55-2 (session ids gathered).
