@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 7: gen 6 at about 490k (2026-12-14T15:45Z), asked early because the next review (Health-Check 27a4e3b plus the HC74/HC93 fix) is large. Hand-over at the end of this file.
+- Gen 6 continues: cl-1.maestro (15:44Z) declined a recycle at 490k (rule: none before 600k; ask at about 570k). Big reviews via a read-only sub-agent, findings only in context. Hand-over at the end of this file is ready for then.
 - Gen 6 (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 (signing sha256:f0954a8c621594bc); swapped in Appdata 2f432f7 and Health-Check 2a27c08.
 - Health check: next review = 27a4e3b (v0.8 typed scores on further sheets) together with the HC74-1..8 + HC93-1 fix commit (not yet landed). Record of HC74: reviews/Site__Template__Health-Check/c31ff99-v0.8-text.md. Keeper keeps U+200D (agreed).
 - G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted). In template v0.7 (frozen). Next G17 items: notes/g17-next-release.md (offline expiry hint, HC54-6).

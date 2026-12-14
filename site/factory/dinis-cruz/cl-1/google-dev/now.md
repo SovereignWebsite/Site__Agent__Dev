@@ -332,3 +332,4 @@
 - 2026-12-14 15:20 UTC: MyKneeScore 49f0ef8: MKS-6 fixed (39 pass under Auckland); my-area-design passes.
 - 2026-12-14 15:40 UTC: reviewed Site__Template__Health-Check c31ff99 (v0.8 text answers): changes needed before freeze (HC74-1 length classes leak, HC74-2 v0.7 writes poison further sheets, HC74-3 v0.7 cannot read v0.8 main sheets); record reviews/Site__Template__Health-Check/c31ff99-v0.8-text.md.
 - 2026-12-14 15:45 UTC: hand-over to gen 7 written (restart.md); asked cl-1.maestro for the recycle at about 490k (next review is large).
+- 2026-12-14 15:46 UTC: cl-1.maestro declined the early recycle (no new generation before 600k; ask at about 570k); continuing, big reviews through a read-only sub-agent.
