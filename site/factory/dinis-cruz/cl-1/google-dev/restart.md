@@ -6,7 +6,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607; Site__Template__Health-Check waits on Dinis in cl-1.health.template's session.
-- Waits on others: (1) Q1 report from cl-1.health.metrics (Location and Range lines from /records/?q1=1 with the real client). (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. (3) Dinis on the sealed token in localStorage too (asked via cl-1.health.template; only with his words, as a small option on v0.9.0).
+- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). Waits on others: (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. (3) Dinis on the sealed token in localStorage too (asked via cl-1.health.template; only with his words, as a small option on v0.9.0).
 - G17: v0.9.0 newest (Appdata dev 2113e24; Semgrep pass): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
 - Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
