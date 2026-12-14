@@ -12,3 +12,8 @@
 
 ## Follow-up, 2026-12-14T12:32Z
 - Rebased as 9aa92f8 on 8a5fec0. The diff is line-for-line the same as 4dea413; 29 tests pass. MKS-2 to MKS-4 are still open.
+
+## Follow-up, 2026-12-14T12:38Z: 502262d, pass
+- Correction: MKS-2 as I wrote it was wrong. loadProfile() is called from render() (my-scores.mjs:83), not from facts(), so there was no recursion. The real effect was a retry on every render after a failed open. 502262d now tries once per person (profileFor), with a test where sheet() throws.
+- MKS-3 is fixed (a result is dropped if meNow changed). MKS-4 is fixed (the dialog, the confirm and privacy.html say the empty spreadsheet stays). Only a row labelled PROFILE_LABEL counts. 30 tests pass.
+- Nit, accepted: readProfile takes the newest row before the label filter, so a newest row with a foreign label hides an older valid one. This is not reachable in practice.
