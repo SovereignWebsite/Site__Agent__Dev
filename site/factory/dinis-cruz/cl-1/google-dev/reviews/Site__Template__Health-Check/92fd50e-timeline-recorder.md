@@ -15,3 +15,8 @@
   Add positional rules for the known API shapes: the segment after files/, spreadsheets/, users/, messages/ and threads/ is always {id}. Treat any segment containing a dot or tilde, or one starting `ya29`, as {id}.
 - HC73-2 low (by reading), sizeOf(): when there is no content-length (common for gzip or chunked Google responses), it clones the response and reads the whole clone with arrayBuffer(). That doubles memory for large downloads (Drive media, big sheet reads) and keeps the tee buffered while the page reads slowly. Prefer `performance.getEntriesByType('resource')` entries for fetch and XHR (transferSize or encodedBodySize, matched by name and start time), or record the size as unknown.
 - HC73-3 nit: it records on every visit for every person, not only when Admin is in use. It is disclosed, but a usage timeline of a health site is more than the activity log. Consider recording only after an opt-in on /admin/timeline/ (a flag in localStorage), or at least saying it is on by default and how to turn it off.
+
+## Re-review, 2026-12-14T13:12Z: 39fad75, pass
+- HC73-1: positional rules plus conservative stripping. All seven probes come out as {id} where they should: the lower-case file id, ya29 in tokeninfo, /visit/sam-smith-1980, the spreadsheet id and its value range, appDataFolder, a 20,000-character segment (0 ms), and a dotted segment. It errs towards {id}.
+- HC73-2: no clone(); the size comes from content-length or getEntriesByName. HC73-3: the health.timeline.off switch, disclosed. 676 of 676 tests pass.
+- Fit to freeze v0.6 from my side (this commit touches page code; v0.6 API behaviour was reviewed through d0753a8 and 8350938).

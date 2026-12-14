@@ -318,3 +318,4 @@
 - 2026-12-14 13:00 UTC: cl-1.google.tools applied v0.11.0 as c53a50e (branch google-dev/g17-v0.11.0); its note (signOut before any resume left the entry) fixed in pending/g17-v0.11.0-fix-84a98e9.patch on top (113 tests; v0.11.0 re-cut, not yet on dev; manifest sha256 c029d0f1...).
 - 2026-12-14 13:00 UTC: G17 v0.11.0 branch google-dev/g17-v0.11.0 now c53a50e + 9a022cd (113 tests, manifest c029d0f1...); Semgrep asked for 2f432f7..9a022cd; dev fast-forwards after the gate (cl-1.google.tools).
 - 2026-12-14 13:05 UTC: reviewed Site__Template__Health-Check 8160fa8..92fd50e (timeline recorder): pass with nits; HC73-1 (id heuristic gaps), HC73-2 (clone buffering for size), HC73-3 (on by default); record reviews/Site__Template__Health-Check/92fd50e-timeline-recorder.md.
+- 2026-12-14 13:12 UTC: re-reviewed Site__Template__Health-Check 39fad75 (HC73 fixes): pass; fit to freeze v0.6.
