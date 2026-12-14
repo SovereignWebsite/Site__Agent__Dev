@@ -236,3 +236,4 @@
 - 2026-12-14 01:08 UTC: Health metrics 9837018 (Contact us, HTML): pass; dev held at 8e6f0ab until Semgrep passes to 9837018.
 - 2026-12-14 01:12 UTC: Supplements vault-demo 25adfcf..26fa2fb: changes needed (SV-1 ingredient edit can lose rows, SV-2 unknown-column keep untested and fake hides a bug); SV-5 privacy of demo regimen to confirm with Dinis.
 - 2026-12-14 01:13 UTC: Supplements 88cb8c9: SV-2 closed; SV-1 and SV-5 still open.
+- 2026-12-14 01:14 UTC: MyKneeScore terms d1e71b3 and verify-live 2990771: pass. MK-2 (CSV formula guard) still open on account.
