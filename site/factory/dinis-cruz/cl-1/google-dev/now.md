@@ -305,3 +305,4 @@
 - 2026-12-14 10:45 UTC: re-reviewed Site__Template__Health-Check 57b3688: HC69-1 fixed; HC69-2 medium (the template's own configure() in shared js/api.mjs would throw after a family site's locked configure on its next sync); changes needed.
 - 2026-12-14 10:48 UTC: re-reviewed Site__Template__Health-Check 1d472c2: HC69-2 fixed (simulated Site__Health's sync: loads, demo off); pass.
 - 2026-12-14 11:50 UTC: key live in Site__Template__Health-Check 2a27c08 (Dinis's yes in cl-1.health.template's session; byte copy of 920b906, sha256 checked). All three repositories keyed.
+- 2026-12-14 12:20 UTC: reviewed Site__Template__Health-Check 7706b2b (agent access live, device labels): pass with nits; HC70-1 medium (site settings override an unlocked earlier configure); record reviews/Site__Template__Health-Check/7706b2b-agent-access-live.md. Dinis's decision relayed, not found at source.
