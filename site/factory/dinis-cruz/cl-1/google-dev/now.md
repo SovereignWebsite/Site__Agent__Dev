@@ -248,3 +248,4 @@
 - 2026-12-14 01:43 UTC: Health metrics api-v0.2 4002777 (G17 from template API v0.2; seed stamp-assets): pass.
 - 2026-12-14 01:46 UTC: MyKneeScore edit-scores ae5c68a: pass with findings ES-1, ES-2 (low), two nits.
 - 2026-12-14 01:50 UTC: key placed in Site__Template__Health-Check 75a54c6 (sha256 74afab08..., checked); waiting_on cleared. G17 v0.10.0 persist: 'device' (cl-1.health.conductor's request; Dinis ~01:43Z "Keep it in local storage, I think.", read at source in cl-1.health.template's session): signed local commit Appdata d4fa9ce on 15ef607, tests first (6 new; two planted faults each fail 3), 98 of 98 on api-src, v0.10.0 and latest/; manifest sha256 3552b358...; patch pending/appdata-g17-v0.10.0.patch for cl-1.google.tools to land; standard.md S2 second exception.
+- 2026-12-14 01:51 UTC: MyKneeScore stamp-fix d1a7fca (seed stamp-assets): pass, urgent.
