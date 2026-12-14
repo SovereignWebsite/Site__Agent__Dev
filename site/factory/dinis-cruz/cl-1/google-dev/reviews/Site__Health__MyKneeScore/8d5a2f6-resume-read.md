@@ -16,3 +16,6 @@
 ## Follow-up, 2026-12-14T12:45Z: 0519be6, pass
 - If grantDrive() fails after a resume, the site signs out (drive-store signOut: forgetDevice, forgetIdentity, clear(), which is store.endSession, local only with no revoke) and keeps the error in resumeError. The home page (heroLine) and My area show the error with its code. Nothing is left half signed in. 29 tests pass.
 - Signing out rather than staying signed in is a reasonable choice: cases (1) and (2) are dead tokens, and the kept entry is removed without revoking at Google, so a fresh Continue with Google is all it takes.
+
+## Follow-up, 2026-12-14T12:52Z: rebased as 310d679..0a0d582 on 502262d, pass
+- The site/ change in 502262d..0a0d582 is line-for-line the same as 8a5fec0..0519be6 (sorted line comparison). 32 tests pass.
