@@ -335,3 +335,4 @@
 - 2026-12-14 15:46 UTC: cl-1.maestro declined the early recycle (no new generation before 600k; ask at about 570k); continuing, big reviews through a read-only sub-agent.
 - 2026-12-14 16:08 UTC: reviewed Site__Template__Health-Check c31ff99..1b7f151 (typed scores, HC74 fix): changes needed, HC75-1 (v0.7 misreads a typed row when the carrier is text); HC74 closed; record reviews/Site__Template__Health-Check/1b7f151-v0.8-typed-and-hc74-fix.md.
 - 2026-12-14 16:20 UTC: re-reviewed Site__Template__Health-Check 1b7f151..e3bd6d6 (HC75 fixes, PR #26): pass; v0.8 fit to freeze.
+- 2026-12-14 16:22 UTC: 6446179 (Semgrep HC96-1: my tag-flag allowance was too loose; now only the three RGI flags): pass.
