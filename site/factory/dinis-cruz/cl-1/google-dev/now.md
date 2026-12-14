@@ -259,3 +259,4 @@
 - 2026-12-14 02:32 UTC: Health-Check 5241cf0 (HC53, HC54 fixes; mutation-checked) and 8c14b1b (HC55): pass with findings HC56-1, HC56-2 low, HC56-3 nit. Visit commit 0aa0178 under review.
 - 2026-12-14 02:33 UTC: Health-Check 0aa0178 (visit: inline review, delete one check, sharing select-all, save on close): pass with findings HC56-V1 low, V2 low/nit, nits; HC54-2 closed. From my side v0.3 can freeze once HC56-1, HC56-2 and HC56-V1 are fixed or accepted.
 - 2026-12-14 02:34 UTC: Health-Check 88ec889 (enc3 only on further sheets): pass; HC56-3 raised to low (show skipped). v0.3 freeze from my side once HC56-1, HC56-2, HC56-V1, HC56-3 fixed or accepted.
+- 2026-12-14 02:40 UTC: G17 v0.10.0 landed: Appdata dev b9ef2d7 (fast-forward from 15ef607), Semgrep attested (Site__Platform__Semgrep dee1cb6), Signers and Pages pass; manifest sha256 3552b358... checked; pending patch removed; health cell told.
