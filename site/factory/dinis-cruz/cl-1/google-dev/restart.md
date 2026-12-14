@@ -10,6 +10,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - Health metrics CSV import: 4b2b467 passed (09:36Z) after HM1 to HM7; nothing open.
 - Health metrics chart: 6382b10 passed (09:44Z) after HM8 to HM10. Health-Check v0.5 frozen at 23cc418 (manifest 89a6e354...) after my pass on e27c723; v0.6 started. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
 - Q1 closed 14 Dec ~01:05Z (real-client upload check passed). My Knee Score first real sign-in and save confirmed (14 Dec 00:25Z, functional evidence). Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
+- G17 v0.11.0 (HC72-1 conditional drop, resume({signal}), loadGis) on Appdata branch google-dev/g17-v0.11.0 9a022cd, awaiting Semgrep, then dev; tell cl-1.health.template when live.
 - G17: v0.10.0 newest (Appdata dev b9ef2d7; Semgrep dee1cb6; persist 'device'); v0.9.0 (2113e24): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
 - Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
