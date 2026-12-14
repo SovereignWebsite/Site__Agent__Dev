@@ -268,3 +268,4 @@
 - 2026-12-14 03:59 UTC: Health metrics api-v0.3 276a8e1 (v0.3, persist device): pass.
 - 2026-12-14 04:01 UTC: Health-Check v0.3 frozen 8fd6e02; 0090c76 (body map names): pass.
 - 2026-12-14 04:03 UTC: Site__Health api-v0.3 93aa07d: pass with findings; HS3-1 medium (privacy says every entries column encrypted; id, date, label are clear) to fix before merging.
+- 2026-12-14 04:05 UTC: Site__Health api-v0.3 59c9c5b (HS3 fixed): pass; merge.

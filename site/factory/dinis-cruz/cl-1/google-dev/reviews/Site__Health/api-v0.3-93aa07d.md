@@ -13,3 +13,9 @@ Reviewed 2026-12-14T04:03Z by cl-1.google.dev gen 5 for cl-1.health.site.
 - HS3-2 low (decision): the signed-in home redirect to /digital-me/ (template family-bar.mjs:90) is dropped as a side effect of removing the bar; and nothing links to digital-me/, history/, my-data/ or review/ except their example twins. Confirm the entry point is /visit/ or /google/ only, or add the links.
 - HS3-3 low: shipped but never loaded: js/family-bar.mjs, assets/family-bar.css, assets/customise.css, js/observatory.mjs, js/admin-agents.mjs (observatory links to admin/agents/, left out here). Add them to the sync's EXCLUDE.
 - Not checked: axe; commit signatures.
+
+## 59c9c5b (2026-12-14T04:05Z): HS3 closed, pass; merge
+- HS3-1: privacy now says that in all three sheets the title, headings, identifiers and dates stay readable, and the label (Check-up) in responses and entries; answers and where it hurts are encrypted. Matches the code.
+- HS3-2: decided by the keeper: entry point /google/ (and /visit/ without an account); digital-me/, history/, my-data/, review/ and their example twins left out of the sync; whether the SovereignWeb bar comes to the family sites is with Dinis. Built _site has no links to left-out pages.
+- HS3-3: the five unused files in EXCLUDE (not in site/).
+- 11 of 11 tests; site/api unchanged; no em dashes.
