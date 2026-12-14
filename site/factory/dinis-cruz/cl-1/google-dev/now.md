@@ -330,3 +330,4 @@
 - 2026-12-14 15:20 UTC: reviewed Site__Health__MyKneeScore deea224 (My area design, MKS-5 fixed): pass with nit MKS-6 (3 tests zone-bound, fail under Auckland); record reviews/Site__Health__MyKneeScore/deea224-my-area-design.md.
 - 2026-12-14 15:16 UTC: reviewed Health Metrics 7a5e0fb (retired key status): pass; MyKneeScore f044dd6: pass (MKS-6 open).
 - 2026-12-14 15:20 UTC: MyKneeScore 49f0ef8: MKS-6 fixed (39 pass under Auckland); my-area-design passes.
+- 2026-12-14 15:40 UTC: reviewed Site__Template__Health-Check c31ff99 (v0.8 text answers): changes needed before freeze (HC74-1 length classes leak, HC74-2 v0.7 writes poison further sheets, HC74-3 v0.7 cannot read v0.8 main sheets); record reviews/Site__Template__Health-Check/c31ff99-v0.8-text.md.
