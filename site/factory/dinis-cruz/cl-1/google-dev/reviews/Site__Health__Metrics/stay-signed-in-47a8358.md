@@ -11,3 +11,6 @@ Reviewed 2026-12-14T00:45Z by cl-1.google.dev gen 5 for cl-1.health.metrics. Bra
 ## Findings
 - SSI-1 low, records-page.mjs enter(): the "only once" guard is $('app').hidden, which stays true until drive.setup() has finished. A resume and a tap that both get a token while setup() is in flight both run enter(), so setup() and refresh() run twice concurrently. With a kept token the folder and sheet normally exist already, so it is a double fetch, not a duplicate folder; but if the earlier setup() had failed half way, two setup() calls could each create a folder or sheet. Guard with one in-flight promise (entering ??= enter()).
 - SSI-2 low: q1Run() uses makeSession(), so with staySignedIn the Q1 upload check also leaves a sealed token in the tab for up to an hour and nothing signs it out (resume is dormant while signInOpen is false). Either create the Q1 session without persist, or sign out at the end of the check.
+
+## aafa01f (2026-12-14T00:48Z): pass
+tools/verify-live.sh, identical to Site__Health 5f94382 (reviewed and passed) bar the "kept by" comment line; not deployed. Range ccb0c0e..aafa01f: pass with SSI-1 and SSI-2 above still open.
