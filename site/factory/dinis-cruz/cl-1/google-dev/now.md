@@ -253,3 +253,4 @@
 - 2026-12-14 01:52 UTC: MyKneeScore 076952c (ES-1, ES-2, date nit): pass; live as a5242e0.
 - 2026-12-14 01:53 UTC: MyKneeScore 076952c pass. Health-Check 203b5e1 (API v0.3 B13 further sheets): pass with findings, HC53-1 medium (first-use race), HC53-2 low, two nits.
 - 2026-12-14 02:03 UTC: Health metrics csp-note 884d365 (README only: expected GIS style CSP line, code provenance): pass. Advised leaving gsi/style blocked (token client draws nothing).
+- 2026-12-14 02:14 UTC: Health-Check 7e4354a (B14 entry log) and d6da433 (family bar): pass with findings; HC54-1 medium (duplicate after re-sign-in breaks the log) before v0.3 freezes.
