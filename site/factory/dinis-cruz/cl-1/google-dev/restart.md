@@ -5,8 +5,8 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607; Site__Template__Health-Check waits on Dinis in cl-1.health.template's session.
-- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). Waits on others: (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. (3) Dinis on the sealed token in localStorage too (asked via cl-1.health.template; only with his words, as a small option on v0.9.0).
+- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607 and Site__Template__Health-Check 75a54c6.
+- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). Waits on others: (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' built, Appdata local d4fa9ce, patch in pending/ for cl-1.google.tools; then Semgrep, then tell cl-1.health.template and cl-1.health.conductor.
 - G17: v0.9.0 newest (Appdata dev 2113e24; Semgrep pass): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
 - Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).

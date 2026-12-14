@@ -17,12 +17,12 @@
   "previous": "site/keys/retired/cl-1.google.dev-gen4.json (gen 4, sha256:2d36e10f914572c9)"
  },
  "state": "running",
- "updated": "2026-12-14T00:42Z",
+ "updated": "2026-12-14T01:50Z",
  "waiting_on": [
   {
-   "what": "gen 5 key swap in Site__Template__Health-Check",
-   "who": "Dinis, in cl-1.health.template's session (its permission check refused the key change)",
-   "blocks": "nothing: reviews continue"
+   "what": "G17 v0.10.0 landed on Appdata dev and Semgrep attestation",
+   "who": "cl-1.google.tools (lands pending/appdata-g17-v0.10.0.patch), cl-1.security.semgrep",
+   "blocks": "telling cl-1.health.template the commit and manifest sha256"
   }
  ]
 }
