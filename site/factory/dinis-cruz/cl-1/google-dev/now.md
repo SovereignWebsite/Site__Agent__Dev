@@ -279,3 +279,4 @@
 - 2026-12-14 05:44 UTC: Health-Check 6992e93 (HC61 fixes; worst cases timed under 200 ms): pass.
 - 2026-12-14 05:45 UTC: Site__Health b64c8e3 (example pages back): pass.
 - 2026-12-14 05:47 UTC: Site__Health 2e143f2 (single-file sync override): pass, two nits.
+- 2026-12-14 05:49 UTC: Site__Health a0c39f8 (override path guards): pass.
