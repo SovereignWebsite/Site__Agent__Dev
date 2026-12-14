@@ -291,3 +291,4 @@
 - 2026-12-14 07:53 UTC: key live in Site__Tool__Google__Appdata dev 2f432f7 (cl-1.google.tools checked 920b906 signed by gen 5, byte-for-byte copy). Health-Check swap waits on Dinis's yes in cl-1.health.template's session (07:50Z).
 - 2026-12-14 08:14 UTC: reviewed Site__Template__Health-Check e54ea18 (HC65 fix): pass with nits; HC65-1 and HC65-2 closed; HC66-1 to HC66-3 low; record reviews/Site__Template__Health-Check/e54ea18-hc65-fix.md.
 - 2026-12-14 08:45 UTC: reviewed Site__Template__Health-Check e3fc3e2 (HC66 fixes) and 99394b6 (B6 phase 1, agent access): both pass with nits; HC67-1 to HC67-4; record reviews/Site__Template__Health-Check/e3fc3e2-99394b6-hc66-b6p1.md.
+- 2026-12-14 08:58 UTC: re-reviewed Site__Template__Health-Check 231bc9e (HC67 fix): pass; 586 tests; record reviews/Site__Template__Health-Check/231bc9e-hc67-fix.md.
