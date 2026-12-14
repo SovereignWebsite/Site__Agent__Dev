@@ -265,3 +265,4 @@
 - 2026-12-14 03:36 UTC: Health-Check 35b1b0b..297da03 (ChatGPT PRs 21 to 23): pass with findings HC59-1, HC59-2 (accessibility, low).
 - 2026-12-14 03:38 UTC: Health-Check b1b79f1 (HC59 fixes): pass.
 - 2026-12-14 03:58 UTC: Supplements api-v0.3 a062389 (template v0.3, G17 v0.10.0 persist device): pass. SV-5 settled on Dinis's recorded choice of the public demo vault.
+- 2026-12-14 03:59 UTC: Health metrics api-v0.3 276a8e1 (v0.3, persist device): pass.
