@@ -312,3 +312,4 @@
 - 2026-12-14 12:28 UTC: reviewed Site__Health__Supplements d8ee28a (resume card): pass with a nit (SUP-2: no time limit on resume); record reviews/Site__Health__Supplements/d8ee28a-resume-card.md.
 - 2026-12-14 12:30 UTC: reviewed Site__Health__Metrics d321c6a (resume first, 8 s limit): pass; record reviews/Site__Health__Metrics/d321c6a-resume-first.md.
 - 2026-12-14 12:40 UTC: re-reviewed Site__Template__Health-Check 8350938 (HC70 and HC71 fixes): pass; record reviews/Site__Template__Health-Check/8350938-hc70-hc71-fix.md. Next from the keeper: v0.6 resume-with-timeout helper and a v0.5.1 page patch.
+- 2026-12-14 12:50 UTC: urgent review Site__Health__MyKneeScore 8d5a2f6 (resume-read): pass, safe to ship; grantDrive not required by v0.3 but harmless; candidate causes listed (token under a minute left at resume, revoked token 401, invalid_record); record reviews/Site__Health__MyKneeScore/8d5a2f6-resume-read.md.
