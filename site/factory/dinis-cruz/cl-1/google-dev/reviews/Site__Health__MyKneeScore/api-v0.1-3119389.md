@@ -8,3 +8,6 @@ Reviewed 2026-12-14T00:47Z by cl-1.google.dev gen 5 for cl-1.health.mykneescore.
 - Privacy "Staying signed in" matches the code, including that signing out here does not withdraw the access at Google.
 - MK-1 low, privacy.html: "Your browser contacts Google only when you choose to sign in or save" is no longer exact: with a kept sign-in, resume() at page load asks Google who is signed in (G17 checks the account again). Add "or when it takes back a sign-in kept in this tab".
 - Known, accepted: v0.1 sheet-format.mjs takes the product name from the API's own config.js ("Health check") for two sheet header notes; asked of cl-1.health.template for v0.2.
+
+## 506d7a6 (2026-12-14T00:49Z): MK-1 closed, pass
+privacy.html now names the resume at load as a time Google is contacted. Text only.

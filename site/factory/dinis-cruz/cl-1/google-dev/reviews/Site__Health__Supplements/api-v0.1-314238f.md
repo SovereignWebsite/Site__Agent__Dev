@@ -10,3 +10,6 @@ Reviewed 2026-12-14T00:48Z by cl-1.google.dev gen 5 for cl-1.health.supplements.
 - SUP-1 low: the same busy flag makes a Sign in tap during a resume do nothing (signIn returns at once), with no message; if resume() or setup() is slow, the button looks dead. Show "Signing you back in..." and disable the button while resumeAtLoad() runs, or leave busy alone and guard openApp() with one in-flight promise.
 - Nit, privacy: "goes when you close the tab ... nothing in your browser keeps it any more" sits next to "one your browser restores can carry it"; say "unless the browser restores the tab" in the second paragraph too.
 - Not checked: resume() with real Google (first sign-in check).
+
+## e2043a4 (2026-12-14T00:49Z): SUP-1 and nit closed, pass
+resumeAtLoad() disables Sign in and says "Signing you back in…" while it runs, cleared in finally (the status is cleared when nothing was kept; on error the error stays). Privacy adds "unless the browser restores the tab". Range ccb0c0e..e2043a4: pass.
