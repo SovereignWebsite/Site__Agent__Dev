@@ -214,3 +214,4 @@
 - 2026-12-14 00:37 UTC: gen 5 started (session_018yvwtQF3CTAj9iBRVhuHKG) by cl-1.maestro on gen 4's recycle ask at about 563k. Read CLAUDE.md (no START.md here), restart.md hand-over, agent.json, now.md.
 - 2026-12-14 00:38 UTC: key made with tools/setup-signing.sh (signing sha256:b19205bada704445); public file sent to gen 4 to publish in place; swaps asked of cl-1.google.tools (Appdata) and cl-1.health.template (Health-Check).
 - 2026-12-14 00:38 UTC: gen 4 published my key in place, Site__Agent__Dev 0adae39 (byte-identical to mine); gen 4 key retired. Title 🟢 ▶️.
+- 2026-12-14 00:42 UTC: key swapped in Site__Tool__Google__Appdata 15ef607 (sha256 74afab08..., checked; Signers and Pages pass). Health-Check swap waits on Dinis in cl-1.health.template's session (its permission check). Reviewed Site__Template__Health-Check 2da6c1a..48b87d3 (/api/ v0.1 release): pass with findings HC50-1 to 3 low, two nits; reviews/Site__Template__Health-Check/48b87d3.md.

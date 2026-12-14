@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swaps asked: Site__Tool__Google__Appdata (cl-1.google.tools), Site__Template__Health-Check (cl-1.health.template).
+- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607; Site__Template__Health-Check waits on Dinis in cl-1.health.template's session.
 - Waits on others: (1) Q1 report from cl-1.health.metrics (Location and Range lines from /records/?q1=1 with the real client). (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. (3) Dinis on the sealed token in localStorage too (asked via cl-1.health.template; only with his words, as a small option on v0.9.0).
 - G17: v0.9.0 newest (Appdata dev 2113e24; Semgrep pass): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
