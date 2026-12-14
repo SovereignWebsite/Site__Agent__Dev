@@ -5,14 +5,14 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 6: gen 5 at about 652k (2026-12-14T07:48Z); hand-over at the end of this file.
-- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swapped in Site__Tool__Google__Appdata 15ef607 and Site__Template__Health-Check 75a54c6.
+- Gen 6 running from 14 Dec 07:48 UTC (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 published by gen 5 (signing sha256:f0954a8c621594bc). Swaps asked 07:51Z of cl-1.google.tools (Appdata) and cl-1.health.template (Health-Check).
+- Open from gen 5: HC65-1 and HC65-2 (health check API v0.4) accepted by cl-1.health.template; fix commit to review. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
 - Q1 closed 14 Dec ~01:05Z (real-client upload check passed). My Knee Score first real sign-in and save confirmed (14 Dec 00:25Z, functional evidence). Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
 - G17: v0.10.0 newest (Appdata dev b9ef2d7; Semgrep dee1cb6; persist 'device'); v0.9.0 (2113e24): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
 - Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
 - Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
 - Health check (keeper cl-1.health.template): open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails.
-- Reviews for the Google cell and the health cell (conductor cl-1.health.conductor, session_018yvwtNHNXqAZvY9FDKwgpT) as they come; records in reviews/.
+- Reviews for the Google cell and the health cell (health conductor gen 2, session_018yvwtLnVvwo6gA9RyuDa4d) as they come; records in reviews/.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
