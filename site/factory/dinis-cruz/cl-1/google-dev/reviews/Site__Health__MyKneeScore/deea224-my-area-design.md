@@ -8,3 +8,6 @@
 
 ## Follow-up, 2026-12-14T15:16Z: f044dd6 (cl-1.design review fixes), pass
 - The trend is drawn at its shown width and redrawn on resize, with column alignment, lining figures and lang en-GB on the date fields. No HTML sinks. 39 tests pass in UTC. MKS-6 is still open.
+
+## Follow-up, 2026-12-14T15:20Z: 49f0ef8 (tests only), pass
+- MKS-6 is fixed: 39 of 39 tests pass under TZ=Pacific/Auckland. The branch 5b560cd..49f0ef8 passes.
