@@ -25,3 +25,6 @@ HS3-2 reversed by cl-1.health.conductor's decision (keep the signed-in journey):
 
 ## ba271fd (2026-12-14T04:31Z): pass
 health-nav.mjs: the signed-out links kept as cloned nodes at load and restored with replaceChildren (Semgrep SH5-1); a showing flag replaces the innerHTML comparison. Only remaining "innerHTML" is the comment. 11 of 11 tests.
+
+## b64c8e3 (2026-12-14T05:45Z): pass
+Sync only (EXCLUDE and GONE in tools/sync-template.mjs, template.json, overlay README): example-digital-me, example-history, example-my-data, example-review back (strict CSP each), example-sharing stays out; built _site has no links to sharing/ or customise/; a new test checks every visit-pages.mjs route except sharing. site/api unchanged; 12 of 12 tests.
