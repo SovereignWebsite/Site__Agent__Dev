@@ -20,3 +20,7 @@
 - HC73-1: positional rules plus conservative stripping. All seven probes come out as {id} where they should: the lower-case file id, ya29 in tokeninfo, /visit/sam-smith-1980, the spreadsheet id and its value range, appDataFolder, a 20,000-character segment (0 ms), and a dotted segment. It errs towards {id}.
 - HC73-2: no clone(); the size comes from content-length or getEntriesByName. HC73-3: the health.timeline.off switch, disclosed. 676 of 676 tests pass.
 - Fit to freeze v0.6 from my side (this commit touches page code; v0.6 API behaviour was reviewed through d0753a8 and 8350938).
+
+## Follow-on, 2026-12-14T13:18Z: 0711699 (timeline marks in visit.mjs), pass
+- The marks are fixed names, and the details are counts or TIMELINE_PAGES values, passed through safeText. They go through a try/catch wrapper and are a no-op without a recorder. No API files are touched. 679 of 679 tests pass.
+- Nit: "history read" stores how many checks the person has. It stays local and the timeline can be switched off, so this is acceptable.
