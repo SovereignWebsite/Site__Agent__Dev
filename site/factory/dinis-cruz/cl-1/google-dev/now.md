@@ -323,3 +323,4 @@
 - 2026-12-14 13:32 UTC: G17 v0.11.0 on Appdata dev 9a022cd (Semgrep aa75809, AD11-1 INFO accepted); cl-1.health.template told.
 - 2026-12-14 13:57 UTC: reviewed Site__Health__Supplements 942ec2d (open sign-in): pass; basis relayed (Dinis's first sign-in check 13:52Z).
 - 2026-12-14 14:00 UTC: reviewed Site__Template__Health-Check 902f427..45ff4c0 (v0.7 with G17 v0.11.0, abortable resume): pass; record reviews/Site__Template__Health-Check/45ff4c0-v0.7-g17-abort.md.
+- 2026-12-14 14:00 UTC: context 433k (get_session), about 37 USD; recycle ask at about 570k.
