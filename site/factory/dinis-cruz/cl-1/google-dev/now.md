@@ -321,3 +321,4 @@
 - 2026-12-14 13:12 UTC: re-reviewed Site__Template__Health-Check 39fad75 (HC73 fixes): pass; fit to freeze v0.6.
 - 2026-12-14 13:15 UTC: reviewed Site__Health 934ae52 (v0.5.1 page patch override): pass; record reviews/Site__Health/934ae52-v0.5.1-visit.md.
 - 2026-12-14 13:32 UTC: G17 v0.11.0 on Appdata dev 9a022cd (Semgrep aa75809, AD11-1 INFO accepted); cl-1.health.template told.
+- 2026-12-14 13:57 UTC: reviewed Site__Health__Supplements 942ec2d (open sign-in): pass; basis relayed (Dinis's first sign-in check 13:52Z).
