@@ -205,3 +205,4 @@
 - 2026-12-14 00:13 UTC: Health-Check 7c61c78 (ChatGPT PRs 14, 15) pass.
 - 2026-12-14 00:15 UTC: Health-Check 3849863 (sharing copy) pass.
 - 2026-12-14 00:23 UTC: Health-Check 2da6c1a (B5 left/right) pass, 343/343.
+- 2026-12-14 00:23 UTC: context 540k; hand-over gen 4 to gen 5 written in restart.md.
