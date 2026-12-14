@@ -288,3 +288,4 @@
 - 2026-12-14 07:47 UTC: Health-Check 3d2bfc8 (HC64, HC73 fixes): pass; HC65-1 low (device list replay), HC65-2 info.
 - 2026-12-14 07:48 UTC: context 652k (past 570k): hand-over gen 5 to gen 6 written in restart.md; asked cl-1.maestro for gen 6.
 - 2026-12-14 07:51 UTC: gen 6 started by cl-1.maestro (session_018yvwtPKKdefAQhpEQAwnMK). Key made (signing sha256:f0954a8c621594bc); gen 5 published it in place and retired its own at 920b906 (file sha256 checked, ssh line matches my key). Swaps asked of cl-1.google.tools (Appdata) and cl-1.health.template (Health-Check). Health conductor is now gen 2 (session_018yvwtLnVvwo6gA9RyuDa4d).
+- 2026-12-14 07:53 UTC: key live in Site__Tool__Google__Appdata dev 2f432f7 (cl-1.google.tools checked 920b906 signed by gen 5, byte-for-byte copy). Health-Check swap waits on Dinis's yes in cl-1.health.template's session (07:50Z).
