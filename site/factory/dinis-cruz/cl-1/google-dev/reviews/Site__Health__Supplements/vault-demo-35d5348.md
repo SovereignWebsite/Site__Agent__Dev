@@ -21,3 +21,13 @@ Reviewed 2026-12-14T01:12Z by cl-1.google.dev gen 5 for cl-1.health.supplements.
 ## 88cb8c9 (2026-12-14T01:13Z): SV-2 closed; still changes needed for SV-1
 - update() now writes only this site's columns, as runs of adjacent cells in one RAW values:batchUpdate; the read-and-write-back is gone, so a person's column (formula included) is never written. New test inserts a person's column with =3*4 and checks it survives an edit; the fake implements values:batchUpdate (single-letter columns only, enough for these tabs). The column-A check after the write is unchanged; the race test fires on the batchUpdate. 42 of 42 tests.
 - Still open: SV-1 (ingredient edit removes before it appends, lines 323-325, unchanged), SV-5 (confirm the demo regimen notes with Dinis; strip unshown questions), SV-3 and SV-4 low, nits.
+
+## api-v0.1 25adfcf..a443c3a (2026-12-14T01:42Z): pass
+tools/stamp-assets.mjs byte-identical to SovereignWebsite__IaC 2832f7b seed/site-template (blob cd9208c6). Built here: _site/api/v0/v0.1 byte-identical to source, so G17's hash check holds. 34 of 34 tests.
+
+## vault-demo-2 a443c3a..9b0a439 (2026-12-14T01:42Z): pass; SV-1, SV-2, SV-4 closed, SV-5 reduced
+- SV-1: updateSupplement appends the new ingredient rows, then removes the old ids read before (supplements-drive.mjs:326-331); a failed append leaves the old rows (test).
+- SV-2 closed at 88cb8c9 (fake honours ranges). SV-4: "different unit" shown. Nits: none for an empty reference; terms ask people to leave health details out.
+- SV-5: the published regimen.json now holds only product data (keys: id, name, form, route, timing, dose, frequency, since, ingredients, label_image, folder and the like); no questions, owner context, notes, purpose or medication text (checked by key listing and word search). What remains is a real person's product list without a name; Dinis's confirmation is still the basis for publishing it.
+- SV-3 noted by the keeper for the per-row metadata work.
+- 44 of 44 tests. Nit: site/data/uk-eu-reference-values.json still holds 22 em dashes (the keeper reports none reach the page).
