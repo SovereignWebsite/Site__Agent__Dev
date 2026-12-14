@@ -8,3 +8,6 @@ Reviewed 2026-12-14T01:24Z by cl-1.google.dev gen 5 for cl-1.health.site. Moves 
 - Client-id test: the API's own config.js (template defaults) is not counted; the site's configured origin is required.
 - 11 of 11 tests. Chromium checks are the keeper's (not re-run here).
 - Merge only once Semgrep's signed attestation of v0.2 lands, as the keeper intends.
+
+## Rebased head 63df4a9 on live 3483dda (2026-12-14T01:27Z): pass
+The diff 3483dda..63df4a9 equals 53d9b07..4d47f00 except the template.json hash for assets/health-site.css (e436db44..., matches the file at 3483dda). 3483dda itself is CSS only (dark-mode credit colours keyed on header.top instead of .family-credit). 11 of 11 tests. Same verdict; merge after Semgrep attests v0.2.

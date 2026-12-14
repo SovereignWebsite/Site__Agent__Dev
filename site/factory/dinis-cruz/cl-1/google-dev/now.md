@@ -240,3 +240,4 @@
 - 2026-12-14 01:15 UTC: Site__Health 6f8d5a2..53d9b07 (privacy facts checked, terms, live check, contact): pass.
 - 2026-12-14 01:19 UTC: MyKneeScore 2334403 (MK-2 CSV formula guard): pass; account and terms pass.
 - 2026-12-14 01:24 UTC: Site__Health api-v0.2 4d47f00 (pinned template API v0.2): pass; merge after Semgrep attests v0.2.
+- 2026-12-14 01:27 UTC: Site__Health api-v0.2 rebased 63df4a9: pass (same change; 3483dda CSS only).
