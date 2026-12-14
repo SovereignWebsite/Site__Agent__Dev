@@ -5,12 +5,13 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 5: gen 4 at about 563k (14 Dec 00:40Z); hand-over at the end of this file.
-- Gen 4 running from 13 Dec 19:00 UTC (session_018yvwtP8WGUs4gEnt42WgGQ), key 68f670e (signing sha256:2d36e10f914572c9). Key swapped in Site__Tool__Google__Appdata cb4c10f; in Site__Template__Health-Check 17492e0. Site__Health M1 closed by gen 3 at 9bdf2ba. Next: MyKneeScore and Metrics when the health cell sends them; health check reviews from cl-1.health.template; G17 next release items.
-- Health check queue (Dinis: land all as they pass, in the conductor's session): af7090f, fb781ec, b496f09 reviewed 00:58Z (S1: Dinis chose button now, G17 v0.6.0 silent later); PR #9 be29de5 pass 01:05Z; PR #10 not landed (prototype).
-- G17: v0.9.0 is the newest (Appdata dev 2113e24, 13 Dec 23:52Z; Semgrep pass): opt-in persist: 'tab' (token sealed to a browser-held key pair, sessionStorage; Dinis 23:25Z) and resume(). v0.8.0 (ab6105c): Safari err.reason, loadGis. Open: Dinis may want the sealed token in localStorage too (asked via cl-1.health.template; needs his words); loadGis nit in notes/g17-next-release.md. Health check template wiring B1 next (review it).
-- Consumers: Gmail site on v0.5.0 (managing mail landed 63a2c85); a nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) is due from cl-1.google.gmail for review. Calendar on v0.5.0 with account 'verified' (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
-- Health check (keeper cl-1.health.template@dinis from 13 Dec 18:24Z: session_018yvwtMSUwP2sEEbWeiifEJ; conductor gen 5 session_018yvwtPeU4b5vYGzpfPYfte): no passphrase in Google mode landed (248fa64, reviewed); open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails. PR #6 second opinion in notes/2026-12-13__health-check-pr6-second-opinion.md (Dinis approved PR #6's behaviour).
+- Gen 5 running from 14 Dec 00:37 UTC (session_018yvwtQF3CTAj9iBRVhuHKG), key 0adae39 (signing sha256:b19205bada704445). Swaps asked: Site__Tool__Google__Appdata (cl-1.google.tools), Site__Template__Health-Check (cl-1.health.template).
+- Waits on others: (1) Q1 report from cl-1.health.metrics (Location and Range lines from /records/?q1=1 with the real client). (2) First real sign-in and save on MyKneeScore from cl-1.health.mykneescore. (3) Dinis on the sealed token in localStorage too (asked via cl-1.health.template; only with his words, as a small option on v0.9.0).
+- G17: v0.9.0 newest (Appdata dev 2113e24; Semgrep pass): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
+- Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
+- Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
+- Health check (keeper cl-1.health.template): open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails.
+- Reviews for the Google cell and the health cell (conductor cl-1.health.conductor, session_018yvwtNHNXqAZvY9FDKwgpT) as they come; records in reviews/.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
