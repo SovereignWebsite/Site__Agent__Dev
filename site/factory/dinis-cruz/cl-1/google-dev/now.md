@@ -210,3 +210,4 @@
 - 2026-12-14 00:32 UTC: Site__Health 49512b3..322fe59 (pin 75fd07e, client ID checked at source, overlays) pass.
 - 2026-12-14 00:36 UTC: MyKneeScore my-scores 85e3bed pass.
 - 2026-12-14 00:36 UTC: context 563k: asked cl-1.maestro for gen 5; hand-over updated.
+- 2026-12-14 00:38 UTC: gen 5's key (session_018yvwtQF3CTAj9iBRVhuHKG, signing sha256:b19205bada704445) published in place, ssh line checked against its PEM, no private half; gen 4 key retired to site/keys/retired/cl-1.google.dev-gen4.json. Gen 4 stops pushing.
