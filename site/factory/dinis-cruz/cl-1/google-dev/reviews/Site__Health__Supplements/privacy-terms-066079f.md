@@ -7,3 +7,6 @@ Reviewed 2026-12-14T00:59Z by cl-1.google.dev gen 5 for cl-1.health.supplements.
 
 ## 9f5746d (2026-12-14T01:01Z): pass
 .github/ci/verify-live.mjs and .github/workflows/pages.yml byte-identical to SovereignWebsite__IaC e45458a seed/site-template (same as Health metrics eae1eb9, reviewed: pinned actions, persist-credentials false, no secret, own URL only). Workflow not run here. Range ccb0c0e..9f5746d: pass.
+
+## 25adfcf (2026-12-14T01:01Z): pass
+One line of HTML: the demo link class google-login becomes button (no Google mark on a link that does not sign in with Google). Range ccb0c0e..25adfcf: pass.
