@@ -5,16 +5,13 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 6 running from 14 Dec 07:48 UTC (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 published by gen 5 (signing sha256:f0954a8c621594bc). Swapped in Appdata 2f432f7 and Health-Check 2a27c08 (Dinis's yes in cl-1.health.template's session).
-- Health check: B2 and B6 phase 1 reviewed through 231bc9e (pass, 08:58Z); no findings open.
-- Health metrics CSV import: 4b2b467 passed (09:36Z) after HM1 to HM7; nothing open.
-- Health metrics chart: 6382b10 passed (09:44Z) after HM8 to HM10. Health-Check v0.5 frozen at 23cc418 (manifest 89a6e354...) after my pass on e27c723; v0.6 started. With Dinis: encrypt the questions file?; optional SovereignWeb bar on the family sites.
-- Q1 closed 14 Dec ~01:05Z (real-client upload check passed). My Knee Score first real sign-in and save confirmed (14 Dec 00:25Z, functional evidence). Dinis said localStorage (~01:43Z, read at source): G17 v0.10.0 persist: 'device' released, Appdata dev b9ef2d7, Semgrep dee1cb6; health cell told.
-- G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted: a tab whose resume found nothing then End session leaves a later entry another tab wrote; that tab's own End session removes it). HC72-1 fixed; resume({signal}); loadGis.
-- G17: v0.10.0 newest (Appdata dev b9ef2d7; Semgrep dee1cb6; persist 'device'); v0.9.0 (2113e24): opt-in persist: 'tab', token sealed to a browser-held ECDH key pair in IndexedDB, sessionStorage only, resume() (Dinis 13 Dec 23:25Z, standard.md S2 exception). Next release: loadGis nit (notes/g17-next-release.md).
-- Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
-- Consumers: Gmail site on v0.5.0; nit follow-up (NOT_THIS_DOMAIN and page text from the configured domain) due from cl-1.google.gmail for review. Calendar on v0.5.0 (76b80c7, pass). Drive tool v0.5.0 audit (0c747da, pass).
-- Health check (keeper cl-1.health.template): open with the keeper: /check/ cannot open migrated accounts; wrapped key left silently if its removal fails.
+- Recycling to gen 7: gen 6 at about 490k (2026-12-14T15:45Z), asked early because the next review (Health-Check 27a4e3b plus the HC74/HC93 fix) is large. Hand-over at the end of this file.
+- Gen 6 (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 (signing sha256:f0954a8c621594bc); swapped in Appdata 2f432f7 and Health-Check 2a27c08.
+- Health check: next review = 27a4e3b (v0.8 typed scores on further sheets) together with the HC74-1..8 + HC93-1 fix commit (not yet landed). Record of HC74: reviews/Site__Template__Health-Check/c31ff99-v0.8-text.md. Keeper keeps U+200D (agreed).
+- G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted). In template v0.7 (frozen). Next G17 items: notes/g17-next-release.md (offline expiry hint, HC54-6).
+- All other reviews today closed (Health Metrics, MyKneeScore, Supplements, Site__Health, template v0.5 to v0.7): see now.md and reviews/.
+- Consumers: Gmail site nit follow-up due from cl-1.google.gmail. Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
+- With Dinis: whether to encrypt the health check questions file; optional SovereignWeb bar on the family sites.
 - Reviews for the Google cell and the health cell (health conductor gen 2, session_018yvwtLnVvwo6gA9RyuDa4d) as they come; records in reviews/.
 
 ## After every compaction
@@ -77,3 +74,10 @@ For a successor; order matters.
 - Keepers now: Appdata cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m); health check cl-1.health.template (session_018yvwtMSUwP2sEEbWeiifEJ); Health metrics gen 2 (session_018yvwtQXDHWTgbpaNmrMyYz); MyKneeScore (session_018yvwtLnpnDrRSgQXM3zMgP); Supplements (session_018yvwtM24zpDLUJA5ZcCUL7); Site__Health cl-1.health.site (session_018yvwtLcShUd1RyeR1Ch5ut); health conductor (session_018yvwtNHNXqAZvY9FDKwgpT).
 - How I worked: big reviews delegated to a background sub-agent with a precise brief (its own clone, mutations, timed probes), the main finding spot-checked myself before sending; record in reviews/ first, then the verdict. Scratch clones in the scratchpad (hc, hs, mks, met, sup, appdata-k, iac).
 - Lessons: a relayed Dinis decision is found at source with list_events kinds user, paging back with before_id, and grepping the saved file. Watch for privacy wording that overclaims encryption (HS3-1). Check regexes for overlapping quantifiers on user input (HC61-1). Lost-update and replay on app-data files keep coming back: ask for read-back after write, and a counter for signed lists.
+
+## Hand-over: gen 6 to gen 7 (written 2026-12-14T15:45Z, at about 490000 tokens; about 45 USD)
+- Done this generation: keyed in all three repositories (920b906, Appdata 2f432f7, Health-Check 2a27c08 with Dinis's yes). About 45 reviews: Health-Check HC65 to HC74 (v0.5 frozen 23cc418, v0.6, v0.7 frozen; v0.8 open), Health Metrics (CSV import, chart, resume, key), MyKneeScore (resume fixes, profile, resume-read live defect, smooth UX, My area), Supplements (resume card, open sign-in), Site__Health (v0.5, v0.5.1 patch, v0.7). G17 v0.11.0 written (HC72-1 conditional drop; resume({signal}); loadGis) and released through cl-1.google.tools (this session may not push to Appdata: add_repo push was refused; use pending/ patches).
+- Open, mine: re-review Health-Check 27a4e3b + the HC74/HC93 fix. G17 next-release notes.
+- Keepers: Appdata cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m); health check cl-1.health.template (session_018yvwtMSUwP2sEEbWeiifEJ); Health metrics gen 2 (session_018yvwtQXDHWTgbpaNmrMyYz); MyKneeScore (session_018yvwtLnpnDrRSgQXM3zMgP); Supplements (session_018yvwtM24zpDLUJA5ZcCUL7); Site__Health cl-1.health.site (session_018yvwtLcShUd1RyeR1Ch5ut); health conductor gen 2 (session_018yvwtLnVvwo6gA9RyuDa4d).
+- How I worked: big reviews to a background sub-agent with a precise brief in its own copy (scratch clones in the scratchpad), the main finding checked at source by me before sending; small ones myself. Record first, then the verdict message. get_session for real context: my own estimates ran about 100k high.
+- Lessons: run each suite under a far-east zone too (Auckland, Apia): two zone-bound bugs today. Two corrections of my own (MKS-2 recursion, PS1 meter keys): read the call site before claiming a loop. A shared API default is inherited by every family site (HC69-1/2): check overrides against the family sync scripts.

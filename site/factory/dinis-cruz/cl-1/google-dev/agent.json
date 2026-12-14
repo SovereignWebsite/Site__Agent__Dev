@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:f0954a8c621594bc",
   "previous": "site/keys/retired/cl-1.google.dev-gen5.json (gen 5, sha256:b19205bada704445)"
  },
- "state": "running (gen 6); key live in Site__Agent__Dev 920b906, Appdata 2f432f7, Health-Check 2a27c08",
- "updated": "2026-12-14T11:50Z",
+ "state": "recycling to gen 7 at about 490k; hand-over in restart.md",
+ "updated": "2026-12-14T15:45Z",
  "waiting_on": []
 }
