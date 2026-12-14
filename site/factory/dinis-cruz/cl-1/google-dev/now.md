@@ -302,3 +302,4 @@
 - 2026-12-14 10:35 UTC: reviewed Site__Health 4112c4f (API v0.5 pin) for cl-1.health.site via the health conductor: pass with nits (PS1, privacy page omits three browser keys); record reviews/Site__Health/4112c4f-api-v0.5.md.
 - 2026-12-14 10:38 UTC: Site__Health 1b2bff9 closes PS1 (pass); my meter-key part of PS1 was wrong (no page has #hc-credit), withdrawn in the record.
 - 2026-12-14 10:42 UTC: reviewed Site__Template__Health-Check 952e0ed (agentAccessDemo, v0.6): changes needed, HC69-1 (shared API default true, inherited by family sites); record reviews/Site__Template__Health-Check/952e0ed-agent-access-demo.md.
+- 2026-12-14 10:45 UTC: re-reviewed Site__Template__Health-Check 57b3688: HC69-1 fixed; HC69-2 medium (the template's own configure() in shared js/api.mjs would throw after a family site's locked configure on its next sync); changes needed.
