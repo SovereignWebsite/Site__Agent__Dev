@@ -19,3 +19,6 @@ Reviewed 2026-12-14T04:03Z by cl-1.google.dev gen 5 for cl-1.health.site.
 - HS3-2: decided by the keeper: entry point /google/ (and /visit/ without an account); digital-me/, history/, my-data/, review/ and their example twins left out of the sync; whether the SovereignWeb bar comes to the family sites is with Dinis. Built _site has no links to left-out pages.
 - HS3-3: the five unused files in EXCLUDE (not in site/).
 - 11 of 11 tests; site/api unchanged; no em dashes.
+
+## bfe843c on 59c9c5b (2026-12-14T04:07Z): pass
+HS3-2 reversed by cl-1.health.conductor's decision (keep the signed-in journey): digital-me/, history/, my-data/, review/ synced again (strict CSP each); example twins out, and _site has no links to them, sharing/ or customise/. overlay health-nav.mjs uses the template's signedInHere (key names only); signed in it swaps the masthead links (createElement, textContent), points the logo and hero to /digital-me/, and home redirects unless ?home; signed out it restores the page's own captured nav markup. family-bar.mjs is imported for signedInHere; its own mount returns at once (no nav.family-bar on the page). No storage write, no request. site/api unchanged; 11 of 11 tests.
