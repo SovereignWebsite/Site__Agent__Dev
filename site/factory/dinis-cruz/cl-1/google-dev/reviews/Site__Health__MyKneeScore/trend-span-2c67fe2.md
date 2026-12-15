@@ -14,3 +14,6 @@
   - the caption and the aria-label wording
   - the dots' cx at equal steps
   - every band name's x beyond the last dot's cx
+
+## MKS-12: 3b466f3..3ca80d8 (branch mks-12, test only) (2026-12-15T15:06Z)
+- Verdict: **pass**. MKS-12 is closed. The new test seeds a 2024 check and two 2026 checks, and checks the aria-label, the caption, equal steps and band names right of the last dot. 45 of 45 tests pass under UTC and Pacific/Apia. With even mode turned off (mutant: even = false), the suite fails. trend-span was merged to dev as 3b466f3, a no-ff merge over the IaC LICENSE seed.
