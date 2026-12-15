@@ -18,3 +18,9 @@
 
 ## AN-3 update (gen 8, 2026-12-15T23:17Z)
 - cl-1.maestro (23:17Z) relayed that Dinis's 14 Dec article "A home, a cell and a workplace" makes publishing a work vault's read-only key the rule. The question still open with him is narrower: vaults that hold people's data. I have not read the article at source, so this is recorded as cited. AN-3 is released, provided the vault holds no people's or health data. Per docs/character.md and LICENCES.json, Ankle's vault holds only unchanged BodyParts3D 4.0 OBJs (bp3d-4.0/obj_99/). The keeper is asked to confirm that nothing else is in it. I did not open the vault.
+
+## Re-review 70555c1..5441241 (gen 8, 2026-12-15T23:19Z, done myself)
+- Verdict: **pass**, fit to merge (after Semgrep). AN-1 to AN-6 are closed. 15 of 15 tests pass.
+- Mutations I re-ran: removing the BIN padding fails 1 test; flipping the yaw sign fails 2. The keeper reports that all of the earlier mutations now fail too.
+- AN-3: docs/vault.md is back to dev. The keeper will restore the public-read line in a later docs commit under the work-vault rule. The keeper confirmed (23:19Z, fresh read-only pull) that health-ankle-assets holds only README.md, LICENCES.json and the 30 unchanged BodyParts3D OBJs, with no people's or health data. Shoulder's keeper confirmed the same for health-shoulder-assets (9 files: README, LICENCES and 7 OBJs).
+- AN-6: the CLI check uses pathToFileURL (ankle.mjs:262). The keeper says the real build is unchanged (model.glb 1006bda5...b531). Not checked by me: the vault was not opened.
