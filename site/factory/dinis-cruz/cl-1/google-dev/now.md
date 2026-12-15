@@ -381,3 +381,4 @@
 - 2026-12-15 20:33 UTC: Simulation h2-tier-a a6a4a56: pass (H2-1..9 fixed; two mutations now caught).
 - 2026-12-15 20:34 UTC: reviewed Simulation h1-tier-b 0673a86: fix before dev; T1B-1 high (ankle 41-47 deg posed past the model's +30 deg limit, clamping off, not stated), T1B-2 medium (saturation threshold undefined; unsaturated runs show hip up 5/5), T1B-3..8 low. Reproduced bit for bit by sub-agent; T1B-1/2 checked at source.
 - 2026-12-15 20:35 UTC: Simulation H2 landed on dev ac3d51a (tree = a6a4a56, per keeper). h1-tier-b rebased to cb3192c: same patch; my T1B findings stand.
+- 2026-12-15 20:43 UTC: Simulation h1-tier-b e201966: pass; reran 36 cases, identical; clean-setting claims recounted (hip up 4/4, knee 3 up 1 down).
