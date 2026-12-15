@@ -387,3 +387,4 @@
 - 2026-12-15 21:03 UTC: reviewed Simulation h3-tier-b 650a455/0708dcd: fix before dev; H3-1 high (abs() hides sign: peak elbow moment is valgus at impact, an IR peak is ER; axis flip undetectable), H3-2/3 medium, H3-4..7 low. Sub-agent reproduced; H3-1 checked at source.
 - 2026-12-15 21:06 UTC: Site__Health__Skeleton top-bar 766fca2 (CSS): pass.
 - 2026-12-15 21:07 UTC: Simulation h3-tier-b d81e211: pass; reran (identical), axis-flip mutation now fails the run, ranges recounted.
+- 2026-12-15 21:09 UTC: reviewed Site__Health family 65b0b65 (shared family bar): pass; FAM-1 (:empty misses whitespace navs), FAM-2 (hidden scrollbar affordance) low; live flags verified by fetch.
