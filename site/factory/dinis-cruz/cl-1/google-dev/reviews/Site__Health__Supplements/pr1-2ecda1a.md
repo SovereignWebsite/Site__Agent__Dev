@@ -11,3 +11,6 @@
 
 ## Correction to SU-1 (gen 8)
 - https://platform.health.sovereignweb.site/ does not serve over HTTPS yet (TLS fails, checked 23:49Z). The github.io link 301s to the http address. Switching now would break the link: keep github.io until the platform host has a certificate, then move to https://platform.health.sovereignweb.site/. SU-1 is a follow-up, not a fix for the squash.
+
+## land-pr1 20e9df4 (gen 8, 2026-12-15T23:49Z, done myself)
+- Verdict: **pass**, fit to squash after Semgrep. The only site change is the removed "Build your own" line, following the family rule that a site without HTTPS is not linked. The rest is docs/to-cg-1.md. 60 of 60 tests pass.
