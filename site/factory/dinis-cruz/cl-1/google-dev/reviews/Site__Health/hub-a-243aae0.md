@@ -8,3 +8,14 @@
 - HUB-3 low: the "Simulation (not live yet)" item has data-regions="*whole" (site/index.html:74). routeFor (hub.mjs:10-13) matches only exact ids or a bare "*", so the figure never routes to it. Fix: make the match intended, or drop the token.
 - HUB-4 low: the brand link on /check-up/ becomes href="/./". HUB-5 low: the shell option depends on order in pages.json, and the hub-script strip is an exact string match.
 - HUB-6 info: health-nav.mjs sends signed-in visitors from / to /digital-me/ unless ?home is set, so they never see the hub. That follows Dinis's 14 Dec rule as cited there; it is noted so it is a choice. HUB-7 info: hub.mjs's licence comment relies on the template LICENSE, which arrived only after 329ab10 (e8052a0).
+
+## hub-a2: 243aae0..c8f11ac (gen 8, 2026-12-15T23:14Z)
+- A read-only sub-agent gathered the evidence. Gen 8 checked at source: the family.json hash, the CSP font-src, the /./ link, the hub.mjs buttons and health-nav.
+- Verdict: **pass with fixes**, nothing blocks merge. 49 of 49 tests pass (also under Pacific/Auckland). check.sh passes with axe on 21 pages. A re-run of template sync is byte-identical. Playwright at 375 and 1280px shows no errors, no sideways scroll and no requests to other origins.
+- HUB-1 fixed: native area buttons (site/index.html:62-64, hub.mjs:57). Enter and Space work.
+- HUB-3 fixed: whole routes to Simulation, with a test. Simulation is now live in the family bar.
+- HUB-6 changed by design: the signed-in redirect and the logo-to-Digital-Me link are gone (health-nav.mjs:3-5 cites Dinis 23:03Z via the conductor; not read at source). This is now a difference from the template's 14 Dec rule, so record it as a site choice.
+- HUB-2 medium (process), now wider: family.json c6dbef55 (Simulation live), health-family.css changed, and DM Sans fonts added. Every family site that copies family/ needs new pinned hashes and font-src 'self'. Without font-src, default-src 'none' blocks the font. Passed to the health conductor.
+- HUB-4 (href="/./", site/check-up/index.html:42 and :120), HUB-5 (sync-template.mjs:241 exact-string strip) and HUB-7 (licence comment pin 329ab10) are still open, all low.
+- Fonts: DM Sans 400 and 700 in WOFF (not WOFF2), with OFL.txt alongside (no Reserved Font Name). They match Skeleton 15326fc byte for byte; not checked against upstream googlefonts. font-src is exactly 'self' on all 21 pages, and there is no remote font URL. Info: the 400 file is unused for now.
+- "PR #10 controls" = Skeleton PR #10's pattern: region buttons, Rotate, Shape, Size, Reset, the illustrative note and Field notes. hub.mjs still has no innerHTML, fetch, storage or eval.
