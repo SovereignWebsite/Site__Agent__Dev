@@ -396,3 +396,4 @@
 - 2026-12-15 21:17 UTC: reviewed MyKneeScore independent 64bec25: pass; all 40 pages keep the medical-advice line, no broken internal links (changes.json is build output), no family remnants; IND-1 wording, IND-2 dead CSS.
 - 2026-12-15 21:19 UTC: MyKneeScore independent ec80d83: pass (IND-1 fixed; IND-2 accepted).
 - 2026-12-15 21:27 UTC: Site__Health family 67e7ace (home list uses familyLinks): pass.
+- 2026-12-15 22:00 UTC: Simulation family f500aa5: pass (shared files byte-identical to Site__Health 67e7ace; one bar per page).
