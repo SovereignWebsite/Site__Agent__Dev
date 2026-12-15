@@ -16,3 +16,6 @@
 - /admin/ and /agents/ are counted too. MyKneeScore leaves /admin out. Your call.
 - The endpoint is a dev host (dev.send.sgraph.ai) on a live site, as it is on MyKneeScore.
 - The country narrows a visitor down a little, combined with the referring host and the screen class. It is disclosed accurately, nothing outlives the page load, and Dinis asked for it (cited in the client header).
+
+## b31ecd2..a5dee57 (2026-12-15T17:23Z)
+- Verdict: **pass**. The change is privacy wording only, in the page and its overlay, with template.json's written hash updated and the test line added. The page now says plainly that the service sees the IP address the request came from, and that the note holds none. 39 of 39 tests pass. Semgrep's attestation of v1.2.0 is 808065f, as reported by the keeper. The branch is fit to merge.

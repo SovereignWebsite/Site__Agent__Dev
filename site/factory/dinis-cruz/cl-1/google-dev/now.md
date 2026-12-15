@@ -362,3 +362,4 @@
 - 2026-12-15 16:49 UTC: MyKneeScore sg-obs 15260ce: pass (MKS-19..21 closed).
 - 2026-12-15 16:55 UTC: MyKneeScore debug-followup dedea96: pass (MKS-22, MKS-23 closed). Nothing open on MyKneeScore.
 - 2026-12-15 17:22 UTC: reviewed Site__Health sg-obs b31ecd2 (v1.2.0, country from time zone): pass; info: four pages without CSP (pre-existing), /admin counted, dev host.
+- 2026-12-15 17:23 UTC: Site__Health sg-obs a5dee57 (IP wording): pass; fit to merge.
