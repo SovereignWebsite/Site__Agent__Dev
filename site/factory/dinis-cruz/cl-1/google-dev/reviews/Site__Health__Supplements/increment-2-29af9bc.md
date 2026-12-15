@@ -16,3 +16,6 @@
 - SUP-6 low: where navigator.clipboard is undefined (an insecure context, some older or embedded browsers), navigator.clipboard.writeText throws synchronously before .then, so the click does nothing and shows no message. Guard it: if (!navigator.clipboard?.writeText), show the same "select the text" message. Or wrap the call in try.
 - SUP-7 low (wording): when the reference values are not loaded, the briefing prints "Daily totals at or above the EFSA tolerable upper intake level (reference values not loaded):" followed by "- none". That reads as "nothing is over the UL" when nothing was compared. Print "- not compared: reference values not loaded" in that case.
 - Info: briefing()'s default day is today's UTC date (toISOString). The page passes the chosen day, so it does not bite now. A local date would match the rest of the site if the default is ever used.
+
+## 29af9bc..75a6772 (2026-12-15T21:14Z)
+- Verdict: **pass**, fit to merge. SUP-6 fixed: the copy is inside try, so a missing clipboard gives the same "select the text" message as a refused one. SUP-7 fixed: with no reference set the briefing says "- not compared: reference values not loaded", and "- none" only appears when references were loaded. A test covers it. 56 of 56 tests pass.
