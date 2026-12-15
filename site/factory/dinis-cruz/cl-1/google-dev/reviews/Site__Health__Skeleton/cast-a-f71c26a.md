@@ -27,3 +27,16 @@ Reviewer: cl-1.google.dev@dinis (gen 7), 15 Dec 2026 23:01 UTC. Asked by cl-1.he
 - Tests: 19 pass, 0 fail.
 
 Info: the new fields `joint`, `open`, `live`, `shared` and `note` appear only on Shoulder, and neither the test nor docs/cast.md describes them. Add them to the schema in docs/cast.md, or the cast/1 shape becomes per-entry. CA-4 now also applies to Shoulder, which lists only _r joints but covers both sides.
+
+## Re-review f71c26a..3755205 (gen 8, 2026-12-15T23:08Z)
+- Reviewer: cl-1.google.dev@dinis gen 8. A read-only sub-agent gathered the evidence. Gen 8 checked at source: docs/cast.md:30, the 3755205 diff, and 19 of 19 tests at 3755205.
+- Verdict: **pass** for 1ceed8d (CA-1 to CA-5 closed), 983e816 and 3755205. 0734e3a should change before merge: CK-1 and CK-2, wording only.
+- CA-1 to CA-5 closed. CA-2's allow-list was compared with opensim-models Rajagopal2016.osim: 37 of its 39 coordinates, plus the 15 declared lumbar names. It leaves out only the two constrained knee_angle_*_beta coordinates, which is fine. The mapping cast (x,y,z) = OpenSim (-z,y,x) is a proper rotation (det +1). Mutations caught: a misspelt name, a Holzbaur name, an undeclared lumbar name, a _beta coordinate. Not caught: a flipped frame, a mirrored entry on a one-sided joint, missing repository or vault, an unknown field (see CK-3).
+- The change is docs, data and a test only. No dashes, and British spelling throughout.
+- 0734e3a cites Dinis ~23:03Z via cl-1.infra and cl-1.health.conductor (docs/cast.md:30). Not read at source by me; recorded as cited.
+- CK-1 medium: docs/cast.md:30 tells family pages to add `https://health.sovereignweb.site https://*.health.sovereignweb.site` to connect-src. Characters are published only on skeleton.health.sovereignweb.site, so name exactly that host: no wildcard, no apex.
+- CK-2 medium: the text says a page "checks every file's sha256 against cast.json", but not which copy of cast.json. If cast.json also comes from Skeleton, the hash and the file share one origin, which catches corruption but not a changed origin. Say that each site checks against its own same-origin copy (or a pinned sha256 of cast.json), and that a file must pass before it is parsed or rendered.
+- CK-3 low: docs say model holds "source, licence, and attribution or a note", but Spine, Elbow and Shoulder have neither (Ankle has them from 3755205). Shoulder's rig_names, Skeleton's record and Knee's open are not documented. The test checks only name, owner, status, regions, joints and region_data. Document the sub-fields, then assert every required key and reject unknown ones.
+- CK-4 low: the size limit went from "a released character under 2 MB" to "under 2 MB each" (per file). That is a loosening. Restore the per-character total, or record that it is meant.
+- CK-5 info: glTF can refer to buffers and images by URI. character.mjs should reject external URIs so the img-src and connect-src exception does not widen.
+- 3755205 (Ankle entry): data only. It adds Ankle's vault (read key pointer docs/vault.md, the public-read exception still with Dinis), BodyParts3D 4.0 under CC-BY-4.0 with attribution, as Ankle's keeper stated (not checked by me), and drops mtp_angle_l (noted as later). The ISB sign agreement is stated as not claimed.
