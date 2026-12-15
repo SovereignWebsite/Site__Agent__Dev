@@ -356,3 +356,4 @@
 - 2026-12-15 15:20 UTC: MyKneeScore timings-hardening d227e5a: pass (MKS-13, MKS-14 closed); MKS-15 low (observer now starts on the home page too via mks-store import).
 - 2026-12-15 15:24 UTC: MyKneeScore timings-hardening 374fad5 (decode segments): pass; MKS-15 still open.
 - 2026-12-15 15:29 UTC: MyKneeScore timings-hardening 99cb092: pass, MKS-15 closed; nothing open on MyKneeScore.
+- 2026-12-15 16:13 UTC: reviewed MyKneeScore debug-mode 2464725: pass with fix MKS-16 medium (raw data key shown and saved, reproduced); MKS-17 ?debug=on persists from a link; MKS-18 low.
