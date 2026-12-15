@@ -378,3 +378,4 @@
 - 2026-12-15 20:15 UTC: reviewed Site__Health__Simulation h1-tier-a de47c66: pass with fixes SIM-1 (no CSP, inline style), SIM-2 (solver uses full limit: shallow depths falsely unreachable at larger limit), SIM-3..5 low/info. Tables reproduce exactly.
 - 2026-12-15 20:18 UTC: Simulation h1-tier-a 6b25cd7: pass (SIM-1..5 fixed; monotone feasibility checked on my own grid).
 - 2026-12-15 20:30 UTC: reviewed Simulation h2-tier-a 16cf819: pass with fixes H2-1 (knee branch dead: wrists rise), H2-2 (knee moment sign comment), H2-3 (tests miss bent-pose faults), H2-4 (+13.7 not +13.6; 17ot a few percent); H2-5..9 low/info. Sub-agent evidence; H2-1 and H2-4 checked at source.
+- 2026-12-15 20:33 UTC: Simulation h2-tier-a a6a4a56: pass (H2-1..9 fixed; two mutations now caught).

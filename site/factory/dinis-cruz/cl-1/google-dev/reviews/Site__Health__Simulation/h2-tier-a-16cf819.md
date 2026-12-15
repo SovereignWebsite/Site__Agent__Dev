@@ -35,3 +35,12 @@
 - All four tables reproduce exactly, "not reachable" rows included. "+24°, about 20 N m (14%)" is right (24.01°, 20.27 N m, 14.0%). The directions hold over 9 heights × 7 balance points.
 - The page has the family CSP and no inline code. The sliders are labelled, the live summary is debounced, and there are no em dashes. Optionally, point the SVGs at their dynamic figcaption with aria-labelledby.
 - Not checked: the literature, check.sh, and rendering in a browser.
+
+## Re-review: 16cf819..a6a4a56 (2026-12-15T20:33Z)
+- Verdict: **pass**, fit to merge to dev once Semgrep attests. Checked myself.
+- H2-1: the knee branch is removed. The rule keeps the knees straight and says why, and the page is reworded.
+- H2-2: only the back and hip moments are reported, defined as external flexion moments (both hips together).
+- H2-3: the bent-pose and membership tests catch faults now. Two mutations I ran in a scratch copy fail 2 tests each: moving the pelvis into the upper-body level, and rotating the femur centre of mass the wrong way.
+- H2-4: the page now says +13.7 N m, and "only a few percent" is gone.
+- H2-6: the full MIT notice is there, including the warranty and liability paragraph. H2-5, H2-7, H2-8 (g is 9.80665) and H2-9 are done.
+- 28 of 28 tests pass.
