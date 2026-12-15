@@ -21,3 +21,12 @@
 - three.js files are only the official 0.180.0 module and core (e2b5ee6b, 61ba0df0).
 - Digital-Me.html is in no commit and not under site/. No file is over 1 MB (the WebPs are 168 to 322 KB).
 - The family hashes match 67e7ace. 10 of 10 tests pass, and check.sh passes.
+
+## Re-check: 7908ae4..3a1e3e0 (2026-12-15T22:45Z)
+- Verdict: **pass**, fit to merge. SK3-1 to SK3-5 are fixed:
+  - preview.js removes the href from Simulation's primary, minor (unless it points at Skeleton, @3) and footer links, and labels them "(not live yet)".
+  - tools/offline.py has a comment saying why data: is in the offline CSP.
+  - Skeleton-Atlas.html is in .gitignore.
+  - The PMC link is corrected.
+  - The cross-reference marks My Knee Score as having left.
+- Info: the not-live set in preview.js is hard-coded (new Set(['simulation'])) rather than read from family.json's live flags, so it must be edited by hand when Simulation goes live, together with family.json. Deriving it from family.json would keep a single source.
