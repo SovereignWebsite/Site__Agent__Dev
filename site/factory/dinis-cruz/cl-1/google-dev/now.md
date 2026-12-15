@@ -372,3 +372,4 @@
 - 2026-12-15 19:13 UTC: cl-1.maestro correction (19:10Z): Dinis paused schedules, not recycles; recycle at about 570k by asking it. Site__Health sg-obs-131 e4fd54a (v1.3.1, visitor false): pass. Skeleton bd19550 review started (sub-agent).
 - 2026-12-15 19:15 UTC: MyKneeScore change-control 6e139b4: CC-1..7 fixed; CC-8 (MKS-11 shipped in v0.1.20, fixed v0.1.21) to fix.
 - 2026-12-15 19:16 UTC: reviewed Site__Health__Skeleton bd19550 (atlas, after the fact): pass with fixes SK-1/2 medium (no CSP site-wide; inline styles), SK-3..8 low, SK-9..12 info. Evidence by sub-agent, main findings checked at source.
+- 2026-12-15 19:18 UTC: MyKneeScore change-control f614091: pass (CC-8 fixed).

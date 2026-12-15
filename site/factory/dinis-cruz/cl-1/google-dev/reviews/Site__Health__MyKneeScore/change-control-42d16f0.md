@@ -34,3 +34,4 @@
   - MKS-16 to MKS-18 were fixed in a90baab, in v0.1.27 (06b150a).
   - MKS-19 to MKS-21 were fixed in 15260ce, in v0.1.28 (8214391).
 - The new citations (cl-1.observability's 16:10Z and 16:28Z messages, cl-1.health.conductor's 16:07Z and 16:28Z, and the template keeper's 17:36Z) are messages to the keeper. I cannot see them, so I have not verified them. The arithmetic "at least 24" follows from the stated 8, 12 and 18 calls.
+- 2026-12-15T19:18Z: 6e139b4..f614091: **pass**. CC-8 is fixed: MKS-11 now reads "shipped in v0.1.20 and was fixed in v0.1.21". This is a one-line change. The articles are fit to merge and to be relied on, with the caveat that the claims citing other sessions' messages are as cited.
