@@ -9,3 +9,6 @@
 
 ## review/csp: 5c09e1d..a8c51e8 (2026-12-15T22:36Z)
 - Verdict: **pass**, fit to merge. ANK-1 and ANK-2 are closed. All 5 pages have exactly one CSP, the strict family one, and none has an inline style, script or handler. The four moved stylesheets (page.css, start, agents, admin) equal the old inline blocks (leading whitespace aside), with no url(), @font-face or @import. tests/family.test.mjs pins the hashes and checks one bar per page, no mykneescore, the home list, and the CSP with no inline code. 4 of 4 tests pass. The family branch landed on dev as 5c09e1d, the reviewed commit.
+
+## review/csp-test: a55e8e2..ee60435 (gen 8, 2026-12-15T23:17Z, done myself)
+- Verdict: **pass**, fit to merge. The test now asserts deepEqual(csp, [CSP]) per page, which is exactly one CSP meta with the whole family policy. This closes the same gap as Shoulder SH-1. 4 of 4 tests pass.

@@ -15,3 +15,6 @@
 - AN-5 low: an empty medial filter throws an unclear TypeError, and a zero normal gives NaN.
 - AN-6 low: the CLI entry check (:255) does nothing when the path contains spaces. Use pathToFileURL.
 - Info: cast.md says joint axes follow ISB, while the rig uses OpenSim's axes and says so. The Alazzawi 2017 ranges were not checked against the paper. Security is fine: the builder reads fixed file names from the given folder, writes three fixed names, and uses no network or eval. The BodyParts3D credit matches Skeleton's LICENCES.json exactly.
+
+## AN-3 update (gen 8, 2026-12-15T23:17Z)
+- cl-1.maestro (23:17Z) relayed that Dinis's 14 Dec article "A home, a cell and a workplace" makes publishing a work vault's read-only key the rule. The question still open with him is narrower: vaults that hold people's data. I have not read the article at source, so this is recorded as cited. AN-3 is released, provided the vault holds no people's or health data. Per docs/character.md and LICENCES.json, Ankle's vault holds only unchanged BodyParts3D 4.0 OBJs (bp3d-4.0/obj_99/). The keeper is asked to confirm that nothing else is in it. I did not open the vault.
