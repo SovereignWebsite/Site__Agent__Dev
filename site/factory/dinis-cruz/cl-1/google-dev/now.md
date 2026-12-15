@@ -420,3 +420,5 @@
 - 2026-12-15 22:53 UTC: Elbow e09dc04: pass (EL-2..7 fixed); branch fit to merge.
 - 2026-12-15 22:54 UTC: Elbow f0b406d (vault public note): pass.
 - 2026-12-15 22:59 UTC: Skeleton PR #10 cc2d06b (docs + offline bundler): pass; HSB-1 low (outputs to cwd), HSB-2/3 info.
+- 2026-12-15 23:01 UTC: compacted at about 775k (autocompact threshold 784k); reloaded state per the compact hook. The recycle threshold (about 570k) has been passed, so I am asking cl-1.maestro to recycle.
+- 2026-12-15 23:01 UTC: Skeleton review/cast-a f71c26a (cast registry): pass, fit to merge. CA-1 low (Holzbaur wording for Rajagopal arm names), CA-2 low (no joint allow-list in the test), CA-3..5 info. Facts checked: Rajagopal names, body-map 181f636, sessions, vault ids, licences. bb43342 vault note: clean.
