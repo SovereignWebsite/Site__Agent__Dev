@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
+- Recycle paused (cl-1.maestro 19:09Z 15 Dec, relaying Dinis): compact near the limit instead; sub-agents for large reviews; message the maestro only what needs Dinis.
 - Gen 7 running (session_018yvwtQhLym2hqkHvsxY22n, started 15 Dec 01:46Z), key e65b681 (signing sha256:7438cc09837ff412), published in place by gen 6; gen 6 retired. Swapped in Appdata 06e6a4f (cl-1.google.tools) and Health-Check a5e4277 (cl-1.health.template, on Dinis's yes).
 - Health check: v0.8 passed at 6446179 (fit to freeze). v0.9: HC76 and HC77 closed at 67a8814, pass; fit to freeze as far as my reviews go.
 - MyKneeScore: API v0.8 live at dev de1672b; MKS-11 fix branch paper-msg 92b4731 pass. Nothing open.
