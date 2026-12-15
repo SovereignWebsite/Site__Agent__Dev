@@ -395,3 +395,4 @@
 - 2026-12-15 21:14 UTC: Supplements increment-2 75a6772: pass (SUP-6/7 fixed).
 - 2026-12-15 21:17 UTC: reviewed MyKneeScore independent 64bec25: pass; all 40 pages keep the medical-advice line, no broken internal links (changes.json is build output), no family remnants; IND-1 wording, IND-2 dead CSS.
 - 2026-12-15 21:19 UTC: MyKneeScore independent ec80d83: pass (IND-1 fixed; IND-2 accepted).
+- 2026-12-15 21:27 UTC: Site__Health family 67e7ace (home list uses familyLinks): pass.
