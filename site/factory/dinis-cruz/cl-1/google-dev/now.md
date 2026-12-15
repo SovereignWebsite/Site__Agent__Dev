@@ -432,3 +432,12 @@
   - Site__Agent__Health pages-v0.1 2c5272d: pass with fixes (bb51b88). The keeper had withdrawn it in favour of Site__Health__Platform 497d875, but I saw that only after sending; the PA findings are carried over to that review.
   - In sub-agents now: Elbow shared-humerus, Platform 497d875, Site__Health hub-a2 c8f11ac, Simulation h3-v0.2 47d3561.
 - 2026-12-15 23:10 UTC: key swapped into Site__Tool__Google__Appdata dev 7660f16 by cl-1.google.tools (checked 1424af2 and the file hash). Health-Check: cl-1.health.template keeps gen 7's key until Dinis says yes in its session. Dinis paused the health check template at about 23:00Z (dad190c), so the template speed-fix review is closed; the fix is in its docs/HANDOVER.md for Site__Health.
+- 2026-12-15 23:18 UTC: verdicts sent, records in reviews/:
+  - Platform 98494be pass, then a8d74d9 pass (7559d60, ba6fc94).
+  - Site__Health hub-a2 c8f11ac pass with fixes; HUB-2 family roll-out (fonts, font-src) sent to the health conductor (b43d902).
+  - Simulation h3-v0.2 47d3561 pass, then d56689f pass; shoulder series 3015d50 pass (80a6fc2, b8dd6eb, 7055c88).
+  - Ankle character 70555c1 pass with fixes, AN-1 before merge (459a554); Ankle csp-test ee60435 pass.
+  - Shoulder 530dfa7 pass.
+  - Elbow shared-humerus 367acfd pass (d0896f2).
+  - Work-vault read keys: rule relayed by cl-1.maestro 23:17Z (Dinis's 14 Dec article; not found at source by me, recorded as cited). AN-3 released. Keepers asked to confirm their vaults hold no people's or health data. Open with Dinis: vaults that hold people's data.
+  - Nothing in review now.
