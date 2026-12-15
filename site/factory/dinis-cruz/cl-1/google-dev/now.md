@@ -358,3 +358,4 @@
 - 2026-12-15 15:29 UTC: MyKneeScore timings-hardening 99cb092: pass, MKS-15 closed; nothing open on MyKneeScore.
 - 2026-12-15 16:13 UTC: reviewed MyKneeScore debug-mode 2464725: pass with fix MKS-16 medium (raw data key shown and saved, reproduced); MKS-17 ?debug=on persists from a link; MKS-18 low.
 - 2026-12-15 16:43 UTC: reviewed MyKneeScore sg-obs a70da7f: pass with wording fixes MKS-19 ("no analytics" line now contradicted) and MKS-20 (IP address overclaim), MKS-21 low.
+- 2026-12-15 16:48 UTC: re-reviewed MyKneeScore debug-mode a90baab: pass (MKS-16..18 closed); MKS-22 low (escaped key record in a JSON string not masked, probe), MKS-23 low (wrapper still records after Sign out).

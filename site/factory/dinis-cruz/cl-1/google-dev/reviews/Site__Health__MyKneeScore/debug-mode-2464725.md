@@ -13,3 +13,11 @@
 - MKS-18 low: with a Request object as input, the request body is never read (bodyText(init.body) of {}), so the panel shows "(empty)" for a body that exists. Use req.clone().text() when input is a Request. The URL, method and headers are already taken from req.
 - Info: res.clone().text() on every response reads each whole body a second time, and only in debug mode. That is fine for this site's sizes. Binary bodies become text but are cut.
 - Info: the privacy line should add that Save writes a file holding the results in clear (and, until MKS-16 is fixed, the key).
+
+## Re-review: 2464725..a90baab (2026-12-15T16:48Z)
+- Verdict: **pass**, fit to merge. MKS-16, MKS-17 and MKS-18 are closed. 56 of 56 tests pass.
+- MKS-16: maskBody() masks the key fields in JSON by field and in other text by pattern. My probe with a real-shaped data key record: JSON is masked, a multipart upload is masked.
+- MKS-17: ?debug=on now applies to that load only and is removed with replaceState. The lasting switch is only the admin button. Sign out calls debugReset().
+- MKS-18: a Request body is now read with req.clone().text().
+- MKS-22 low (probe): a key record held as a JSON string inside JSON (escaped quotes, for example {"content":"{\"raw\":\"...\"}"}) is not masked. maskKeysIn does not look inside string values, and the pattern pass runs only when the body is not JSON. No call this site makes today produces that shape, as far as I can see. Close it cheaply: in maskKeysIn, parse a string value that starts with "{" and mask inside it, or run the pattern pass on the JSON text as well, for escaped quotes too.
+- MKS-23 low: after debugReset() the fetch wrapper stays installed and the panel stays mounted until a reload. So calls made after Sign out on the same page, the revoke and any new sign-in, are still recorded and shown. Set a stopped flag in debugReset, so that push() records nothing, or reload after sign-out when debug was on.
