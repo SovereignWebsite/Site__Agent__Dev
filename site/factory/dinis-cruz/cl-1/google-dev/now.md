@@ -408,3 +408,4 @@
 - 2026-12-15 22:24 UTC: MKS restore-credits 211e0ab pass (RC-1); visitor-id rebased 102b2b3 same patch, MKS-24 open.
 - 2026-12-15 22:28 UTC: MKS visitor-id 41847fd: pass (MKS-24 fixed).
 - 2026-12-15 22:33 UTC: reviewed Site__Health__Ankle family 5c09e1d: pass; ANK-1 no CSP site-wide (pre-existing), ANK-2 no tests.
+- 2026-12-15 22:34 UTC: Site__Health__Elbow 82a8897 (family bar, after the fact): pass; ELB-1 no CSP (pre-existing), ELB-2 no tests.
