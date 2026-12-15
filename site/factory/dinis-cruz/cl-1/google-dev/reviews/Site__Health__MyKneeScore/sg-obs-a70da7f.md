@@ -40,3 +40,4 @@
   - line 112, "send the anonymous counts";
   - line 113, "each page sends small anonymous notes".
   - With the visitor code on, the notes are pseudonymous (HS-OBS-2), so these contradict the paragraph below them. Reword, for example: "counts that carry no name, email or account, and a random visitor code (see Counting visits)".
+- 2026-12-15T22:24Z: rebased as 102b2b3 on 211e0ab, with the same patch as a98675c (diff of diffs empty). MKS-24 is still open: privacy.html still says "anonymous" in 3 lines.

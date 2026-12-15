@@ -405,3 +405,4 @@
 - 2026-12-15 22:12 UTC: Supplements seed-csp c75a958: pass.
 - 2026-12-15 22:18 UTC: MyKneeScore restore-credits f1bae93: pass vs v0.1.31; RC-1 low (hub page lacks the restored credit line the article says is on every page).
 - 2026-12-15 22:22 UTC: MyKneeScore visitor-id a98675c: fix MKS-24 (privacy still says anonymous in 3 lines) before live; code passes.
+- 2026-12-15 22:24 UTC: MKS restore-credits 211e0ab pass (RC-1); visitor-id rebased 102b2b3 same patch, MKS-24 open.

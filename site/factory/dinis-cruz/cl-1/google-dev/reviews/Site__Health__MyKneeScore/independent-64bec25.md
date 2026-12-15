@@ -29,3 +29,4 @@
   - family.css keeps the sg-obs button style and adds .sws-top ~ .family-credit { --family-top: 2.6rem }.
 - All 41 pages keep "not medical advice". Every internal link resolves, except the build-written /changes.json. 59 of 59 tests pass.
 - RC-1 low: the night article says the credit line "Technology by RiskMandate · Sponsor: OmKneeHealth" and "Based on the health check template" are put back "on every page". 40 of 41 pages have them, but admin/changes/index.html (the change-control hub) does not, although it had the credit line in v0.1.31. Either restore it there or reword the article.
+- 2026-12-15T22:24Z: f1bae93..211e0ab: **pass**, RC-1 fixed. The change-control hub has the v0.1.31 footer back (the credit line and the template line) and the menu, without the family bar. restore-credits is fit to merge.
