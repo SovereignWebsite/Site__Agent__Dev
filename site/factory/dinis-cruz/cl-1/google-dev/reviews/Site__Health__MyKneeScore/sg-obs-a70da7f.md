@@ -17,3 +17,9 @@
 - MKS-20 medium (overclaim): #counting says "Never ... your IP address". The note holds none, but each note is a request from the person's browser to dev.send.sgraph.ai, which, like any host, sees their IP address. The panel's "no IP address from us" is accurate; the privacy page is not. Say: "The note holds no IP address; like any web host, dev.send.sgraph.ai sees the address a request comes from." Do not add whether SG/Send logs it, unless its keeper says so.
 - MKS-21 low: drive.read times only the main sheet's history(), not the paper sheet, and fires again on every readAll (after each edit or delete). The page cap of 20 bounds it. Say "reading your scores" means the main results, or move the timing to cover both.
 - Info: the endpoint is a dev host (dev.send.sgraph.ai) on a live health site. If a production host follows, the config, the CSP on 34 pages and the privacy line all change together.
+
+## Re-review: a70da7f..15260ce (2026-12-15T16:49Z)
+- Verdict: **pass**, fit to go live. Only privacy.html changed. MKS-19, MKS-20 and MKS-21 are closed.
+- MKS-19: the opening line now reads "No cookies, no advertising, no cross-site tracking; anonymous counts only" and names dev.send.sgraph.ai, with a link to #counting.
+- MKS-20: "A note never holds ... your IP address" now sits beside "The store, like any web server, sees the address each request comes from." This is accurate, and it claims nothing about logging.
+- MKS-21: the timing is now worded as "reading your saved test results in My area".
