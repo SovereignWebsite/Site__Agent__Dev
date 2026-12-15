@@ -31,3 +31,14 @@
   - The cross-reference marks My Knee Score as having left.
 - Info: the not-live set in preview.js is hard-coded (new Set(['simulation'])) rather than read from family.json's live flags, so it must be edited by hand when Simulation goes live, together with family.json. Deriving it from family.json would keep a single source.
 - 2026-12-15T22:46Z: 3a1e3e0..bd0312b (docs only): **pass**. docs/model-family.md (PR #9's note) and vault-pending.md, which records three archived studies in the vault (Digital-Me.html, Health-in-Motion.html, Cast.gif, each with size and sha256), not served. No secrets, no em dashes, no My Knee Score family claim. Info: model-family.md opens "Dinis chose a cast of programmatic models...", a decision attributed to him in ChatGPT's text that I have not seen at source. Cite where he said it, or reword it as the proposal. The branch b06d00d..bd0312b is fit to merge.
+
+## PR #10: conductor/chatgpt-pr-10, 7774dda..cc2d06b (docs and an offline tool) (2026-12-15T22:59Z)
+- Verdict: **pass**, fit to merge. Checked myself. Nothing is served: everything is under docs/health-studio/.
+- bundle.py:
+  - It fetches 9 assets by URL from assets.json, every one with a 64-character sha256 pin, and refuses any that differ. 8 are on https://skeleton.health.sovereignweb.site, and 1 (knee.glb) comes from raw.githubusercontent.com SovereignWebsite/AgileCell__Education__Knee-VR on the dev branch.
+  - It inlines them as base64 into an offline copy of the prototype, and zips per-site examples.
+  - There are no shell or subprocess calls, and no pickle.
+- The docs (README, REVIEW, and vault-pending's new list of the prototype, video, GIF and JPGs with hashes) contain no token, no em dashes, no My Knee Score family claim and no private person.
+- HSB-1 low: bundle.py reads Health-Studio.html and the JPGs from its own folder (they are in the vault, not the repository) but writes Health-Studio-Offline.html and Clinic-Examples.zip to the current directory. Run from the repository root, those large files land untracked beside the code. Write them next to the script or to a build folder, and add them to .gitignore, as Skeleton-Atlas.html is.
+- HSB-2 info: knee.glb comes from a moving branch URL (Knee-VR dev). The pinned sha256 makes it fail closed, but it will break when that file changes. Pin it to a commit URL.
+- HSB-3 info: the cache path is root/<manifest key>, unchecked. The keys are committed basenames, so there is no risk today. A basename check (no / or ..) would keep it so.

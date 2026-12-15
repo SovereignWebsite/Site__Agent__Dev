@@ -419,3 +419,4 @@
 - 2026-12-15 22:52 UTC: Elbow EL-1 accepted by design per vault owner (public-read assets vault); Elbow v0.1 ead4e7d passes; asked Dinis to confirm the exception to the no-token rule.
 - 2026-12-15 22:53 UTC: Elbow e09dc04: pass (EL-2..7 fixed); branch fit to merge.
 - 2026-12-15 22:54 UTC: Elbow f0b406d (vault public note): pass.
+- 2026-12-15 22:59 UTC: Skeleton PR #10 cc2d06b (docs + offline bundler): pass; HSB-1 low (outputs to cwd), HSB-2/3 info.
