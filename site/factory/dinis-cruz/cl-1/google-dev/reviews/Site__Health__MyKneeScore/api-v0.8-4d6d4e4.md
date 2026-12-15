@@ -22,3 +22,7 @@
 - MKS-8 fixed. #msPaperMsg (role status) says when the paper sheet would not open or read.
 - MKS-11 low, new: render() returns early with the empty card when there are no rows, before it sets #msPaperMsg, and #msPaperMsg sits inside #msHave. A person whose only results are paper scores, and whose paper sheet fails to read, sees "no results yet" and no message. Set the message before the early return, or put it outside #msHave.
 - Info: if Remove my profile empties 'about' but the legacy remove then fails, the dialog shows the error and the profile stays shown. The next read would copy the legacy row back, which matches what the person was told (the remove failed), so nothing is silently undone.
+
+## Review: de1672b..92b4731 (branch cl-1-health-mykneescore/paper-msg, MKS-11) (2026-12-15T02:23Z)
+- Verdict: **pass**. MKS-11 is closed. #msPaperMsg now sits at the top of #msView, outside #msHave, and is set before the early return for the empty card. 44 of 44 tests pass under UTC and Pacific/Apia, including the new case of no checks plus a paper sheet that cannot open. The change touches no site/api file. The message is set with textContent.
+- api-v0.8 is merged and live at dev de1672b, as its keeper reports (live v0.8 49 of 49 files, serve-check 74 of 74). I have not checked the live site myself.
