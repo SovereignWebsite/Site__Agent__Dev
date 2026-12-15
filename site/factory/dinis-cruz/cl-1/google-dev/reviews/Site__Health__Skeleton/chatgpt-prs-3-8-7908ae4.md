@@ -42,3 +42,8 @@
 - HSB-1 low: bundle.py reads Health-Studio.html and the JPGs from its own folder (they are in the vault, not the repository) but writes Health-Studio-Offline.html and Clinic-Examples.zip to the current directory. Run from the repository root, those large files land untracked beside the code. Write them next to the script or to a build folder, and add them to .gitignore, as Skeleton-Atlas.html is.
 - HSB-2 info: knee.glb comes from a moving branch URL (Knee-VR dev). The pinned sha256 makes it fail closed, but it will break when that file changes. Pin it to a commit URL.
 - HSB-3 info: the cache path is root/<manifest key>, unchecked. The keys are committed basenames, so there is no risk today. A basename check (no / or ..) would keep it so.
+
+## Re-review PR #10 cc2d06b..a2296e9 (conductor/chatgpt-pr-10), 23:02 UTC
+**Pass; HSB-1 to HSB-3 closed.**
+- bundle.py now writes to docs/health-studio/build/, which is gitignored, and rejects any asset name that is not a bare file name. No other file still refers to the old output paths.
+- knee.glb is pinned to Knee-VR bf6a2ed, which is that repository's dev head (checked with git ls-remote). Fetched from the pinned URL, it has sha256 799a96c1… and 1766696 bytes, matching assets.json.

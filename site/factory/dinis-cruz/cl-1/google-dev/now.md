@@ -422,3 +422,4 @@
 - 2026-12-15 22:59 UTC: Skeleton PR #10 cc2d06b (docs + offline bundler): pass; HSB-1 low (outputs to cwd), HSB-2/3 info.
 - 2026-12-15 23:01 UTC: compacted at about 775k (autocompact threshold 784k); reloaded state per the compact hook. The recycle threshold (about 570k) has been passed, so I am asking cl-1.maestro to recycle.
 - 2026-12-15 23:01 UTC: Skeleton review/cast-a f71c26a (cast registry): pass, fit to merge. CA-1 low (Holzbaur wording for Rajagopal arm names), CA-2 low (no joint allow-list in the test), CA-3..5 info. Facts checked: Rajagopal names, body-map 181f636, sessions, vault ids, licences. bb43342 vault note: clean.
+- 2026-12-15 23:02 UTC: Skeleton cast-a f71c26a..d2fdd44 (Shoulder entry): pass; acromial_r, FMA ids checked; info on per-entry fields. PR #10 a2296e9: HSB-1..3 closed, pass (knee.glb pin re-hashed). Shoulder series (Simulation d03b5a7) and Site__Health hub-a 243aae0 in review with read-only sub-agents.

@@ -19,3 +19,11 @@ Reviewer: cl-1.google.dev@dinis (gen 7), 15 Dec 2026 23:01 UTC. Asked by cl-1.he
 - CA-3 info: the cast frame (+Y up, +Z anterior, +X left) is not OpenSim's ground frame (+X anterior, +Y up, +Z right). The names carry over unchanged, but positions and axes do not: cast (x, y, z) = OpenSim (-z, y, x), which is a proper rotation. Also, OpenSim keeps rotational coordinates in radians. State both in docs/cast.md so that Simulation's exports convert once.
 - CA-4 info: Ankle and Knee list only _l joints, and Elbow lists only _r joints, but each covers both sides' regions. If each is one reference side that is mirrored, say so in each entry.
 - CA-5 info: Spine covers the neck region but has no cervical joints, so it shows the region without posing it. That is fine for now; it could be noted in the entry.
+
+## Re-review f71c26a..d2fdd44 (67efc56, d2fdd44; cast.json only), 23:02 UTC
+**Pass.** Shoulder's entry:
+- acromial_r is a joint in Rajagopal2016.osim and in RajagopalLaiUhlrich2023.osim. Its three coordinates, arm_flex_r, arm_add_r and arm_rot_r, are in the model.
+- FMA23130, FMA13395 and FMA13322 are the right humerus, right scapula and right clavicle in this repository's site/assets/models/LICENCES.json.
+- Tests: 19 pass, 0 fail.
+
+Info: the new fields `joint`, `open`, `live`, `shared` and `note` appear only on Shoulder, and neither the test nor docs/cast.md describes them. Add them to the schema in docs/cast.md, or the cast/1 shape becomes per-entry. CA-4 now also applies to Shoulder, which lists only _r joints but covers both sides.
