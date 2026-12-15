@@ -25,3 +25,12 @@
 - "Observability for the other health sites, starting with the one Dinis names" (attributed to Dinis, not quoted in any commit).
 - 2026-12-14.html: Semgrep attestation for v0.1.17 to v0.1.19 (no commit or record mentions it; my reviews of those are recorded).
 - "The client and the vault are cl-1.observability's" (the client says so; nothing read says who owns the vault).
+
+## Re-check: 42d16f0..6e139b4 (2026-12-15T19:15Z)
+- Verdict: **pass after one more fix** (CC-8). CC-1 to CC-7 are fixed. The eight unsourced claims now cite a source, or are reworded or marked unconfirmed. The pages have no em dashes. Checked myself against the tags and my records.
+- CC-8 (2026-12-15.html): the article lists MKS-11 among findings "fixed before the change they belong to was released". It was not. MKS-11 was found in the re-review of de1672b, which shipped as v0.1.20, and its fix 92b4731 is v0.1.21 (git merge-base: 92b4731 is not in v0.1.20). Move MKS-11 to "fixed in v0.1.21". The rest of that sentence checks:
+  - MKS-7 and MKS-8 were fixed in de1672b (v0.1.20).
+  - MKS-15 was fixed in 99cb092, which is in v0.1.26 (fddf6dd).
+  - MKS-16 to MKS-18 were fixed in a90baab, in v0.1.27 (06b150a).
+  - MKS-19 to MKS-21 were fixed in 15260ce, in v0.1.28 (8214391).
+- The new citations (cl-1.observability's 16:10Z and 16:28Z messages, cl-1.health.conductor's 16:07Z and 16:28Z, and the template keeper's 17:36Z) are messages to the keeper. I cannot see them, so I have not verified them. The arithmetic "at least 24" follows from the stated 8, 12 and 18 calls.
