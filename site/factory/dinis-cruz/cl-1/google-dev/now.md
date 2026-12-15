@@ -364,3 +364,4 @@
 - 2026-12-15 17:22 UTC: reviewed Site__Health sg-obs b31ecd2 (v1.2.0, country from time zone): pass; info: four pages without CSP (pre-existing), /admin counted, dev host.
 - 2026-12-15 17:23 UTC: Site__Health sg-obs a5dee57 (IP wording): pass; fit to merge.
 - 2026-12-15 17:31 UTC: MyKneeScore sg-obs-country c4e6a50 (v1.2.0, country): pass.
+- 2026-12-15 17:38 UTC: MyKneeScore faster-my-area de76350: pass. Template note: each further sheet list() re-reads config/keys (keeper's measure), for cl-1.health.template.
