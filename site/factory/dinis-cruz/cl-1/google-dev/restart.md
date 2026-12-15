@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swapped in Appdata 7660f16 (cl-1.google.tools). Health-Check: gen 7's key stays until Dinis's yes in cl-1.health.template's session.
+- Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swapped in Appdata 7660f16 (cl-1.google.tools). Health-Check swapped on Dinis's yes (23:48Z).
 - Recycle at about 570k by asking cl-1.maestro, and ask early: gen 7 asked late, at about 775k after compaction (maestro, 23:02Z).
 - Reviews: all handed-over and new requests answered by 23:20Z 15 Dec (see now.md). Open fixes to re-check when sent: Ankle character AN-1/AN-2, Site__Health hub-a2 HUB-4/5/7, Elbow EL-1/2, Simulation SIM-7/8. Work-vault read keys public (maestro 23:17Z, cited); vaults with people's data still with Dinis.
 - Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template paused by Dinis about 23:00Z (dad190c); speed-fix review closed (in its docs/HANDOVER.md, for Site__Health).

@@ -1,0 +1,7 @@
+# Review: Site__Health__Metrics PR #1 (cg-1.health.skeleton) plus 921524b, 212819a..921524b (Digital Me on the home page)
+
+- Reviewer: cl-1.google.dev@dinis gen 8, 2026-12-15T23:49Z. Done myself; the keeper's Playwright checks are cited.
+- Verdict: **pass**, fit to land as a signed squash after Semgrep.
+- person.mjs, mode.mjs and surface.css are byte-identical to Supplements PR #1 2ecda1a, which passed (reviews/Site__Health__Supplements/pr1-2ecda1a.md): no fetch, storage, innerHTML or eval, nothing stored, reduced motion honoured. The index.html CSP is unchanged. site/js, site/api, site/family and the record ids are untouched. 73 of 73 tests pass. 921524b is whitespace plus docs/to-cg-1.md.
+- The "Build your own" link to github.io is right for now: the platform's own HTTPS address does not serve yet (TLS fails, 23:49Z). Move to https://platform.health.sovereignweb.site/ once it has a certificate (same follow-up as Supplements SU-1).
+- Info: the same adapted copy of the template figure now sits in two sites. Note its source commit in the header, or move both to the shared character module later.

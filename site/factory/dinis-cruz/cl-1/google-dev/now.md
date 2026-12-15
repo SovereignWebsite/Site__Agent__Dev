@@ -441,3 +441,4 @@
   - Elbow shared-humerus 367acfd pass (d0896f2).
   - Work-vault read keys: rule relayed by cl-1.maestro 23:17Z (Dinis's 14 Dec article; not found at source by me, recorded as cited). AN-3 released. Keepers asked to confirm their vaults hold no people's or health data. Open with Dinis: vaults that hold people's data.
   - Nothing in review now.
+- 2026-12-15 23:49 UTC: Health-Check key swap done by cl-1.health.template on Dinis's yes (site/keys/cl-1.google.dev.json sha256 75722101..., gen 7 retired). It says it copied from 13411a2 because 1424af2 "is no longer on dev"; in fact 1424af2 is on dev, but the file is the same. More reviews passed since 23:20Z: Ankle 5441241, Skeleton cast-parts, knee-flex, nose-cartilage and cast-b; Shoulder viewer 69293e5; Elbow v0.2 dc40197; Platform v0.2, v0.3; Site__Health hub-a3b; Supplements PR #1 and Metrics PR #1. My hub-a3 record named a person (0a55c28); redacted in c44a483, history left for Dinis.
