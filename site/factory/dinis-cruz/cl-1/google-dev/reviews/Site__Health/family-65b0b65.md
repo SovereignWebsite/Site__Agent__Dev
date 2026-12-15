@@ -18,3 +18,13 @@
 - FAM-1 low: mountFamilyBar checks nav[data-health-family]:empty. A nav written with any whitespace or newline inside, as a hand-edited page or a formatter would produce, is not :empty, so the module silently draws nothing. drawFamilyBar itself checks children.length. Use the same test in mountFamilyBar, for example [...querySelectorAll('nav[data-health-family]')].some(n => !n.children.length), so the copies on other sites are robust.
 - FAM-2 low (accessibility): below 900 px the scrollbar is hidden (scrollbar-width:none and ::-webkit-scrollbar). On a narrow desktop window or a tablet with a mouse, nothing shows that more sites lie to the right. Keyboard focus scrolls the links into view, and touch users can swipe. Keep a thin scrollbar, or add an edge fade, as an affordance.
 - Info: family.json's live flags need a human or a check to flip when the simulation site gets its certificate. A check that fetches each live URL in CI would keep the list honest.
+
+## 65b0b65..189a9b5 (2026-12-15T21:11Z)
+- Verdict: **pass**. FAM-1 and FAM-2 are still open (low): :empty is unchanged, and the scrollbar is still hidden.
+- My Knee Score is removed from family.json (Dinis ~21:06Z and ~21:08Z, cited in the file). No mykneescore link remains in Site__Health's pages, JSON or modules (grep), and a test covers it. 44 of 44 tests pass.
+- Overlap fix:
+  - The bar is 2.6rem high on phones, and auto with a minimum of 2.6rem at 900 px and wider.
+  - Wherever the bar is present, .family-credit gets --family-top:4.4rem, which clears the 1.7rem strip plus the bar.
+  - Because the rule ships in the shared CSS, the copying sites get it too.
+- Info: at 900 px and wider the bar may wrap. Seven names fit in one row from 900 px, but with more sites a second row would grow the bar past 4.4rem and the overlap would come back. Keep one row at all widths, or measure the offset.
+- Nit: scrolling to the site's own link uses mine.offsetLeft, which is measured from the offsetParent, not from the nav. That is right while the nav starts at the page's left edge. mine.offsetLeft − nav.offsetLeft is exact.
