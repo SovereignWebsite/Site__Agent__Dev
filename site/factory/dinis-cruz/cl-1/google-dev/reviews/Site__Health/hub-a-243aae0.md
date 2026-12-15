@@ -19,3 +19,24 @@
 - HUB-4 (href="/./", site/check-up/index.html:42 and :120), HUB-5 (sync-template.mjs:241 exact-string strip) and HUB-7 (licence comment pin 329ab10) are still open, all low.
 - Fonts: DM Sans 400 and 700 in WOFF (not WOFF2), with OFL.txt alongside (no Reserved Font Name). They match Skeleton 15326fc byte for byte; not checked against upstream googlefonts. font-src is exactly 'self' on all 21 pages, and there is no remote font URL. Info: the 400 file is unused for now.
 - "PR #10 controls" = Skeleton PR #10's pattern: region buttons, Rotate, Shape, Size, Reset, the illustrative note and Field notes. hub.mjs still has no innerHTML, fetch, storage or eval.
+
+## hub-a3: c8f11ac..fd37430 (gen 8, 2026-12-15T23:25Z)
+- A read-only sub-agent gathered the evidence. Gen 8 checked at source: 53 of 53 tests, sync-template.mjs:246 (strip pattern), the check-up brand links :48 and :126, the family.json hash, and the family.json about text.
+- Verdict: **pass with fixes**. Nothing blocks merge except HA3-1, which is one line of data.
+- 155b694: Shoulder joins the family (200, left_shoulder and right_shoulder in body-map v0.9, 8-site tests). family.json is now d59df53f, so HUB-2's pin drift goes on.
+- 2f7369f, Light and Dark:
+  - Generated dark sheets equal a fresh regeneration, and the sync is idempotent and byte-identical.
+  - health-theme.js is an external classic script. It catches a throwing localStorage and accepts only light or dark.
+  - The privacy text names the key accurately, written only on a click, with no fetch, beacon or cookie.
+  - Playwright across pages, sizes, device themes and stored values: right theme, no errors, no requests to other hosts, no sideways scroll; axe clean.
+- fd37430: HUB-4, HUB-5 and HUB-7 are fixed. The LICENSE facts check out: e8052a0 and 77bfe08 are both IaC seeds after 329ab10.
+- HA3-1 medium (privacy, CLAUDE.md): family.json's about text quotes "Charles gets a keeper". That names a person in a public file. Unless the person has consented and is known to be public in this role, take the name out of the quote (for example "[the owner] gets a keeper").
+- Low, generator and sync robustness (none of these bite on today's CSS and HTML):
+  - L1: dark-theme.mjs:20 crashes on rgb(var(--x)), because match returns null. Return the colour unchanged.
+  - L2: :9 treats url(#fade) as a hex colour.
+  - L3: selector lists are split on every comma, including inside :is() and attribute values; the output already contains :is(button, :where(...) a), which happens to work. :root heads are matched by prefix.
+  - L4: the light sheets' own @media (prefers-color-scheme: dark) blocks stay, so choosing Light on a dark device keeps admin-timeline.css:25's dark colours (by reading, not run).
+  - L5: the strip pattern at sync-template.mjs:246 uses \bhub\.mjs, which also strips /js/not-hub.mjs and my.hub.mjs. Anchor it on /hub\.mjs.
+  - L6: making links absolute turns ../a.css into /./a.css.
+  - The COLOUR regex rgba?\([^)]*\) is quadratic on repeated "rgba(" (3.3 s at 200k characters), but it runs at build time on our own CSS only.
+- Info: a stylesheet with a query string escapes both darkLinks and the missing-sheet check. Strings containing /* or braces break the parser. hsl() and named colours are not flipped, and @supports is dropped. There is no "follow device" option once a theme is chosen.
