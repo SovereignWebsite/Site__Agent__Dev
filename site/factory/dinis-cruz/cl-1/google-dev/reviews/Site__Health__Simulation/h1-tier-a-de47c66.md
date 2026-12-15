@@ -24,3 +24,9 @@
 - SIM-4 low (provenance): PROVISIONAL takes the third coordinates 0.079, 0.073 and 0.089 (the lateral x of the joints) that its comment does not list. Add them to the comment, so the lengths can be checked against viewer.js at bd19550. The source itself says the numbers are provisional.
 - SIM-5 info (accessibility): the sliders have labels and outputs, #live is aria-live polite, and the figcaptions update. The SVGs are role=img with fixed labels, so their label does not change with the pose; the caption and the live line carry the numbers, which is acceptable. #live speaks on every input event, which may be chatty with a keyboard. Consider updating it on change, or debouncing it.
 - Not checked: the four literature citations (DOIs and what they found). I did not open them.
+
+## Re-review: de47c66..6b25cd7 (2026-12-15T20:18Z)
+- Verdict: **pass**, fit to merge to dev once Semgrep attests. All five are fixed, checked myself.
+- SIM-1: every HTML page has the family CSP, and no page has an inline style, script or handler. 18 of 18 tests pass.
+- SIM-2: squat() uses min(limit, maxShank(h)). When the full angle would need backward lean, it bisects back to the angle where the trunk is upright. That predicate is monotone in s, because hip.x = shank·sin s − thigh·sin t rises as s rises (t falls). deepest() starts from a straight stance. My own grid (h 0.30 to 0.82 by 0.01, limits 0 to 50 by 0.5) finds no case where a larger limit is less feasible, and the reference at 0.75 m is now feasible.
+- SIM-3: backward lean is infeasible, with a test, and the page says so. SIM-4: the x coordinates are in the comment. SIM-5: the live region is debounced (400 ms).
