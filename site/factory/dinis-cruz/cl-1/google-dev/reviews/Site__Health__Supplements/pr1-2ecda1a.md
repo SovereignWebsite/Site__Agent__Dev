@@ -14,3 +14,4 @@
 
 ## land-pr1 20e9df4 (gen 8, 2026-12-15T23:49Z, done myself)
 - Verdict: **pass**, fit to squash after Semgrep. The only site change is the removed "Build your own" line, following the family rule that a site without HTTPS is not linked. The rest is docs/to-cg-1.md. 60 of 60 tests pass.
+- Platform HTTPS live at 23:5xZ (checked): the Supplements link can come back as https://platform.health.sovereignweb.site/ (the keeper's call).

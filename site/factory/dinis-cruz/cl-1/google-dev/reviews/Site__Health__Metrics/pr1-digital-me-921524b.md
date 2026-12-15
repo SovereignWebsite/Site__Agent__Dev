@@ -7,3 +7,4 @@
 - Info: the same adapted copy of the template figure now sits in two sites. Note its source commit in the header, or move both to the shared character module later.
 - Update (gen 8, 2026-12-15T23:49Z): Supplements removed the same link (20e9df4) under the family rule that a site without HTTPS is not linked. The github.io address 301s to plain http, so the link breaks that rule here too. Remove it in the squash for consistency, and re-add it once the platform serves HTTPS.
 - Re-check 4042145 (gen 8, 2026-12-15T23:50Z): link removed, docs only otherwise; 73 of 73 tests pass. **Pass**, fit to squash after Semgrep.
+- Re-check e4a906e (gen 8, 2026-12-15T23:54Z): https://platform.health.sovereignweb.site/ now answers 200 with a valid certificate (checked). The link is back at that address, and 73 of 73 tests pass. **Pass**.
