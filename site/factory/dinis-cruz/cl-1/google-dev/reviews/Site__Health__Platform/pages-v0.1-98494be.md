@@ -10,3 +10,6 @@
 - L-2 low: /privacy/ is missing from site/llms.txt's page list.
 - L-3 low: build_pages.py:323, "Each site has a keeper agent", has no cited source. Cite one or soften it.
 - Info: build_pages.py:192 "starts from one open template" goes further than the charter's "reuse its code". plan.md:65 still says /offer/ and /start/. plan.md:22 says the address names the site, but /work-with-us/#clinicians does not. agents.json's seed "about" names a third key location (agents.sovereignweb.site).
+
+## Re-review 98494be..a8d74d9 (gen 8, 2026-12-15T23:15Z, done myself)
+- Verdict: **pass**, fit to merge after Semgrep. L-1 to L-3 are closed, and so is the :192 info point (now "built on one open template" and "reuse the code of one open template", the charter's wording). The rebuild is byte-identical and check.sh passes. The cited cell.json (AgileCell__Service__Health dev) answers 200. /privacy/ is in llms.txt. The keeper is taking agents.json's seed key text to cl-1.infra.
