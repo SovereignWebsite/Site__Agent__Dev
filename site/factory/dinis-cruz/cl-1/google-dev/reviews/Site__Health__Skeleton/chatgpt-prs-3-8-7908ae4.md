@@ -30,3 +30,4 @@
   - The PMC link is corrected.
   - The cross-reference marks My Knee Score as having left.
 - Info: the not-live set in preview.js is hard-coded (new Set(['simulation'])) rather than read from family.json's live flags, so it must be edited by hand when Simulation goes live, together with family.json. Deriving it from family.json would keep a single source.
+- 2026-12-15T22:46Z: 3a1e3e0..bd0312b (docs only): **pass**. docs/model-family.md (PR #9's note) and vault-pending.md, which records three archived studies in the vault (Digital-Me.html, Health-in-Motion.html, Cast.gif, each with size and sha256), not served. No secrets, no em dashes, no My Knee Score family claim. Info: model-family.md opens "Dinis chose a cast of programmatic models...", a decision attributed to him in ChatGPT's text that I have not seen at source. Cite where he said it, or reword it as the proposal. The branch b06d00d..bd0312b is fit to merge.

@@ -414,3 +414,4 @@
 - 2026-12-15 22:43 UTC: Simulation h3-forearm 74a5736: pass; pro_sup_r 0 = full supination checked in the model.
 - 2026-12-15 22:43 UTC: reviewed Skeleton conductor/chatgpt-prs-3-8 b06d00d..7908ae4: pass with fixes; SK3-1 medium (family preview links not-live Simulation), SK3-2..5 low, SK3-6..8 info. Sub-agent evidence; SK3-1 checked at source.
 - 2026-12-15 22:45 UTC: Skeleton chatgpt-prs-3-8 3a1e3e0: pass (SK3-1..5 fixed); info: notLive hard-coded.
+- 2026-12-15 22:46 UTC: Skeleton chatgpt-prs-3-8 bd0312b (docs): pass; info: unsourced 'Dinis chose' in model-family.md.
