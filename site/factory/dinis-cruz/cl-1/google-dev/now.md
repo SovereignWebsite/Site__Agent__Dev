@@ -338,3 +338,4 @@
 - 2026-12-14 16:22 UTC: 6446179 (Semgrep HC96-1: my tag-flag allowance was too loose; now only the three RGI flags): pass.
 - 2026-12-15 01:17 UTC: reviewed Site__Template__Health-Check 839004d..8799e31 (PR #26, #27): pass.
 - 2026-12-15 01:25 UTC: reviewed Site__Health__Supplements 98f0c73 (catalogue v1): pass with nits SUP-3 (depth rewrite doubles body links), SUP-4; record reviews/Site__Health__Supplements/98f0c73-catalogue-v1.md.
+- 2026-12-15 01:28 UTC: Supplements 2889fa0 (catalogue fixes): pass.
