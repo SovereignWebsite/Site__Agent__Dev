@@ -393,3 +393,4 @@
 - 2026-12-15 21:13 UTC: reviewed Supplements increment-2 29af9bc: pass; SUP-6 (clipboard undefined: no message), SUP-7 ("none" when refs not loaded) low.
 - 2026-12-15 21:13 UTC: Site__Health family 48702b5: pass (nowrap everywhere, bounding-box offset).
 - 2026-12-15 21:14 UTC: Supplements increment-2 75a6772: pass (SUP-6/7 fixed).
+- 2026-12-15 21:17 UTC: reviewed MyKneeScore independent 64bec25: pass; all 40 pages keep the medical-advice line, no broken internal links (changes.json is build output), no family remnants; IND-1 wording, IND-2 dead CSS.
