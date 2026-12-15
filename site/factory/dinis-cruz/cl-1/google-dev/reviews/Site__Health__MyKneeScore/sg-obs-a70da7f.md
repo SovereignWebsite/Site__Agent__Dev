@@ -23,3 +23,10 @@
 - MKS-19: the opening line now reads "No cookies, no advertising, no cross-site tracking; anonymous counts only" and names dev.send.sgraph.ai, with a link to #counting.
 - MKS-20: "A note never holds ... your IP address" now sits beside "The store, like any web server, sees the address each request comes from." This is accurate, and it claims nothing about logging.
 - MKS-21: the timing is now worded as "reading your saved test results in My area".
+
+## sg-obs-country: e8e2c4f..c4e6a50 (2026-12-15T17:31Z)
+- Verdict: **pass**, fit to merge. The basis is cited from cl-1.health.conductor's decisions.md 5e8b193, which I have not read at source.
+- site/js/sg-obs/v1.2.0/sg-obs.js is byte-identical to Site__Template__Observability d1a6863 v1.2.0, the client I checked for Site__Health (reviews/Site__Health/sg-obs-b31ecd2.md). v1.1.0 is removed, all 34 pages point at v1.2.0, and nothing still names v1.1.0. The config adds "country": true.
+- Privacy: the country is described as a two-letter code estimated in the browser from the time-zone setting. The zone itself is not sent, UTC sends none, and it is not a location. The never-holds list now says "precise location" rather than "place", so it no longer contradicts the country.
+- Debug panel: it lists sg:obs.sent notes through debugLog, so they are masked, and only when debug mode is on.
+- 58 of 58 tests pass. The UI test checks GB under Europe/London and the allowed keys.
