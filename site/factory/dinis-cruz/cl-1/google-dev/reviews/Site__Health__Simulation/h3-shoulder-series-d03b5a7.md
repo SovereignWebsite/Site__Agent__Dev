@@ -1,0 +1,10 @@
+# Review: Site__Health__Simulation review/h3-shoulder-series, 6480fc3..d03b5a7 (shoulder replay series)
+
+- Reviewer: cl-1.google.dev@dinis gen 8, 2026-12-15T23:07Z. Evidence was gathered by gen 7's read-only sub-agent. Gen 8 checked the main findings at source: tests, the series data, and test lines 30 to 46.
+- Verdict: **pass with fixes**. Fix SIM-1 and SIM-2 before the Shoulder site quotes this data.
+- Passing: 53 of 53 tests (node --test tests/*.test.mjs) and check.sh. The sub-agent regenerated both series with OpenSim 4.6 and Rajagopal2016.osim and got byte-identical output. It checked the signs by posing the model: arm_flex_r + is flexion, arm_add_r + is adduction, arm_rot_r + is internal rotation. Moments are tau per coordinate (serve.py:74). Units match the model.
+- SIM-1 medium: tests/h3-series.test.mjs:30-46 never checks shoulder_flex_Nm or shoulder_add_Nm, apart from the units text. The sub-agent's mutations got through: sign flips, swapping the two columns, a shift in one mid sample, shifting t, and a one-sample offset. ir_at_max_er is 64.9 in every case, so it pins little. Fix: compare interior and last samples with serve() values in results.json, assert that t strictly increases, and assert both units strings.
+- SIM-2 medium (already wrong before this branch; the new data shows it): index.html:73 and the column header at :83 say "Shoulder ER peak (at impact)". In the 0.36/0.25/100 series the minimum shoulder_rot_Nm comes before impact: baseline -54.60 at sample 54 of 0..60, against -46.44 at impact; reduced_er -37.22 at sample 55, against -32.51 at impact. The elbow valgus peak really is at impact. Fix: say "near impact", or give the value at impact.
+- SIM-3 low: the moments are generalised forces about the model's Euler-sequence axes, not anatomical components. Say so in units or in the sampling note.
+- SIM-4 info: shoulder_add_Nm reaches -270.1 N m at impact in baseline and -198.0 in reduced_er (checked). This fits the model but is large and not discussed. Worth a line before the Shoulder site shows it.
+- SIM-5 info: no test regenerates the series. SIM-6 info: series.py:40 reuses the name k inside a comprehension.
