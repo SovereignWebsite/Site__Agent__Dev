@@ -398,3 +398,4 @@
 - 2026-12-15 21:27 UTC: Site__Health family 67e7ace (home list uses familyLinks): pass.
 - 2026-12-15 22:00 UTC: Simulation family f500aa5: pass (shared files byte-identical to Site__Health 67e7ace; one bar per page).
 - 2026-12-15 22:00 UTC: Skeleton family-bar b06d00d: pass.
+- 2026-12-15 22:01 UTC: Metrics health-family a89f599: pass; info MET-F1 (four seed pages without CSP, pre-existing).
