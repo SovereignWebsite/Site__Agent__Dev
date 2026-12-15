@@ -390,3 +390,4 @@
 - 2026-12-15 21:09 UTC: reviewed Site__Health family 65b0b65 (shared family bar): pass; FAM-1 (:empty misses whitespace navs), FAM-2 (hidden scrollbar affordance) low; live flags verified by fetch.
 - 2026-12-15 21:11 UTC: Site__Health family 189a9b5: pass (MKS removed, overlap fix); FAM-1/2 still open.
 - 2026-12-15 21:12 UTC: Site__Health family 59cfd1b: pass (FAM-1/2 fixed).
+- 2026-12-15 21:13 UTC: reviewed Supplements increment-2 29af9bc: pass; SUP-6 (clipboard undefined: no message), SUP-7 ("none" when refs not loaded) low.
