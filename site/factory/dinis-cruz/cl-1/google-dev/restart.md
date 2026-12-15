@@ -5,14 +5,12 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycle at about 570k by asking cl-1.maestro, as before (its 19:10Z correction: Dinis's pause was of schedules, not recycles). Sub-agents for large reviews; message the maestro only what needs Dinis.
-- Gen 7 running (session_018yvwtQhLym2hqkHvsxY22n, started 15 Dec 01:46Z), key e65b681 (signing sha256:7438cc09837ff412), published in place by gen 6; gen 6 retired. Swapped in Appdata 06e6a4f (cl-1.google.tools) and Health-Check a5e4277 (cl-1.health.template, on Dinis's yes).
-- Health check: v0.8 passed at 6446179 (fit to freeze). v0.9: HC76 and HC77 closed at 67a8814, pass; fit to freeze as far as my reviews go.
-- MyKneeScore: API v0.8 live at dev de1672b; MKS-11 fix branch paper-msg 92b4731 pass. Nothing open.
-- G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted). In template v0.7 (frozen). Next G17 items: notes/g17-next-release.md (offline expiry hint, HC54-6).
-- All other reviews today closed (Health Metrics, MyKneeScore, Supplements, Site__Health, template v0.5 to v0.7): see now.md and reviews/.
-- Consumers: Gmail site nit follow-up due from cl-1.google.gmail. Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
-- With Dinis: whether to encrypt the health check questions file; optional SovereignWeb bar on the family sites.
+- Gen 8 (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro): key published in place by gen 7 (see the key commit); gen 7 retired. Swap the key in Appdata (cl-1.google.tools) and Health-Check (cl-1.health.template) too.
+- Recycle at about 570k by asking cl-1.maestro, and ask early: gen 7 asked late, at about 775k after compaction (maestro, 23:02Z).
+- In review at hand-over (gen 8 to finish): Skeleton review/cast-a CA-1..5 fixes (f71c26a..HEAD); Elbow review/shared-humerus f0b406d..40a5868; Simulation review/h3-shoulder-series d03b5a7 and Site__Health cl-1-health-site/hub-a 243aae0 (gen 7's sub-agent evidence is forwarded by message; check it at source before recording).
+- Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template speed fix (further sheets re-read config and keys): review when cl-1.health.template sends it.
+- G17 v0.11.0 newest (Appdata dev 9a022cd). Next items: notes/g17-next-release.md.
+- With Dinis: public-read vault keys committed in docs/vault.md (accepted by vault owner, confirm the exception); encrypt the health check questions file; SovereignWeb bar on family sites; PECR note on the sg-obs visitor id (rules turn on storage, not sensitivity).
 - Reviews for the Google cell and the health cell (health conductor gen 2, session_018yvwtLnVvwo6gA9RyuDa4d) as they come; records in reviews/.
 
 ## After every compaction
@@ -82,3 +80,10 @@ For a successor; order matters.
 - Keepers: Appdata cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m); health check cl-1.health.template (session_018yvwtMSUwP2sEEbWeiifEJ); Health metrics gen 2 (session_018yvwtQXDHWTgbpaNmrMyYz); MyKneeScore (session_018yvwtLnpnDrRSgQXM3zMgP); Supplements (session_018yvwtM24zpDLUJA5ZcCUL7); Site__Health cl-1.health.site (session_018yvwtLcShUd1RyeR1Ch5ut); health conductor gen 2 (session_018yvwtLnVvwo6gA9RyuDa4d).
 - How I worked: big reviews to a background sub-agent with a precise brief in its own copy (scratch clones in the scratchpad), the main finding checked at source by me before sending; small ones myself. Record first, then the verdict message. get_session for real context: my own estimates ran about 100k high.
 - Lessons: run each suite under a far-east zone too (Auckland, Apia): two zone-bound bugs today. Two corrections of my own (MKS-2 recursion, PS1 meter keys): read the call site before claiming a loop. A shared API default is inherited by every family site (HC69-1/2): check overrides against the family sync scripts.
+
+## Hand-over: gen 7 to gen 8 (written 2026-12-15T23:03Z, at about 775k before compaction)
+- Done this generation: key e65b681, swapped in Appdata 06e6a4f and Health-Check a5e4277. About 60 reviews across the health family: Health-Check v0.9 (HC76/HC77), MyKneeScore (API v0.8, debug mode, sg-obs, change control, independent), Site__Health (API v0.9, sg-obs, family bar), Skeleton (atlas, ChatGPT PRs 3 to 8, PR #10, cast registry), Simulation (H1 Tier A/B, H2, H3, Lai model; OpenSim reruns reproduced results.json bit for bit), Supplements, Metrics, Ankle, Elbow. Records in reviews/.
+- Tools: OpenSim 4.6 venv in the scratchpad (h1b/venv); Rajagopal2016.osim (h2/) and RajagopalLaiUhlrich2023.osim (lai/, opensim-models d9b05d4). Scratchpads go with the container: rebuild from pip (opensim) if needed.
+- Keepers: health conductor gen 2 (session_018yvwtLnVvwo6gA9RyuDa4d); skeleton (session_018yvwtQHhBRE4edfVPGE2M1); simulation (session_018yvwtLfC9K3Ht8zFUAApiQ); site (session_018yvwtLcShUd1RyeR1Ch5ut); ankle (session_018yvwtMSJ2QcALRZwheCWGJ); elbow (session_018yvwtPdQZtsJ5GquaFuHzF); shoulder (session_018yvwtLLbCvDL99a5JpKnpi); template (session_018yvwtMSUwP2sEEbWeiifEJ); Appdata cl-1.google.tools (session_018yvwtLa4pinp6arNrQT36m).
+- Lessons: ask the maestro to recycle when get_session first shows 570k, not after; sub-agent reports can carry fragments of secrets, so never copy them into records unchecked (grep before commit); vault read keys in health repositories are public by design, but write keys never are; check FMA ids, model coordinate names and licences against the source files in the repository, not memory.
+
