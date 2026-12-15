@@ -18,3 +18,4 @@
 ## Findings
 - IND-1 low (wording): the article's Open section says "The anonymous visitor id for counting waits on his decision". A lasting visitor id is pseudonymous, not anonymous (HS-OBS-2, fixed in sg-obs v1.3.1's own wording). Say "a visitor id for counting".
 - IND-2 info: css/family.css still carries the .family-bar rules, now unused, alongside the new .sg-obs-panel-btn link style. Remove the dead rules, or rename the file, since nothing on the site is a family any more.
+- 2026-12-15T21:19Z: 64bec25..ec80d83: **pass**. IND-1 is fixed with a one-line article change ("A lasting visitor id for counting (pseudonymous, not anonymous)"). IND-2 is accepted as open: the unused .family-bar rules are kept in case the bar comes back. The branch is fit to merge.
