@@ -369,3 +369,4 @@
 - 2026-12-15 19:08 UTC: Site__Health sg-obs-vid 87cfeb8 (v1.3.0 visitor id): code pass; HS-OBS-1 low wording, HS-OBS-2 medium (pseudonymous, not anonymous, incl. library panel text), HS-OBS-3 for Dinis (device-storage rules for a lasting id).
 - 2026-12-15 19:09 UTC: cl-1.maestro (19:09Z, relaying Dinis "pause the refresh for now"): no recycle for now; compact near the limit; sub-agents for large reviews; message the maestro only what needs Dinis.
 - 2026-12-15 19:12 UTC: MyKneeScore change-control 42d16f0 (release articles): fix before relied on; CC-1..7 wrong claims (main: MKS-7..23 not all fixed before release; MKS-22/23 shipped open in v0.1.27), 8 unsourced. Evidence by sub-agent, main finding checked at source.
+- 2026-12-15 19:13 UTC: cl-1.maestro correction (19:10Z): Dinis paused schedules, not recycles; recycle at about 570k by asking it. Site__Health sg-obs-131 e4fd54a (v1.3.1, visitor false): pass. Skeleton bd19550 review started (sub-agent).
