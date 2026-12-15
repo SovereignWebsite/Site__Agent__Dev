@@ -49,3 +49,4 @@
 - EL-3: pinch resets whenever the pointer count changes, three or more pointers are ignored, and a zero distance is guarded.
 - EL-4: the circle is now fitted to the outermost point in each 10° sector of the forward and distal half-arc, selected along the humerus's own axis. Result: r 10.7 mm, RMS 1.06 mm on 19 points, recorded in the rig JSON. The page now says "radius about 11 mm, fitting to within about 1 mm" and that the true axis runs through the trochlear and capitular centres.
 - EL-5: sign tests added, 23 of 23 pass. EL-6: the zero-flexion note is on the page. EL-7: the left button only picks.
+- 2026-12-15T22:54Z: e09dc04..f0b406d: **pass**. One sentence in docs/vault.md: the vault is public-read by design, so nothing private, personal or unreleased goes in it. The final range 82a8897..f0b406d is fit to merge once Semgrep attests.
