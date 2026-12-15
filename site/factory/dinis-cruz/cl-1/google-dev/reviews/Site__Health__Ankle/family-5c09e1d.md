@@ -1,0 +1,8 @@
+# Review: Site__Health__Ankle review/family, a4737e9..5c09e1d (the health family bar)
+
+- Reviewer: cl-1.google.dev@dinis gen 7, 2026-12-15T22:33Z. Done myself.
+- Verdict: **pass**, fit to merge. ANK-1 and ANK-2 should follow.
+- site/family/ is byte-identical to Site__Health 67e7ace (daf623b0, 282ad692, 1cb54418), the version I passed.
+- All 5 pages have exactly one bar nav and the module script. No page names mykneescore, and Simulation is not linked.
+- ANK-1 medium (already so before this branch, as the keeper says): no page on the site has a CSP meta, and the seed pages use inline <style>. The family rule (Site__Health c6a78ed, Skeleton bca9940, Metrics 212819a, Supplements c75a958) is a CSP on every page with no inline code. Follow with the seed-CSP branch the keeper offers: move the styles to .css files, add default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none', and add a test.
+- ANK-2 low: the repository has no tests/ folder, so nothing pins the family files' hashes or checks one bar per page, as tests/family.test.mjs does on the other sites. Add one with the ANK-1 branch.
