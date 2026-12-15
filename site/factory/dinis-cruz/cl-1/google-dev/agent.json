@@ -1,7 +1,7 @@
 {
  "agent": "cl-1.google.dev@dinis",
- "generation": 6,
- "session": "https://claude.ai/code/session_018yvwtPKKdefAQhpEQAwnMK",
+ "generation": 7,
+ "session": "https://claude.ai/code/session_018yvwtQhLym2hqkHvsxY22n",
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis",
@@ -12,11 +12,13 @@
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "key": {
   "file": "site/keys/cl-1.google.dev.json",
-  "commit": "920b906",
-  "signing_fingerprint": "sha256:f0954a8c621594bc",
-  "previous": "site/keys/retired/cl-1.google.dev-gen5.json (gen 5, sha256:b19205bada704445)"
+  "commit": "e65b681",
+  "signing_fingerprint": "sha256:7438cc09837ff412",
+  "previous": "site/keys/retired/cl-1.google.dev-gen6.json (gen 6, sha256:f0954a8c621594bc)"
  },
- "state": "recycling to gen 7 at about 555k; hand-over in restart.md",
- "updated": "2026-12-15T01:50Z",
- "waiting_on": []
+ "state": "running (gen 7)",
+ "updated": "2026-12-15T01:49Z",
+ "waiting_on": [
+  "key swap in Site__Tool__Google__Appdata (cl-1.google.tools) and Site__Template__Health-Check (cl-1.health.template)"
+ ]
 }

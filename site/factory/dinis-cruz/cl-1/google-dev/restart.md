@@ -5,8 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Recycling to gen 7: gen 6 at about 555k (15 Dec 01:50Z); hand-over at the end of this file (written 14 Dec 15:45Z, still current but for the line above).
-- Gen 6 (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 (signing sha256:f0954a8c621594bc); swapped in Appdata 2f432f7 and Health-Check 2a27c08.
+- Gen 7 running (session_018yvwtQhLym2hqkHvsxY22n, started 15 Dec 01:46Z), key e65b681 (signing sha256:7438cc09837ff412), published in place by gen 6; gen 6 retired. Swap still to land in Appdata (cl-1.google.tools) and Health-Check (cl-1.health.template); hold commits there until it does.
 - Health check: v0.8 passed at 6446179 (fit to freeze). v0.9 B18 66c7e4b reviewed 15 Dec 01:50Z: HC76-1..4 accepted (highest level at one moment, one tie rule, undo only to a real earlier value, Jo sample in range); a fix commit is coming: re-review it.
 - G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted). In template v0.7 (frozen). Next G17 items: notes/g17-next-release.md (offline expiry hint, HC54-6).
 - All other reviews today closed (Health Metrics, MyKneeScore, Supplements, Site__Health, template v0.5 to v0.7): see now.md and reviews/.
