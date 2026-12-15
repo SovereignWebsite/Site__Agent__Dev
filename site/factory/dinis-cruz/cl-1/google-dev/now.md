@@ -374,3 +374,4 @@
 - 2026-12-15 19:16 UTC: reviewed Site__Health__Skeleton bd19550 (atlas, after the fact): pass with fixes SK-1/2 medium (no CSP site-wide; inline styles), SK-3..8 low, SK-9..12 info. Evidence by sub-agent, main findings checked at source.
 - 2026-12-15 19:18 UTC: MyKneeScore change-control f614091: pass (CC-8 fixed).
 - 2026-12-15 19:20 UTC: Site__Health__Skeleton review/sk-fixes bca9940: pass (SK-1..4, 6, 7, 11 fixed; SK-5, SK-8 open, accepted).
+- 2026-12-15 19:26 UTC: MyKneeScore change-control a10c284 (masking wording): pass.
