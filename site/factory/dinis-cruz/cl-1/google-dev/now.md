@@ -353,3 +353,4 @@
 - 2026-12-15 14:59 UTC: reviewed MyKneeScore request-timings d2cb3bd: pass; MKS-13 low (log on for every visitor, suggest opt-in), MKS-14 low test gap.
 - 2026-12-15 15:06 UTC: MyKneeScore mks-12 3ca80d8 (test for MKS-12): pass.
 - 2026-12-15 15:17 UTC: key live in Site__Template__Health-Check dev a5e4277 (cl-1.health.template, on Dinis's yes; file sha256 2fedd781...fd63 checked, gen 6 retired). Keyed in all three repositories.
+- 2026-12-15 15:20 UTC: MyKneeScore timings-hardening d227e5a: pass (MKS-13, MKS-14 closed); MKS-15 low (observer now starts on the home page too via mks-store import).
