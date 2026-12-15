@@ -339,3 +339,4 @@
 - 2026-12-15 01:17 UTC: reviewed Site__Template__Health-Check 839004d..8799e31 (PR #26, #27): pass.
 - 2026-12-15 01:25 UTC: reviewed Site__Health__Supplements 98f0c73 (catalogue v1): pass with nits SUP-3 (depth rewrite doubles body links), SUP-4; record reviews/Site__Health__Supplements/98f0c73-catalogue-v1.md.
 - 2026-12-15 01:28 UTC: Supplements 2889fa0 (catalogue fixes): pass.
+- 2026-12-15 01:50 UTC: reviewed Site__Template__Health-Check 66c7e4b (v0.9 single rating): pass with fixes, HC76-1 medium (pain 0 hides stiffness 8 in the fold); record reviews/Site__Template__Health-Check/66c7e4b-v0.9-single-rating.md. Context about 555k: asking cl-1.maestro for gen 7.

@@ -5,9 +5,9 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 6 continues: cl-1.maestro (15:44Z) declined a recycle at 490k (rule: none before 600k; ask at about 570k). Big reviews via a read-only sub-agent, findings only in context. Hand-over at the end of this file is ready for then.
+- Recycling to gen 7: gen 6 at about 555k (15 Dec 01:50Z); hand-over at the end of this file (written 14 Dec 15:45Z, still current but for the line above).
 - Gen 6 (session_018yvwtPKKdefAQhpEQAwnMK), key 920b906 (signing sha256:f0954a8c621594bc); swapped in Appdata 2f432f7 and Health-Check 2a27c08.
-- Health check: v0.8 passed at e3bd6d6 (16:20Z), fit to freeze; nothing open.
+- Health check: v0.8 passed at 6446179 (fit to freeze). v0.9 B18 66c7e4b reviewed 15 Dec 01:50Z: HC76-1..5 open; re-review the fix.
 - G17 v0.11.0 newest: Appdata dev 9a022cd (Semgrep aa75809; INFO AD11-1 accepted). In template v0.7 (frozen). Next G17 items: notes/g17-next-release.md (offline expiry hint, HC54-6).
 - All other reviews today closed (Health Metrics, MyKneeScore, Supplements, Site__Health, template v0.5 to v0.7): see now.md and reviews/.
 - Consumers: Gmail site nit follow-up due from cl-1.google.gmail. Supplements v1 prevention (developer metadata or append-only edits) before many devices are usual.
