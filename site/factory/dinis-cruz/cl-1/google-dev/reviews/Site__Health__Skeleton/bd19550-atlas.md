@@ -32,3 +32,10 @@
 - The MIT licences are kept, and BodyParts3D's CC BY 4.0 credit is on all three pages.
 - Python: urllib only in cycles.py. No subprocess, pickle or yaml.load. The zip is read, never extracted, and output paths are constant.
 - No em dashes, British spelling, and all Open Graph and Twitter tags on the new pages.
+
+## Re-review: bd19550..bca9940 (branch review/sk-fixes) (2026-12-15T19:20Z)
+- Verdict: **pass**, fit to merge to dev. Checked myself.
+- SK-1 and SK-2 fixed: every HTML page carries the family CSP, and no page has <style>, style=, an on*= handler or an inline script. tests/csp.test.mjs checks this, and 9 of 9 tests pass.
+- SK-3 and SK-4 fixed: site/assets/vendor/three/0.180.0/three.module.min.js (sha256 begins e2b5ee6bccd38fd6) and three.core.min.js (61ba0df005b05991) match the official three@0.180.0 build hashes found in the first review. The esbuild bundle and r160 are removed. Atlas 01 loads three-global.js as a module that sets globalThis.THREE, and the classic scripts that follow are defer. Module and defer scripts run in document order after parsing, so THREE is set before atlas.js runs.
+- SK-6 is recorded, with the owner's confirmation pending. SK-7 and SK-11 are done.
+- Open, accepted: SK-5 (the duplicate anatomy) waits on the choice of viewer. SK-8: the page no longer links http, but the CMU URLs in assets/motion/LICENCES.json stay http, because the keeper's TLS check failed here. That failure may be this container's proxy, as it was in the first review's sub-agent, so try https from a normal machine before deciding.
