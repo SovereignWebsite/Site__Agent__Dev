@@ -23,3 +23,6 @@
 ## family-bar: 75a6772..51d0a19 (2026-12-15T22:01Z)
 - Verdict: **pass**, fit to merge. site/family/ is byte-identical to Site__Health 67e7ace (daf623b0, 282ad692, 1cb54418). All 52 HTML pages (8 hand pages and 44 regenerated catalogue pages) have exactly one bar nav and the module script. No page names mykneescore or loads the removed assets/family.css. Simulation is not linked. 59 of 59 tests pass.
 - Info: 4 pages have no CSP meta (the seed pages: admin, agents, policy, start, as on Metrics, MET-F1). This was already so before the branch, and it is worth the same seed-CSP change as Site__Health c6a78ed.
+
+## seed-csp: 51d0a19..c75a958 (2026-12-15T22:12Z)
+- Verdict: **pass**, fit to merge. My info note is closed. Every page outside api/ has exactly one CSP, and none has an inline script, style block, style attribute or handler. The inline styles of start, agents and admin moved unchanged (leading whitespace aside), with no url(), @font-face or @import. connect-src 'self' is enough on these pages. 60 of 60 tests pass.
