@@ -366,3 +366,4 @@
 - 2026-12-15 17:31 UTC: MyKneeScore sg-obs-country c4e6a50 (v1.2.0, country): pass.
 - 2026-12-15 17:38 UTC: MyKneeScore faster-my-area de76350: pass. Template note: each further sheet list() re-reads config/keys (keeper's measure), for cl-1.health.template.
 - 2026-12-15 19:05 UTC: Site__Health seed-csp c6a78ed: pass (four pages now have the standard CSP).
+- 2026-12-15 19:08 UTC: Site__Health sg-obs-vid 87cfeb8 (v1.3.0 visitor id): code pass; HS-OBS-1 low wording, HS-OBS-2 medium (pseudonymous, not anonymous, incl. library panel text), HS-OBS-3 for Dinis (device-storage rules for a lasting id).
