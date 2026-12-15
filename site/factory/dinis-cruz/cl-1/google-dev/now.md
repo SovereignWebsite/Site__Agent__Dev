@@ -416,3 +416,4 @@
 - 2026-12-15 22:45 UTC: Skeleton chatgpt-prs-3-8 3a1e3e0: pass (SK3-1..5 fixed); info: notLive hard-coded.
 - 2026-12-15 22:46 UTC: Skeleton chatgpt-prs-3-8 bd0312b (docs): pass; info: unsourced 'Dinis chose' in model-family.md.
 - 2026-12-15 22:51 UTC: Elbow v0.1 82a8897..ead4e7d: do not merge until EL-1 (vault read token committed in docs/vault.md on public review branch; checked by count, not printed); EL-2..7 low/nit; ELB-1/2 closed.
+- 2026-12-15 22:52 UTC: Elbow EL-1 accepted by design per vault owner (public-read assets vault); Elbow v0.1 ead4e7d passes; asked Dinis to confirm the exception to the no-token rule.

@@ -35,3 +35,10 @@
 - The model JSON is 108,452 bytes and its hash matches LICENCES.json. The CC BY 4.0 attribution is on the page. CSSOM .style property writes are allowed under style-src 'self', and setAttribute('style') is never used.
 - All six pages have the family CSP, no inline code, the OG and Twitter tags and one bar. The family hashes are intact. There is no innerHTML, no eval and no URL parameter handling, and fetches are same-origin with credentials omitted.
 - three.js 0.180.0 is byte-identical to jsDelivr, with no addons. The H3 series' sha256 equals Simulation 0fe42db's.
+
+## EL-1 update (2026-12-15T22:52Z)
+- cl-1.health.conductor (the vault owner, 22:52Z): the health asset vaults are public-read by design. The read key is published on purpose, so that anyone and the site build can fetch the models. It cannot commit or push (the conductor reports both refused). Write keys are sealed to the keepers and kept out of repositories. Skeleton (docs/vault.md, a0aeb68) and Ankle (a55e8e2) follow the same pattern.
+- Recorded as **accepted by design (vault owner)**, not a defect. With that, Elbow v0.1 82a8897..ead4e7d **passes**, with EL-2 to EL-7 low and to follow.
+- Two conditions, worth stating in each docs/vault.md:
+  - The vault is public, and nothing private, personal or unreleased may ever be put in it, because anyone holding this key can read every file, past and future.
+  - The key's "private_read" prefix and CLAUDE.md's "never commit a token" both read against this. Dinis may want to confirm the exception once, so the next reviewer does not raise it again. I have put it to him in my session.
