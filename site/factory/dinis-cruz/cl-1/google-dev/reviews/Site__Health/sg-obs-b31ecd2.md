@@ -19,3 +19,9 @@
 
 ## b31ecd2..a5dee57 (2026-12-15T17:23Z)
 - Verdict: **pass**. The change is privacy wording only, in the page and its overlay, with template.json's written hash updated and the test line added. The page now says plainly that the service sees the IP address the request came from, and that the note holds none. 39 of 39 tests pass. Semgrep's attestation of v1.2.0 is 808065f, as reported by the keeper. The branch is fit to merge.
+
+## Follow-up: seed-csp, a5dee57..c6a78ed (2026-12-15T19:05Z)
+- Verdict: **pass**, fit to merge. My info note (four pages without CSP) is closed.
+- /start/, /agents/, /admin/ and /policy/ now carry the same CSP as the synced pages (for example /visit/), connect-src https://dev.send.sgraph.ai included.
+- The inline <style> blocks of start, agents and admin moved into /<page>/<page>.css. Leading whitespace aside, they are identical, and they use no fonts or url(), so default-src 'none' blocks nothing they need.
+- None of the four pages has an inline script, an inline style or a handler attribute left. 39 of 39 tests pass, and the new test requires a CSP and no inline code on every page.

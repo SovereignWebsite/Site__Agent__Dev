@@ -365,3 +365,4 @@
 - 2026-12-15 17:23 UTC: Site__Health sg-obs a5dee57 (IP wording): pass; fit to merge.
 - 2026-12-15 17:31 UTC: MyKneeScore sg-obs-country c4e6a50 (v1.2.0, country): pass.
 - 2026-12-15 17:38 UTC: MyKneeScore faster-my-area de76350: pass. Template note: each further sheet list() re-reads config/keys (keeper's measure), for cl-1.health.template.
+- 2026-12-15 19:05 UTC: Site__Health seed-csp c6a78ed: pass (four pages now have the standard CSP).
