@@ -361,3 +361,4 @@
 - 2026-12-15 16:48 UTC: re-reviewed MyKneeScore debug-mode a90baab: pass (MKS-16..18 closed); MKS-22 low (escaped key record in a JSON string not masked, probe), MKS-23 low (wrapper still records after Sign out).
 - 2026-12-15 16:49 UTC: MyKneeScore sg-obs 15260ce: pass (MKS-19..21 closed).
 - 2026-12-15 16:55 UTC: MyKneeScore debug-followup dedea96: pass (MKS-22, MKS-23 closed). Nothing open on MyKneeScore.
+- 2026-12-15 17:22 UTC: reviewed Site__Health sg-obs b31ecd2 (v1.2.0, country from time zone): pass; info: four pages without CSP (pre-existing), /admin counted, dev host.
