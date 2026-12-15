@@ -28,3 +28,4 @@
   - Because the rule ships in the shared CSS, the copying sites get it too.
 - Info: at 900 px and wider the bar may wrap. Seven names fit in one row from 900 px, but with more sites a second row would grow the bar past 4.4rem and the overlap would come back. Keep one row at all widths, or measure the offset.
 - Nit: scrolling to the site's own link uses mine.offsetLeft, which is measured from the offsetParent, not from the nav. That is right while the nav starts at the page's left edge. mine.offsetLeft − nav.offsetLeft is exact.
+- 2026-12-15T21:12Z: 189a9b5..59cfd1b: **pass**. FAM-1 fixed: mountFamilyBar tests for no element children, the same test drawFamilyBar uses, so a nav holding only whitespace is filled. FAM-2 fixed: a thin scrollbar below 900 px (3 px webkit, scrollbar-width thin, white at 55%), with overflow-y hidden. 44 of 44 tests pass. The whole range 65b0b65..59cfd1b is fit to merge. The CI check of live flags is noted for the README.
