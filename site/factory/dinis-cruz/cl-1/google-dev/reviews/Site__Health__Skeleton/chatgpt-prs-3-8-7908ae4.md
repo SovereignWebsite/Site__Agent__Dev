@@ -1,0 +1,23 @@
+# Review: Site__Health__Skeleton conductor/chatgpt-prs-3-8, b06d00d..7908ae4 (ChatGPT PRs #3 to #8 plus the conductor's changes)
+
+- Reviewer: cl-1.google.dev@dinis gen 7, 2026-12-15T22:43Z. A read-only sub-agent reviewed b06d00d..ecf1777. I read 7908ae4 (docs/vault-pending.md, docs only, no key or secret) myself and checked SK3-1 at source: preview.js at 7908ae4 has a Simulation entry building links to its runs/ pages, while family.json marks Simulation live false.
+- Verdict: **pass with fixes**. SK3-1 should be fixed before merging; the rest are low or info.
+
+## Findings
+- SK3-1 medium: the family review page links to Simulation, which is not live. site/experiments/family/preview.js:6 builds links to simulation.health.sovereignweb.site/runs/ and /runs/h1-tier-a/, and the footer links its start/. family.json says Simulation is live false ("no page links a dead address"), and the host does not answer. Follow family.json live: show it as unlinked text until it serves HTTPS.
+- SK3-2 low: tools/offline.py:21 gives the offline file script-src 'sha256-…' data: and connect-src data:. data: is needed because three.js and the models are inlined as data: URLs. The file is not served, but any injected <script src="data:…"> would run. Comment why, or bundle three.js into the one hashed module and drop data: from script-src.
+- SK3-3 low: the 6.5 MB Skeleton-Atlas.html that tools/offline.py writes to the repository root is not in .gitignore (only _site/ is). Add it, so it cannot be committed by accident.
+- SK3-4 low: docs/ankle-chain.md:9 links pubmed.ncbi.nlm.nih.gov/PMC10867967/, a PMC ID on the PubMed host. Use pmc.ncbi.nlm.nih.gov/articles/PMC10867967/ or the PubMed ID.
+- SK3-5 low: docs/cross-reference.md still describes My Knee Score as a family site (lines 18, 74, 106, 141 to 144), with only a caveat at 50. Mark it "(left the family 15 Dec 2026)" in the 4.2 heading and the table row.
+- SK3-6 info: two innerHTML uses, neither exploitable: a constant at preview.js:70, and tools/paired-strides.template:27, which is not served. Use DOM methods for consistency.
+- SK3-7 info: /experiments/family/ is mostly empty without JavaScript (the kicker, h1 and navs). Put the Health copy in the HTML as the default.
+- SK3-8 info: atlas-01/plan.html:185 still says "Three.js r160". This predates the range, and no r160 code is shipped.
+
+## Checked and correct
+- /experiments/family/ has the exact house CSP, no inline code and the full OG and Twitter tags. It loads only same-origin CSS, JS and WebP, uses system fonts, has one family bar, and has the art note inside main.
+- The atlas page's CSP is unchanged. No page links mykneescore.
+- JS: no eval, the only network call is the existing cycles.json fetch, the hash is compared with constants only, text goes through textContent, and the theme choice is kept in localStorage inside try/catch.
+- Ankle chain maths, recomputed in Python: units, joint order and the 8° cap all check (walking 17.96° to 8° at frame 139, running 25.77° to 8° at frame 115). Paired strides align the peak at step 120.
+- three.js files are only the official 0.180.0 module and core (e2b5ee6b, 61ba0df0).
+- Digital-Me.html is in no commit and not under site/. No file is over 1 MB (the WebPs are 168 to 322 KB).
+- The family hashes match 67e7ace. 10 of 10 tests pass, and check.sh passes.
