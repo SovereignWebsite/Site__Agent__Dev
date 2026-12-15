@@ -45,3 +45,6 @@
 - The same rule (body:has(.sws-top) .family-credit{--family-top:2.1rem}) is added in 5 files. The credit reads top:var(--family-top,.4rem), so the rule moves it.
 - Every page that shows the family credit (/, /admin/, /agents/, /start/) loads one of the changed files. /policy/ has no credit, so its rule is harmless. The experiment pages have none.
 - Info: browsers without :has() (Firefox before 121, Safari before 15.4) keep the old overlap. That is harmless.
+
+## family-bar: f9290de..b06d00d (2026-12-15T22:00Z)
+- Verdict: **pass**, fit to merge. site/family/ is byte-identical to Site__Health 67e7ace (daf623b0, 282ad692, 1cb54418). All 8 pages have exactly one bar nav, the module script and the family CSP. The home list leaves Simulation unlinked (live false). The earlier --family-top rule (766fca2) is replaced by the shared CSS's 4.4rem. No mykneescore appears. 9 of 9 tests pass.
