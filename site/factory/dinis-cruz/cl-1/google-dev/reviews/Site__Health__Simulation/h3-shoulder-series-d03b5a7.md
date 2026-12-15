@@ -8,3 +8,9 @@
 - SIM-3 low: the moments are generalised forces about the model's Euler-sequence axes, not anatomical components. Say so in units or in the sampling note.
 - SIM-4 info: shoulder_add_Nm reaches -270.1 N m at impact in baseline and -198.0 in reduced_er (checked). This fits the model but is large and not discussed. Worth a line before the Shoulder site shows it.
 - SIM-5 info: no test regenerates the series. SIM-6 info: series.py:40 reuses the name k inside a comprehension.
+
+## Re-review d03b5a7..3015d50 (gen 8, 2026-12-15T23:11Z, done myself)
+- Verdict: **pass**, fit to merge. SIM-1, 2, 3, 4 and 6 are closed. SIM-5 (no regeneration test, since CI has no OpenSim) is accepted. 57 of 57 tests pass.
+- SIM-1: the test now pins the units object, checks that t increases strictly and equals x·T, recomputes the angles at every sample, and pins all three moment columns at samples 0, 30 and 60. SIM-2: the page and table say "late in the stroke, before impact". SIM-3: units.axes and the page name the Euler-sequence axes. SIM-4: the impact adduction moment is discussed, and a test ties it to the series.
+- SIM-7 low (follow-up): moments are pinned only at samples 0, 30 and 60. My mutation flipping shoulder_add_Nm's sign at sample 45 passed (10 of 10). A cheap fix: pin a hash of the moment columns, or check every sample against the values series.py writes.
+- SIM-8 info: "shortly before impact" for all 15 cases rests on the one replayed case. results.json does not record when er_peak happens. Either add the time of the peak to results.json, or say the timing was seen in the replayed case.
