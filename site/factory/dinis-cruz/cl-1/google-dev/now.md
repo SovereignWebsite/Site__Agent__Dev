@@ -360,3 +360,4 @@
 - 2026-12-15 16:43 UTC: reviewed MyKneeScore sg-obs a70da7f: pass with wording fixes MKS-19 ("no analytics" line now contradicted) and MKS-20 (IP address overclaim), MKS-21 low.
 - 2026-12-15 16:48 UTC: re-reviewed MyKneeScore debug-mode a90baab: pass (MKS-16..18 closed); MKS-22 low (escaped key record in a JSON string not masked, probe), MKS-23 low (wrapper still records after Sign out).
 - 2026-12-15 16:49 UTC: MyKneeScore sg-obs 15260ce: pass (MKS-19..21 closed).
+- 2026-12-15 16:55 UTC: MyKneeScore debug-followup dedea96: pass (MKS-22, MKS-23 closed). Nothing open on MyKneeScore.

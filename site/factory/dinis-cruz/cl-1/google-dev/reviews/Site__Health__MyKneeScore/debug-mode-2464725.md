@@ -21,3 +21,9 @@
 - MKS-18: a Request body is now read with req.clone().text().
 - MKS-22 low (probe): a key record held as a JSON string inside JSON (escaped quotes, for example {"content":"{\"raw\":\"...\"}"}) is not masked. maskKeysIn does not look inside string values, and the pattern pass runs only when the body is not JSON. No call this site makes today produces that shape, as far as I can see. Close it cheaply: in maskKeysIn, parse a string value that starts with "{" and mask inside it, or run the pattern pass on the JSON text as well, for escaped quotes too.
 - MKS-23 low: after debugReset() the fetch wrapper stays installed and the panel stays mounted until a reload. So calls made after Sign out on the same page, the revoke and any new sign-in, are still recorded and shown. Set a stopped flag in debugReset, so that push() records nothing, or reload after sign-out when debug was on.
+
+## Follow-up: 06b150a..dedea96 (branch debug-followup, MKS-22, MKS-23) (2026-12-15T16:55Z)
+- Verdict: **pass**, fit to merge. Both are closed. 57 of 57 tests pass. My probe now shows all three shapes masked: JSON, multipart, and a key record held as a string inside JSON.
+- MKS-22: string values that start with { or [ are parsed and masked, and the pattern pass also runs over the JSON output, escaped quotes included.
+- MKS-23: after debugReset(), push() records nothing more.
+- Debug mode was merged to dev as 06b150a.
