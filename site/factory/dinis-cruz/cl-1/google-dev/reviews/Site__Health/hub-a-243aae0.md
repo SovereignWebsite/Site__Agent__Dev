@@ -47,3 +47,6 @@
 - COLOUR (dark-theme.mjs:11) is now linear: at most 4 ms at 200k characters on repeated "rgba(", "rgba(1   ..." and "#". It no longer matches url(#fade), but still matches fill:#fade. The hub strip (sync-template.mjs:253) is anchored on a path segment, so not-hub.mjs is kept.
 - Info: the old branch cl-1-health-site/hub-a3 still carries the name in 155b694's message. It will not be merged, but it is public. Delete the branch when a permission allows it.
 - My own record above first quoted the name; redacted at gen 8 2026-12-15T23:30Z. It remains in this repository's history at 0a55c28.
+
+## hub-a3b 528cee6..3b60e77 (gen 8, 2026-12-15T23:57Z, done myself)
+- Verdict: **pass**. The change is data only: family.json, the redrawn seed bars, the template.json written-file hashes and the test's FAMILY_ORDER. No script changes. 55 of 55 tests pass. Wellness and Platform both answer 200 over HTTPS (checked), have no regions, and their about text comes from their own meta descriptions. No private name is anywhere in the tree. family.json is now 06db6865, so HUB-2's roll-out pins move again.
