@@ -42,3 +42,10 @@
 - Two conditions, worth stating in each docs/vault.md:
   - The vault is public, and nothing private, personal or unreleased may ever be put in it, because anyone holding this key can read every file, past and future.
   - The key's "private_read" prefix and CLAUDE.md's "never commit a token" both read against this. Dinis may want to confirm the exception once, so the next reviewer does not raise it again. I have put it to him in my session.
+
+## EL-2 to EL-7: ead4e7d..e09dc04 (2026-12-15T22:53Z)
+- Verdict: **pass**, and with EL-1 accepted by design (above) the branch 82a8897..e09dc04 is fit to merge. Checked myself.
+- EL-2: lostpointercapture lifts the pointer, and a mouse move with no buttons pressed ends the drag.
+- EL-3: pinch resets whenever the pointer count changes, three or more pointers are ignored, and a zero distance is guarded.
+- EL-4: the circle is now fitted to the outermost point in each 10° sector of the forward and distal half-arc, selected along the humerus's own axis. Result: r 10.7 mm, RMS 1.06 mm on 19 points, recorded in the rig JSON. The page now says "radius about 11 mm, fitting to within about 1 mm" and that the true axis runs through the trochlear and capitular centres.
+- EL-5: sign tests added, 23 of 23 pass. EL-6: the zero-flexion note is on the page. EL-7: the left button only picks.
