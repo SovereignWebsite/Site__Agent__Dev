@@ -19,3 +19,7 @@
 
 ## 29af9bc..75a6772 (2026-12-15T21:14Z)
 - Verdict: **pass**, fit to merge. SUP-6 fixed: the copy is inside try, so a missing clipboard gives the same "select the text" message as a refused one. SUP-7 fixed: with no reference set the briefing says "- not compared: reference values not loaded", and "- none" only appears when references were loaded. A test covers it. 56 of 56 tests pass.
+
+## family-bar: 75a6772..51d0a19 (2026-12-15T22:01Z)
+- Verdict: **pass**, fit to merge. site/family/ is byte-identical to Site__Health 67e7ace (daf623b0, 282ad692, 1cb54418). All 52 HTML pages (8 hand pages and 44 regenerated catalogue pages) have exactly one bar nav and the module script. No page names mykneescore or loads the removed assets/family.css. Simulation is not linked. 59 of 59 tests pass.
+- Info: 4 pages have no CSP meta (the seed pages: admin, agents, policy, start, as on Metrics, MET-F1). This was already so before the branch, and it is worth the same seed-CSP change as Site__Health c6a78ed.
