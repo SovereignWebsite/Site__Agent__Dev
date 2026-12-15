@@ -348,3 +348,4 @@
 - 2026-12-15 02:15 UTC: re-reviewed MyKneeScore api-v0.8 de1672b: pass (MKS-7, MKS-8 fixed; MKS-11 low: paper-only person sees no message on a failed read).
 - 2026-12-15 02:18 UTC: re-reviewed Site__Template__Health-Check 67a8814 (HC77 fixes): pass; v0.9 fit to freeze as far as my reviews go.
 - 2026-12-15 02:23 UTC: reviewed MyKneeScore paper-msg 92b4731 (MKS-11): pass. Nothing open on MyKneeScore.
+- 2026-12-15 02:29 UTC: reviewed Site__Health cl-1-health-site/api-v0.9 6bf7662 (API v0.9) for cl-1.health.site: pass, no findings. Record reviews/Site__Health/api-v0.9-6bf7662.md.
