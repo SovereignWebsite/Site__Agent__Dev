@@ -350,3 +350,4 @@
 - 2026-12-15 02:23 UTC: reviewed MyKneeScore paper-msg 92b4731 (MKS-11): pass. Nothing open on MyKneeScore.
 - 2026-12-15 02:29 UTC: reviewed Site__Health cl-1-health-site/api-v0.9 6bf7662 (API v0.9) for cl-1.health.site: pass, no findings. Record reviews/Site__Health/api-v0.9-6bf7662.md.
 - 2026-12-15 14:55 UTC: reviewed MyKneeScore trend-span 2c67fe2: pass; MKS-12 low test gap (no over-a-year series test).
+- 2026-12-15 14:59 UTC: reviewed MyKneeScore request-timings d2cb3bd: pass; MKS-13 low (log on for every visitor, suggest opt-in), MKS-14 low test gap.
