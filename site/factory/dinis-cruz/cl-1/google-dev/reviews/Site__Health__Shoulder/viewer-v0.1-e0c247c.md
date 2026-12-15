@@ -12,3 +12,11 @@
 - SV-4 low: shoulder-right.json has no recorded sha256 and no test, so an edited position passes. Record its sha256 in LICENCES.json and test it.
 - SV-5 low: the page's "fitting to within about 0.6 mm" leaves out that a third of the points were trimmed first (2.1 mm before). Say so, or give both figures.
 - Info: parts.json stands in for the site's own cast.json copy (interim, documented). The fit is sensitive to the selection settings; one sentence in the method note would help. f1c8d4e's subject still says "not yet for review". The cast URL returns 404 until Skeleton deploys.
+
+## Re-review e0c247c..69293e5 (gen 8, 2026-12-15T23:29Z, done myself)
+- Verdict: **pass**, fit to merge. SV-1 to SV-5 are closed. 13 of 13 tests pass.
+- SV-1: loadPinned has moved to site/viewer/pinned.mjs, which has no DOM and takes fetchImpl and parse as parameters. tests/pinned.test.mjs covers good bytes, a tamper, a network error and a 404, each with parse never called. My mutation removing the sha256 comparison fails 2 tests.
+- SV-2: FETCH_OPTIONS includes redirect: 'error'.
+- SV-3: the full part URL is pinned.
+- SV-4: shoulder-right.json's sha256 is recorded and tested.
+- SV-5: both figures are given (191 points about 0.6 mm; all 257 points about 2.1 mm), and the selection sensitivity is noted.
