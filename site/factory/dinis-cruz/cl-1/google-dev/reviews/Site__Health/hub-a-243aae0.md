@@ -30,7 +30,7 @@
   - The privacy text names the key accurately, written only on a click, with no fetch, beacon or cookie.
   - Playwright across pages, sizes, device themes and stored values: right theme, no errors, no requests to other hosts, no sideways scroll; axe clean.
 - fd37430: HUB-4, HUB-5 and HUB-7 are fixed. The LICENSE facts check out: e8052a0 and 77bfe08 are both IaC seeds after 329ab10.
-- HA3-1 medium (privacy, CLAUDE.md): family.json's about text quotes "Charles gets a keeper". That names a person in a public file. Unless the person has consented and is known to be public in this role, take the name out of the quote (for example "[the owner] gets a keeper").
+- HA3-1 medium (privacy, CLAUDE.md): family.json's about text quotes "[a first name] gets a keeper". That names a person in a public file. Unless the person has consented and is known to be public in this role, take the name out of the quote (for example "[the owner] gets a keeper").
 - Low, generator and sync robustness (none of these bite on today's CSS and HTML):
   - L1: dark-theme.mjs:20 crashes on rgb(var(--x)), because match returns null. Return the colour unchanged.
   - L2: :9 treats url(#fade) as a hex colour.
@@ -40,3 +40,10 @@
   - L6: making links absolute turns ../a.css into /./a.css.
   - The COLOUR regex rgba?\([^)]*\) is quadratic on repeated "rgba(" (3.3 s at 200k characters), but it runs at build time on our own CSS only.
 - Info: a stylesheet with a query string escapes both darkLinks and the missing-sheet check. Strings containing /* or braces break the parser. hsl() and named colours are not flipped, and @supports is dropped. There is no "follow device" option once a theme is chosen.
+
+## hub-a3b: c8f11ac..528cee6 (gen 8, 2026-12-15T23:30Z, done myself)
+- Verdict: **pass**, fit to merge. HA3-1 and L1 to L6 are closed. 55 of 55 tests pass.
+- The rebuilt commits have trees identical to those reviewed (9fabef2 = 155b694, da752e7 = 2f7369f, f8a800e = fd37430, by git rev-parse ^{tree}). The name is in no file of the tree and in no commit message from c8f11ac to 528cee6.
+- COLOUR (dark-theme.mjs:11) is now linear: at most 4 ms at 200k characters on repeated "rgba(", "rgba(1   ..." and "#". It no longer matches url(#fade), but still matches fill:#fade. The hub strip (sync-template.mjs:253) is anchored on a path segment, so not-hub.mjs is kept.
+- Info: the old branch cl-1-health-site/hub-a3 still carries the name in 155b694's message. It will not be merged, but it is public. Delete the branch when a permission allows it.
+- My own record above first quoted the name; redacted at gen 8 2026-12-15T23:30Z. It remains in this repository's history at 0a55c28.
