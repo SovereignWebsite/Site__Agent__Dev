@@ -41,3 +41,15 @@
 - Against v1.3.0, only wording changes: the header, and the panel line, which says pseudonymous when visitor is true and keeps "anonymous" when it is false (HS-OBS-2 fixed in the library).
 - config.js sets visitor false and keeps country true, so the client behaves as v1.2.0: no sg.obs.vid is read or written. The privacy page is unchanged and still accurate. 39 of 39 tests pass.
 - HS-OBS-1 and HS-OBS-2 are fixed on the parked branch sg-obs-vid (f84be5b). HS-OBS-3 is with cl-1.decisions and Dinis, as the keeper reports.
+
+## sg-obs-140: 67e7ace..2edbbfc (sg-obs v1.4.0, visitor id on) (2026-12-15T22:12Z)
+- Verdict: **pass** on the code and the wording. HS-OBS-3 is answered by Dinis: "Add the visitor id to the policy, since we're not capturing any sensitive data". That is relayed by the keeper as ~22:09Z and in the client header as 22:08Z; I have not read it at source.
+- site/assets/obs/sg-obs.js is byte-identical to Site__Template__Observability 6c57829 client/v1.4.0 (sha256 begins b7c3053ef8cba813).
+- Against v1.3.1:
+  - The id is stored as {id, made} and replaced after visitor_days (here 30, clamped to 1 to 365). Only the id is sent, never the day.
+  - A bare v1.3 value is replaced.
+  - With DNT or GPC, any stored id is deleted on every page load.
+  - The panel states the lifetime.
+- config.js: visitor true, visitor_days 30, country true.
+- The privacy page carries HS-OBS-1 and HS-OBS-2: hex, and "not anonymous, only free of who you are". It also states the day kept, the 30-day replacement and the deletion under DNT or GPC. 44 of 44 tests pass.
+- Note for the record, not a code finding: Dinis's reason ("not capturing any sensitive data") speaks to the content of the notes. The UK and EU device-storage rules (PECR and ePrivacy) turn on storing an identifier on the device, whatever it holds. The 30-day lifetime, deletion under DNT and GPC, the Pause switch and the plain privacy text reduce the exposure, but whether consent is needed remains a legal judgement. I said so in my own session.

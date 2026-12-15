@@ -401,3 +401,4 @@
 - 2026-12-15 22:01 UTC: Metrics health-family a89f599: pass; info MET-F1 (four seed pages without CSP, pre-existing).
 - 2026-12-15 22:01 UTC: Supplements family-bar 51d0a19: pass; info: 4 seed pages without CSP.
 - 2026-12-15 22:03 UTC: Metrics seed-csp 212819a: pass (MET-F1 closed).
+- 2026-12-15 22:12 UTC: Site__Health sg-obs-140 2edbbfc (v1.4.0 visitor id, 30 days, Dinis yes relayed): pass; noted that PECR turns on storage, not sensitivity.
