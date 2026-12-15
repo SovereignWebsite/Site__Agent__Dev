@@ -404,3 +404,4 @@
 - 2026-12-15 22:12 UTC: Site__Health sg-obs-140 2edbbfc (v1.4.0 visitor id, 30 days, Dinis yes relayed): pass; noted that PECR turns on storage, not sensitivity.
 - 2026-12-15 22:12 UTC: Supplements seed-csp c75a958: pass.
 - 2026-12-15 22:18 UTC: MyKneeScore restore-credits f1bae93: pass vs v0.1.31; RC-1 low (hub page lacks the restored credit line the article says is on every page).
+- 2026-12-15 22:22 UTC: MyKneeScore visitor-id a98675c: fix MKS-24 (privacy still says anonymous in 3 lines) before live; code passes.

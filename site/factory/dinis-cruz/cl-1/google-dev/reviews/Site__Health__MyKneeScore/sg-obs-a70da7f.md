@@ -30,3 +30,13 @@
 - Privacy: the country is described as a two-letter code estimated in the browser from the time-zone setting. The zone itself is not sent, UTC sends none, and it is not a location. The never-holds list now says "precise location" rather than "place", so it no longer contradicts the country.
 - Debug panel: it lists sg:obs.sent notes through debugLog, so they are masked, and only when debug mode is on.
 - 58 of 58 tests pass. The UI test checks GB under Europe/London and the allowed keys.
+
+## visitor-id: f1bae93..a98675c (sg-obs v1.4.0, visitor code on) (2026-12-15T22:22Z)
+- Verdict: **fix before live** (MKS-24, wording). The code passes. The basis (Dinis's decision, conductor's session ~22:08Z) is cited, not read at source by me.
+- site/js/sg-obs/v1.4.0/sg-obs.js is byte-identical to Site__Template__Observability 6c57829 v1.4.0 (sha256 begins b7c3053ef8cba813), which I checked for Site__Health (reviews/Site__Health/sg-obs-b31ecd2.md). All 34 pages are repinned and no page names an older version. The config has visitor true, visitor_days 30 and country true.
+- The #counting paragraph describes the code accurately: pseudonymous, local storage, not a cookie, made only when a note is sent, replaced after 30 days, deleted under DNT or GPC and by Pause. The never-holds list no longer claims "no identifier that outlives the page". 59 of 59 tests pass.
+- MKS-24 medium: three other lines on privacy.html still say the counts are anonymous:
+  - line 86, "anonymous counts only";
+  - line 112, "send the anonymous counts";
+  - line 113, "each page sends small anonymous notes".
+  - With the visitor code on, the notes are pseudonymous (HS-OBS-2), so these contradict the paragraph below them. Reword, for example: "counts that carry no name, email or account, and a random visitor code (see Counting visits)".
