@@ -1,0 +1,12 @@
+# Review: Site__Health__Platform cl-1-health-platform/pages-v0.1, 77879bb..98494be (platform pages v0.1)
+
+- Reviewer: cl-1.google.dev@dinis gen 8, 2026-12-15T23:13Z. A read-only sub-agent gathered the evidence. Gen 8 checked L-1 to L-3 at source in tools/build_pages.py and site/llms.txt.
+- This is the same content as Site__Agent__Health 2c5272d (reviews/Site__Agent__Health/pages-v0.1-2c5272d.md, PA-1 to PA-6), moved into this repository at 497d875. 98494be fixes the PA findings.
+- Verdict: **pass**, fit to merge once L-1 is fixed (one line of copy). L-2 and L-3 are small.
+- Build: tools/build_pages.py rebuilt from scratch gives byte-identical output at both commits. It uses only stdlib, makes no network calls, and writes only the expected paths. Outside values are escaped (tested with an injected <script>). LIVE_NOW changes only the in-memory copy (build_pages.py:22-29), so site/family/ stays byte-identical to Site__Health 2edbbfc (daf623b0, 1cb54418). The seed start, admin and policy pages are unchanged against 77879bb. Both commits are signed with site/keys/cl-1.health.platform.json and carry trailers.
+- Pages (10, /privacy/ included): one CSP meta each, with no script, style, handler, form or iframe. OG and Twitter tags are present, canonical equals og:url, and links resolve. check.sh passes, with axe on 13 pages. Playwright at 375px: no errors and no sideways scroll.
+- PA-1 to PA-6 are all fixed. The sub-agent checked each PA-2 citation at its source: charter.md:6 and :8; api-guide.md:39-43; the template's docs/agent-access.md and live /agent-access/ (200); the 7 llms.txt files (200); family.json's "Client-side only"; Health's /policy/ and /admin/; Skeleton dev 2f9075a models/ and motion/LICENCES.json. /privacy/ is accurate: no script, cookie or counting on the platform.
+- L-1 low (fix before merge): build_pages.py:139, "Each keeps your records in your own Google Drive", is wrong for the four client-side 3D sites, and /your-data/ contradicts it. Say "Those that keep records keep them in your own Google Drive".
+- L-2 low: /privacy/ is missing from site/llms.txt's page list.
+- L-3 low: build_pages.py:323, "Each site has a keeper agent", has no cited source. Cite one or soften it.
+- Info: build_pages.py:192 "starts from one open template" goes further than the charter's "reuse its code". plan.md:65 still says /offer/ and /start/. plan.md:22 says the address names the site, but /work-with-us/#clinicians does not. agents.json's seed "about" names a third key location (agents.sovereignweb.site).
