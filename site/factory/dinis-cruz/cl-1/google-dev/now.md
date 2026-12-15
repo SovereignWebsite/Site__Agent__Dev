@@ -384,3 +384,4 @@
 - 2026-12-15 20:43 UTC: Simulation h1-tier-b e201966: pass; reran 36 cases, identical; clean-setting claims recounted (hip up 4/4, knee 3 up 1 down).
 - 2026-12-15 20:44 UTC: Simulation h1-tier-b 3a874c1 (hash pins): pass; wheel hashes verified.
 - 2026-12-15 20:52 UTC: Simulation h1-tier-b-lai 826dc8e (v0.3, Lai model): pass; reran 36 cases identical; 12 clean, knee lower 12/12, hip higher 11/12.
+- 2026-12-15 21:03 UTC: reviewed Simulation h3-tier-b 650a455/0708dcd: fix before dev; H3-1 high (abs() hides sign: peak elbow moment is valgus at impact, an IR peak is ER; axis flip undetectable), H3-2/3 medium, H3-4..7 low. Sub-agent reproduced; H3-1 checked at source.
