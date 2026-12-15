@@ -375,3 +375,4 @@
 - 2026-12-15 19:18 UTC: MyKneeScore change-control f614091: pass (CC-8 fixed).
 - 2026-12-15 19:20 UTC: Site__Health__Skeleton review/sk-fixes bca9940: pass (SK-1..4, 6, 7, 11 fixed; SK-5, SK-8 open, accepted).
 - 2026-12-15 19:26 UTC: MyKneeScore change-control a10c284 (masking wording): pass.
+- 2026-12-15 20:15 UTC: reviewed Site__Health__Simulation h1-tier-a de47c66: pass with fixes SIM-1 (no CSP, inline style), SIM-2 (solver uses full limit: shallow depths falsely unreachable at larger limit), SIM-3..5 low/info. Tables reproduce exactly.
