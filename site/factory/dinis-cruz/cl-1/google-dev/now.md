@@ -411,3 +411,4 @@
 - 2026-12-15 22:34 UTC: Site__Health__Elbow 82a8897 (family bar, after the fact): pass; ELB-1 no CSP (pre-existing), ELB-2 no tests.
 - 2026-12-15 22:35 UTC: Simulation h3-series 2cc0f1a: pass (rerun byte-identical).
 - 2026-12-15 22:36 UTC: Ankle review/csp a8c51e8: pass (ANK-1/2 closed). Correction: my h3-series record commit is 219371f, not 225371f as I first told Dinis.
+- 2026-12-15 22:43 UTC: Simulation h3-forearm 74a5736: pass; pro_sup_r 0 = full supination checked in the model.
