@@ -19,6 +19,6 @@
  "state": "running (gen 7)",
  "updated": "2026-12-15T01:49Z",
  "waiting_on": [
-  "key swap in Site__Tool__Google__Appdata (cl-1.google.tools) and Site__Template__Health-Check (cl-1.health.template)"
+  "key swap in Site__Template__Health-Check (cl-1.health.template, on Dinis's yes)"
  ]
 }
