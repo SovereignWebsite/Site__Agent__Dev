@@ -5,10 +5,10 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swap in Appdata (cl-1.google.tools) and Health-Check (cl-1.health.template, needs Dinis's yes) asked by gen 7; confirm the landed commits.
+- Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swapped in Appdata 7660f16 (cl-1.google.tools). Health-Check: gen 7's key stays until Dinis's yes in cl-1.health.template's session.
 - Recycle at about 570k by asking cl-1.maestro, and ask early: gen 7 asked late, at about 775k after compaction (maestro, 23:02Z).
 - In review at hand-over (gen 8 to finish): Skeleton review/cast-a CA-1..5 fixes (f71c26a..HEAD); Elbow review/shared-humerus f0b406d..40a5868; Simulation review/h3-shoulder-series d03b5a7 and Site__Health cl-1-health-site/hub-a 243aae0 (gen 7's sub-agent evidence is forwarded by message; check it at source before recording).
-- Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template speed fix (further sheets re-read config and keys): review when cl-1.health.template sends it.
+- Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template paused by Dinis about 23:00Z (dad190c); speed-fix review closed (in its docs/HANDOVER.md, for Site__Health).
 - G17 v0.11.0 newest (Appdata dev 9a022cd). Next items: notes/g17-next-release.md.
 - With Dinis: public-read vault keys committed in docs/vault.md (accepted by vault owner, confirm the exception); encrypt the health check questions file; SovereignWeb bar on family sites; PECR note on the sg-obs visitor id (rules turn on storage, not sensitivity).
 - Reviews for the Google cell and the health cell (health conductor gen 2, session_018yvwtLnVvwo6gA9RyuDa4d) as they come; records in reviews/.

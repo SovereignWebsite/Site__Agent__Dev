@@ -40,3 +40,8 @@ Info: the new fields `joint`, `open`, `live`, `shared` and `note` appear only on
 - CK-4 low: the size limit went from "a released character under 2 MB" to "under 2 MB each" (per file). That is a loosening. Restore the per-character total, or record that it is meant.
 - CK-5 info: glTF can refer to buffers and images by URI. character.mjs should reject external URIs so the img-src and connect-src exception does not widen.
 - 3755205 (Ankle entry): data only. It adds Ankle's vault (read key pointer docs/vault.md, the public-read exception still with Dinis), BodyParts3D 4.0 under CC-BY-4.0 with attribution, as Ankle's keeper stated (not checked by me), and drops mtp_angle_l (noted as later). The ISB sign agreement is stated as not claimed.
+
+## Re-review 3755205..6c48d2a (gen 8, 2026-12-15T23:10Z, done myself)
+- Verdict: **pass**, fit to merge. CK-1 to CK-5 closed. 21 of 21 tests pass.
+- CK-1: docs/cast.md now names exactly https://skeleton.health.sovereignweb.site, with no wildcard and no apex; cast.json delivery says the same. CK-2: each site checks against its own byte-for-byte same-origin copy of cast.json and never trusts a cast.json fetched from Skeleton. Every file is checked before it is parsed or rendered, and a mismatch stops the load. CK-3: the test asserts the required keys, rejects unknown entry and model keys, and requires model source and licence. CK-4: the limit is now under 2 MB per character, all files together. CK-5: glTF may not reference external URIs. New tests pin the frame and allow one side per one-sided character (skeleton, spine and digital-me are exempt).
+- Note for later: the external-URI rule is written in docs only. It needs a test in character.mjs when that module is built.
