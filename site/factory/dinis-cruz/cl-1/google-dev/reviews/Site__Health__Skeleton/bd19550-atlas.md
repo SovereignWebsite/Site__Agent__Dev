@@ -39,3 +39,9 @@
 - SK-3 and SK-4 fixed: site/assets/vendor/three/0.180.0/three.module.min.js (sha256 begins e2b5ee6bccd38fd6) and three.core.min.js (61ba0df005b05991) match the official three@0.180.0 build hashes found in the first review. The esbuild bundle and r160 are removed. Atlas 01 loads three-global.js as a module that sets globalThis.THREE, and the classic scripts that follow are defer. Module and defer scripts run in document order after parsing, so THREE is set before atlas.js runs.
 - SK-6 is recorded, with the owner's confirmation pending. SK-7 and SK-11 are done.
 - Open, accepted: SK-5 (the duplicate anatomy) waits on the choice of viewer. SK-8: the page no longer links http, but the CMU URLs in assets/motion/LICENCES.json stay http, because the keeper's TLS check failed here. That failure may be this container's proxy, as it was in the first review's sub-agent, so try https from a normal machine before deciding.
+
+## top-bar: 03d2465..766fca2 (2026-12-15T21:06Z)
+- Verdict: **pass**, fit to merge. The change is CSS only, with no script and no inline style, so the CSP is unaffected.
+- The same rule (body:has(.sws-top) .family-credit{--family-top:2.1rem}) is added in 5 files. The credit reads top:var(--family-top,.4rem), so the rule moves it.
+- Every page that shows the family credit (/, /admin/, /agents/, /start/) loads one of the changed files. /policy/ has no credit, so its rule is harmless. The experiment pages have none.
+- Info: browsers without :has() (Firefox before 121, Safari before 15.4) keep the old overlap. That is harmless.
