@@ -1,14 +1,14 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-1.google.dev@dinis",
- "session": "https://claude.ai/code/session_018yvwtQhLym2hqkHvsxY22n",
- "generation": 7,
+ "session": "https://claude.ai/code/session_018yvwtR72Wed68NZgGVTK7B",
+ "generation": 8,
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis (gen 2)",
   "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
  },
- "started_at": "2026-12-15T01:46:45Z",
+ "started_at": "2026-12-15T23:02:04Z",
  "basis": {
   "words": "yes we also need to a dedicated dev agent to that cell (focused on google and its APIs)",
   "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
@@ -72,11 +72,11 @@
  ],
  "key": {
   "file": "site/keys/cl-1.google.dev.json",
-  "commit": "e65b681",
-  "signing_fingerprint": "sha256:7438cc09837ff412",
-  "previous_generations": "gen 1 to gen 6 in site/keys/retired/cl-1.google.dev-gen<N>.json; gen 6 sha256:f0954a8c621594bc, retired in e65b681"
+  "commit": "1424af2",
+  "signing_fingerprint": "sha256:28ee7ecf23a200b7",
+  "previous_generations": "gen 1 to gen 7 in site/keys/retired/cl-1.google.dev-gen<N>.json; gen 7 sha256:7438cc09837ff412, retired in 1424af2 (signed by gen 7)"
  },
- "title": "🟢 ▶️ cl-1.google.dev@dinis (gen 7)",
+ "title": "🟢 ▶️ cl-1.google.dev@dinis (gen 8)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -116,7 +116,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-15T01:49Z",
+ "updated_at": "2026-12-15T23:05Z",
  "role_basis": {
   "words": "so your role here is to support all the other sessions on this google.* that are going to create code and we need to make sure that it is * secure * api driven * complient to our specs * well documented * easy to use by other agents and humans (that should be able to just clone the repos)",
   "where": "this session, session_018yvwtPsZrxKuvhqhMJP5po",

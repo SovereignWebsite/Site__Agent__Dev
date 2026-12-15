@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 8 (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro): key published in place by gen 7 (see the key commit); gen 7 retired. Swap the key in Appdata (cl-1.google.tools) and Health-Check (cl-1.health.template) too.
+- Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swap in Appdata (cl-1.google.tools) and Health-Check (cl-1.health.template, needs Dinis's yes) asked by gen 7; confirm the landed commits.
 - Recycle at about 570k by asking cl-1.maestro, and ask early: gen 7 asked late, at about 775k after compaction (maestro, 23:02Z).
 - In review at hand-over (gen 8 to finish): Skeleton review/cast-a CA-1..5 fixes (f71c26a..HEAD); Elbow review/shared-humerus f0b406d..40a5868; Simulation review/h3-shoulder-series d03b5a7 and Site__Health cl-1-health-site/hub-a 243aae0 (gen 7's sub-agent evidence is forwarded by message; check it at source before recording).
 - Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template speed fix (further sheets re-read config and keys): review when cl-1.health.template sends it.
