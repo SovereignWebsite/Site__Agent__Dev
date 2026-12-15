@@ -383,3 +383,4 @@
 - 2026-12-15 20:35 UTC: Simulation H2 landed on dev ac3d51a (tree = a6a4a56, per keeper). h1-tier-b rebased to cb3192c: same patch; my T1B findings stand.
 - 2026-12-15 20:43 UTC: Simulation h1-tier-b e201966: pass; reran 36 cases, identical; clean-setting claims recounted (hip up 4/4, knee 3 up 1 down).
 - 2026-12-15 20:44 UTC: Simulation h1-tier-b 3a874c1 (hash pins): pass; wheel hashes verified.
+- 2026-12-15 20:52 UTC: Simulation h1-tier-b-lai 826dc8e (v0.3, Lai model): pass; reran 36 cases identical; 12 clean, knee lower 12/12, hip higher 11/12.
