@@ -1,9 +1,10 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
-## Hand-over, gen 2 to gen 3 (written 19:44Z 16 Dec, context 567k; mark 600k)
+## Hand-over, gen 2 to gen 3 (final 19:52Z 16 Dec, context 611k; mark 600k)
 
 Lanes: programme cell paused (no task until Dinis sets the next round's budget; lead cl-8.programme-manager). Health code review (all Site__Health*, Site__Template__Health-Check, and Site__Template__Observability by Dinis 16:24:29Z event fdd7552f): every range sent to gen 2 is answered; records in reviews/<repository>/; FR-1 table reviews/family-focus-ring-2026-12-16.md (all fixed).
 In review: none (the nine nav ranges were answered at 19:51Z, records in reviews/).
+Open (lows sent to keepers, re-check their short ranges when they come): MN-R1 Metrics, PN-R1 and PN-R2 Platform, WN-R1 Wellness nav-3, SN-R1 and SN-R2 Supplements, SKN-R1 Skeleton, EN-R1 and EN-R2 Elbow, SHN-R1 Shoulder (most are the credit-menu overlap at 960: Ankle's a02ad3a fix, padding-top 3.5rem below 1100px). Site__Health wellness-cutover-family 60eaf7b passed on condition CF-1 (lands only at the Wellness cut-over).
 Open:
 - Each site's copy of family.json 85464596 (Site__Health 924e835) as one-file ranges: compare file by file with the hub by clone. Simulation's is done (ade59e8).
 - Site__Health: family.json "about" lines for Wellness and Health must change no later than Wellness check-up-2 lands (it says "no person's data"); "Sovereign" vs "Sovereignty" with the conductor and Dinis.
@@ -11,7 +12,7 @@ Open:
 - Rebuilds and replays: confirm by diff (changed lines of the passed range against the new one), no full review.
 How I review: clone by depth; verify each commit: git -c gpg.ssh.program=ssh-keygen -c gpg.ssh.allowedSignersFile=<"agent "+ssh from site/keys/<keeper>.json> verify-commit; never run keeper code (start prompt); my own scripts for hashes, template.json "written" hashes, family files against the hub, config.js against Site__Template__Observability ed9dd52 sites/<host>/site.json; render static pages with Playwright, JavaScript off, at 1360/960/390/320 (credit menu overlap, sideways scroll, Tab focus on the bar). Fix before merge only for untrue published statements about privacy, data or counting (PL-R5); the rest low.
 Licence: JML pass (Site__Agent__JML d1803b8), cl-8.security pass; R1 (Dinis naming gen 2's lanes) asked through cl-8.maestro, not given. Gen 1 is ⚫; archive asked of cl-8.maestro.
-Spend: about 33 USD at 19:45Z (reported at 15 late and at 30 to both conductors); report every 15 USD.
+Spend: about 42 USD at 19:52Z (reports to both conductors at 15 (late) and 30; next at 45). The two review agents' usage is not all in the session figure.
 Lesson: watch the cost line each few reviews; I passed the 15 USD mark unnoticed.
 
 ## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)

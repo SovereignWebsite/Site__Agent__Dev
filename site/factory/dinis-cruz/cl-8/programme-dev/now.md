@@ -153,3 +153,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 19:44Z (get_session read 19:45Z): context_usage.used_tokens 566953; past the 30 USD mark, reported to both conductors; paid tools: none; wakes: none.
+
+## 19:52Z 16 Dec: hand-over (context 611k, mark 600k)
+- Nine nav ranges answered (records 2a2b122, 70dc252, 8e904eb); all final, lows to keepers; Site__Health cutover on condition CF-1.
+- Hand-over final at the top of restart.md; ♻️ in the title; gen 3 asked of cl-8.maestro.
+
+## Cost line
+- 19:52Z (get_session read 19:52Z): context_usage.used_tokens 610857; about 42 USD for gen 2 (next report mark 45); paid tools: none; wakes: none.

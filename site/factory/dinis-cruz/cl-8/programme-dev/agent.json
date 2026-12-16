@@ -12,7 +12,7 @@
   "started": "2026-12-16T15:49Z, start prompt Site__Agent__Maestro 060d68e (site/factory/dinis-cruz/cl-8/starts/2026-12-16__programme.dev-gen2.md); predecessor gen 1 session_015gaHddYgPjLynyU1ku7kua",
   "key": "site/keys/cl-8.programme.dev-gen2.json, signing sha256:c9e78d5b93143c3b (f465e93 here); gen 1 key stays at site/keys/cl-8.programme.dev.json",
   "home": "SovereignWebsite/Site__Agent__Dev, area site/factory/dinis-cruz/cl-8/programme-dev/",
-  "state": "retired: gen 2 (session_015gaHddHUbfHu4KVvq89kfC) holds both lanes",
+  "state": "recycling: hand-over in restart.md, gen 3 asked of cl-8.maestro",
   "licence": "gen 2 round to ask of cl-8.licence-to-operate gen 1 (gen 1 round does not carry over)",
-  "updated": "2026-12-16T15:52Z"
+  "updated": "2026-12-16T19:52Z"
 }
