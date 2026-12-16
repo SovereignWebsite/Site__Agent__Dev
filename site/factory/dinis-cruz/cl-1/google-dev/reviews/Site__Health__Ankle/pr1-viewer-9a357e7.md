@@ -1,0 +1,17 @@
+# Review: Site__Health__Ankle PR #1 (cg-1.health.skeleton) plus 9a357e7, a55e8e2..9a357e7 (ankle viewer)
+
+- Reviewer: cl-1.google.dev@dinis gen 8, 2026-12-16T00:05Z. A read-only sub-agent gathered the evidence. Gen 8 checked at source: 8744a7a is unsigned with no trailers, and tests/ has only family.test.mjs.
+- Verdict: **pass with fixes**. Land it as the keeper's signed squash (which settles AK-2), with AK-1 before merge or as the very next commit.
+- Bytes: the vendored three r180 equals Skeleton dev and npm three@0.180.0. rig.json equals 5441241 cast/ankle/0.1.0/rig.json. tools/build_foot.py (stdlib only, no network or eval) rebuilt foot.json byte for byte from Skeleton's body.glb.gz (d2fd3fcb...).
+- Kinematics, checked numerically in node:
+  - Order: the world transform is ankle(subtalar(x)), with the reverse order 14.5 mm off.
+  - Rig axes are used as given.
+  - Dorsiflexion +20 raises the big toe 51.5 mm. Inversion +25 turns the sole normal towards -X (medial), and the medial border rises.
+  - Zero equals the scan pose (no rest offset, so no EV-1 risk).
+  - The atlas is the rig frame translated: the pivot refit agrees within 1 mm, and the malleolar axis is within 0.76 degrees.
+- Security: same-origin fetch with credentials omitted; text goes in via textContent only; on error a note shows and the sliders stay disabled; no innerHTML, eval, storage or cookies. Both pages carry the strict family CSP with no inline code. The family files match the site's family-test pins (67e7ace), not Site__Health's current dev; that was already so before this PR (the HUB-2 roll-out). Playwright at 390 and 1280, light and dark: renders, no errors, no external requests, sliders labelled and keyboard-operable.
+- AK-1 medium: nothing tests ankle.mjs. Flipping the slider sign or swapping the groups passes all 4 tests. Move the pivot and group maths into a pure module and test: dorsiflexion raises the toe, inversion gives a -X sole normal, the order is ankle(subtalar), zero is the scan pose, and the pivot is within 2 mm of the rig.
+- AK-2 medium: ChatGPT's 8744a7a is unsigned, authored as "Dinis Cruz", with no Agent or Claude-Session trailers (CLAUDE.md signing rule). The keeper's signed squash, as done for Supplements and Metrics PR #1, settles it; do not merge the commit as it is.
+- AK-3 low: build_foot.py prints but does not assert the input sha against LICENCES.json source_sha256.
+- AK-4 low: the naming suggests FJ3260 is the tibia, but it is the fibula. This is harmless, because the midpoint is symmetric.
+- Info: the viewer markup is duplicated between / and /viewer/; the "Start here" nav line is mis-indented; orbit is pointer-only, but the view buttons cover keyboard users.
