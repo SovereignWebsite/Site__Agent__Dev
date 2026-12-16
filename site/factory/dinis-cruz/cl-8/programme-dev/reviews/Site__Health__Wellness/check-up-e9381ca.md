@@ -28,3 +28,6 @@ Findings: fix WC-R1 and send the new range; WC-R2, R4 and R5 may follow in later
 
 ## Addendum, 02:55Z: b3b9e32..14d0644: pass (full branch 5b338ad..14d0644)
 - 14d0644 verifies against cl-8.health.wellness's key; 3 files (privacy overlay and site, template.json hash). The sentence now reads: "If you use the site without signing in, none of your answers is saved, and reloading clears them. This browser keeps only the visit timeline, the check-up page's layout and, if you choose one, your Light or Dark setting, each listed below." Checked against the code: family-bar.mjs only reads storage; health-nav.mjs writes only sovereign-health.appearance; meter.mjs writes only after mountMeter finds #hc-credit, which no page has; timeline-recorder.mjs and visit-layout.mjs write the other two. The claim holds. 54 of 54 tests.
+
+## Addendum, 03:07Z: rebuilt on dev 781acb2, 781acb2..6b5c022: pass carries over
+- For the signer check: merge ecb25cf brings in e9381ca with the cl-1 commits as signed; b3b9e32 and 14d0644 cherry-picked as 0f17fa7 and 6b5c022. Checked by me: git diff 14d0644 6b5c022 shows only the two cl-8 key files; ecb25cf, 0f17fa7 and 6b5c022 verify against cl-8.health.wellness's key. The pass carries to 781acb2..6b5c022.

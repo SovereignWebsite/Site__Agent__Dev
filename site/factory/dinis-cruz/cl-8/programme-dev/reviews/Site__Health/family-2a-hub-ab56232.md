@@ -20,3 +20,6 @@ Pass for merge; HB-R1 as a follow-up before the family file goes to every keeper
 
 ## Addendum, 02:54Z: ab56232..efef8e4: HB-R1 closed (full range 9dca988..efef8e4 passes)
 - efef8e4 verifies against cl-8.omkneehealth.site's key; only tests/template-sync.test.mjs and docs/to-cg-1.md change (no CSS; health-family.css unchanged). Checked by me with mutations, each added to the family file (and site copy) or to assets/health-site.css, then reverted: a body rule after a comment, ".x, html .health-sites a" with a black colour, background-color on .health-sites, a :root prefix, and a link rule in health-site.css: each now fails the test. Clean tree after: 56 of 56.
+
+## Addendum, 03:07Z: rebased onto dev b997935, b997935..b52b7df: pass carries over
+- For the signer check, the passed range was rebased onto dev b997935. Checked by me: 5dfff17, 854f4e9 and b52b7df differ from ef636f0, ab56232 and efef8e4 only by site/keys/cl-8.health.site.json, and each verifies against the published key (cl-8.omkneehealth.site and cl-8.health.site hold the same key). The pass of 9dca988..efef8e4 carries to b997935..b52b7df.
