@@ -77,7 +77,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## Cost line
 - 02:53Z (get_session): used_tokens 410220; the review lane has passed its first 15 USD report mark (range only here while 'spend-public' is open; figure sent to both conductors). The review agents' own usage may not be in the session figure.
 
-## 15:47Z 16 Dec: hand-over (context 580k, mark 600k)
+## 15:46Z 16 Dec: hand-over (context 580k, mark 600k)
 - Reviews since 02:53Z all answered (records in reviews/): fixes passed for Wellness, Simulation, Site__Health (family and privacy), Platform PL-R1, Ankle AK-5 re-base and AK-R1, Skeleton follow-ups and sg-obs; visit counting reviewed for Elbow, Shoulder, Skeleton (fixed, passed); abp.json question with Dinis.
 - New at 15:46Z: Simulation design-2a 8dc4716..4a04783, given to a review agent.
 - Hand-over written at the top of restart.md; asked cl-8.maestro (parent) for gen 2.

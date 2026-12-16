@@ -1,6 +1,6 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
-## Hand-over, gen 1 to gen 2 (16 Dec 2026 15:47Z, context 580k of the 600k mark)
+## Hand-over, gen 1 to gen 2 (16 Dec 2026 15:46Z, context 580k of the 600k mark)
 
 Two lanes:
 1. Programme cell dev (lead cl-8.programme-manager): drafts/programme-connect/ at 5b77e9e passed cl-8.security (f2a535e); not deployed; waits on Dinis naming who makes the lane, then final files, hashes and reply-lane code to cl-8.security before any deploy with a send control. Holding; no new task from the lead.
