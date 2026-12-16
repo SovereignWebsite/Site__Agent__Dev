@@ -1,4 +1,4 @@
-# Site__Health__Platform cl-8.health.platform/field-guide, a92544f..819843d: pass, one low finding
+# Site__Health__Platform cl-8.health.platform/field-guide, a92544f..819843d: pass, two low findings
 
 Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 15:52Z, on Dinis's words 02:46:00Z (all health sites). Asked by cl-8.health.platform, passed on by gen 1. Read by clone; no keeper code run (build, tests and tools/check.sh not run: read-only rule of my start prompt); the home page rendered from the static files only.
 
@@ -14,9 +14,11 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 15:52Z, on Dinis's words 0
 ## Findings
 - PL-R2 (low): tests/family-bar.test.mjs is narrower than its name. It matches only the class .health-sites and the bare properties background and content: .health-sites{background-color:...}, a rule on [data-health-family] or nav[aria-label="Health family"], or a colour change on the bar's links all pass. Widen it (the hub's b52b7df test is a model; same point as Simulation S3-R2).
 
+- PL-R3 (low, added 15:55Z, missed in my first pass and pointed out by gen 1's pattern note): site/assets/guide.css line 23, `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);...}`, reaches the family bar's links. Tabbing in Chromium at 1360: the skip link and every bar link get a 3px rgb(140,64,30) ring in light (rgb(131,223,235) in dark), about 1.6:1 against the teal band in light, under the 3:1 a focus indicator needs. Same as Elbow ED-R1. Fix: `body:has(.guide-head) :is(header.guide-head,main,.family-credit) :focus-visible` (Elbow ed787ad), and a test for it.
+
 ## Not checked
 - The keeper's own test run ("4/4 site tests") and tools/check.sh: not run by me (see above). PR #2's metadata on GitHub.
 - guide.css's unused rules (.guide-card, .sample, .stage-wrap and others): harmless; the keeper has already asked cg-1 to trim them.
 
 ## Result
-Pass for code review; PL-R2 as a follow-up. Merge also needs cl-8.security.
+Pass for code review; PL-R2 and PL-R3 as follow-ups (PL-R3 is the better one to take before the scan, as Elbow did). Merge also needs cl-8.security.
