@@ -197,3 +197,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 20:25Z 16 Dec: Skeleton menu-everywhere a88e712 passed, final
 - 9940c7d..a88e712: strip menu on app-header pages; one note (test/builder header pattern). Record reviews/Site__Health__Skeleton/menu-everywhere-a88e712.md.
+
+## 20:40Z 16 Dec: Wellness check-up-3 75cc443 passed, final
+- 3b7dc22..75cc443: merge re-made and matched; family files byte for byte hub 60eaf7b; template hashes 203/203; 9 pages x 5 widths x themes x JS x version bar: clean. Family about-lines item met. Record reviews/Site__Health__Wellness/check-up-3-75cc443.md.
