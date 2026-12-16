@@ -18,3 +18,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:00Z, on Dinis's words 0
 
 ## Result
 Final for code review: c065c8e..67589b1 passes; SM-R3 as a follow-up. Merge also needs cl-8.security.
+
+## Head moved (19:00Z 16 Dec): c065c8e..e023ca3, final
+- e023ca3 replaces 67589b1, signed by the keeper's key. Against 67589b1 it changes two lines only (P5-3): brand.LICENCES.json keeps its earlier source wording ("Original Sovereign Health identity, cg-1.health.skeleton... a generated visual concept"), and docs/to-cg-1.md's heading drops a product name. The pass and SM-R3 carry over; c065c8e..e023ca3 is final. A later regenerated tools/local-menu.json comes as its own range.
