@@ -21,3 +21,6 @@ Findings: fix SK-R8 (and SK-R9) and send the new range; merge also needs cl-8.se
 - Checked by me. The keeper named b6ab0f1; no such commit exists on the remote: the branch head is 68858eb, which this pass covers. 68858eb verifies against cl-8.health.skeleton's key; 2 files. SK-R8: the policy names ?via=, utm_campaign and utm_source; Shoulder's query-key test added, and it fails when utm_source is removed from the policy (my mutation, reverted). 48 of 48.
 - SK-R9 (low) still open: llms.txt line 17 "no server code, no cookies, no tracking"; may follow in a later branch.
 - Final for code review: pass. Merge also needs cl-8.security; landing waits on Dinis's answer on the abp.json line, per the conductor.
+
+## Addendum, final: 68858eb..a877445: pass, SK-R9 closed (range 6c7c16f..a877445 supersedes ..68858eb)
+- Checked by me. a877445 verifies against cl-8.health.skeleton's key; 2 files. Policy uses the hub's wording (first of ?via=, utm_campaign or utm_source; letters, digits, dot, dash and underscore; at most 40), the automated flag on its own line; llms.txt: "no tracking beyond the visit counting (/policy/#counting)". 48 of 48. Final for code review: pass, nothing open. Merge also needs cl-8.security; landing waits on Dinis's answer on abp.json.
