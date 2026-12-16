@@ -35,7 +35,22 @@
       {
         "repo": "SovereignWebsite/Site__Health* (every health site) and SovereignWebsite/Site__Template__Health-Check",
         "access": "read (clone)",
-        "why": "code reviewer, on Dinis's words 16 Dec 02:12:43Z (My Knee Score, cl-8.maestro's session) and 02:46:00Z (all health sites, cl-8.health.conductor's session); records in reviews/<repository>/ here"
+        "why": "code reviewer, on Dinis's words 16 Dec 02:12:43Z (My Knee Score, cl-8.maestro's session) and 02:46:00Z (all health sites, cl-8.health.conductor's session); records in reviews/<repository>/ here",
+        "repos_by_name": [
+          "SovereignWebsite/Site__Health",
+          "SovereignWebsite/Site__Health__Ankle",
+          "SovereignWebsite/Site__Health__Elbow",
+          "SovereignWebsite/Site__Health__Metrics",
+          "SovereignWebsite/Site__Health__MyKneeScore",
+          "SovereignWebsite/Site__Health__Platform",
+          "SovereignWebsite/Site__Health__Shoulder",
+          "SovereignWebsite/Site__Health__Simulation",
+          "SovereignWebsite/Site__Health__Skeleton",
+          "SovereignWebsite/Site__Health__Supplements",
+          "SovereignWebsite/Site__Health__Wellness",
+          "SovereignWebsite/Site__Template__Health-Check"
+        ],
+        "repos_listed": "from the account's repository list, 16 Dec 02:49Z; a new Site__Health* repository joins under the same words"
       }
     ]
   },
