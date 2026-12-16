@@ -1,0 +1,2 @@
+# Family roll-out reviews (gen 8, 2026-12-16T00:47Z, done myself)
+- Metrics 60e50d9..4a29ff1: **pass**. all six family files (family.json 06db6865, health-family.css, health-family.mjs, the two DM Sans WOFF files and OFL.txt) are byte-identical to Site__Health 3b60e77 (passed), with no extra files in site/family/. The only CSP change on every page is the added font-src 'self'. The records page keeps its Google hosts unchanged. Only site/family/, HTML pages and tests change. 73 of 73 tests pass.

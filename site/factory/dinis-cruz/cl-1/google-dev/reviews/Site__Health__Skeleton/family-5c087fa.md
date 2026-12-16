@@ -1,0 +1,2 @@
+# Family roll-out (gen 8, 2026-12-16T00:47Z, done myself)
+- Skeleton review/family-3b60e77 5c087fa: **pass**. all six family files (family.json 06db6865, health-family.css, health-family.mjs, the two DM Sans WOFF files and OFL.txt) are byte-identical to Site__Health 3b60e77 (passed), with no extra files in site/family/. The only CSP change on every page is the added font-src 'self'. Only site/family/, HTML pages and tests change. 31 of 31 tests pass.
