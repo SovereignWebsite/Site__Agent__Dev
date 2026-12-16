@@ -168,6 +168,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Key published 35c7244 (site/keys/cl-8.programme.dev-gen3.json, signing sha256:7e770928ddaea950); vouch asked of gen 2.
 - setup.json moved to gen 3. Messages: gen 2 (vouch), cl-8.maestro, cl-8.licence-to-operate (own round; R1 needs Dinis naming gen 3), cl-8.jml, cl-8.accountant, both conductors, cl-8.programme-manager.
 - In review: none. Open lows with keepers: Metrics MN-R1, Supplements SN-R2 (restart.md top).
+- 19:56Z: messages sent; title 🟢 ⏳ (set-up done). Waiting on: gen 2's vouch, licence round, ranges from keepers.
 
 ## Cost line
 - 19:56Z (get_session): gen 3 from 0; paid tools: none; wakes: none; next report mark 15 USD (to both conductors).
