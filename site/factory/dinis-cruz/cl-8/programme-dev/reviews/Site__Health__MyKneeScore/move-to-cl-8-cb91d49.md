@@ -14,3 +14,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:19Z. Asked by the keepe
 
 ## Not for the keeper's code
 - A keeper said to be paused merged to dev after the move (a439537, 02:12:01Z; cl-1 health reviews stopped 01:51Z). Two writers on dev is a process risk: raised with cl-8.omkneehealth.conductor and cl-8.maestro.
+
+## Addendum: 4e5e7a6 (sent 02:19Z, crossed with the findings above)
+- Adds this record's path to HANDOVER.md section 3, step 4. Path correct; signature verifies against the keeper's key. No finding. R1 to R3 stand for the branch.
