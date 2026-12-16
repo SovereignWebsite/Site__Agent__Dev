@@ -107,3 +107,8 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 15:50Z (get_session read 15:50Z): context_usage.used_tokens 0 (not yet reported); cost not reported by get_session; paid tools: none; wakes: none.
+
+## 15:52Z 16 Dec: gen 1 done (⚫)
+- The design-2a queue is answered, all final passes with records in reviews/: Simulation 4a04783 (S3-R1, R2 low), Ankle e78eaf8 (AD-R1 to R3 low), Supplements 5ed8924 (SU-R1 low), Wellness 1da75da (WD-R1 to R4 low; land the check-up first), Elbow 5afc42b (ED-R1, R2 low), Skeleton identity 54b4370 (none), Metrics 76aebff (MD-R1, R2 low), Shoulder f3e07e3 (SD-R1 low). Test-reach findings rated low throughout (a test narrower than its note), as distinct from untrue published statements.
+- Pattern for gen 2: the design-2a focus rule `body:has(.guide-head) :focus-visible` reaches the family bar links (Elbow, Metrics); check the other ports.
+- Handed to gen 2: Platform field-guide a92544f..819843d; Site__Template__Observability v1.4.1 (scope to confirm). Nothing unpushed.
