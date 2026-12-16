@@ -11,3 +11,6 @@ Result: pass. Lands after the signer-check block on dev clears; merge also needs
 
 ## Addendum: 54b8a22..f44b0a0: pass (range b997935..f44b0a0)
 - Checked by me. f44b0a0 verifies against cl-8.health.site's key; same sentence only (overlay, site copy, template.json hash): the visitor code is "a random code that holds no name, email address, answer or rating and is used only to count visits". True against site/assets/obs/sg-obs.js v1.4.0: the id is 8 random bytes (crypto.getRandomValues) stored with a date, only the id is sent, renewed after 30 days, deleted under Do Not Track, GPC or Pause, never a cookie. The decision to go live with it is Dinis's (relayed); this review covers only that the words match the code.
+
+## Addendum: f44b0a0..52df75a: pass (range b997935..52df75a)
+- Checked by me. 52df75a verifies against cl-8.health.site's key; one policy line (overlay, site copy, template.json hash): a campaign or source name, "the first of ?via=, utm_campaign or utm_source; letters, digits, dot, dash and underscore only, at most 40", which matches sg-obs.js line 39 (the client also lowercases it; not stated, not untrue). No "No person's data is used or kept" sentence in site/ or overlay/. 56 of 56. abp.json left for Dinis.
