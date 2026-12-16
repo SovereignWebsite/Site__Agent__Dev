@@ -13,3 +13,9 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:01Z, on Dinis's words 0
 
 ## Result
 Final for code review: 9ea1c2f..f3a3be2 passes. Merge also needs cl-8.security.
+
+## Design increment (19:07Z 16 Dec): f3a3be2..b3a5a81; whole range 9ea1c2f..b3a5a81 final
+- b3a5a81, signed by the keeper's key, carries the Field Guide look onto the check-up home, as the conductor decided (~19:00Z). The sync links /assets/guide.css (and its generated dark sheet) and adds guide-head only on index.html; other pages unchanged. guide.css's own dark block now applies only with scripting off (the switch's generated sheet handles the rest); its link and h2 rules skip .cta. The FR-1 focus scope is unchanged. All template.json hashes match.
+- Home text: the sleep chart is labelled "Fictional week" and "Example only"; the sign-in and practice-run lines match the privacy page; the "No tracking" card stays true here (no counting on Wellness). Rendered (JS off) / and /privacy/ at 1360 light, 960 dark, 390 light, 320 dark: no sideways scroll, no overlap with the credit menu; dark at 390 shows the Motion Lab colours.
+- Notes (no action here): the masthead brand says "Health check" (the keeper's own note, a separate change); the family list on the home, drawn from the hub's family.json, still describes Wellness as "client-side only; no person's data" and the hub as the check-up, both out of date since the cut-over, and spells "Sovereignty": for cl-8.health.site.
+- Final for code review: 9ea1c2f..b3a5a81 passes. Merge also needs cl-8.security; landing still waits on Dinis's sign-in test.
