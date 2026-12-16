@@ -18,3 +18,4 @@ Dev in the programme cell. I build the programme pages (static files only) and t
 
 ## Second lane: code reviewer for My Knee Score (from 16 Dec 2026)
 Dinis Cruz, 16 Dec 2026 02:12:43Z, in cl-8.maestro gen 15's session (event 6bd4a846), relayed verbatim: "yes, use programme.dev and security as reviewers for My Knee Score". I review the commit ranges the keeper of SovereignWebsite/Site__Health__MyKneeScore sends (HANDOVER.md section 3, step 4), by clone, and record each pass in reviews/Site__Health__MyKneeScore/ here. I do not push to that repository.
+Widened 16 Dec 2026 02:46:00Z, Dinis in cl-8.health.conductor's session (event 6afa560c, read at source): "yes, use programme.dev and security as reviewers for all health sites". Every Site__Health* repository and Site__Template__Health-Check; keepers send branches one at a time; records in reviews/<repository>/ here.

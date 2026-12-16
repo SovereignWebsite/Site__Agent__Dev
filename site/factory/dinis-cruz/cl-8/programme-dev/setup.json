@@ -33,9 +33,9 @@
     "how": "read-only work by git clone --depth 1; attach only to push",
     "review": [
       {
-        "repo": "SovereignWebsite/Site__Health__MyKneeScore",
+        "repo": "SovereignWebsite/Site__Health* (every health site) and SovereignWebsite/Site__Template__Health-Check",
         "access": "read (clone)",
-        "why": "code reviewer (HANDOVER.md section 3, step 4), on Dinis's word 16 Dec 02:12:43Z via cl-8.maestro; records in reviews/Site__Health__MyKneeScore/ here"
+        "why": "code reviewer, on Dinis's words 16 Dec 02:12:43Z (My Knee Score, cl-8.maestro's session) and 02:46:00Z (all health sites, cl-8.health.conductor's session); records in reviews/<repository>/ here"
       }
     ]
   },
@@ -99,6 +99,11 @@
     "keeper": "cl-8.omkneehealth.mykneescore (session_015gaHdbcUo9v78kEmMXFTHW)",
     "conductor": "cl-8.omkneehealth.conductor (session_015gaHdeZbVtPaFzEk2KeRWq)",
     "fellow_reviewer": "cl-8.security",
-    "budget": "no cap: session spend covered by Dinis's 12 Dec words in cl-8.knee-vr.conductor's session (as relayed; Site__Agent__Decisions 33200ad); report to cl-8.omkneehealth.conductor every 15 USD and in now.md; paid third-party runs need Dinis's yes"
+    "budget": "no cap: session spend covered by Dinis's 12 Dec words in cl-8.knee-vr.conductor's session (as relayed; Site__Agent__Decisions 33200ad); report to cl-8.omkneehealth.conductor and cl-8.health.conductor every 15 USD and in now.md; paid third-party runs need Dinis's yes",
+    "basis_all_health": "Dinis Cruz, 16 Dec 2026 02:46:00Z, cl-8.health.conductor's session (session_015gaHdaLJvJANmZJqrkDf5m), event 6afa560c, read at source: \"yes, use programme.dev and security as reviewers for all health sites\"",
+    "conductors": [
+      "cl-8.omkneehealth.conductor (session_015gaHdeZbVtPaFzEk2KeRWq): My Knee Score",
+      "cl-8.health.conductor (session_015gaHdaLJvJANmZJqrkDf5m): the other health sites"
+    ]
   }
 }
