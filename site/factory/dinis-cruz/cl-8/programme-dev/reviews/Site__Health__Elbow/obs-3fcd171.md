@@ -22,3 +22,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 03:17Z, on Dinis's words 0
 
 ## Result
 Findings: fix EL-R1 and EL-R3 and send the new range. EL-R2 goes to Dinis; EL-R4 to the template keeper.
+
+## Addendum: 3fcd171..35a3f75: pass, EL-R1 and EL-R3 closed (range 5f8bbbb..35a3f75)
+- Checked by me. 35a3f75 verifies against cl-8.health.elbow's key; three lines change. EL-R1: the policy lists ?via=, utm_campaign or utm_source. EL-R3: home and viewer notes read "The model uses no person's data and runs in your browser; visits are counted (how)", linking /policy/#counting, which exists; no "No person's data is used" sentence left in site/. 45 of 45. EL-R2 is with Dinis (no edit to abp.json); EL-R4 upstream. Pass for code review; merge also needs cl-8.security.
