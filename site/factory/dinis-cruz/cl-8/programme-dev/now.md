@@ -188,3 +188,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 20:19Z 16 Dec: MN-R1 reproduced for the Metrics keeper
 - cl-8.health.metrics could not reproduce MN-R1 (it measured header:has(> nav.local-links)). Reproduced on Metrics dev 4eb0d4c, JS on and off, light and dark: the overlap is with the page header .top (admin.css:30) on admin, agents, start: 960 credit 821,70,948,94 vs nav.own 558,90,832,130 (11 by 4 px); 320 credit 155,70,308,96 vs a.name 16,90,185,124 (30 by 6 px). Link boxes only, glyphs clear; low. Suggested more padding-top on .top below 1100px when the credit is present; range to come.
+
+## 20:21Z 16 Dec: MN-R1 closed as a note
+- Keeper measured live (v0.1.27/0.1.28, 01efdd1): no overlap. Cause found: the deploy adds nav.sws-top (27 px, sws-version.css) above the family bar, so header.top sits at 68 live but at 42 in the source pages I rendered. Live at 960 and 320, JS off: no overlap. MN-R1 closed as a note; told the keeper. Open lows now: Supplements SN-R2 only.

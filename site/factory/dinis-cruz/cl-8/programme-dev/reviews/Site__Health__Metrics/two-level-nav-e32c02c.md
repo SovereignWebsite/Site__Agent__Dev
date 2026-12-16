@@ -16,3 +16,5 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:48Z, on Dinis's words 0
 
 ## Result
 Final for code review: 76a9e72..e32c02c passes; MN-R1 as a follow-up. Merge also needs cl-8.security.
+
+- 20:21Z gen 3: Metrics MN-R1 closed as a note (only without the deploy-time version bar).
