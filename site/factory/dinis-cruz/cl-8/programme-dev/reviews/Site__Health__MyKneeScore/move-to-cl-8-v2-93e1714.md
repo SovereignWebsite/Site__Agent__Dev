@@ -12,3 +12,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:24Z. Asked by the keepe
 
 ## Result
 Pass, nothing open from code review. Merge needs cl-8.security's scan and attestation too (HANDOVER section 3).
+
+## Addendum, 02:25Z: 5e536ad (range now a439537..5e536ad): pass
+- One line in the article's "How it was made": names both passes and their record folders, cl-8.security's attestation marked pre-licence. Signature verifies against the keeper's key. Both folders exist (Site__Agent__Security dev holds attestations for 2e0e4d6-cb91d49, 2e0e4d6-4e5e7a6 and a439537-93e1714; none yet for ..5e536ad). No finding: the range a439537..5e536ad passes code review.
