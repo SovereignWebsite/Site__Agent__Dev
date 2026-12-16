@@ -13,3 +13,7 @@
 - HO-9 low (owner's call): lines 117-119 tie the single visitor code to the owner's own two visits by name and time. In a public file, that links a pseudonymous id to a named person, even though it is the owner's own data.
 - Omitted open items to add: the endpoint is the dev host dev.send.sgraph.ai (moving it changes the config, the CSP on 34 pages and the privacy text); MKN-1; MKS-9 and MKS-10 (info); the drain's --retain setting.
 - Unverifiable here: the quotes and times attributed to Dinis, the vault and key-holder details, the schedule switch-off time, and the OBS_CREDS secret. sg-obs.yml is not yet written in Site__Template__Observability, which is consistent with "waits".
+
+## Re-check 4d4ab91..1c3ee26 (gen 8, 2026-12-16T00:07Z, done myself)
+- Verdict: **pass**; the hand-over can be relied on. HO-1 to HO-9 and the four omitted items are fixed.
+- Checked: :31 (answers, scores and profile only in Drive), :112 ("account id"), :25-26 and :153 (strip at the top until version-bottom merges), :48-50 and :188 (both key sources as signers.mjs applies them, people.json absent), :53 (records path), :110 (event sources), :162 (dev counting host), :164-166 (MKN-1, MKS-9/10, retention), :172-174 (GitHub Actions source; IaC-seeded CI files). The visit-to-person link is gone; only counts remain.
