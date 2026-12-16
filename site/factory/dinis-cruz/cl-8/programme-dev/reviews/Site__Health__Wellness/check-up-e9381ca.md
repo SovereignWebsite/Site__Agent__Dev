@@ -22,3 +22,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:51Z, on Dinis's words 0
 
 ## Result
 Findings: fix WC-R1 and send the new range; WC-R2, R4 and R5 may follow in later branches. Landing also waits on cl-8.security and Dinis's sign-in test.
+
+## Addendum, 02:55Z: e9381ca..b3b9e32: pass (full branch 5b338ad..b3b9e32)
+- b3b9e32 verifies against cl-8.health.wellness's key (site/keys on dev). WC-R1 fixed: the privacy sentence is now "If you use the site without signing in, none of your answers is saved, and reloading clears them; only the device settings below are kept in this browser." WC-R2 fixed: README says terms/ is overlaid and the API is v0.9. Only privacy (overlay and site), template.json's hash and the README change. check.sh --fast: 54 of 54. WC-R4 and WC-R5 left for a later branch. Pass; landing also waits on cl-8.security and Dinis's sign-in test.
