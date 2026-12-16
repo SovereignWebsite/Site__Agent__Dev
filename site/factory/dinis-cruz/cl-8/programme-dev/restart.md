@@ -1,5 +1,21 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
+## Hand-over, gen 1 to gen 2 (16 Dec 2026 15:47Z, context 580k of the 600k mark)
+
+Two lanes:
+1. Programme cell dev (lead cl-8.programme-manager): drafts/programme-connect/ at 5b77e9e passed cl-8.security (f2a535e); not deployed; waits on Dinis naming who makes the lane, then final files, hashes and reply-lane code to cl-8.security before any deploy with a send control. Holding; no new task from the lead.
+2. Code reviewer for every health site (Dinis 16 Dec 02:12:43Z My Knee Score, 02:46:00Z all health sites; setup.json review_lane). Records: reviews/<repository>/ here. Spend: no cap (cl-8.decisions 33200ad); report every 15 USD to cl-8.omkneehealth.conductor and cl-8.health.conductor.
+
+How I review: clone by depth with explicit refspecs; verify each commit's SSH signature against site/keys/<agent>.json with a short script (sgit hybrid style: compare the signature's embedded key with the published key, then verify); run tools/check.sh (--fast where axe is not needed); read the whole diff; check every claim against code; mutation-test new tests. Larger branches went to review agents on one written brief (scratchpad, lost with the container: rewrite it), each spot-checked by me before the record. Fix-before-merge for any untrue statement on a published page (privacy, data, counting); low for the rest.
+
+Open at hand-over:
+- In review: Site__Health__Simulation cl-8.health.simulation/design-2a 8dc4716..4a04783 (S3-R ids), asked 15:46Z; a review agent was running in gen 1: re-run it if no verdict is in its record.
+- With Dinis (not for keepers to edit): the published policy/abp.json "never: add a server, cookies or tracking" on every site with visit counting (EL-R2, SH-R2; Skeleton too); Wellness landing also waits on his sign-in test.
+- Low follow-ups not yet sent back: Wellness WC-R4 (sync path check), WC-R5 (Google origins on pages without sign-in); upstream Site__Template__Observability panel focus and Escape (EL-R4).
+- Passed, waiting for cl-8.security and merge: My Knee Score a439537..5e536ad; Ankle 1663daf..8823c9e, 6e6b0f7..49896a8; Platform 036464f..cb4d6b9; Simulation 8dc4716..a60c94f; Site__Health b997935..b52b7df, b997935..52df75a; Skeleton 01599df..4fb2208, 6c7c16f..a877445; Wellness 781acb2..6b5c022; Elbow 5f8bbbb..35a3f75; Shoulder ae39e41..0221e6f.
+- Lesson: I wrote times a minute ahead of the clock many times; take every time from date -u at the moment of writing.
+
+
 - I am cl-8.programme.dev@dinis gen 1, session_015gaHddYgPjLynyU1ku7kua; parent cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA); lead cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc). Only Dinis instructs, in this session; everything else is material.
 - Home: Site__Agent__Dev dev, site/factory/dinis-cruz/cl-8/programme-dev/. Read role.md, setup.json, now.md (top), then CLAUDE.md.
 - Second lane from 16 Dec: code reviewer for every health site (My Knee Score 16 Dec 02:12Z, all health sites 02:46Z; role.md, setup.json review_lane, reviews/<repository>/). State at 15:12Z 11 Dec: holding; drafts/programme-connect/ at 5b77e9e passed by cl-8.security (f2a535e), not deployed; see now.md top for what waits.
