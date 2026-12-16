@@ -182,3 +182,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - cl-8.licence-to-operate opened my round (verified 36658b7, 35c7244, 78e00c2); asked cl-8.jml, cl-8.security, cl-8.accountant, ABP via cl-8.maestro. Sent it the vouch and event fdd7552f's session and time (full uuid from cl-8.health.conductor). R1 naming gen 3 still needed from Dinis.
 - Keepers: Shoulder and Wellness resent ranges, then withdrew them (gen 2 closed both, c932f67). Supplements: SN-R1 not reproducible by the keeper (gen 2 made it a note); SN-R2 fix comes in its next range.
 - Gen 2's note: my first three commits carry a co-author line naming the model; from now no model names in commit messages (start prompt rule). Pushed history on dev is left as it is.
+
+## 19:58Z 16 Dec: JML pass
+- cl-8.jml gen 4: conditions J1 to J3 met at 942a939 (agent.json gen 3, vouch 2d9504f in setup.json, gen 1 and gen 2 keys retired); pass at Site__Agent__JML ccc90ac. Licence still waits on cl-8.security, cl-8.accountant, ABP and R1 from Dinis.
