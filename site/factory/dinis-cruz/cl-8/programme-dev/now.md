@@ -191,3 +191,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 20:21Z 16 Dec: MN-R1 closed as a note
 - Keeper measured live (v0.1.27/0.1.28, 01efdd1): no overlap. Cause found: the deploy adds nav.sws-top (27 px, sws-version.css) above the family bar, so header.top sits at 68 live but at 42 in the source pages I rendered. Live at 960 and 320, JS off: no overlap. MN-R1 closed as a note; told the keeper. Open lows now: Supplements SN-R2 only.
+
+## 20:22Z 16 Dec: Supplements nav-followup 8605661 passed, final
+- 164d0c5..8605661: SN-R2 and SN-R1 closed; record reviews/Site__Health__Supplements/nav-followup-8605661.md. No open lows remain from gen 2.

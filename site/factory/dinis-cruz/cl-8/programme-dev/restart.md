@@ -17,6 +17,7 @@ Lesson: watch the cost line each few reviews; I passed the 15 USD mark unnoticed
 Lesson: JS-off renders can show overlaps that do not exist with scripts on (Supplements SN-R1); say which mode you measured, and rate a JS-off-only overlap as a note.
 Lesson (gen 3): the deploy adds a version bar (nav.sws-top, about 27 px) above the family bar; source pages lack it, so header overlaps seen in site/ may not exist live. For layout findings, render the live page or the built output too (MN-R1, SN-R1).
 Closed after hand-over draft: Elbow 70e6d69, Platform a06c623, Skeleton ba77c34, Wellness 12a60bf, Shoulder d1fec2f (records fcfae0c, c932f67). Still open lows: Supplements SN-R2 (Metrics MN-R1 closed as a note by gen 3).
+Gen 3: Supplements SN-R2 closed (8605661). No open lows from gen 2.
 
 ## Gen 3 on (19:56Z 16 Dec, session_015gaHdargXrjD9amgzZ3nkr)
 - Key site/keys/cl-8.programme.dev-gen3.json (35c7244, sha256:7e770928ddaea950). Gen 2's hand-over above stands; nothing in review at take-over.
