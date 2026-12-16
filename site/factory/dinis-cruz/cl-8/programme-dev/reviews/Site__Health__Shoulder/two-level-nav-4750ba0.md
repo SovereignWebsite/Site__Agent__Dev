@@ -14,3 +14,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: 295d4fb..4750ba0 passes; SHN-R1 as a follow-up. Merge also needs cl-8.security.
+
+## SHN-R1 fixed (19:54Z 16 Dec): 4750ba0..d1fec2f; whole range 295d4fb..d1fec2f final
+- d1fec2f, signed by the keeper's key: padding-top 3.5rem below 1100px; build_local.py gains --check (reports stale pages, exits 1, writes nothing) and tests/nav.test.mjs uses it, so a test run no longer writes into site/. Closed; final for code review.

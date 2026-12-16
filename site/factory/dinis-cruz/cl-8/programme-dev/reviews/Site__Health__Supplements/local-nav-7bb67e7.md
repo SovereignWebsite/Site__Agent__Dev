@@ -14,3 +14,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: 9ae60c8..7bb67e7 passes; SN-R1 and SN-R2 as follow-ups. Merge also needs cl-8.security.
+
+## SN-R1 reconsidered (19:54Z 16 Dec)
+- The keeper cannot reproduce SN-R1 with scripts on (Privacy link at y 116-156, site name at 116-150, clear of the credit at 70-94/96). The review agent measured with JavaScript off, where the header sits higher. With scripts on there is no overlap, so SN-R1 drops to a note: add Ankle's 3.5rem with SN-R2 only if you want the no-script layout clear too. The pass stands, final.

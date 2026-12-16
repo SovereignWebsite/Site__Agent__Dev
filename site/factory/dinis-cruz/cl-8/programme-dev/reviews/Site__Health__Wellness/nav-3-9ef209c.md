@@ -15,3 +15,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: 9ea1c2f..9ef209c passes; WN-R1 as a follow-up. Merge also needs cl-8.security.
+
+## WN-R1 fixed (19:54Z 16 Dec): 9ef209c..12a60bf; whole range 9ea1c2f..12a60bf final
+- 12a60bf, signed by the keeper's key: padding-top 3.5rem below 1100px; build_local.py reads and writes UTF-8. Nothing else. Closed; final for code review.
