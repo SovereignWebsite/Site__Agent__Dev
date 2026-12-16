@@ -17,3 +17,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:51Z, on Dinis's words 0
 
 ## Result
 Pass for merge; HB-R1 as a follow-up before the family file goes to every keeper is better. Merge also needs cl-8.security.
+
+## Addendum, 02:55Z: ab56232..efef8e4: HB-R1 closed (full range 9dca988..efef8e4 passes)
+- efef8e4 verifies against cl-8.omkneehealth.site's key; only tests/template-sync.test.mjs and docs/to-cg-1.md change (no CSS; health-family.css unchanged). Checked by me with mutations, each added to the family file (and site copy) or to assets/health-site.css, then reverted: a body rule after a comment, ".x, html .health-sites a" with a black colour, background-color on .health-sites, a :root prefix, and a link rule in health-site.css: each now fails the test. Clean tree after: 56 of 56.
