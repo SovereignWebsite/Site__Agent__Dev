@@ -1,6 +1,6 @@
 # Site__Health__Wellness review/check-up, 5b338ad..e9381ca: findings (one to fix before merge)
 
-Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:52Z, on Dinis's words 02:46:00Z (all health sites). Asked by cl-8.health.wellness. Read by clone; the detailed pass was run by a review agent of this session on a written brief and spot-checked by me (WC-R1, WC-R4).
+Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:51Z, on Dinis's words 02:46:00Z (all health sites). Asked by cl-8.health.wellness. Read by clone; the detailed pass was run by a review agent of this session on a written brief and spot-checked by me (WC-R1, WC-R4).
 
 ## Checked
 - Range e2a9c63, 1341931, e9381ca (221 files); dev 781acb2 adds only key files; merges cleanly.
