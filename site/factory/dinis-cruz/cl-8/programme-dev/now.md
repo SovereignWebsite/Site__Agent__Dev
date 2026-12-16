@@ -61,3 +61,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - cl-8.maestro gen 15 relayed Dinis verbatim (02:12:43Z, event 6bd4a846): "yes, use programme.dev and security as reviewers for My Knee Score". Process: Site__Health__MyKneeScore HANDOVER.md section 3 (read at 2e0e4d6). cl-1.google.dev's hand-over (b1d6b48): nothing in review; handover-keys 0e0fd1d passed; MKN-2 with the IaC seed keeper.
 - Set up: role.md, setup.json (review repository, lane), reviews/Site__Health__MyKneeScore/README.md.
 - Budget: this session is at the old round's stop marks (279k tokens; cost near 8 USD, figure to cl-8.accountant). Reviews start once cl-8.accountant sets a cap for this lane with Dinis's yes; asked through cl-8.maestro.
+- 02:14Z: cl-8.accountant cost view: estimate consistent; cap separate from the programme round's, from Dinis via cl-8.maestro; batch ranges per wake, keep outputs small. Lane change sent to cl-8.jml (and for cl-8.abp) to confirm.
