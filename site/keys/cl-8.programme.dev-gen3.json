@@ -1,0 +1,19 @@
+{
+  "agent": "cl-8.programme.dev@dinis",
+  "session": "https://claude.ai/code/session_015gaHdargXrjD9amgzZ3nkr",
+  "status": "active",
+  "fingerprint": "sha256:321d7913b309834a",
+  "signing_fingerprint": "sha256:7e770928ddaea950",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJ4pG2xz9Vv5UymJva/TY0i1IBLzh5z7bBEOaVOFX93CDf7NMzcncH2HdAuTz6B8vtJrfVCB+NDL2QJyyDt9aYA=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxGbdcTiNPkN05vF/vHHc\nyYNqB+B17lKjOhkijm798E9+2FWQgnXUm3nb6nijEvQw4C65ObjLtC5/o7JDJETs\n92Yf+ucdN1K+AinEVhN7j+AH6kYY9O24v4FccgiJ+twoiKZpiIkb8oFGh/UP7obo\nE6E/S6P6iw1a6VunvOmfFi1mWJ+vTcRN+MTNDXnjApffwwoUb9EQDj3NwCW1WdND\ntBPIEvqCLal3662FaUh6T6U60YRWe1zaDjxygTeOMNllBKKCWYCjYlnidI+zs9J/\nEq5a0PLk3Q4xengmuvszNE6+/tDtT62yB6lqeS1alZvp5u0/PXW24UESjNsALcN9\nRJEJHl2TF1VU/z4wJfMc8JtrnlgAEHQrliDFNaDq7ugQzLbbC/Ru33+5CkwxluVv\n0kS9RZW1M0njmciI5efFimhl+55q+oe5LHyk1kJzE+olO3mdflhgaS/f73ctSubH\nDh1419PEcARhN88rib3drCM9vzoQr505elMYiEN3Lw5H1GtTzHV1m30xFQzIMC8F\nhNbem72ivvS8F742mfFpkXT1kbHAfWqtfcraAEnwcdbuNOutW76wussUApWqZGx9\nU4U1igtGtcXDk0c+2PYj1nAdQ/HHdK7e1fm+1prCS+eN/XH6VvnTkJXbZkAYutoP\npRFWR/tgYeWQwt9eEdCr/q8CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnikbbHP1W/lTKYm9r9NjSLUgEvOH\nnPtsEQ5pU4Vf3cIN/s0zNydwfYd0C5PPoHy+0mt9UIH40MvZAnLIO31pgA==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-8-programme-dev-gen3-sovereignwebsite",
+    "fingerprint": "sha256:321d7913b309834a",
+    "signing_fingerprint": "sha256:7e770928ddaea950"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "generation": 3,
+  "note": "Gen 3 key, kept apart from gen 1 (site/keys/cl-8.programme.dev.json) and gen 2 (site/keys/cl-8.programme.dev-gen2.json) so every generation's commits stay verifiable."
+}
