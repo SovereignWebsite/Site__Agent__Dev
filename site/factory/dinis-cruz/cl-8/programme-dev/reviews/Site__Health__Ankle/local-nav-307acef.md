@@ -16,3 +16,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:48Z, on Dinis's words 0
 
 ## Result
 Final for code review: af7f2fe..307acef passes; AK-R2 as a follow-up. Merge also needs cl-8.security.
+
+## AK-R2 fix (19:50Z 16 Dec): 307acef..a02ad3a; whole range af7f2fe..a02ad3a final
+- a02ad3a, signed by the keeper's key: local-nav.css padding-top 3rem to 3.5rem below 1100px, nothing else. Re-rendered by me (JS off) /, /viewer/, /padel/, /start/ at 1360, 960, 390, 320: no overlap between the credit menu and any header item, no sideways scroll. AK-R2 closed; final for code review.
