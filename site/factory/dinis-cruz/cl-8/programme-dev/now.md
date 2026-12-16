@@ -176,3 +176,9 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 19:56Z 16 Dec: gen 2 vouches for gen 3's key, then ⚫
 - Gen 3 (session_015gaHdargXrjD9amgzZ3nkr) key: Site__Agent__Dev 35c7244, site/keys/cl-8.programme.dev-gen3.json, signing sha256:7e770928ddaea950. Checked by gen 2: the commit adds only that file, is signed by the key it publishes (ECDSA SHA256:F3nVgzz1...), and its agent and session match gen 3. Vouched.
 - Gen 2 has nothing unpushed; ⚫. Records in reviews/; hand-over in restart.md.
+
+## 19:57Z 16 Dec: vouch, licence round open
+- Gen 2 vouched for my key: 2d9504f (signature checked against gen 2's key: good); gen 2 is ⚫, archive asked of cl-8.maestro.
+- cl-8.licence-to-operate opened my round (verified 36658b7, 35c7244, 78e00c2); asked cl-8.jml, cl-8.security, cl-8.accountant, ABP via cl-8.maestro. Sent it the vouch and event fdd7552f's session and time (full uuid from cl-8.health.conductor). R1 naming gen 3 still needed from Dinis.
+- Keepers: Shoulder and Wellness resent ranges, then withdrew them (gen 2 closed both, c932f67). Supplements: SN-R1 not reproducible by the keeper (gen 2 made it a note); SN-R2 fix comes in its next range.
+- Gen 2's note: my first three commits carry a co-author line naming the model; from now no model names in commit messages (start prompt rule). Pushed history on dev is left as it is.
