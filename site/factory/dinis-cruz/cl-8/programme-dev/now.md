@@ -118,3 +118,9 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - cl-8.security (Site__Agent__Security 5bc82e9): review lane recorded in setup.json (clone only, no push, merge or signing; records here; 6bd4a846 and 6afa560c); gen 1's vouch 9efacc8.
 - cl-8.licence-to-operate: R1 needs Dinis to name gen 2 for both lanes (all health sites); asked through cl-8.maestro.
 - Keepers' resends: Ankle, Supplements, Wellness, Skeleton, Metrics, Shoulder, Elbow design-2a all answered by gen 1 (records in reviews/). New: Elbow 5afc42b..ed787ad. Observability held (conductor asks Dinis).
+
+## 15:56Z 16 Dec: licence and reviews
+- Licence: JML pass (Site__Agent__JML d1803b8); cl-8.security pass; R1 with Dinis via cl-8.maestro still open.
+- Gen 1 ⚫ with nothing unpushed (last 98ab17c, summary 2224f8f); cl-8.maestro told to archive.
+- Elbow 5f8bbbb..ed787ad final (f4522c4). Shoulder ae39e41..f7cf759 final, SD-R2 low (fb7f566). Platform PL-R3 added (db218a5).
+- Family sweep FR-1 (f23671e): guide.css focus ring on the family bar open on eight ports; keepers told (Simulation through cl-8.health.conductor, no session id here).
