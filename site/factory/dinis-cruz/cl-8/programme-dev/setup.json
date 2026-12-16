@@ -48,7 +48,8 @@
           "SovereignWebsite/Site__Health__Skeleton",
           "SovereignWebsite/Site__Health__Supplements",
           "SovereignWebsite/Site__Health__Wellness",
-          "SovereignWebsite/Site__Template__Health-Check"
+          "SovereignWebsite/Site__Template__Health-Check",
+          "SovereignWebsite/Site__Template__Observability"
         ],
         "repos_listed": "from the account's repository list, 16 Dec 02:49Z; a new Site__Health* repository joins under the same words"
       }
@@ -131,7 +132,7 @@
     "access": "Site__Health* and Site__Template__Health-Check by git clone only: no push, merge or signing there; I never run a keeper's code",
     "records": "Site__Agent__Dev reviews/<repository>/ in site/factory/dinis-cruz/cl-8/programme-dev/",
     "standing": "Dinis's words 6bd4a846 (cl-8.maestro's session) and 6afa560c (cl-8.health.conductor's session, which cl-8.maestro ruled stands for the work); gen 2's own R1 asked of Dinis via cl-8.maestro",
-    "not_covered_yet": "Site__Template__Observability: held; cl-8.health.conductor is asking Dinis (16 Dec 16:05Z)"
+    "observability_template": "SovereignWebsite/Site__Template__Observability: covered by Dinis Cruz, cl-8.health.conductor's session, 16 Dec 2026 16:24:29Z, event fdd7552f, read at source: \"yes, reviewers cover the observability template too\""
   },
   "predecessor": "gen 1 (session_015gaHddYgPjLynyU1ku7kua)"
 }
