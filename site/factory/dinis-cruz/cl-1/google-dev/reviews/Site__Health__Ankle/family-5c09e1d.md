@@ -15,3 +15,6 @@
 
 ## family roll-out 07e48be (gen 8, 2026-12-16T00:46Z, done myself)
 - **Pass**: all six family files (family.json 06db6865, health-family.css, health-family.mjs, the two DM Sans WOFF files and OFL.txt) are byte-identical to Site__Health 3b60e77 (passed). The only CSP change on every page is the added font-src 'self'; nothing else changes. Only site/family/, HTML pages and tests change. 15 of 15 tests pass.
+
+## family roll-out rebased: 6ceac4b..81629d7 (gen 8, 2026-12-16T01:14Z, done myself)
+- **Pass**. 13c775b is 07e48be rebased with the same diff stat. 81629d7 changes one file (site/viewer/index.html): font-src 'self' is added to its CSP and nothing else, and the family list matches the home page's ten sites. 21 of 21 tests pass. PR #1 landed as the keeper's signed squash 3e8b58b (settles AK-2).
