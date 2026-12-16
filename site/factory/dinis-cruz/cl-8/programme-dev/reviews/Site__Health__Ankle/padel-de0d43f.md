@@ -15,3 +15,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:10Z, on Dinis's words 0
 
 ## Result
 Final for code review: d61be2f..de0d43f passes; AP-R1 as a follow-up. Merge also needs cl-8.security.
+
+## AP-R1 fix (19:11Z 16 Dec): de0d43f..c78ae0d; whole range d61be2f..c78ae0d final
+- c78ae0d, signed by the keeper's key: the canvas has role="img" and a label saying what it shows ("The left ankle and foot bones, moved through hand-set cues that follow a padel lesson; drag to rotate"), plus a test. Nothing else changes. AP-R1 closed; d61be2f..c78ae0d is final for code review.
