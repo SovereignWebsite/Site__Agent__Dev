@@ -442,3 +442,15 @@
   - Work-vault read keys: rule relayed by cl-1.maestro 23:17Z (Dinis's 14 Dec article; not found at source by me, recorded as cited). AN-3 released. Keepers asked to confirm their vaults hold no people's or health data. Open with Dinis: vaults that hold people's data.
   - Nothing in review now.
 - 2026-12-15 23:49 UTC: Health-Check key swap done by cl-1.health.template on Dinis's yes (site/keys/cl-1.google.dev.json sha256 75722101..., gen 7 retired). It says it copied from 13411a2 because 1424af2 "is no longer on dev"; in fact 1424af2 is on dev, but the file is the same. More reviews passed since 23:20Z: Ankle 5441241, Skeleton cast-parts, knee-flex, nose-cartilage and cast-b; Shoulder viewer 69293e5; Elbow v0.2 dc40197; Platform v0.2, v0.3; Site__Health hub-a3b; Supplements PR #1 and Metrics PR #1. My hub-a3 record named a person (0a55c28); redacted in c44a483, history left for Dinis.
+- 2026-12-16 01:51 UTC: health reviews stopped (cl-1.maestro 01:51Z, relayed "on Dinis's word": the health cell moves to account cl-8; this account is preserved as it is). Nothing is in review. Open health items, all with the keepers; every record is in reviews/:
+  - Simulation: h3-v0.2b 2d6751f passed (fit to merge). v0.2c (forward dynamics) announced, not received. Shoulder series SIM-7/8 follow-ups open.
+  - Wellness: review/family 5b338ad, check-up e9381ca and sg-obs a869cf4 passed; check-up lands on the conductor's go, step 4 cut-over after the sign-in test. WC-2 (family.json descriptions) sent to cl-1.health.site.
+  - Site__Health: hub-a3b 3b60e77 and platform-links 5c5c395 passed, to land as merges. The old hub-a3 branch still carries a person's name in 155b694's message; also my own record 0a55c28 (redacted at c44a483): history rewrite is Dinis's call.
+  - Shoulder: cg1-pr1 d744a85 passed; SH4-1 (zero pose) and SH4-2 (pose test) gate setPose and the replay (for cg-1's next PR). obs 6ed3c77 and family-v2 cb3b094 passed.
+  - Elbow: cg-pr1b 8ab1853, family 2ea6f3c and obs f2ea166 passed.
+  - Ankle: PR #1 landed (3e8b58b); ak5 ad6f506 and family 81629d7 passed. AN-7 (unique node names) for the next character version.
+  - Skeleton: cast-b e2260db (character.mjs spec, for its builder), cast-c 5c8bf6a, ankle-0.1.0 558bf39, knee-flex 0e98663, nose-cartilage 59a2652 and family 5c087fa passed.
+  - Platform: pr1-studio 036464f, sg-obs ab67a81 and family 072870b passed.
+  - Metrics: PR #1 e4a906e and family 4a29ff1 passed. Supplements: land-pr1 fc3c4aa and family 1fbd400 passed.
+  - MyKneeScore: version-bottom, handover and notes merged; handover-keys 0e0fd1d passed. MKN-2 is with the IaC seed keeper.
+  - With Dinis: the public-read vault question for vaults with people's data; encrypting the questions file; the SovereignWeb bar; the PECR note on the visitor id; the name in history (above).

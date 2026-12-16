@@ -7,7 +7,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 ## Open now (keep this block current)
 - Gen 8 running (session_018yvwtR72Wed68NZgGVTK7B, started 15 Dec 23:02Z by cl-1.maestro), key signing sha256:28ee7ecf23a200b7 published in place by gen 7 at 1424af2 (signed by gen 7, checked); gen 7 retired. Swapped in Appdata 7660f16 (cl-1.google.tools). Health-Check swapped on Dinis's yes (23:48Z).
 - Recycle at about 570k by asking cl-1.maestro, and ask early: gen 7 asked late, at about 775k after compaction (maestro, 23:02Z).
-- Reviews: all handed-over and new requests answered by 23:20Z 15 Dec (see now.md). Open fixes to re-check when sent: Ankle character AN-1/AN-2, Site__Health hub-a2 HUB-4/5/7, Elbow EL-1/2, Simulation SIM-7/8. Work-vault read keys public (maestro 23:17Z, cited); vaults with people's data still with Dinis.
+- Health reviews stopped 16 Dec ~01:51Z (cl-1.maestro, on Dinis's word: the health cell moves to account cl-8; this account preserved as it is). Open health items listed in now.md (01:5xZ entry). Google cell reviews continue if asked.
 - Health check: v0.9 HC76 and HC77 closed at 67a8814, pass. Template paused by Dinis about 23:00Z (dad190c); speed-fix review closed (in its docs/HANDOVER.md, for Site__Health).
 - G17 v0.11.0 newest (Appdata dev 9a022cd). Next items: notes/g17-next-release.md.
 - With Dinis: public-read vault keys committed in docs/vault.md (accepted by vault owner, confirm the exception); encrypt the health check questions file; SovereignWeb bar on family sites; PECR note on the sg-obs visitor id (rules turn on storage, not sensitivity).
