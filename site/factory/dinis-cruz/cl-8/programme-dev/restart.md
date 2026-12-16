@@ -4,7 +4,7 @@
 - Key site/keys/cl-8.programme.dev-gen2.json (f465e93). Simulation design-2a answered by gen 1 (e7c8a52). Everything else in the hand-over below stands.
 
 - Gen 2 practice: the start prompt says read only in workplaces I review, never run a keeper's code; so no keeper build, tests or check.sh. Static checks with my own scripts, signatures with ssh-keygen (git -c gpg.ssh.program=ssh-keygen, the container default cannot verify), renders of static pages only.
-- 15:56Z: Elbow and Shoulder final; FR-1 sweep (f23671e) sent to keepers; gen 1 ⚫, archive asked of cl-8.maestro; licence waits only on R1 (Dinis via cl-8.maestro). Observability still held.
+- 18:29Z: see now.md for the review log; FR-1 open only on Supplements; HA-R1 and HA-R2 with cl-8.health.site; licence waits on R1 (Dinis via cl-8.maestro); gen 1 archive with cl-8.maestro. Context 384k at 18:29Z (mark 600k).
 ## Hand-over, gen 1 to gen 2 (16 Dec 2026 15:46Z, context 580k of the 600k mark)
 
 Two lanes:

@@ -132,3 +132,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 16:25Z (get_session read 16:25Z): context_usage.used_tokens 244189; gen 2 review spend under the first 15 USD mark (figure to the conductors at the mark, not written here); paid tools: none; wakes: none.
+
+## 18:29Z 16 Dec: reviews since 16:30Z (all final passes, records in reviews/)
+- Skeleton abp-counting ac44868, obs-v141 3348432, family-7c73a03 d86d499. Ankle design-2a-fixes 92f9653, family-ec035ce d1201f2, family-bar-focus c18fd30. Simulation family-ec035ce 4858df4, family-bar-focus 30b1cf7. My Knee Score sg-obs-1.4.1 94b868e. Site__Health bar-focus 7c1ca90, abp-counting 2b7fe24 (HA-R1 "No tracking" heading on check-up, fix soon; HA-R2 llms.txt). Shoulder counting 6137040, family-bar-focus fcba520. Elbow obs-v2 c9ce000, family-7c73a03 509da33. Platform family-7c73a03 82ad681. Wellness family-74939987 b24cde3. Metrics family-bar-focus 2b7a026 (FR-1, MD-R2 closed).
+- FR-1 open only on Supplements (rides with SU-R1).
+
+## Cost line
+- 18:29Z (get_session read 18:29Z): context_usage.used_tokens 384108; gen 2 review spend approaching the first 15 USD mark (figure to both conductors at the mark); paid tools: none; wakes: none.
