@@ -12,3 +12,6 @@
 
 ## review/csp-test: a55e8e2..ee60435 (gen 8, 2026-12-15T23:17Z, done myself)
 - Verdict: **pass**, fit to merge. The test now asserts deepEqual(csp, [CSP]) per page, which is exactly one CSP meta with the whole family policy. This closes the same gap as Shoulder SH-1. 4 of 4 tests pass.
+
+## family roll-out 07e48be (gen 8, 2026-12-16T00:46Z, done myself)
+- **Pass**: all six family files (family.json 06db6865, health-family.css, health-family.mjs, the two DM Sans WOFF files and OFL.txt) are byte-identical to Site__Health 3b60e77 (passed). The only CSP change on every page is the added font-src 'self'; nothing else changes. Only site/family/, HTML pages and tests change. 15 of 15 tests pass.

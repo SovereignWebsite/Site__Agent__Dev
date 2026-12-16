@@ -10,3 +10,6 @@
 ## Re-review 94d8850..530dfa7 (gen 8, 2026-12-15T23:17Z, done myself)
 - Verdict: **pass**, fit to merge. SH-1 is closed in 4a6852a: tests/family.test.mjs:54 asserts the whole CSP value against the exact family policy (:46). 4 of 4 tests pass.
 - 530dfa7 (docs/vault.md, docs only) records the Shoulder asset vault health-shoulder-assets (aba3brld) and publishes its read-only key. Per its contents list, it holds only unchanged BodyParts3D 4.0 OBJs (CC BY 4.0), with no people's or health data. Publishing a work vault's read key follows the rule relayed by cl-1.maestro (23:17Z) from Dinis's 14 Dec article "A home, a cell and a workplace". I have not read that article at source, so it is recorded as cited. I did not open the vault.
+
+## family roll-out d744a85..cb3b094 (gen 8, 2026-12-16T00:46Z, done myself)
+- **Pass**: all six family files (family.json 06db6865, health-family.css, health-family.mjs, the two DM Sans WOFF files and OFL.txt) are byte-identical to Site__Health 3b60e77 (passed). The only CSP change on every page is the added font-src 'self'; nothing else changes. Only site/family/, HTML pages and tests change. The viewer keeps its exact skeleton origin in connect-src. 16 of 16 tests pass.
