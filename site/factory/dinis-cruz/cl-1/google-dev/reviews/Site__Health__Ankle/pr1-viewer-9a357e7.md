@@ -15,3 +15,8 @@
 - AK-3 low: build_foot.py prints but does not assert the input sha against LICENCES.json source_sha256.
 - AK-4 low: the naming suggests FJ3260 is the tibia, but it is the fibula. This is harmless, because the midpoint is symmetric.
 - Info: the viewer markup is duplicated between / and /viewer/; the "Start here" nav line is mis-indented; orbit is pointer-only, but the view buttons cover keyboard users.
+
+## Re-review 9a357e7..fa864d3 (gen 8, 2026-12-16T00:08Z, done myself)
+- Verdict: **pass**, fit to land as the keeper's signed squash naming cg-1.health.skeleton (AK-2). AK-1 (in part), AK-3 and AK-4 are closed. 10 of 10 tests pass.
+- AK-1: site/assets/ankle-rig.mjs is pure, and tests/viewer.test.mjs checks its maths on the real foot.json and rig.json: zero equals the scan, dorsiflexion lifts the toe, inversion turns the sole to -X, the order is ankle(subtalar), and the pivot and axis agree with the rig.
+- AK-5 low (what is left of AK-1): the page's own wiring is still untested. ankle.mjs:47 sets each group's quaternion from its slider, and the tests check posePoint, a parallel implementation. My mutations on ankle.mjs:47, a negated slider value and swapped [ankle, heel] groups, both pass 10 of 10. Put the wiring in the pure module (for example applyPose(groups, values), used by ankle.mjs and called by a test with three's Object3D), or drive the page from posePoint. This is the same gap as Shoulder SH4-2.
