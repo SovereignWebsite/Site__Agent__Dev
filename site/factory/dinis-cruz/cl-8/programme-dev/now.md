@@ -69,3 +69,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Dinis, 02:46:00Z, cl-8.health.conductor's session, event 6afa560c (read at source, typed): "yes, use programme.dev and security as reviewers for all health sites". Every Site__Health* repository and Site__Template__Health-Check. Queue from the conductor: Ankle family-3b60e77 81629d7 then ak5 fcabd9b; Platform pr1-studio 036464f; Simulation h3-v0.2b 2d6751f then h3-v0.2c 55522f1; Hub family-2a-hub; Skeleton cast-walk fc20534. sg-obs branches not for review yet. Spend reported to both conductors every 15 USD.
 - My Knee Score: move-to-cl-8-v2 a439537..5e536ad passed (records 0e6ca70, 2b11f1c).
 - 02:49Z: cl-8.jml: widening JML PASS (Site__Agent__JML ddfdd96); J1 (not blocking) done: setup.json lists the twelve review repositories by name. Simulation v0.2b withdrawn (landed as 6db7762 on cl-1's passes); v0.2c 8dc4716..11f2612 asked instead. Six reviews running in parallel (Ankle, Simulation v0.2c, Platform, Skeleton, Wellness, Site__Health hub).
+
+## 02:53Z 16 Dec: first health review batch done
+- Seven reviews answered, records in reviews/: Ankle family 81629d7 (pass, AK-R1 low) and ak5 fcabd9b (pass); Platform pr1-studio 036464f (pass, PL-R1 low); Simulation h3-v0.2c 11f2612 (pass, V2C-R1, R2 low); Site__Health family-2a-hub ab56232 (pass, HB-R1 low); Skeleton cast-walk fc20534 (pass, SK-R1 to R5 low); Wellness check-up e9381ca (WC-R1 to fix before merge: a false sentence on the privacy page; R2, R4, R5 low). Detailed passes run by review agents of this session on one written brief (scratchpad), each spot-checked by me before the record.
+- Every merge also needs cl-8.security.
+
+## Cost line
+- 02:53Z (get_session): used_tokens 410220; the review lane has passed its first 15 USD report mark (range only here while 'spend-public' is open; figure sent to both conductors). The review agents' own usage may not be in the session figure.
