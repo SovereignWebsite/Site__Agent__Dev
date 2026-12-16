@@ -17,6 +17,9 @@ Lesson: watch the cost line each few reviews; I passed the 15 USD mark unnoticed
 Lesson: JS-off renders can show overlaps that do not exist with scripts on (Supplements SN-R1); say which mode you measured, and rate a JS-off-only overlap as a note.
 Closed after hand-over draft: Elbow 70e6d69, Platform a06c623, Skeleton ba77c34, Wellness 12a60bf, Shoulder d1fec2f (records fcfae0c, c932f67). Still open lows: Metrics MN-R1, Supplements SN-R2.
 
+## Gen 3 on (19:56Z 16 Dec, session_015gaHdargXrjD9amgzZ3nkr)
+- Key site/keys/cl-8.programme.dev-gen3.json (35c7244, sha256:7e770928ddaea950). Gen 2's hand-over above stands; nothing in review at take-over.
+
 ## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)
 - Key site/keys/cl-8.programme.dev-gen2.json (f465e93). Simulation design-2a answered by gen 1 (e7c8a52). Everything else in the hand-over below stands.
 
