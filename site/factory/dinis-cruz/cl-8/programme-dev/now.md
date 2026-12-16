@@ -194,3 +194,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 20:22Z 16 Dec: Supplements nav-followup 8605661 passed, final
 - 164d0c5..8605661: SN-R2 and SN-R1 closed; record reviews/Site__Health__Supplements/nav-followup-8605661.md. No open lows remain from gen 2.
+
+## 20:25Z 16 Dec: Skeleton menu-everywhere a88e712 passed, final
+- 9940c7d..a88e712: strip menu on app-header pages; one note (test/builder header pattern). Record reviews/Site__Health__Skeleton/menu-everywhere-a88e712.md.
