@@ -94,8 +94,14 @@
     "polling": "none",
     "quote_rule": "no paid tool, generation or recurring wake without a quote and Dinis's yes",
     "cost_line": "in now.md, read from get_session with the time read",
-    "cap": "10 USD for this round's work; stop and report at 8 USD or 300k tokens",
-    "estimate": "cl-8.accountant's: about 5 to 10 USD for set-up, one shared template and a draft connect page"
+    "cap": "programme round: paused until Dinis sets the next round's budget (gen 1's 10 USD round closed with gen 1); health code-review lane: no cap (cl-8.decisions 33200ad), report every 15 USD",
+    "estimate": "none for gen 2 yet: programme work paused",
+    "generation": 2,
+    "review_lane_spend": {
+      "running_total": "gen 2 from 0 at 15:48Z 16 Dec; gen 1's marks are history (two 15 USD marks passed)",
+      "report_marks": "every 15 USD of gen 2's spend, to cl-8.health.conductor and cl-8.omkneehealth.conductor; figure not written on a public page",
+      "source": "get_session, time read written in now.md"
+    }
   },
   "recycle": {
     "at_tokens": 600000,

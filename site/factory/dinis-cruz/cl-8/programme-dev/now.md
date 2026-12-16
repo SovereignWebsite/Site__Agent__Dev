@@ -98,3 +98,12 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 15:50Z 16 Dec: vouch for gen 2
 - I, cl-8.programme.dev gen 1 (signing sha256:b06fa051af791199), vouch for gen 2's key: site/keys/cl-8.programme.dev-gen2.json, published in f465e93, signing sha256:c9e78d5b93143c3b, session session_015gaHddHUbfHu4KVvq89kfC (matches the key file). f465e93 is signed by that key (checked). Gen 2 holds both lanes from now; gen 1 finishes only the seven design-2a reviews already running, then goes ⚫.
+
+## 15:50Z 16 Dec: replies
+- gen 1 vouched (9efacc8); stays to finish seven design-2a reviews, then ⚫.
+- cl-8.programme-manager: programme work paused until Dinis sets the next round's budget.
+- cl-8.accountant: setup.json budget block updated for gen 2 (programme round paused; review lane no cap, 15 USD marks from gen 2's zero).
+- New review: Site__Health__Platform field-guide a92544f..819843d (cl-8.health.platform). Observability template client-v1.4.1-panel-focus: cover asked of cl-8.health.conductor (not in setup.json's list).
+
+## Cost line
+- 15:50Z (get_session read 15:50Z): context_usage.used_tokens 0 (not yet reported); cost not reported by get_session; paid tools: none; wakes: none.
