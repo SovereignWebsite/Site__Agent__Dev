@@ -24,3 +24,6 @@ Final for code review: c065c8e..67589b1 passes; SM-R3 as a follow-up. Merge also
 
 ## SM-R3 fix (19:02Z 16 Dec): e023ca3..04aa028; whole range c065c8e..04aa028 final
 - 04aa028, signed by the keeper's key, adds one rule in local-nav.css below 1100px: headers other than the home's get a 1.25rem right gutter and 3.5rem top padding. Re-rendered (JS off) /, /runs/, /runs/h3-v0.2c/, /policy/ at 1360, 960, 390, 320: no sideways scroll, no overlap of the credit menu with any header item, menu items clear of each other. SM-R3 closed. c065c8e..04aa028 is final for code review; the regenerated local-menu.json comes as its own range.
+
+## Menu from the landed family file (19:44Z 16 Dec): 04aa028..ade59e8, final
+- ade59e8, signed by the keeper's key. site/family/ is now byte for byte Site__Health 924e835 (family.json 85464596..., css and mjs unchanged), pins updated. build_local.py and the test read this site's menu from family.json (id simulation); tools/local-menu.json removed; the script still never writes site/family/. The landed menu equals the removed snapshot, so no page changes (only family.json under site/). Final for code review.
