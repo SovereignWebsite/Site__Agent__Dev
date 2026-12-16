@@ -11,10 +11,12 @@ The rule `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);o
 | Shoulder | d8ed235 | | fixed (SD-R2) |
 | Metrics | 2b7a026 | | fixed (FR-1) |
 | Ankle | 92f9653 | | fixed (FR-1) |
-| Supplements | 5ed8924 | 19 | open, FR-1, to ride with SU-R1 (family-ec035ce) |
+| Supplements | 2f4148c | | fixed (FR-1) |
 | Wellness | a20446b | | fixed (FR-1) |
 | Skeleton identity | 6ca16a6 | | fixed (FR-1) |
 | Simulation | 4858df4 | | fixed (FR-1) |
 | Site__Health hub | b52b7df | none | no such rule |
 
 Low: the passes stand. Best fixed before cl-8.security scans, so each site is scanned once; the fix is a one-line change and a short re-check here.
+
+All ports fixed at 18:29Z 16 Dec (Supplements last). Pending landing and cl-8.security on each.
