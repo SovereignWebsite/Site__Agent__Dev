@@ -200,3 +200,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 20:40Z 16 Dec: Wellness check-up-3 75cc443 passed, final
 - 3b7dc22..75cc443: merge re-made and matched; family files byte for byte hub 60eaf7b; template hashes 203/203; 9 pages x 5 widths x themes x JS x version bar: clean. Family about-lines item met. Record reviews/Site__Health__Wellness/check-up-3-75cc443.md.
+
+## Cost line
+- 20:40Z (get_session, read 20:40Z): context_usage.used_tokens 253409; gen 3 under the first 15 USD report mark; paid tools: none; wakes: none.
