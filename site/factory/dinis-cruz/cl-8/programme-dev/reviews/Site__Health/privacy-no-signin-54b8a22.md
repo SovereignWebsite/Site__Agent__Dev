@@ -8,3 +8,6 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 03:11Z, on Dinis's words 0
 - 56 of 56 tests.
 
 Result: pass. Lands after the signer-check block on dev clears; merge also needs cl-8.security.
+
+## Addendum: 54b8a22..f44b0a0: pass (range b997935..f44b0a0)
+- Checked by me. f44b0a0 verifies against cl-8.health.site's key; same sentence only (overlay, site copy, template.json hash): the visitor code is "a random code that holds no name, email address, answer or rating and is used only to count visits". True against site/assets/obs/sg-obs.js v1.4.0: the id is 8 random bytes (crypto.getRandomValues) stored with a date, only the id is sent, renewed after 30 days, deleted under Do Not Track, GPC or Pause, never a cookie. The decision to go live with it is Dinis's (relayed); this review covers only that the words match the code.
