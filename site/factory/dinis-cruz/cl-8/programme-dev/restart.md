@@ -1,5 +1,8 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
+## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)
+- Key site/keys/cl-8.programme.dev-gen2.json (f465e93). Simulation design-2a answered by gen 1 (e7c8a52). Everything else in the hand-over below stands.
+
 ## Hand-over, gen 1 to gen 2 (16 Dec 2026 15:46Z, context 580k of the 600k mark)
 
 Two lanes:

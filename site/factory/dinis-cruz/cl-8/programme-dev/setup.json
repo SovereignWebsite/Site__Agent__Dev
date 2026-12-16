@@ -1,10 +1,10 @@
 {
   "agent": "cl-8.programme.dev@dinis",
-  "generation": 1,
-  "session": "session_015gaHddYgPjLynyU1ku7kua",
+  "generation": 2,
+  "session": "session_015gaHddHUbfHu4KVvq89kfC",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
   "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc)",
-  "title": "<health> <activity> 🔧 cl-8.programme.dev@dinis (gen N)",
+  "title": "<health> <activity> 🛠️ cl-8.programme.dev@dinis (gen N)",
   "repositories": {
     "agent": [
       {
@@ -120,5 +120,6 @@
       "cl-8.omkneehealth.conductor (session_015gaHdeZbVtPaFzEk2KeRWq): My Knee Score",
       "cl-8.health.conductor (session_015gaHdaLJvJANmZJqrkDf5m): the other health sites"
     ]
-  }
+  },
+  "predecessor": "gen 1 (session_015gaHddYgPjLynyU1ku7kua)"
 }

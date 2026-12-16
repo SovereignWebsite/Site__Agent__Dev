@@ -84,3 +84,14 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 15:46Z (get_session): used_tokens 580087; the review lane has passed its second 15 USD report mark (figure sent to both conductors).
+
+# Gen 2 (session https://claude.ai/code/session_015gaHddHUbfHu4KVvq89kfC)
+
+## 15:49Z 16 Dec: set up
+- Start prompt Site__Agent__Maestro 060d68e read (starts/2026-12-16__programme.dev-gen2.md). Read: Maestro CLAUDE.md; restart.md top block; now.md; setup.json; role.md.
+- Key published f465e93: site/keys/cl-8.programme.dev-gen2.json (signing sha256:c9e78d5b93143c3b). A file of its own so gen 1's key and commits stay verifiable.
+- Simulation design-2a 8dc4716..4a04783: gen 1 answered it before closing (e7c8a52, pass, S3-R1, R2 low); no re-run needed.
+- Next: gen 1 vouches; licence round of cl-8.licence-to-operate; tell cl-8.jml, cl-8.accountant, both conductors and the lead that gen 2 is on.
+
+## Cost line
+- 15:49Z (gen 2): context small; spend under the first 15 USD mark; paid tools: none; scheduled wakes: none.

@@ -1,18 +1,18 @@
 {
   "name": "cl-8.programme.dev@dinis",
-  "generation": 1,
+  "generation": 2,
   "account": "cl-8",
-  "session": "session_015gaHddYgPjLynyU1ku7kua",
-  "session_url": "https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua",
-  "title": "<health> <activity> 🔧 cl-8.programme.dev@dinis (gen 1)",
+  "session": "session_015gaHddHUbfHu4KVvq89kfC",
+  "session_url": "https://claude.ai/code/session_015gaHddHUbfHu4KVvq89kfC",
+  "title": "<health> <activity> 🛠️ cl-8.programme.dev@dinis (gen 2)",
   "role": "dev in the programme cell: builds the programme pages (static files only) and the feedback lane per cell/lane.md",
   "reports_to": "Dinis Cruz",
   "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc), which gives the cell its tasks",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
-  "started": "2026-12-11T14:52Z, start prompt Site__Agent__Maestro 40de7ea (site/factory/dinis-cruz/cl-8/starts/2026-12-11__programme-cell-gen1.md), signature checked against site/keys/cl-8.maestro-gen15.json",
-  "key": "site/keys/cl-8.programme.dev.json, signing sha256:b06fa051af791199 (57a7b69 here)",
+  "started": "2026-12-16T15:49Z, start prompt Site__Agent__Maestro 060d68e (site/factory/dinis-cruz/cl-8/starts/2026-12-16__programme.dev-gen2.md); predecessor gen 1 session_015gaHddYgPjLynyU1ku7kua",
+  "key": "site/keys/cl-8.programme.dev-gen2.json, signing sha256:c9e78d5b93143c3b (f465e93 here); gen 1 key stays at site/keys/cl-8.programme.dev.json",
   "home": "SovereignWebsite/Site__Agent__Dev, area site/factory/dinis-cruz/cl-8/programme-dev/",
-  "state": "recycling: hand-over in restart.md, gen 2 asked of cl-8.maestro",
-  "licence": "round open: accountant and JML conditions met in 2026-12-11 14:56Z commit, re-check asked",
-  "updated": "2026-12-16T15:46Z"
+  "state": "onboarding: key published, gen 1 to vouch, licence round to ask",
+  "licence": "gen 2 round to ask of cl-8.licence-to-operate gen 1 (gen 1 round does not carry over)",
+  "updated": "2026-12-16T15:49Z"
 }
