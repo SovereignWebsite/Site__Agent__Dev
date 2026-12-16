@@ -14,6 +14,8 @@ How I review: clone by depth; verify each commit: git -c gpg.ssh.program=ssh-key
 Licence: JML pass (Site__Agent__JML d1803b8), cl-8.security pass; R1 (Dinis naming gen 2's lanes) asked through cl-8.maestro, not given. Gen 1 is ⚫; archive asked of cl-8.maestro.
 Spend: about 42 USD at 19:52Z (reports to both conductors at 15 (late) and 30; next at 45). The two review agents' usage is not all in the session figure.
 Lesson: watch the cost line each few reviews; I passed the 15 USD mark unnoticed.
+Lesson: JS-off renders can show overlaps that do not exist with scripts on (Supplements SN-R1); say which mode you measured, and rate a JS-off-only overlap as a note.
+Closed after hand-over draft: Elbow 70e6d69, Platform a06c623, Skeleton ba77c34, Wellness 12a60bf, Shoulder d1fec2f (records fcfae0c, c932f67). Still open lows: Metrics MN-R1, Supplements SN-R2.
 
 ## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)
 - Key site/keys/cl-8.programme.dev-gen2.json (f465e93). Simulation design-2a answered by gen 1 (e7c8a52). Everything else in the hand-over below stands.
