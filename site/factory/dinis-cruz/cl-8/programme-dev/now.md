@@ -146,3 +146,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 19:05Z (get_session read 19:05Z): context_usage.used_tokens 516456; gen 2 review spend past the first 15 USD mark, reported late to both conductors at 19:05Z (figure in the messages, not here); paid tools: none; wakes: none.
+
+## 19:44Z 16 Dec
+- Final since 19:05Z: Ankle padel d61be2f..c78ae0d (AP-R1 closed); Site__Health no-tracking-words-2 f7c3929 (rebuild confirmed); Simulation two-level-nav ade59e8 (menu from family.json); Wellness check-up-2 b3a5a81 (design increment).
+- Hand-over written at the top of restart.md.
+
+## Cost line
+- 19:44Z (get_session read 19:45Z): context_usage.used_tokens 566953; past the 30 USD mark, reported to both conductors; paid tools: none; wakes: none.
