@@ -15,3 +15,7 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 18:36Z, on Dinis's words 0
 
 ## Result
 Final for code review: c18fd30..3f537a9 passes; AN-R1 as a follow-up. Merge also needs cl-8.security.
+
+## AN-R1 re-check (18:37Z 16 Dec): c18fd30..abd2b38, final
+- abd2b38, one commit on 3f537a9, signed by the keeper's key. site/llms.txt line 17 now reads "no tracking beyond the visit counting described at /policy/#counting (a random visitor code, nothing identifying; Dinis Cruz, 16 Dec 2026)". tests/obs.test.mjs now scans every .html, .txt, .md and .json under site/ for an unqualified "no tracking" (statSync imported). No other file changes; no unqualified "no tracking" left under site/.
+- AN-R1 closed. The whole range c18fd30..abd2b38 is final for code review.
