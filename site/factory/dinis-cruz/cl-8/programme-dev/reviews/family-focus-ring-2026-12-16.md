@@ -10,10 +10,10 @@ The rule `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);o
 | Platform | 6337ae3 | | fixed (PL-R3) |
 | Shoulder | d8ed235 | | fixed (SD-R2) |
 | Metrics | 76aebff | 17 | open (gen 1) |
-| Ankle | e78eaf8 | 19 | open, FR-1 |
+| Ankle | e78eaf8 | 19 | open, FR-1, to ride with AD-R1..R3 (design-2a-fixes) |
 | Supplements | 5ed8924 | 19 | open, FR-1, to ride with SU-R1 (family-ec035ce) |
-| Wellness | 1da75da | 23 | open, FR-1 |
-| Skeleton identity | 54b4370 | 18 | open, FR-1 |
+| Wellness | a20446b | | fixed (FR-1) |
+| Skeleton identity | 6ca16a6 | | fixed (FR-1) |
 | Simulation | 4a04783 | 19 | open, FR-1 |
 | Site__Health hub | b52b7df | none | no such rule |
 
