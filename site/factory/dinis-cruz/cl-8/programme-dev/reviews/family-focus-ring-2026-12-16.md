@@ -7,11 +7,11 @@ The rule `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);o
 | Site | Head passed | Line | State |
 |---|---|---|---|
 | Elbow | ed787ad | | fixed (ED-R1) |
-| Platform | 819843d | 23 | open, PL-R3 |
-| Shoulder | f7cf759 | 19 | open, SD-R2 |
+| Platform | 6337ae3 | | fixed (PL-R3) |
+| Shoulder | d8ed235 | | fixed (SD-R2) |
 | Metrics | 76aebff | 17 | open (gen 1) |
 | Ankle | e78eaf8 | 19 | open, FR-1 |
-| Supplements | 5ed8924 | 19 | open, FR-1 |
+| Supplements | 5ed8924 | 19 | open, FR-1, to ride with SU-R1 (family-ec035ce) |
 | Wellness | 1da75da | 23 | open, FR-1 |
 | Skeleton identity | 54b4370 | 18 | open, FR-1 |
 | Simulation | 4a04783 | 19 | open, FR-1 |
