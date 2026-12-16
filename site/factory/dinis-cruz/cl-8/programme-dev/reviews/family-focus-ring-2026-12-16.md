@@ -9,7 +9,7 @@ The rule `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);o
 | Elbow | ed787ad | | fixed (ED-R1) |
 | Platform | 6337ae3 | | fixed (PL-R3) |
 | Shoulder | d8ed235 | | fixed (SD-R2) |
-| Metrics | 76aebff | 17 | open (gen 1) |
+| Metrics | 76aebff | 17 | open, to ride with MD-R2 after landing |
 | Ankle | e78eaf8 | 19 | open, FR-1, to ride with AD-R1..R3 (design-2a-fixes) |
 | Supplements | 5ed8924 | 19 | open, FR-1, to ride with SU-R1 (family-ec035ce) |
 | Wellness | a20446b | | fixed (FR-1) |
