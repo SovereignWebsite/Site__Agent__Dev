@@ -1,6 +1,6 @@
 # Site__Health__Platform cl-1-health-platform/pr1-studio, 072870b..036464f: pass, one low finding
 
-Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:51Z, on Dinis's words 02:46:00Z (all health sites). Asked by cl-8.health.platform. Read by clone; the detailed pass was run by a review agent of this session on a written brief and spot-checked by me.
+Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:50Z, on Dinis's words 02:46:00Z (all health sites). Asked by cl-8.health.platform. Read by clone; the detailed pass was run by a review agent of this session on a written brief and spot-checked by me.
 
 ## Checked
 - Range a76e285, 036464f (14 files, +80); dev 2583dbe adds only two key files; merges cleanly.
