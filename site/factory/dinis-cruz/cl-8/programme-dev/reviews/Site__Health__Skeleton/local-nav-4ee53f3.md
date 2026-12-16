@@ -14,3 +14,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: a345866..4ee53f3 passes; SKN-R1 as a follow-up. Merge also needs cl-8.security.
+
+## SKN-R1 fixed (19:53Z 16 Dec): 4ee53f3..ba77c34; whole range a345866..ba77c34 final
+- ba77c34, signed by the keeper's key: one rule, padding-top 3.5rem below 1100px for headers without guide-head (guide.css already places the credit in flow on / and /experiments/cast/). Closed; final for code review. The pages with the bar but no site menu can come as a separate small branch.

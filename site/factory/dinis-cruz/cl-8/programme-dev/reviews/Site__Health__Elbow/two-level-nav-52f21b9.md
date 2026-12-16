@@ -15,3 +15,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: a20e61f..52f21b9 passes; EN-R1 and EN-R2 as follow-ups. Merge also needs cl-8.security.
+
+## EN-R1, EN-R2 fixed (19:53Z 16 Dec): 52f21b9..70e6d69; whole range a20e61f..70e6d69 final
+- 70e6d69, signed by the keeper's key: local-nav.css padding-top 3.5rem below 1100px (Ankle's a02ad3a fix); both test headers now say cg-1 instead of the product name. Nothing else changes. Closed; final for code review.

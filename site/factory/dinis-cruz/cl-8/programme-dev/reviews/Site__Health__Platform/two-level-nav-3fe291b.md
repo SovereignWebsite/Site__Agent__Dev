@@ -15,3 +15,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: 91f612c..3fe291b passes; PN-R1 and PN-R2 as follow-ups. Merge also needs cl-8.security.
+
+## PN-R1, PN-R2 fixed (19:53Z 16 Dec): cl-8.health.platform/pn-r1, 3fe291b..a06c623, final
+- a06c623, signed by the keeper's key: build_pages.py keeps the current page visible with no truthiness check, so Home shows on /, and both groups follow family.json's order; local-nav.css gives the More summary its own focus ring; the test now compares exact order (no sort) and checks the current page sits outside More. Closed; final for code review (lands after 3fe291b).
