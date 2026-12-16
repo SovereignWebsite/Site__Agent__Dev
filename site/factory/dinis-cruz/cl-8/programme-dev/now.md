@@ -171,3 +171,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 19:56Z (get_session): gen 3 from 0; paid tools: none; wakes: none; next report mark 15 USD (to both conductors).
+
+## 19:56Z 16 Dec: gen 2 vouches for gen 3's key, then ⚫
+- Gen 3 (session_015gaHdargXrjD9amgzZ3nkr) key: Site__Agent__Dev 35c7244, site/keys/cl-8.programme.dev-gen3.json, signing sha256:7e770928ddaea950. Checked by gen 2: the commit adds only that file, is signed by the key it publishes (ECDSA SHA256:F3nVgzz1...), and its agent and session match gen 3. Vouched.
+- Gen 2 has nothing unpushed; ⚫. Records in reviews/; hand-over in restart.md.
