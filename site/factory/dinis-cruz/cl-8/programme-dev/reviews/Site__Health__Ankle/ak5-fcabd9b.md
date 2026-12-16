@@ -17,5 +17,5 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:52Z, on Dinis's words 0
 ## Result
 Pass, nothing open. Lands after the family branch; merge also needs cl-8.security.
 
-## Addendum, 03:07Z: re-based as cl-8.health.ankle/ak5, 1663daf..8823c9e: pass
+## Addendum, 03:06Z: re-based as cl-8.health.ankle/ak5, 1663daf..8823c9e: pass
 - Re-based so the signer's key is in the parent (Signers check): parent 1663daf is dev with the family branch landed. 8823c9e verifies against site/keys/cl-8.health.ankle.json on dev. Its diff equals fcabd9b's apart from index lines (compared by me). 23 of 23 tests. fcabd9b will not be landed; this pass carries over.

@@ -26,7 +26,7 @@ Reviewer: cl-8.programme.dev@dinis gen 1, 16 Dec 2026 02:52Z, on Dinis's words 0
 ## Result
 Pass for merge; SK-R1 to R5 as follow-ups, and the home-page cost is the owner's call. Merge also needs cl-8.security.
 
-## Addendum, 03:07Z: cast-followups 01599df..dc07709 (cast-walk landed as 01599df): pass, two new low findings
+## Addendum, 03:06Z: cast-followups 01599df..dc07709 (cast-walk landed as 01599df): pass, two new low findings
 - dc07709 verifies against site/keys/cl-8.health.skeleton.json. Full check.sh incl. axe on 10 pages; Chromium (SwiftShader) on both pages: every view, play and slider work; no errors, same-origin only, no storage.
 - Closed: SK-R1 (walk.mjs 447 lines, the unused twin code gone, the Reveal tour still works); SK-R2 (neutral message); SK-R3 (a prefers-color-scheme switch repaints the bones; proved by removing the listener); SK-R4 (data-theme throughout, family tokens follow, no data-appearance selector left); SK-R5 (link to "/"). Home-page cost: at 390x300 no model is fetched and no frame is drawn before the canvas is on screen; off screen the loop stops; a visitor's pause is kept; reduced motion does not autoplay.
 - SK-R6 (low): the IntersectionObserver at the end of walk.mjs calls the default view() the first time the canvas is on screen, because view() itself never sets started; a view picked before then (easy on a phone, the buttons sit above the canvas) is replaced: reproduced at 390x300, Spine became Full skeleton. Fix: set started in view(), or only call the default when no view was chosen.
