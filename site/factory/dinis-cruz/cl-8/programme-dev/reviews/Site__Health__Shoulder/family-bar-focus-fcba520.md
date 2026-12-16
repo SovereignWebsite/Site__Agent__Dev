@@ -9,3 +9,6 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 18:28Z, on Dinis's words 0
 
 ## Result
 Final for code review: 6511a75..fcba520 passes. A rebase onto a newer dev that leaves this diff unchanged keeps the pass (send the new base; I confirm by diff). Merge also needs cl-8.security.
+
+## Rebase confirmed (18:36Z 16 Dec)
+- cl-8.health.shoulder/family-bar-focus-2, 92d6c37..33637e6: signed by the keeper's key; its diff equals 6511a75..fcba520's line for line (index lines aside). The pass carries over, final.
