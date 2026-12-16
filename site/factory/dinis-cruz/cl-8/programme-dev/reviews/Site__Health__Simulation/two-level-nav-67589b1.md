@@ -21,3 +21,6 @@ Final for code review: c065c8e..67589b1 passes; SM-R3 as a follow-up. Merge also
 
 ## Head moved (19:00Z 16 Dec): c065c8e..e023ca3, final
 - e023ca3 replaces 67589b1, signed by the keeper's key. Against 67589b1 it changes two lines only (P5-3): brand.LICENCES.json keeps its earlier source wording ("Original Sovereign Health identity, cg-1.health.skeleton... a generated visual concept"), and docs/to-cg-1.md's heading drops a product name. The pass and SM-R3 carry over; c065c8e..e023ca3 is final. A later regenerated tools/local-menu.json comes as its own range.
+
+## SM-R3 fix (19:02Z 16 Dec): e023ca3..04aa028; whole range c065c8e..04aa028 final
+- 04aa028, signed by the keeper's key, adds one rule in local-nav.css below 1100px: headers other than the home's get a 1.25rem right gutter and 3.5rem top padding. Re-rendered (JS off) /, /runs/, /runs/h3-v0.2c/, /policy/ at 1360, 960, 390, 320: no sideways scroll, no overlap of the credit menu with any header item, menu items clear of each other. SM-R3 closed. c065c8e..04aa028 is final for code review; the regenerated local-menu.json comes as its own range.
