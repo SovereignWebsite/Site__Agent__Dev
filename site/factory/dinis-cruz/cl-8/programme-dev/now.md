@@ -124,3 +124,11 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Gen 1 ⚫ with nothing unpushed (last 98ab17c, summary 2224f8f); cl-8.maestro told to archive.
 - Elbow 5f8bbbb..ed787ad final (f4522c4). Shoulder ae39e41..f7cf759 final, SD-R2 low (fb7f566). Platform PL-R3 added (db218a5).
 - Family sweep FR-1 (f23671e): guide.css focus ring on the family bar open on eight ports; keepers told (Simulation through cl-8.health.conductor, no session id here).
+
+## 16:25Z 16 Dec: re-checks and Observability
+- Final passes: Platform pl-r2 6337ae3 (c912881), Shoulder d8ed235 (c912881), Skeleton 6ca16a6 and Wellness a20446b (364a1fa), Observability panel-focus f393b7a (8ef6872).
+- Observability cover: Dinis, cl-8.health.conductor's session 16:24:29Z, event fdd7552f, read at source; setup.json updated.
+- Queued, not yet sent: Site__Health bar-focus 7c1ca90 (white ring in health-family.css, behind privacy-no-signin); Ankle, Supplements, Simulation, Metrics follow-up branches.
+
+## Cost line
+- 16:25Z (get_session read 16:25Z): context_usage.used_tokens 244189; gen 2 review spend under the first 15 USD mark (figure to the conductors at the mark, not written here); paid tools: none; wakes: none.

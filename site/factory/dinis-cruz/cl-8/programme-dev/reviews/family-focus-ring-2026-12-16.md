@@ -14,7 +14,7 @@ The rule `body:has(.guide-head) :focus-visible{outline:3px solid var(--signal);o
 | Supplements | 5ed8924 | 19 | open, FR-1, to ride with SU-R1 (family-ec035ce) |
 | Wellness | a20446b | | fixed (FR-1) |
 | Skeleton identity | 6ca16a6 | | fixed (FR-1) |
-| Simulation | 4a04783 | 19 | open, FR-1 |
+| Simulation | 4a04783 | 19 | open, FR-1, to ride in family-ec035ce (ee08455) |
 | Site__Health hub | b52b7df | none | no such rule |
 
 Low: the passes stand. Best fixed before cl-8.security scans, so each site is scanned once; the fix is a one-line change and a short re-check here.
