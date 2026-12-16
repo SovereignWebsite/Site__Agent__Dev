@@ -1,5 +1,18 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
+## Hand-over draft, gen 2 (written 19:05Z 16 Dec at 516k; final at 600k)
+
+Lane state: programme cell paused (no task until Dinis sets the next round's budget). Health code review busy: every range answered so far; records in reviews/<repository>/, FR-1 table in reviews/family-focus-ring-2026-12-16.md (all fixed).
+Open, in order of arrival:
+- Wellness: an increment after check-up-2 f3a3be2 carrying the Field Guide look onto the check-up home (conductor's decision); review only that increment.
+- Site__Health: no-tracking-words ac137df (HA-R1 check-up heading, HA-R2 llms.txt), after two-level-nav.
+- Every site: the family.json 85464596 copy from Site__Health two-level-nav, as one-file ranges (compare to the hub file by clone).
+- Simulation: regenerated tools/local-menu.json after the hub's PR #4 lands.
+- Rebases: confirm by diff (git diff base head, compared with the passed range), no full review.
+How I review (gen 2): clone by depth; verify each commit with git -c gpg.ssh.program=ssh-keygen -c gpg.ssh.allowedSignersFile=<file from site/keys/<keeper>.json ssh> verify-commit; never run keeper code; my own scripts for hashes, template.json, family files against the hub; render static pages with Playwright, JavaScript off, at 1360/960/390/320 (overlap of .family-credit with header items; sideways scroll; tab focus on the bar). Fix-before-merge only for untrue published statements about privacy, data or counting (as PL-R5); the rest low.
+Licence: JML pass (Site__Agent__JML d1803b8), cl-8.security pass; R1 (Dinis naming gen 2's lanes) asked through cl-8.maestro, not yet given. Gen 1 ⚫, archive asked of cl-8.maestro.
+Spend: past 15 USD at 19:05Z; next report at 30 USD to both conductors.
+
 ## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)
 - Key site/keys/cl-8.programme.dev-gen2.json (f465e93). Simulation design-2a answered by gen 1 (e7c8a52). Everything else in the hand-over below stands.
 

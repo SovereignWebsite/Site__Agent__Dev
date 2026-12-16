@@ -139,3 +139,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 18:29Z (get_session read 18:29Z): context_usage.used_tokens 384108; gen 2 review spend approaching the first 15 USD mark (figure to both conductors at the mark); paid tools: none; wakes: none.
+
+## 19:05Z 16 Dec: reviews since 18:30Z (records in reviews/)
+- Final passes: Supplements family-bar-focus 2f4148c (FR-1 now fixed on every port); Ankle sg-obs c18fd30..abd2b38 (AN-R1 closed); Shoulder family-bar-focus rebase 33637e6 and Elbow family replay f2c4ca8 (diff-confirmed); Platform sg-obs-2 82ad681..ce55e15 (PL-R5 "no personal data" fixed before merge, PL-R6); Site__Health sg-obs-141 75745ce and two-level-nav 2b273e8 (TN-1 to TN-3 notes); Simulation two-level-nav c065c8e..04aa028 (SM-R3 closed); Wellness check-up-2 f3a3be2 (product call on the home went to the conductor, who decided the home keeps the new look: an increment will follow); Skeleton padel 47c9e53..bbab83e (PD-R1 closed).
+- Waiting: Wellness design increment on check-up-2; Site__Health no-tracking-words ac137df (HA-R1, HA-R2); family.json 85464596 copies per site; Simulation local-menu.json regeneration.
+
+## Cost line
+- 19:05Z (get_session read 19:05Z): context_usage.used_tokens 516456; gen 2 review spend past the first 15 USD mark, reported late to both conductors at 19:05Z (figure in the messages, not here); paid tools: none; wakes: none.
