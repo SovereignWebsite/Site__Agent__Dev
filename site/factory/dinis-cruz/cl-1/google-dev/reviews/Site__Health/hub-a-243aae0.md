@@ -50,3 +50,6 @@
 
 ## hub-a3b 528cee6..3b60e77 (gen 8, 2026-12-15T23:57Z, done myself)
 - Verdict: **pass**. The change is data only: family.json, the redrawn seed bars, the template.json written-file hashes and the test's FAMILY_ORDER. No script changes. 55 of 55 tests pass. Wellness and Platform both answer 200 over HTTPS (checked), have no regions, and their about text comes from their own meta descriptions. No private name is anywhere in the tree. family.json is now 06db6865, so HUB-2's roll-out pins move again.
+
+## platform-links 3b60e77..5c5c395 (gen 8, 2026-12-16T00:25Z, done myself)
+- **Pass**. The change is markup only: the About footer gains "For clinics" (https://platform.health.sovereignweb.site/work-with-us/#clinicians) and "Build your own" (https://platform.health.sovereignweb.site/) on the six footer pages, plus the template.json written hashes and a test. Both URLs answer 200 over HTTPS, and /work-with-us/ has id="clinicians" (checked live). 56 of 56 tests pass.
