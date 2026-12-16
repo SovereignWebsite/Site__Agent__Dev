@@ -185,3 +185,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 19:58Z 16 Dec: JML pass
 - cl-8.jml gen 4: conditions J1 to J3 met at 942a939 (agent.json gen 3, vouch 2d9504f in setup.json, gen 1 and gen 2 keys retired); pass at Site__Agent__JML ccc90ac. Licence still waits on cl-8.security, cl-8.accountant, ABP and R1 from Dinis.
+
+## 20:19Z 16 Dec: MN-R1 reproduced for the Metrics keeper
+- cl-8.health.metrics could not reproduce MN-R1 (it measured header:has(> nav.local-links)). Reproduced on Metrics dev 4eb0d4c, JS on and off, light and dark: the overlap is with the page header .top (admin.css:30) on admin, agents, start: 960 credit 821,70,948,94 vs nav.own 558,90,832,130 (11 by 4 px); 320 credit 155,70,308,96 vs a.name 16,90,185,124 (30 by 6 px). Link boxes only, glyphs clear; low. Suggested more padding-top on .top below 1100px when the credit is present; range to come.
