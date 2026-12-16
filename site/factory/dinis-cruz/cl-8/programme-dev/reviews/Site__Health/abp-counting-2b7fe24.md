@@ -16,3 +16,6 @@ Final for code review: ec035ce..2b7fe24 passes. HA-R1 and HA-R2 as a follow-up r
 
 ## HA-R1 and HA-R2 fixed (19:06Z 16 Dec): cl-8.health.site/no-tracking-words, 7c73a03..ac137df, final
 - ac137df, signed by the keeper's key. The check-up heading is now "No cookies, no advertising" (overlay/pages/check-up.html and its site/ copy); site/llms.txt says "no tracking beyond the visit counting described at https://health.sovereignweb.site/privacy/#counting..."; site/start/index.html's claim is reworded with a link to /privacy/#counting. template.json hashes all match. site/policy/index.html at this base still has the old list line, but dev already carries 2b7fe24's fix, so after merge no unqualified "no tracking" is left. HA-R1 and HA-R2 closed; final for code review. The rebuild onto the new dev is confirmed by diff (only generated files may differ).
+
+## Rebuild confirmed (19:43Z 16 Dec): cl-8.health.site/no-tracking-words-2, 924e835..f7c3929, final
+- f7c3929, signed by the keeper's key, on dev 924e835 (two-level-nav live). For the four hand-edited files the changed lines equal ac137df's exactly (git diff -U0 compared); site/template.json's hashes all match the files. No unqualified "no tracking" left under site/ or overlay/. The pass carries over: final for code review.
