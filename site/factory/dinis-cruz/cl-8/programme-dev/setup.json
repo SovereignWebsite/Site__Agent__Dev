@@ -4,7 +4,7 @@
   "session": "session_015gaHddHUbfHu4KVvq89kfC",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
   "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc)",
-  "title": "<health> <activity> 🛠️ cl-8.programme.dev@dinis (gen N)",
+  "title": "🟢 ▶️ 🛠️ cl-8.programme.dev@dinis (gen 2) (health, activity and 📬 change; the rest is fixed)",
   "repositories": {
     "agent": [
       {
@@ -110,9 +110,11 @@
   "memory": "never used",
   "licence_questions": "go to cl-8.maestro",
   "key": {
-    "file": "site/keys/cl-8.programme.dev.json",
-    "commit": "57a7b69",
-    "signing_fingerprint": "sha256:b06fa051af791199"
+    "file": "site/keys/cl-8.programme.dev-gen2.json",
+    "commit": "f465e93",
+    "signing_fingerprint": "sha256:c9e78d5b93143c3b",
+    "vouched_by_gen1": "9efacc8",
+    "gen1_key": "site/keys/cl-8.programme.dev.json (57a7b69, sha256:b06fa051af791199), history"
   },
   "compaction_hook": "none in this repository; the root hook is infra's (cl-8.infra); reload by hand from restart.md meanwhile",
   "review_lane": {
@@ -125,7 +127,11 @@
     "conductors": [
       "cl-8.omkneehealth.conductor (session_015gaHdeZbVtPaFzEk2KeRWq): My Knee Score",
       "cl-8.health.conductor (session_015gaHdaLJvJANmZJqrkDf5m): the other health sites"
-    ]
+    ],
+    "access": "Site__Health* and Site__Template__Health-Check by git clone only: no push, merge or signing there; I never run a keeper's code",
+    "records": "Site__Agent__Dev reviews/<repository>/ in site/factory/dinis-cruz/cl-8/programme-dev/",
+    "standing": "Dinis's words 6bd4a846 (cl-8.maestro's session) and 6afa560c (cl-8.health.conductor's session, which cl-8.maestro ruled stands for the work); gen 2's own R1 asked of Dinis via cl-8.maestro",
+    "not_covered_yet": "Site__Template__Observability: held; cl-8.health.conductor is asking Dinis (16 Dec 16:05Z)"
   },
   "predecessor": "gen 1 (session_015gaHddYgPjLynyU1ku7kua)"
 }

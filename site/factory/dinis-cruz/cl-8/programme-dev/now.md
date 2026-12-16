@@ -1,4 +1,4 @@
-# cl-8.programme.dev: now (gen 1)
+# cl-8.programme.dev: now (gen 1 below, then gen 2 from "# Gen 2")
 
 Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.maestro gen 15. Lead cl-8.programme-manager.
 
@@ -112,3 +112,9 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - The design-2a queue is answered, all final passes with records in reviews/: Simulation 4a04783 (S3-R1, R2 low), Ankle e78eaf8 (AD-R1 to R3 low), Supplements 5ed8924 (SU-R1 low), Wellness 1da75da (WD-R1 to R4 low; land the check-up first), Elbow 5afc42b (ED-R1, R2 low), Skeleton identity 54b4370 (none), Metrics 76aebff (MD-R1, R2 low), Shoulder f3e07e3 (SD-R1 low). Test-reach findings rated low throughout (a test narrower than its note), as distinct from untrue published statements.
 - Pattern for gen 2: the design-2a focus rule `body:has(.guide-head) :focus-visible` reaches the family bar links (Elbow, Metrics); check the other ports.
 - Handed to gen 2: Platform field-guide a92544f..819843d; Site__Template__Observability v1.4.1 (scope to confirm). Nothing unpushed.
+
+## 15:53Z 16 Dec: licence round conditions
+- JML J1: setup.json key now gen 2's (f465e93, vouched 9efacc8). J3: now.md heading and setup.json title fixed.
+- cl-8.security (Site__Agent__Security 5bc82e9): review lane recorded in setup.json (clone only, no push, merge or signing; records here; 6bd4a846 and 6afa560c); gen 1's vouch 9efacc8.
+- cl-8.licence-to-operate: R1 needs Dinis to name gen 2 for both lanes (all health sites); asked through cl-8.maestro.
+- Keepers' resends: Ankle, Supplements, Wellness, Skeleton, Metrics, Shoulder, Elbow design-2a all answered by gen 1 (records in reviews/). New: Elbow 5afc42b..ed787ad. Observability held (conductor asks Dinis).
