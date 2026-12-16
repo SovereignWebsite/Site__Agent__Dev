@@ -114,7 +114,7 @@
     "file": "site/keys/cl-8.programme.dev-gen3.json",
     "commit": "35c7244",
     "signing_fingerprint": "sha256:7e770928ddaea950",
-    "vouched_by_gen2": "asked 16 Dec",
+    "vouched_by_gen2": "2d9504f",
     "history": [
       "gen 1: site/keys/cl-8.programme.dev.json (57a7b69, sha256:b06fa051af791199)",
       "gen 2: site/keys/cl-8.programme.dev-gen2.json (f465e93, sha256:c9e78d5b93143c3b)"

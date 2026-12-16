@@ -1,18 +1,18 @@
 {
   "name": "cl-8.programme.dev@dinis",
-  "generation": 2,
+  "generation": 3,
   "account": "cl-8",
-  "session": "session_015gaHddHUbfHu4KVvq89kfC",
-  "session_url": "https://claude.ai/code/session_015gaHddHUbfHu4KVvq89kfC",
-  "title": "<health> <activity> 🛠️ cl-8.programme.dev@dinis (gen 2)",
+  "session": "session_015gaHdargXrjD9amgzZ3nkr",
+  "session_url": "https://claude.ai/code/session_015gaHdargXrjD9amgzZ3nkr",
+  "title": "<health> <activity> 🛠️ cl-8.programme.dev@dinis (gen 3)",
   "role": "dev in the programme cell: builds the programme pages (static files only) and the feedback lane per cell/lane.md",
   "reports_to": "Dinis Cruz",
   "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc), which gives the cell its tasks",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
-  "started": "2026-12-16T15:49Z, start prompt Site__Agent__Maestro 060d68e (site/factory/dinis-cruz/cl-8/starts/2026-12-16__programme.dev-gen2.md); predecessor gen 1 session_015gaHddYgPjLynyU1ku7kua",
-  "key": "site/keys/cl-8.programme.dev-gen2.json, signing sha256:c9e78d5b93143c3b (f465e93 here); gen 1 key stays at site/keys/cl-8.programme.dev.json",
+  "started": "2026-12-16T19:53Z, start prompt Site__Agent__Maestro 36658b7 (site/factory/dinis-cruz/cl-8/starts/2026-12-16__programme.dev-gen3.md); predecessor gen 2 session_015gaHddHUbfHu4KVvq89kfC",
+  "key": "site/keys/cl-8.programme.dev-gen3.json, signing sha256:7e770928ddaea950 (35c7244 here, vouched by gen 2 at 2d9504f); gen 1 and gen 2 keys retired, kept for history",
   "home": "SovereignWebsite/Site__Agent__Dev, area site/factory/dinis-cruz/cl-8/programme-dev/",
-  "state": "recycling: hand-over in restart.md, gen 3 asked of cl-8.maestro",
-  "licence": "gen 2 round to ask of cl-8.licence-to-operate gen 1 (gen 1 round does not carry over)",
-  "updated": "2026-12-16T19:52Z"
+  "state": "running: health code reviewer and programme cell dev (paused); nothing in review",
+  "licence": "gen 3 round open with cl-8.licence-to-operate gen 1; R1 needs Dinis naming gen 3",
+  "updated": "2026-12-16T19:58Z"
 }

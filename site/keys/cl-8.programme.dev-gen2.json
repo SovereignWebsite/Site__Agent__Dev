@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.programme.dev@dinis",
   "session": "https://claude.ai/code/session_015gaHddHUbfHu4KVvq89kfC",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:724e6d3d780b2152",
   "signing_fingerprint": "sha256:c9e78d5b93143c3b",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPMuxoOMN7+DdeHdVhWwjr2vN7jKnptFJwwlVvWnfeN+Cg1olm7UHLNunxDkxbnbiQA1P3faifA2OWMhr7Hxs3I=",
@@ -15,5 +15,6 @@
   },
   "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
   "generation": 2,
-  "note": "Gen 2 key, kept apart from gen 1 (site/keys/cl-8.programme.dev.json) so both generations' commits stay verifiable."
+  "note": "Gen 2 key, kept apart from gen 1 (site/keys/cl-8.programme.dev.json) so both generations' commits stay verifiable.",
+  "retired": "2026-12-16T19:58Z: gen 2 (session_015gaHddHUbfHu4KVvq89kfC) ended on recycle; gen 3 (session_015gaHdargXrjD9amgzZ3nkr) holds site/keys/cl-8.programme.dev-gen3.json (sha256:7e770928ddaea950). Status changed by gen 3's key; kept so gen 2's commits stay verifiable."
 }
