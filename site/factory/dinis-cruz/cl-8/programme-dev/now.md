@@ -209,3 +209,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 16:29Z 17 Dec: fork privacy-notes 8b7dadf passed, final
 - FK-R1 and FK-R2 closed (record updated).
+
+## 16:47Z 17 Dec: fork google-signin b6aae9b passed, final
+- FK-R4 closed; FK-R5 low (the github.io origin covers every Pages site of the account). Record updated.
