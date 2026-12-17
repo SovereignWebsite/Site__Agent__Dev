@@ -231,3 +231,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 17:44Z 17 Dec: My Knee Score df6ac31 MK-R1 closed
 - steps-and-profile-check now 1c4ec60..df6ac31, final.
 - 17:47Z: 9580ece closes MK-R4 and MK-R5; range 1c4ec60..9580ece final.
+
+## 17:54Z 17 Dec: fork menu-checkin a8f0788 reviewed
+- CI-R1 fix before merge: the privacy page does not list the new knee-scale spreadsheet. FB-R1 closed. Record updated.
