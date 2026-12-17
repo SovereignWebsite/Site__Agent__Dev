@@ -206,3 +206,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 16:26Z 17 Dec: Dinis's My Knee Score fork 7dd5911..59066a7 reviewed
 - From cl-8.maestro. Code passes (already live on Dinis's word); FK-R1 fix soon (fork privacy page says counts go to "this site's" report; they go to the original's), FK-R2 low, FK-R3 and FK-R4 notes. Record reviews/diniscruz-agent__Site__Health__MyKneeScore/fork-59066a7.md.
+
+## 16:29Z 17 Dec: fork privacy-notes 8b7dadf passed, final
+- FK-R1 and FK-R2 closed (record updated).
