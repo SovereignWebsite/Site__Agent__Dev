@@ -218,3 +218,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 17:25Z 17 Dec: My Knee Score save-waits 1c4ec60 passed, final
 - Stacked on request-visibility; MK-R3 note. Record reviews/Site__Health__MyKneeScore/save-waits-1c4ec60.md.
+
+## 17:27Z 17 Dec: fork-bar 5b1fa16 passed, final
+- FB-R1 low (What differs page overstates "two folders"). Live check of the bar to do after merge.
