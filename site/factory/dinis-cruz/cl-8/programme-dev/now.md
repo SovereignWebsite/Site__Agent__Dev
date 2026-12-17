@@ -238,3 +238,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 18:00Z 17 Dec: fork toggle 5168894 passes; CI-R1 (privacy page: knee-scale sheet, its pointer, the toggle key) still to fix before merge
 
 ## 18:05Z 17 Dec: fork menu-checkin and toggle (to 6644c78) pass, final; TG-R1 low; live 320 check after merge
+- 18:07Z: TG-R1 closed (773103e); toggle a8f0788..773103e final.
