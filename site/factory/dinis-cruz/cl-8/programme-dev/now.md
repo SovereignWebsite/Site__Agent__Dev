@@ -221,3 +221,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 17:27Z 17 Dec: fork-bar 5b1fa16 passed, final
 - FB-R1 low (What differs page overstates "two folders"). Live check of the bar to do after merge.
+
+## 17:33Z 17 Dec: My Knee Score steps-and-profile-check 1677d64 passed, final
+- Notes MK-R4 (repeat on cleaned paths), MK-R5 (left-over earlier sheet no longer retried). Record reviews/Site__Health__MyKneeScore/steps-and-profile-check-1677d64.md.
