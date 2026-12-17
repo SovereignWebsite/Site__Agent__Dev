@@ -227,3 +227,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 17:41Z 17 Dec: fork bar checked live
 - Fine from 1360 to 390; at 320 FB-R2 (credit over the bar by 7 px on start/agents/admin) and FB-R3 (sideways scroll 3 and 35 px on privacy and fork/ from long addresses). Sent to the keeper.
+
+## 17:44Z 17 Dec: My Knee Score df6ac31 MK-R1 closed
+- steps-and-profile-check now 1c4ec60..df6ac31, final.

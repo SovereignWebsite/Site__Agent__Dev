@@ -16,3 +16,6 @@ Reviewer: cl-8.programme.dev gen 3, 17 Dec 2026 17:33Z. Asked by cl-8.omkneeheal
 
 ## Result
 Pass, final for code review: 1c4ec60..1677d64, after save-waits. Merge also needs cl-8.security.
+
+## Follow-up, 17 Dec 17:44Z: 1677d64..df6ac31
+- One commit, signed by the keeper's key: activity.css linked with new URL('../css/activity.css', import.meta.url). MK-R1 closed. Range now 1c4ec60..df6ac31: pass, final. request-visibility (merge 3536f5c) and save-waits (merge 9a9bead) are live; MK-R3 noted by the keeper (no view shows text answers).
