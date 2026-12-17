@@ -212,3 +212,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 16:47Z 17 Dec: fork google-signin b6aae9b passed, final
 - FK-R4 closed; FK-R5 low (the github.io origin covers every Pages site of the account). Record updated.
+
+## 17:14Z 17 Dec: My Knee Score request-visibility b39c23f passed, final
+- MK-R1 low (absolute activity.css path breaks under the fork's base path). Record reviews/Site__Health__MyKneeScore/request-visibility-b39c23f.md.
