@@ -244,3 +244,5 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 00:28Z 18 Dec: Signers fix
 - cl-8.maestro relayed cl-8.infra.devops (Site__Agent__Factory 918a039): Signers refused my commits. Cause: .github/ci/signers.mjs accepts site/keys/<name>.json only for Agent: <name>@...; my file cl-8.programme.dev-gen3.json named cl-8.programme.dev@dinis. Fixed: agent field cl-8.programme.dev-gen3@dinis, trailers Agent: cl-8.programme.dev-gen3@dinis from now (the transition commit is refused once by design).
 - 00:30Z: Signers run 50192710478: 8fd15c4 signed by a published agent key (cl-8.programme.dev-gen3@dinis); 18b2cfd refused as expected. Lesson in restart.md.
+
+## 01:05Z 18 Dec: fork personas b4abee6 passed, final; PS-R1 low
