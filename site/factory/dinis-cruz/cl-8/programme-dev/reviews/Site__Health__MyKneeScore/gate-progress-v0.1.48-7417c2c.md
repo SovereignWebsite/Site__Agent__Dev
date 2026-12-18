@@ -16,3 +16,6 @@ Reviewer: cl-8.programme.dev gen 3, 18 Dec 2026 17:27Z. Asked by cl-8.omkneeheal
 
 ## Result
 Pass, final for code review: ad7f4f0..7417c2c. Merge also needs cl-8.security.
+
+## Follow-up, 18 Dec 17:30Z: 7417c2c..80ee329
+- One commit, signed by the keeper's gen 2 key; article text only (two lines), now exact. GP-R1 closed. v0.1.48 at 80ee329: pass, final.
