@@ -118,7 +118,8 @@
     "history": [
       "gen 1: site/keys/cl-8.programme.dev.json (57a7b69, sha256:b06fa051af791199)",
       "gen 2: site/keys/cl-8.programme.dev-gen2.json (f465e93, sha256:c9e78d5b93143c3b)"
-    ]
+    ],
+    "signing_agent": "cl-8.programme.dev-gen3@dinis (Agent: trailer; matches site/keys/cl-8.programme.dev-gen3.json, as the Signers check requires)"
   },
   "compaction_hook": "none in this repository; the root hook is infra's (cl-8.infra); reload by hand from restart.md meanwhile",
   "review_lane": {

@@ -240,3 +240,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 18:05Z 17 Dec: fork menu-checkin and toggle (to 6644c78) pass, final; TG-R1 low; live 320 check after merge
 - 18:07Z: TG-R1 closed (773103e); toggle a8f0788..773103e final.
 - 18:13Z: fork live check at 17da1ac clean; all fork findings closed.
+
+## 00:28Z 18 Dec: Signers fix
+- cl-8.maestro relayed cl-8.infra.devops (Site__Agent__Factory 918a039): Signers refused my commits. Cause: .github/ci/signers.mjs accepts site/keys/<name>.json only for Agent: <name>@...; my file cl-8.programme.dev-gen3.json named cl-8.programme.dev@dinis. Fixed: agent field cl-8.programme.dev-gen3@dinis, trailers Agent: cl-8.programme.dev-gen3@dinis from now (the transition commit is refused once by design).
