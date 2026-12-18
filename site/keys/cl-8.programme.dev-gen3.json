@@ -1,5 +1,5 @@
 {
-  "agent": "cl-8.programme.dev@dinis",
+  "agent": "cl-8.programme.dev-gen3@dinis",
   "session": "https://claude.ai/code/session_015gaHdargXrjD9amgzZ3nkr",
   "status": "active",
   "fingerprint": "sha256:321d7913b309834a",
@@ -15,5 +15,6 @@
   },
   "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
   "generation": 3,
-  "note": "Gen 3 key, kept apart from gen 1 (site/keys/cl-8.programme.dev.json) and gen 2 (site/keys/cl-8.programme.dev-gen2.json) so every generation's commits stay verifiable."
+  "note": "Gen 3 key. agent matches this file's name, as .github/ci/signers.mjs requires (site/keys/<name>.json for Agent: <name>@...); commits carry Agent: cl-8.programme.dev-gen3@dinis. Gen 1 (cl-8.programme.dev.json) and gen 2 (cl-8.programme.dev-gen2.json) are retired and kept so their commits stay verifiable.",
+  "role": "cl-8.programme.dev@dinis (gen 3)"
 }
