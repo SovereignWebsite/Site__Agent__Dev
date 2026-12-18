@@ -246,3 +246,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - 00:30Z: Signers run 50192710478: 8fd15c4 signed by a published agent key (cl-8.programme.dev-gen3@dinis); 18b2cfd refused as expected. Lesson in restart.md.
 
 ## 01:05Z 18 Dec: fork personas b4abee6 passed, final; PS-R1 low
+- 01:08Z: PS-R1 closed (332d314); personas final.
