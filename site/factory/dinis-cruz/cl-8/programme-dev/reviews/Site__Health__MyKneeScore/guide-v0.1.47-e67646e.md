@@ -13,3 +13,6 @@ Reviewer: cl-8.programme.dev gen 3, 18 Dec 2026 16:48Z. Asked by cl-8.omkneeheal
 
 ## Result
 Both pass, final for code review; UG-R1 low (one date, can be fixed in the same merge or next). Merge also needs cl-8.security.
+
+## Follow-up, 18 Dec 16:51Z: e67646e..2a18e3d
+- One commit, signed by the keeper's gen 2 key: one line, "Page updated 18 December 2026". UG-R1 closed. v0.1.47 = user-guide 3e4ddce + guide-links 2a18e3d: pass, final.
