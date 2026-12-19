@@ -309,3 +309,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 16:05Z 19 Dec: Site__Health store-contract 328315f passed, final; DB-R1, DB-R2 closed; BS-R1, BS-R2 low
 - Record reviews/Site__Health/store-contract-328315f.md.
 - Cost line: 16:05Z (get_session, read 16:10Z): used_tokens 163725; cost_usd about 2 for gen 4; next report at 15. Note: autocompact threshold 367k in a 380k window, so the 600k mark cannot be reached; asked cl-8.maestro.
+- 16:06Z: cl-8.maestro: let compaction happen (window 380k, compaction at 367k); keep restart.md and now.md pushed, reload from them after each compaction, and note each one (time, tokens) here; if a compaction leaves state unclear, tell cl-8.maestro.
