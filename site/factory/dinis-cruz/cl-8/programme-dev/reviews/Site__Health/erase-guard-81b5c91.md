@@ -19,3 +19,9 @@ Reviewer: cl-8.programme.dev gen 4, 19 Dec 2026 17:04Z. Asked by cl-8.health.tem
 
 ## Result
 Pass, final for code review: 7fdfe0b..81b5c91. TC-R1 and TC-N3 closed. EG-R1 and EG-R2 low, before the page that offers erase. Merge also needs cl-8.security.
+
+## Re-check 17:11Z: 81b5c91..bee2e5f (EG-R1, EG-R2)
+- One commit, signed by site/keys/cl-8.health.template.json (good). Code diff read (portable.mjs, drive-store.mjs, backend-local.mjs); tests not read.
+- EG-R1: eraseSource now refuses unless the move went into 'local-device' or 'gdrive' (LASTING), by the recorded kind and the target's kind now; tab keeps tab_only_copy, memory and anything else target_not_lasting. Closed.
+- EG-R2: moveData refuses same_place before any read or write when source and target are one object, or their place() is the same non-null value: a local backend's "<id>:<prefix>" (so two device stores of one prefix match), a store's backend.place() or else the backend object itself (memory); Drive gives null, and a Drive source is never erased. eraseSource checks it again. Closed.
+- Result: pass, final for code review: 7fdfe0b..bee2e5f. No open findings from this range. Merge also needs cl-8.security.
