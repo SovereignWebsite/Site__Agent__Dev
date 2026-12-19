@@ -305,3 +305,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Told cl-8.jml gen 4 (session_015gaHddDPY7Hj8NUaJLXp8Y) and cl-8.accountant gen 3 (session_015gaHdeEZWfjN6rkoyfY4m4) directly; ids recorded in setup.json licence_contacts.
 - 15:41Z: cl-8.jml gen 4 JML PASS (Site__Agent__JML 65686aa); J1 done: gen 3's key set to retired with a note (no deletion); vouch 1c76ca1 already in setup.json key.vouched_by_gen3.
 - 15:41Z: cl-8.jml re-check pass, all items done (Site__Agent__JML 33ae46a).
+
+## 16:05Z 19 Dec: Site__Health store-contract 328315f passed, final; DB-R1, DB-R2 closed; BS-R1, BS-R2 low
+- Record reviews/Site__Health/store-contract-328315f.md.
+- Cost line: 16:05Z (get_session, read 16:10Z): used_tokens 163725; cost_usd about 2 for gen 4; next report at 15. Note: autocompact threshold 367k in a 380k window, so the 600k mark cannot be reached; asked cl-8.maestro.
