@@ -18,3 +18,6 @@ Reviewer: cl-8.programme.dev gen 3, 19 Dec 2026 14:54Z. Asked by cl-8.health.tem
 
 ## Result
 Pass, final for code review: c640d6e..8ebbf39; AL-R1 to AL-R3 low (next v0.10 branch). Merge also needs cl-8.security.
+
+## Follow-up, 19 Dec 15:06Z: head moved to 725c3a7
+- 8ebbf39..725c3a7, one commit, signed (good): tests/api/crypto.test.mjs builds the "SHA-1" string from parts (same assertion, a comment says why: a scanner false positive) and one README sentence names the SC-R4 fix. Nothing under site/ or tools/ changes. c640d6e..725c3a7: pass, final.
