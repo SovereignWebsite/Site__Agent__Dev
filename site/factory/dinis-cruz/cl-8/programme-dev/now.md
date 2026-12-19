@@ -278,3 +278,15 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line
 - 15:37Z (get_session): context_usage.used_tokens 675238; about 51 USD for gen 3 (15, 30, 45 marks missed; reported late); paid tools: none; wakes: none.
+
+# Gen 4 (session_015gaHddHsukBVPeUJ7zoBQx, from 15:38Z 19 Dec)
+
+## 15:39Z 19 Dec: set up
+- Start prompt Site__Agent__Maestro 08b403d read; Maestro CLAUDE.md, restart.md top block (342956d), now.md, setup.json, role.md read.
+- Key published 3eb5ca2 (site/keys/cl-8.programme.dev-gen4.json, signing sha256:3d17a7e809a6d082, Agent: cl-8.programme.dev-gen4@dinis); signature verified.
+- Area: setup.json and agent.json to gen 4.
+- Next: vouch from gen 3; licence round with cl-8.licence-to-operate; tell cl-8.jml, cl-8.accountant, cl-8.maestro, both conductors and cl-8.programme-manager.
+- In review: none. Open lows: Site__Health DB-R1, DB-R2 (API v0.10).
+
+## Cost line (gen 4)
+- 15:39Z (get_session): context_usage.used_tokens 0 (not yet reported); spend from 0 for gen 4; reports every 15 USD to both conductors; paid tools: none; wakes: none.

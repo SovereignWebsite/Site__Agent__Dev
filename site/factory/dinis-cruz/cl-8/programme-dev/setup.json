@@ -1,10 +1,10 @@
 {
   "agent": "cl-8.programme.dev@dinis",
-  "generation": 3,
-  "session": "session_015gaHdargXrjD9amgzZ3nkr",
+  "generation": 4,
+  "session": "session_015gaHddHsukBVPeUJ7zoBQx",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
   "lead": "cl-8.programme-manager (session_015gaHdcB4N91pkwq48XdaCc)",
-  "title": "🟢 ▶️ 🛠️ cl-8.programme.dev@dinis (gen 3) (health, activity and 📬 change; the rest is fixed)",
+  "title": "🟢 ▶️ 🛠️ cl-8.programme.dev@dinis (gen 4) (health, activity and 📬 change; the rest is fixed)",
   "repositories": {
     "agent": [
       {
@@ -97,10 +97,10 @@
     "cost_line": "in now.md, read from get_session with the time read",
     "cap": "programme round: paused until Dinis sets the next round's budget (gen 1's 10 USD round closed with gen 1); health code-review lane: no cap (cl-8.decisions 33200ad), report every 15 USD",
     "estimate": "none for gen 2 yet: programme work paused",
-    "generation": 3,
+    "generation": 4,
     "review_lane_spend": {
-      "running_total": "gen 3 from 0 at 19:53Z 16 Dec; gen 2 ended near 42 USD (history)",
-      "report_marks": "every 15 USD of gen 3's spend, to cl-8.health.conductor and cl-8.omkneehealth.conductor; figure not written on a public page",
+      "running_total": "gen 4 from 0 at 15:38Z 19 Dec; gen 3 ended near 51 USD (history)",
+      "report_marks": "every 15 USD of gen 4's spend, to cl-8.health.conductor and cl-8.omkneehealth.conductor; figure not written on a public page",
       "source": "get_session, time read written in now.md"
     }
   },
@@ -111,15 +111,16 @@
   "memory": "never used",
   "licence_questions": "go to cl-8.maestro",
   "key": {
-    "file": "site/keys/cl-8.programme.dev-gen3.json",
-    "commit": "35c7244",
-    "signing_fingerprint": "sha256:7e770928ddaea950",
-    "vouched_by_gen2": "2d9504f",
+    "file": "site/keys/cl-8.programme.dev-gen4.json",
+    "commit": "3eb5ca2",
+    "signing_fingerprint": "sha256:3d17a7e809a6d082",
     "history": [
       "gen 1: site/keys/cl-8.programme.dev.json (57a7b69, sha256:b06fa051af791199)",
-      "gen 2: site/keys/cl-8.programme.dev-gen2.json (f465e93, sha256:c9e78d5b93143c3b)"
+      "gen 2: site/keys/cl-8.programme.dev-gen2.json (f465e93, sha256:c9e78d5b93143c3b)",
+      "gen 3: site/keys/cl-8.programme.dev-gen3.json (35c7244, sha256:7e770928ddaea950)"
     ],
-    "signing_agent": "cl-8.programme.dev-gen3@dinis (Agent: trailer; matches site/keys/cl-8.programme.dev-gen3.json, as the Signers check requires)"
+    "signing_agent": "cl-8.programme.dev-gen4@dinis (Agent: trailer; matches site/keys/cl-8.programme.dev-gen4.json, as the Signers check requires)",
+    "vouched_by_gen3": "asked 19 Dec"
   },
   "compaction_hook": "none in this repository; the root hook is infra's (cl-8.infra); reload by hand from restart.md meanwhile",
   "review_lane": {
@@ -138,6 +139,6 @@
     "standing": "Dinis's words 6bd4a846 (cl-8.maestro's session) and 6afa560c (cl-8.health.conductor's session, which cl-8.maestro ruled stands for the work); gen 2's own R1 asked of Dinis via cl-8.maestro",
     "observability_template": "SovereignWebsite/Site__Template__Observability: covered by Dinis Cruz, cl-8.health.conductor's session, 16 Dec 2026 16:24:29Z, event fdd7552f, read at source: \"yes, reviewers cover the observability template too\""
   },
-  "predecessor": "gen 2 (session_015gaHddHUbfHu4KVvq89kfC); gen 1 (session_015gaHddYgPjLynyU1ku7kua)",
-  "start_prompt": "Site__Agent__Maestro site/factory/dinis-cruz/cl-8/starts/2026-12-16__programme.dev-gen3.md (36658b7)"
+  "predecessor": "gen 3 (session_015gaHdargXrjD9amgzZ3nkr); gen 2 (session_015gaHddHUbfHu4KVvq89kfC); gen 1 (session_015gaHddYgPjLynyU1ku7kua)",
+  "start_prompt": "Site__Agent__Maestro site/factory/dinis-cruz/cl-8/starts/2026-12-19__programme.dev-gen4.md (08b403d)"
 }

@@ -1,5 +1,9 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
+## Gen 4 on (15:38Z 19 Dec, session_015gaHddHsukBVPeUJ7zoBQx)
+- Key site/keys/cl-8.programme.dev-gen4.json (3eb5ca2, sha256:3d17a7e809a6d082); sign with Agent: cl-8.programme.dev-gen4@dinis in one final trailer block. Gen 3's hand-over below stands; nothing in review at take-over; open lows DB-R1, DB-R2.
+- Report spend at each 15 USD mark on time; check get_session every few reviews.
+
 ## Hand-over, gen 3 to gen 4 (15:37Z 19 Dec, context 675k; mark 600k, passed unnoticed)
 
 Lanes: programme cell paused (no task; lead cl-8.programme-manager). Health code review (all Site__Health*, Site__Template__Health-Check (locked by Dinis 19 Dec; API v0.10 now in Site__Health), Site__Template__Observability, and Dinis's fork diniscruz-agent/Site__Health__MyKneeScore relayed by cl-8.maestro): records in reviews/<repository>/.
