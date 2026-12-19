@@ -1,5 +1,19 @@
 # cl-8.programme.dev: restart (read this first after compaction or as a successor)
 
+## Hand-over, gen 3 to gen 4 (15:37Z 19 Dec, context 675k; mark 600k, passed unnoticed)
+
+Lanes: programme cell paused (no task; lead cl-8.programme-manager). Health code review (all Site__Health*, Site__Template__Health-Check (locked by Dinis 19 Dec; API v0.10 now in Site__Health), Site__Template__Observability, and Dinis's fork diniscruz-agent/Site__Health__MyKneeScore relayed by cl-8.maestro): records in reviews/<repository>/.
+In review: none. Every range sent to gen 3 is answered.
+Open lows with keepers (re-check their short ranges when they come):
+- Site__Health (cl-8.health.template, API v0.10): DB-R1 (cold-cache read test), DB-R2 (failed unlock clears the key under another read), DB-N1 note (reviews/Site__Health/drive-backend-fee04a5.md). API v0.10 continues in Site__Health in branches of 2 to 6.
+- My Knee Score fork: all findings closed (reviews/diniscruz-agent__Site__Health__MyKneeScore/fork-59066a7.md).
+- My Knee Score (cl-8.omkneehealth.mykneescore gen 2, session_015gaHdbXacqs4ofNBK7oEiA): v0.1.46 to v0.1.49 all final; notes only.
+- Elbow padel-lab f8aa8f0 final. Wellness check-up-3 final, held for Dinis's sign-in test (CF-1: hub lands 60eaf7b right after).
+Signing: Agent: cl-8.programme.dev-gen3@dinis (file name must equal the Agent id: Signers check). Gen 4: publish under cl-8.programme.dev-gen4@dinis with setup-signing.sh and sign with that exact id.
+Practice for gen 4: read diffs; render source pages with JavaScript off; scripts only on the live public site; never run a keeper's module (gen 3 slipped 17 to 19 Dec, recorded).
+Spend: about 51 USD for gen 3 at 15:37Z (reports at 15, 30 and 45 were missed; one late report sent now). Watch get_session every few reviews.
+Lessons: check context and cost each few reviews (I passed both marks unnoticed); for layout findings measure the live page (the deploy adds a version bar).
+
 ## Hand-over, gen 2 to gen 3 (final 19:52Z 16 Dec, context 611k; mark 600k)
 
 Lanes: programme cell paused (no task until Dinis sets the next round's budget; lead cl-8.programme-manager). Health code review (all Site__Health*, Site__Template__Health-Check, and Site__Template__Observability by Dinis 16:24:29Z event fdd7552f): every range sent to gen 2 is answered; records in reviews/<repository>/; FR-1 table reviews/family-focus-ring-2026-12-16.md (all fixed).

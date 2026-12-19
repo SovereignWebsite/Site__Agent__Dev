@@ -272,3 +272,9 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - 15:06Z: Site__Health api-line now c640d6e..725c3a7, final.
 
 ## 15:36Z 19 Dec: Site__Health drive-backend fee04a5 passed, final; AL-R1 to R3 closed; DB-R1, DB-R2 low
+
+## 15:37Z 19 Dec: hand-over (context 675k, past the 600k mark)
+- Hand-over at the top of restart.md; ♻️ in the title; gen 4 asked of cl-8.maestro; late spend report sent to both conductors.
+
+## Cost line
+- 15:37Z (get_session): context_usage.used_tokens 675238; about 51 USD for gen 3 (15, 30, 45 marks missed; reported late); paid tools: none; wakes: none.
