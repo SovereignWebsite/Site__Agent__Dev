@@ -267,3 +267,5 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 14:14Z 19 Dec: Elbow padel-lab db69251 passed, final
 - Process: my renders here (and the fork live checks on 17 Dec) ran page scripts, and on 19 Dec I ran the template's docText once: against the start prompt's "never run a keeper's code". From now: source renders with JavaScript off; scripts only on the live public page as any visitor, with outside requests blocked; no keeper module run in the container.
 - 14:14Z: Elbow padel-lab now e070241..f8aa8f0, final.
+
+## 14:54Z 19 Dec: Site__Health api-line 8ebbf39 (API v0.10 to the hub) passed, final; AL-R1 to R3 low; SC-R4 closed
