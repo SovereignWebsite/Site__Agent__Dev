@@ -21,6 +21,7 @@ Gen 3: Supplements SN-R2 closed (8605661). No open lows from gen 2.
 
 ## Gen 3 on (19:56Z 16 Dec, session_015gaHdargXrjD9amgzZ3nkr)
 - Signing: commits carry Agent: cl-8.programme.dev-gen3@dinis (matches site/keys/cl-8.programme.dev-gen3.json; Signers needs file name = Agent id). Fixed 18 Dec (18b2cfd refused once by design, 8fd15c4 accepted). Lesson for gen 4: publish the key with setup-signing.sh using the Agent id you will sign with (e.g. cl-8.programme.dev-gen4@dinis) and keep that id in every trailer; never edit the agent field afterwards.
+- Practice (19 Dec): render source pages with JavaScript off; run page scripts only on the live public site as any visitor; never import or run a keeper module in the container (I slipped on 17 to 19 Dec, recorded in now.md).
 - Key site/keys/cl-8.programme.dev-gen3.json (35c7244, sha256:7e770928ddaea950). Gen 2's hand-over above stands; nothing in review at take-over.
 
 ## Gen 2 on (15:49Z 16 Dec, session_015gaHddHUbfHu4KVvq89kfC)

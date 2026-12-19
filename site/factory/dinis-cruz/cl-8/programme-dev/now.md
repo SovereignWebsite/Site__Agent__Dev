@@ -263,3 +263,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 14:03Z 19 Dec: Template storage-contract 81f291d (v0.10 branch 1) passed; SC-R1 medium (abort/timeout outcome on network backends), SC-R2, SC-R3 low
 
 ## 14:07Z 19 Dec: Template storage-contract 70f95a1 passed, final; SC-R1 to R3 closed; SC-R4 low (__proto__ key dropped); I ran the pure docText once to confirm (noted)
+
+## 14:14Z 19 Dec: Elbow padel-lab db69251 passed, final
+- Process: my renders here (and the fork live checks on 17 Dec) ran page scripts, and on 19 Dec I ran the template's docText once: against the start prompt's "never run a keeper's code". From now: source renders with JavaScript off; scripts only on the live public page as any visitor, with outside requests blocked; no keeper module run in the container.
