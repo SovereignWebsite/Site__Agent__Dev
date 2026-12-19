@@ -316,3 +316,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 16:38Z 19 Dec: Site__Health export-move 527ac9d passed, final; LB-R1 to R3 closed; EM-R1, EM-R2 low
 - Record reviews/Site__Health/export-move-527ac9d.md.
+- Cost line 16:38Z (get_session): used_tokens 251999 (compaction at 367k); cost_usd about 4.7 for gen 4; next report at 15; paid tools: none; wakes: none.
