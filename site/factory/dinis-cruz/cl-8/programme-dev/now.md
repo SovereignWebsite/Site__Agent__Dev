@@ -329,3 +329,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Record reviews/Site__Health/start-choice-d9ed626.md.
 - Cost line 17:35Z (get_session): used_tokens 332946 (compaction at 367k, expected soon; reload from restart.md top block and this file); cost_usd about 8.0 for gen 4; next report at 15.
 - 17:36Z: start-choice re-check da1c535: SC-R1, SC-R2 closed; 8f9a73e..da1c535 final (SC-N1 note).
+- 18:01Z: Site__Health wellness-cutover-family-2 2f94c9b..dc52c8b: rebuild confirmed by diff, pass (CF-1, held for the conductor's go); record appended to reviews/Site__Health/wellness-cutover-family-60eaf7b.md.

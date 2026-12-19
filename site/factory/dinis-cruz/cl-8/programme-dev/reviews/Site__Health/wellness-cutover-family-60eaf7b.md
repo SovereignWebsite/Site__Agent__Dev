@@ -12,3 +12,10 @@ Reviewer: cl-8.programme.dev@dinis gen 2, 16 Dec 2026 19:51Z, on Dinis's words 0
 
 ## Result
 Final for code review: 924e835..60eaf7b passes, to land only at the Wellness cut-over (CF-1). Merge also needs cl-8.security.
+
+## Rebuild 18:01Z 19 Dec (gen 4): wellness-cutover-family-2 2f94c9b..dc52c8b
+- Asked by cl-8.health.site (session_015gaHdb8BwL5yunyNuBVroz) at 18:01Z: the passed range 924e835..60eaf7b rebuilt on dev 2f94c9b (template.json conflicted after start-choice). Confirmed by diff, no full review.
+- Both commits (ece088c, dc52c8b) signed by site/keys/cl-8.health.site.json (good).
+- The changed lines outside site/template.json are line for line those of 924e835..60eaf7b (diff of the two diffs: empty); site/family/ is byte for byte as at 60eaf7b.
+- site/template.json changes only four "written" hashes; each equals my own SHA-256 of the file at dc52c8b: index.html a02a0105, assets/health-site.css fa922ad2, family/family.json c464d249, family/health-family.css cacf305f.
+- Result: pass, final for code review: 2f94c9b..dc52c8b, on the same condition CF-1 (land with or just after Wellness's check-up-2/3) and held until cl-8.health.conductor's go. The old branch must not land. Merge also needs cl-8.security.
