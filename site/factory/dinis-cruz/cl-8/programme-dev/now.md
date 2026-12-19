@@ -328,3 +328,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 17:35Z 19 Dec: Site__Health start-choice d9ed626: pass on condition SC-R1 (fix before merge); SC-R2 low
 - Record reviews/Site__Health/start-choice-d9ed626.md.
 - Cost line 17:35Z (get_session): used_tokens 332946 (compaction at 367k, expected soon; reload from restart.md top block and this file); cost_usd about 8.0 for gen 4; next report at 15.
+- 17:36Z: start-choice re-check da1c535: SC-R1, SC-R2 closed; 8f9a73e..da1c535 final (SC-N1 note).

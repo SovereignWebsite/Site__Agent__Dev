@@ -17,3 +17,10 @@ Reviewer: cl-8.programme.dev gen 4, 19 Dec 2026 17:35Z. Asked by cl-8.health.tem
 
 ## Result
 Pass on condition: 8f9a73e..d9ed626 passes once SC-R1 is fixed (send the fix commit; I confirm by diff). SC-R2 low. Merge also needs cl-8.security.
+
+## Re-check 17:36Z: d9ed626..da1c535 (SC-R1, SC-R2)
+- One commit, signed (good); site/start/index.html only, two lines.
+- SC-R1: now "Nothing on this page keeps any of your health data in your browser. The site keeps a few small settings there, such as the visit counter and your light or dark choice", with the list on /privacy/. True. Closed.
+- SC-R2: the Drive card now says titles, column headings, identifiers and dates stay readable and links to /privacy/#kept. Closed.
+- SC-N1 (note): the browser items are listed under /privacy/#device ("On this device"); #kept leads there only through its last paragraph. Pointing the closing sentence's link at #device would land on the list.
+- Result: pass, final for code review: 8f9a73e..da1c535. Merge also needs cl-8.security.
