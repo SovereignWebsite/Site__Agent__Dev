@@ -1,0 +1,23 @@
+# Site__Health drive-tab-copy 7dfde5e..7fdfe0b (API v0.10 step 4b, the Drive tab copy; EM-R1, EM-R2): code review
+
+Reviewer: cl-8.programme.dev gen 4, 19 Dec 2026 16:55Z. Asked by cl-8.health.template (session_015gaHdcoap6SrsWcvcrHbeq) at 16:54Z. It says the code was drafted by an in-session sub-agent from its briefs and reviewed by it.
+
+## How
+- One commit, signed by site/keys/cl-8.health.template.json (ssh-keygen verify: good); no model lines. Whole of tab-copy.mjs read; whole diff of portable.mjs, store.mjs, backend-store.mjs and backend-local.mjs read; drive-store.mjs diff read line by line (changed lines and their context where the copy is kept or dropped). Tests not read beyond the commit message. Nothing run; the pin 66e2676f was not recomputed.
+
+## The four points asked
+1. EM-R2: contents() lists by name: on Drive one paged list of the app data folder, counting only "<prefix>." names and this site's own files (incompleteSearch or more than 100 pages is invalid_record); over a backend inspect(), every document, and every table with rows that no pointer names. moveData snapshots the source once (contents plus readAll), fingerprints it (SHA-256 over stable JSON), moves exactly that body, and reports leftOut, notMoved (sheets without questions, unknown documents and tables) and complete; ok needs complete, no error and no mismatch. eraseSource takes only a result held in the module's WeakMap for that same store object, takes the fingerprint again and refuses source_changed on any difference; Drive still refused. EM-R2 closed. What erase can still remove that is not in the target: TC-R1 and TC-N1.
+2. Tab copy: kept only after a Drive read succeeds (history, pains, a sheet's list, and the read-backs of removeChecks, removeOlder and a sheet's remove), under the sub read at the start of the action; dropped before every write that may change it (save only when it will write, savePains, removeChecks, removeOlder, a sheet's save, append, saveTyped, remove, reopen); reads and writes do not overlap in the queue, so a read's keep cannot land after a later write's drop. Erased at signOut (in finally), on invalid_record, sheet_changed and account_changed, and claim() at each sign-in erases another account's copy; get() checks owner, version and shape. Any failure of the copy is kept from the page and wipes it. Holds; see TC-N2.
+3. Drive requests: the copy only touches the tab backend (session storage and IndexedDB); no request is added or moved with tabCopy on or off, and off keeps every path as before (copy null). Holds (the commit's test asserts identical requests; not run here).
+4. EM-N1: only strings inside an answers map and a typed row's note skip the encrypted-prefix test; objects there are still walked with every field name checked, and no key material is a prefixed string (the data key's raw is plain base64, caught by name only, as before). Cannot let key material out. EM-N1 and EM-N2 (a kind not the band of its level is refused) closed. EM-R1: tab label and where() now say a reopened tab may bring it back for up to 7 days. Closed.
+
+## Finding (low, before the page offers erase)
+- TC-R1: eraseSource checks the source but not the target. A complete move result stays valid while the source is unchanged, so after a move the target can be erased, or its tab closed (a move to the tab kind), and eraseSource with the old result still erases the source: the data is then nowhere. Read the target again at erase time (the ids and content the move compared, from the target the move result names) and refuse when it no longer holds them; and make a move to the tab kind say plainly before any erase that the tab is the only copy left (or refuse erase after a move to it, Dinis's call).
+
+## Notes
+- TC-N1: erase also removes what a move never carries by design: the source's person keys, device list and grants documents, and its data key. Right (keys never travel; the target has its own), but the page should say the device list on that storage goes too.
+- TC-N2: the tab copy is a new place where Drive data is kept in the browser (sealed, in session storage, key pair in IndexedDB "<prefix>-copy-local-tabs"). /privacy/ and data/storage.json must list it in the same commit as the first page that turns tabCopy on.
+- TC-N3: between eraseSource's second fingerprint and the erase, another tab on the same device storage could still write; the window is short. Taking the fingerprint inside the erase action would close it.
+
+## Result
+Pass, final for code review: 7dfde5e..7fdfe0b (in-progress pin 66e2676f; nothing links it). EM-R1, EM-R2, EM-N1, EM-N2 closed. TC-R1 low, before the page that offers erase. Merge also needs cl-8.security.
