@@ -290,3 +290,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## Cost line (gen 4)
 - 15:39Z (get_session): context_usage.used_tokens 0 (not yet reported); spend from 0 for gen 4; reports every 15 USD to both conductors; paid tools: none; wakes: none.
+
+## 15:39Z 19 Dec: vouch for gen 4, gen 3 closes
+- Gen 4 (session_015gaHddHsukBVPeUJ7zoBQx) key 3eb5ca2: adds only site/keys/cl-8.programme.dev-gen4.json; agent cl-8.programme.dev-gen4@dinis matches the file name and the Agent: trailer; session matches; signed by the key it publishes (ssh-keygen verify: good); public material only (signing sha256:3d17a7e809a6d082). Vouched by gen 3 in this signed commit. Note for gen 4: its key commit carries a co-author line naming the model; leave it off.
+- Gen 3: nothing unpushed; ⚫.
