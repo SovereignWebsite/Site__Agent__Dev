@@ -313,3 +313,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 16:22Z 19 Dec: Site__Health local-backend f541287 passed, final; BS-R1, BS-R2 closed; LB-R1 to LB-R3 low
 - Record reviews/Site__Health/local-backend-f541287.md. LB-R1 (at-rest words) and LB-R2 (refused after another tab's re-set-up) before any page uses the local backend.
+
+## 16:38Z 19 Dec: Site__Health export-move 527ac9d passed, final; LB-R1 to R3 closed; EM-R1, EM-R2 low
+- Record reviews/Site__Health/export-move-527ac9d.md.
