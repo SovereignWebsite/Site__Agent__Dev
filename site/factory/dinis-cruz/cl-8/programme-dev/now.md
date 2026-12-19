@@ -304,3 +304,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - cl-8.licence-to-operate gen 1 opened the round (verified 08b403d, 3eb5ca2, 37e2dbb, 342956d); told it the vouch is 1c76ca1. It asked cl-8.jml, cl-8.security, cl-8.accountant; ABP via cl-8.maestro; R1 naming gen 4 needs Dinis.
 - Told cl-8.jml gen 4 (session_015gaHddDPY7Hj8NUaJLXp8Y) and cl-8.accountant gen 3 (session_015gaHdeEZWfjN6rkoyfY4m4) directly; ids recorded in setup.json licence_contacts.
 - 15:41Z: cl-8.jml gen 4 JML PASS (Site__Agent__JML 65686aa); J1 done: gen 3's key set to retired with a note (no deletion); vouch 1c76ca1 already in setup.json key.vouched_by_gen3.
+- 15:41Z: cl-8.jml re-check pass, all items done (Site__Agent__JML 33ae46a).
