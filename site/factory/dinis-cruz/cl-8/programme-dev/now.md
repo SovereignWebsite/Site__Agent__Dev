@@ -324,3 +324,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 17:04Z 19 Dec: Site__Health erase-guard 81b5c91 passed, final; TC-R1 closed; EG-R1, EG-R2 low
 - Record reviews/Site__Health/erase-guard-81b5c91.md.
 - 17:11Z: erase-guard re-check bee2e5f: EG-R1, EG-R2 closed; 7fdfe0b..bee2e5f final, no open findings.
+
+## 17:35Z 19 Dec: Site__Health start-choice d9ed626: pass on condition SC-R1 (fix before merge); SC-R2 low
+- Record reviews/Site__Health/start-choice-d9ed626.md.
