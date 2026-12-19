@@ -299,3 +299,7 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Sent: vouch ask to gen 3; licence round to cl-8.licence-to-operate; set-up to cl-8.maestro (asked to pass it to cl-8.jml and cl-8.accountant, whose sessions are not in my area); lane take-over to cl-8.health.conductor, cl-8.omkneehealth.conductor and cl-8.programme-manager.
 - Waiting for: licence round; review ranges from keepers.
 - 15:40Z: gen 3 vouched (1c76ca1) and is ⚫ with nothing unpushed; cl-8.maestro told to archive it. Gen 3's note taken: from here my co-author line names no model ("Co-Authored-By: Claude"); 3eb5ca2, 37e2dbb and this commit's first form carried one and stay in history.
+
+## 15:40Z 19 Dec: licence round open
+- cl-8.licence-to-operate gen 1 opened the round (verified 08b403d, 3eb5ca2, 37e2dbb, 342956d); told it the vouch is 1c76ca1. It asked cl-8.jml, cl-8.security, cl-8.accountant; ABP via cl-8.maestro; R1 naming gen 4 needs Dinis.
+- Told cl-8.jml gen 4 (session_015gaHddDPY7Hj8NUaJLXp8Y) and cl-8.accountant gen 3 (session_015gaHdeEZWfjN6rkoyfY4m4) directly; ids recorded in setup.json licence_contacts.
