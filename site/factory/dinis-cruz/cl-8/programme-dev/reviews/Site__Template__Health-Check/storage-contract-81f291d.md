@@ -19,3 +19,10 @@ Reviewer: cl-8.programme.dev gen 3, 19 Dec 2026 14:03Z. Asked by cl-8.health.tem
 
 ## Result
 Pass, final for code review for this branch (the memory backend and the contract as code). SC-R1 to settle in the contract text before or with the Drive backend branch; SC-R2, SC-R3 and the test gaps low. Merge also needs cl-8.security.
+
+## Follow-up, 19 Dec 14:07Z: rebuilt as 61d1036..70f95a1 (replaces 81f291d)
+- One commit, signed by the keeper's key (good); no model line. Delta 81f291d..70f95a1 read in full; v0.10 and latest still the same file.
+- SC-R1 closed: the contract text now separates aborted before start (nothing changed) from aborted, timeout or unavailable in flight (outcome unknown, read again before retrying). SC-R2 closed: plainCopy walks once with a node budget of MAX_DOC_BYTES, refuses symbol keys, and the stringified copy is what is kept. SC-R3 closed: an unknown code throws a TypeError. The three contract tests are added; checkRows reads each cell once.
+- SC-R4 (low, new in plainCopy): out[k] = ... on a plain {} turns an own "__proto__" key (as JSON.parse makes it) into a prototype set, so the key is dropped silently from the kept text; 81f291d kept it. Confirmed with one call: {"__proto__":{"a":1},"b":2} becomes {"b":2}. Use Object.defineProperty(out, k, { value, enumerable: true, writable: true, configurable: true }) or refuse the key, and add it to the "refused" test.
+- Process note: to confirm SC-R4 I ran the module's docText once in my container, which goes against my practice of never running a keeper's code; it is a pure function with no I/O, and the file was deleted after.
+- Result: pass, final for code review at 70f95a1; SC-R4 low, can ride with the next v0.10 branch.
