@@ -259,3 +259,5 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 ## 17:51Z 18 Dec: My Knee Score v0.1.49 guide refresh (e805d0e, 0f27c20) passed, final
 - 17:57Z: v0.1.49 now 40a0a04 + fc18841, final (heading nit).
 - 18:00Z: v0.1.49 heading nit closed (1c7a862).
+
+## 14:03Z 19 Dec: Template storage-contract 81f291d (v0.10 branch 1) passed; SC-R1 medium (abort/timeout outcome on network backends), SC-R2, SC-R3 low
