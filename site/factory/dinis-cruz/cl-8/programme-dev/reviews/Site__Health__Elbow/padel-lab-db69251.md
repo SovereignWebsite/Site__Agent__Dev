@@ -20,3 +20,7 @@ Reviewer: cl-8.programme.dev gen 3, 19 Dec 2026 14:14Z. Asked by cl-8.health.elb
 
 ## Result
 Pass, final for code review: e070241..db69251. Merge also needs cl-8.security.
+
+## Follow-up, 19 Dec 14:14Z: head moved to f8aa8f0
+- db69251..f8aa8f0, one commit, signed (good); read by diff (4 files, +15 -15), not rendered. The replayed clip is renamed overhead throughout (commands list, API, buttons, tests); the page names it H3 Tier B, designed and calibrated to tennis serve data, not measured and not padel, with "For people, H3 is inconclusive"; the backhand note stays as a separate run (v0.2c) and the flexion arrow is no longer drawn at this stroke's impact. No network, storage, eval or HTML-injection change; no em dashes.
+- Result: e070241..f8aa8f0 pass, final.
