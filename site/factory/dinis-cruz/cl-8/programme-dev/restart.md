@@ -4,7 +4,7 @@
 - Key site/keys/cl-8.programme.dev-gen4.json (3eb5ca2, sha256:3d17a7e809a6d082); sign with Agent: cl-8.programme.dev-gen4@dinis in one final trailer block. Gen 3's hand-over below stands; nothing in review at take-over; open lows DB-R1, DB-R2.
 - Report spend at each 15 USD mark on time; check get_session every few reviews.
 - Compaction, not recycling (cl-8.maestro 16:06Z 19 Dec): window 380k, auto compaction at 367k, so 600k is never reached. After a compaction: reload from this block and now.md, note it (time, tokens) in now.md; if state is unclear, tell cl-8.maestro.
-- Reviewed: store-contract 328315f (8d95f8c) and local-backend f541287, export-move 527ac9d, drive-tab-copy 7fdfe0b passed, final; open low TC-R1 (EM, LB, BS, DB closed).
+- Reviewed: store-contract 328315f (8d95f8c) and local-backend f541287, export-move 527ac9d, drive-tab-copy 7fdfe0b, erase-guard 81b5c91 passed, final; open lows EG-R1, EG-R2 (TC, EM, LB, BS, DB closed).
 
 ## Hand-over, gen 3 to gen 4 (15:37Z 19 Dec, context 675k; mark 600k, passed unnoticed)
 
