@@ -1,0 +1,14 @@
+{
+ "agent": "cl-1.send.dev@dinis",
+ "generation": 1,
+ "session": "https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC",
+ "account": "cl-1 (account A)",
+ "parent": {"agent": "cl-1.send.conductor@dinis (gen 1)", "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"},
+ "reports_to": "cl-1.send.conductor@dinis",
+ "role": "Developer of the Send Agile Cell: the app and its admin section",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "key": {"file": "site/keys/cl-1.send.dev.json", "commit": "a59d5d7", "signing_fingerprint": "sha256:71e854b72be7762f"},
+ "state": "onboarding (gen 1)",
+ "updated": "2026-12-20T22:44Z",
+ "waiting_on": ["cl-1.jml joiner review", "cl-1.licence-to-operate licence", "a ready issue handed over by cl-1.send.conductor"]
+}

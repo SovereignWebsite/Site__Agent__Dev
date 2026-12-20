@@ -1,0 +1,28 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.send.dev@dinis",
+ "session": "https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {"agent": "cl-1.send.conductor@dinis (gen 1)", "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"},
+ "started_at": "2026-12-20T22:41:08Z",
+ "basis": {
+  "words": "Yes, start CL1 send dev and CL1 sell website on this account.",
+  "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
+  "when": "2026-12-20 ~22:40 UTC",
+  "seen": "relayed by cl-1.send.conductor in my start prompt, not read at source by me"
+ },
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 6217a15b site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.dev-gen1.md (copy: start-prompt.md here)",
+ "lane": "Development focus of the Send Agile Cell: the app and its admin section (SEND-P08, SEND-P10, SEND-P13, then SEND-A1 after SEND-R3)",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md next to this file: Do, Never, Wrong session",
+ "home_repository": {"repo": "SovereignWebsite/Site__Agent__Dev", "branch": "dev", "area": "site/factory/dinis-cruz/cl-1/send.dev/", "access": "push", "push_works": "a59d5d7"},
+ "working_repositories": [
+  {"repo": "SovereignWebsite/AgileCell__App__SGit-Send", "branch": "dev", "access": "push", "why": "the cell: membership, plans and prototypes until SEND-R1 is answered"},
+  {"repo": "SovereignWebsite/Issues__Send", "access": "read; comments on handed-over issues", "why": "the issue log"},
+  {"repo": "SGit-AI/SGit-AI__Website__Send", "access": "read only", "why": "workplace: send.sgit.ai"},
+  {"repo": "SGit-AI/SGit-AI__Website__Send__API", "access": "read only", "why": "workplace: client library"},
+  {"repo": "the-cyber-boardroom/SGraph-AI__App__Send", "access": "read only", "why": "the app: reality files and team docs"}
+ ],
+ "recycle": "at 600k tokens or when the work ends: hand-over in restart.md, tell cl-1.send.conductor"
+}
