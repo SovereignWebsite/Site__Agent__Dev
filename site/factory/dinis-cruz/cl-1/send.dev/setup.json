@@ -4,25 +4,81 @@
  "session": "https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC",
  "generation": 1,
  "account": "cl-1 (account A)",
- "parent": {"agent": "cl-1.send.conductor@dinis (gen 1)", "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"},
+ "parent": {
+  "agent": "cl-1.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"
+ },
  "started_at": "2026-12-20T22:41:08Z",
  "basis": {
   "words": "Yes, start CL1 send dev and CL1 sell website on this account.",
   "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
-  "when": "2026-12-20 ~22:40 UTC",
-  "seen": "relayed by cl-1.send.conductor in my start prompt, not read at source by me"
+  "when": "2026-12-20T22:39:57Z",
+  "event": "2ac5f507",
+  "seen": "relayed by cl-1.send.conductor gen 1 (start prompt and its message of 20 Dec ~22:44Z), not read first hand"
  },
- "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 6217a15b site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.dev-gen1.md (copy: start-prompt.md here)",
- "lane": "Development focus of the Send Agile Cell: the app and its admin section (SEND-P08, SEND-P10, SEND-P13, then SEND-A1 after SEND-R3)",
+ "relayed_intent": "cl-1.send.conductor gen 1, relaying Dinis in its session 21 Dec ~13:51Z (relayed, not read first hand): \"every agent here *.send.* should (and need to) clone and attach to that send repo\" (SovereignWebsite/Issues__Send). The same yes (event 2ac5f507) is the conductor's stated basis for the push attach to the cell repository.",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 6217a15b site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.dev-gen1.md (verbatim copy: start-prompt.md next to this file)",
+ "lane": "Development focus of the Send Agile Cell: the app and its admin section (SEND-P08, SEND-P10, SEND-P13, then SEND-A1 after SEND-R3), working only issues labelled ready and handed to me by cl-1.send.conductor.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "role_file": "role.md next to this file: Do, Never, Wrong session",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__Dev", "branch": "dev", "area": "site/factory/dinis-cruz/cl-1/send.dev/", "access": "push", "push_works": "a59d5d7"},
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/send.dev/",
+  "access": "push",
+  "push_works": "a59d5d7"
+ },
  "working_repositories": [
-  {"repo": "SovereignWebsite/AgileCell__App__SGit-Send", "branch": "dev", "access": "push", "why": "the cell: membership, plans and prototypes until SEND-R1 is answered"},
-  {"repo": "SovereignWebsite/Issues__Send", "access": "read; comments on handed-over issues", "why": "the issue log"},
-  {"repo": "SGit-AI/SGit-AI__Website__Send", "access": "read only", "why": "workplace: send.sgit.ai"},
-  {"repo": "SGit-AI/SGit-AI__Website__Send__API", "access": "read only", "why": "workplace: client library"},
-  {"repo": "the-cyber-boardroom/SGraph-AI__App__Send", "access": "read only", "why": "the app: reality files and team docs"}
+  {"repo": "SovereignWebsite/AgileCell__App__SGit-Send", "branch": "dev", "role": "the cell: my membership, plans and prototypes until SEND-R1 is answered", "access": "push", "push_needed": true, "checked": "ffadc08"},
+  {"repo": "SovereignWebsite/Issues__Send", "branch": "dev", "role": "the issue log: comments on issues handed to me", "access": "push", "push_needed": true, "checked": "fbc6a9b"},
+  {"repo": "SGit-AI/SGit-AI__Website__Send", "branch": "dev", "role": "workplace: send.sgit.ai, read only until SEND-R1", "access": "read", "push_needed": false, "checked": "not yet read"},
+  {"repo": "SGit-AI/SGit-AI__Website__Send__API", "branch": "dev", "role": "workplace: its client library, read only until SEND-R1", "access": "read", "push_needed": false, "checked": "not yet read"},
+  {"repo": "the-cyber-boardroom/SGraph-AI__App__Send", "branch": "dev", "role": "the app: reality files and team docs, read only", "access": "read", "push_needed": false, "checked": "not yet read"}
  ],
- "recycle": "at 600k tokens or when the work ends: hand-over in restart.md, tell cl-1.send.conductor"
+ "key": {
+  "file": "site/keys/cl-1.send.dev.json",
+  "commit": "a59d5d7",
+  "signing_fingerprint": "sha256:71e854b72be7762f",
+  "previous_generations": "none"
+ },
+ "title": "🟣 onboarding 🛠️ cl-1.send.dev@dinis (gen 1)",
+ "wake": "none",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
+  "mode": "recycle",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh at 7b10b73",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.send.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not yet asked"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh"
+  ],
+  "present_not_used": [
+   "proxy credential for api.mistral.ai",
+   "proxy credential for dev.send.sgraph.ai",
+   "Google Drive connector",
+   "Claude Docs connector",
+   "Higgsfield connector",
+   "gcloud, bq and gsutil CLIs"
+  ],
+  "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-21T13:53Z"
 }

@@ -5,3 +5,6 @@
 - 2026-12-20 22:43 UTC: attached SovereignWebsite/AgileCell__App__SGit-Send with push (on the conductor's relay of Dinis's yes) and cloned dev (ffadc08).
 - 2026-12-20 22:44 UTC: Dinis, in this session, said "Yes" to writing the area files next. Wrote agent.json, setup.json, role.md, restart.md, this file, and start-prompt.md (the start prompt verbatim).
 - Cost: get_session at 22:43 UTC gave used_tokens 111617 and cost_usd 0.70; paid tools none.
+- 2026-12-21 13:51 UTC: cl-1.send.conductor relayed Dinis's words in its session (~13:51Z): every *.send.* agent should clone and attach to the Send issues repository. Attached SovereignWebsite/Issues__Send with push and cloned dev (fbc6a9b).
+- 2026-12-21 13:52 UTC: conductor: my own set-up is covered by my start prompt; build the area from Site__Agent__JML templates (dev 99d5a39) and run check-joiner.mjs. Rewrote setup.json, role.md and restart.md from the templates; recorded the cell and Issues__Send attach bases (event 2ac5f507, 22:39:57Z 20 Dec; and the 21 Dec relay).
+- Cost: get_session at 13:52 UTC gave used_tokens 140712 and cost_usd 2.05; paid tools none.
