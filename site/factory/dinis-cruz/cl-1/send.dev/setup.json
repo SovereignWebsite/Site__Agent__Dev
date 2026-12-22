@@ -115,5 +115,14 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-22T18:47Z"
+ "updated_at": "2026-12-22T18:47Z",
+ "work_basis": {
+  "words": "let's have a task, but then assign it to the dev here ... observability lane ... vaults ... a daily task to drain it (Issues__Send #206, #227, #228)",
+  "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
+  "events": [
+   "540105c6-13ed-480e-9c0c-62ba8ea809a5 (2026-12-22T18:29:48Z)",
+   "5c9e1cc2-5f01-4b9c-8e2e-898ed32377e1 (2026-12-22T18:32:35Z)"
+  ],
+  "seen": "relayed by cl-1.send.conductor, not read first hand"
+ }
 }
