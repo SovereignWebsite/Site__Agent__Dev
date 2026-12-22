@@ -337,3 +337,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 17:20Z 22 Dec: Site__Health__MyKneeScore v0.1.50 several addresses 3dc20f2..e3f2adc passed, final; MK50-R1 low
 - Record reviews/Site__Health__MyKneeScore/several-hosts-v0.1.50-e3f2adc.md.
+- 17:15Z: re-check e3f2adc..006b506 (hook guard test, HANDOVER note): pass, final for 3dc20f2..006b506; MK50-N3 note.
