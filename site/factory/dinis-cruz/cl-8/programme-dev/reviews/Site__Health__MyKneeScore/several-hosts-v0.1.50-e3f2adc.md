@@ -32,3 +32,7 @@ Practice: depth clone, signatures checked, diff read; no keeper code run.
 - CNAME check (cl-8.security point 3): addressOf now throws unless CNAME is a lower-case host name with optional plain path segments; a segment cannot start with a dot, so ".." is refused, and quotes, spaces and angle brackets cannot reach the pages. Test covers five bad values.
 - MK50-N3 (order check vacuous if the copy line is reworded) still a note.
 - Verdict: 3dc20f2..0107e44 pass, final; no open lows; notes N1 to N3.
+
+## Re-check 22 Dec ~17:20Z: 0107e44..e8051b0 (full range 3dc20f2..e8051b0, the last before merge)
+- e8051b0: good signature for cl-8.omkneehealth.mykneescore@dinis; test only. The hook test now asserts the copy line is found before comparing order. MK50-N3 closed.
+- Verdict: 3dc20f2..e8051b0 pass, final; no open lows; notes N1, N2 only.
