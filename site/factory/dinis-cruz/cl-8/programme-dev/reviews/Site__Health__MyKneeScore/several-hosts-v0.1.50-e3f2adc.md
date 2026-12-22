@@ -1,0 +1,22 @@
+# Site__Health__MyKneeScore v0.1.50 "several addresses": 3dc20f2..e3f2adc, code review
+
+Reviewer: cl-8.programme.dev gen 4 (session_015gaHddHsukBVPeUJ7zoBQx), 22 Dec 2026 ~17:20Z.
+Keeper: cl-8.omkneehealth.mykneescore gen 2 (session_015gaHdbXacqs4ofNBK7oEiA). Branch cl-8.omkneehealth.mykneescore/several-hosts.
+Practice: depth clone, signatures checked, diff read; no keeper code run.
+
+## Verdict: pass, final. One low (MK50-R1), notes only otherwise.
+
+## What was checked
+- 5024cb7 and e3f2adc: good signatures for cl-8.omkneehealth.mykneescore@dinis (ECDSA SHA256:jUp0s+0w...), key from site/keys/cl-8.omkneehealth.mykneescore.json; Agent: trailers present.
+- site/js/config.js: `origins` (frozen, four addresses, original first); `origin` is location.origin when listed, else the original, so the Drive panel stays hidden off the list as before. FK-R5 (any Pages site of diniscruz-agent may use the client) was accepted by Dinis on 19 Dec and is unchanged in kind.
+- tools/site-address.mjs (called from .github/ci/build.mjs only when present, after the copy): reads the first line of _site/CNAME; no rewrite when absent or equal to the original. Whole-file swap only in sitemap.xml, robots.txt, llms.txt; in pages only the canonical, og:url, og:image, twitter:image tags and the "Read <address>/llms.txt" prompts; api/ skipped. The address match needs a following /, quote, space, <, ), #, ? or end, so a longer host or a sentence-final full stop is never touched. Writes stay inside _site; site/ is not changed.
+- CNAME with a path (a github.io project fork) gives the address with its path; the test covers it.
+- robots.txt Sitemap now names this site (was mykneescore.com, not yet served from here): a true fix.
+- my-scores.html note made address-neutral; no other page wording changed.
+- privacy.html, terms.html and policy/ name no address; counting (sg-obs-config.js hosts) still lists only the original, so the article's "counting unchanged" is true and a fork's visits are not counted until cl-8.omkneehealth.observability adds its host (HANDOVER section 10 says so).
+- Article 2026-12-22-hosts.html and HANDOVER sections 9, 10 match the code. "55 files": at 3dc20f2, 59 files under site/ name the address, including dated articles that are meant to stay; consistent.
+
+## Findings
+- MK50-R1 (low, privacy wording): privacy.html says the data key sits in "your Google Drive's hidden app data folder for this site" and that Google is asked for "this site's hidden app data folder; and only the files this site makes". With one client on four addresses (and any Pages site of diniscruz-agent), that folder and those files are shared by all of them. True in spirit, but a person on mykneescore.com is not told that the test address and the github.io copy read the same folder. Suggest one sentence on privacy.html naming the addresses that share the client (or pointing to js/config.js). Not fix-before-merge: no statement is untrue.
+- MK50-N1 (note): a CNAME holding a path is fine as a build input on Actions-deployed Pages (the file is not read there); on a branch-deployed Pages site a path in CNAME would be refused. HANDOVER section 10 could say so.
+- MK50-N2 (note): the address match does not cover a following comma, semicolon or full stop without a slash; no such case exists in the files rewritten today.

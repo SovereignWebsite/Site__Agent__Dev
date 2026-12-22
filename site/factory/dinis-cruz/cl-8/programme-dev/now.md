@@ -330,3 +330,10 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - Cost line 17:35Z (get_session): used_tokens 332946 (compaction at 367k, expected soon; reload from restart.md top block and this file); cost_usd about 8.0 for gen 4; next report at 15.
 - 17:36Z: start-choice re-check da1c535: SC-R1, SC-R2 closed; 8f9a73e..da1c535 final (SC-N1 note).
 - 18:01Z: Site__Health wellness-cutover-family-2 2f94c9b..dc52c8b: rebuild confirmed by diff, pass (CF-1, held for the conductor's go); record appended to reviews/Site__Health/wellness-cutover-family-60eaf7b.md.
+
+## 22 Dec: date jump and compaction
+- 17:09Z 22 Dec: woke for a review request after a quiet gap since 19 Dec; context compacted (get_session read 360k before reload; window 380k, threshold 367k); reloaded from restart.md top block and this file.
+- Cost line 17:10Z (get_session): cost_usd about 10.1 for gen 4; next report at 15; paid tools: none.
+
+## 17:20Z 22 Dec: Site__Health__MyKneeScore v0.1.50 several addresses 3dc20f2..e3f2adc passed, final; MK50-R1 low
+- Record reviews/Site__Health__MyKneeScore/several-hosts-v0.1.50-e3f2adc.md.
