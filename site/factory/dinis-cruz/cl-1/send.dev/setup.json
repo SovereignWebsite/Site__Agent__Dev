@@ -13,10 +13,10 @@
   "words": "Yes, start CL1 send dev and CL1 sell website on this account.",
   "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
   "when": "2026-12-20T22:39:57Z",
-  "event": "2ac5f507",
-  "seen": "relayed by cl-1.send.conductor gen 1 (start prompt and its message of 20 Dec ~22:44Z), not read first hand"
+  "event": "2ac5f507-d3fb-8f25-a8a7-d678ada33779",
+  "seen": "relayed by cl-1.send.conductor gen 1 (start prompt and its message of 20 Dec ~22:44Z), not read first hand; full event id read at source by cl-1.jml gen 9 (JML SD1)"
  },
- "relayed_intent": "cl-1.send.conductor gen 1, relaying Dinis in its session 21 Dec ~13:51Z (relayed, not read first hand): \"every agent here *.send.* should (and need to) clone and attach to that send repo\" (SovereignWebsite/Issues__Send). The same yes (event 2ac5f507) is the conductor's stated basis for the push attach to the cell repository.",
+ "relayed_intent": "cl-1.send.conductor gen 1, relaying Dinis in its session 21 Dec ~13:51Z (relayed, not read first hand): \"every agent here *.send.* should (and need to) clone and attach to that send repo\" (SovereignWebsite/Issues__Send), event d531b79b-34ca-4f33-bc48-3aa6eb2e7b95, 2026-12-21T13:51:24Z, read at source by cl-1.jml (Site__Agent__JML a9d67db). The same yes (event 2ac5f507) is the conductor's stated basis for the push attach to the cell repository.",
  "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 6217a15b site/factory/dinis-cruz/cl-1/send/start-prompts/cl-1.send.dev-gen1.md (verbatim copy: start-prompt.md next to this file)",
  "lane": "Development focus of the Send Agile Cell: the app and its admin section (SEND-P08, SEND-P10, SEND-P13, then SEND-A1 after SEND-R3), working only issues labelled ready and handed to me by cl-1.send.conductor.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
@@ -29,11 +29,46 @@
   "push_works": "a59d5d7"
  },
  "working_repositories": [
-  {"repo": "SovereignWebsite/AgileCell__App__SGit-Send", "branch": "dev", "role": "the cell: my membership, plans and prototypes until SEND-R1 is answered", "access": "push", "push_needed": true, "checked": "ffadc08"},
-  {"repo": "SovereignWebsite/Issues__Send", "branch": "dev", "role": "the issue log: comments on issues handed to me", "access": "push", "push_needed": true, "checked": "fbc6a9b"},
-  {"repo": "SGit-AI/SGit-AI__Website__Send", "branch": "dev", "role": "workplace: send.sgit.ai, read only until SEND-R1", "access": "read", "push_needed": false, "checked": "not yet read"},
-  {"repo": "SGit-AI/SGit-AI__Website__Send__API", "branch": "dev", "role": "workplace: its client library, read only until SEND-R1", "access": "read", "push_needed": false, "checked": "not yet read"},
-  {"repo": "the-cyber-boardroom/SGraph-AI__App__Send", "branch": "dev", "role": "the app: reality files and team docs, read only", "access": "read", "push_needed": false, "checked": "not yet read"}
+  {
+   "repo": "SovereignWebsite/AgileCell__App__SGit-Send",
+   "branch": "dev",
+   "role": "the cell: my membership, plans and prototypes until SEND-R1 is answered",
+   "access": "push",
+   "push_needed": true,
+   "checked": "ffadc08"
+  },
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "the issue log: comments on issues handed to me",
+   "access": "push",
+   "push_needed": true,
+   "checked": "fbc6a9b"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send",
+   "branch": "dev",
+   "role": "workplace: send.sgit.ai, read only until SEND-R1",
+   "access": "read",
+   "push_needed": false,
+   "checked": "edc06d7 (branch send-209-secret-as-a-picture, anonymous clone, 22 Dec)"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send__API",
+   "branch": "dev",
+   "role": "workplace: its client library, read only until SEND-R1",
+   "access": "read",
+   "push_needed": false,
+   "checked": "not yet read"
+  },
+  {
+   "repo": "the-cyber-boardroom/SGraph-AI__App__Send",
+   "branch": "dev",
+   "role": "the app: reality files and team docs, read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "not yet read"
+  }
  ],
  "key": {
   "file": "site/keys/cl-1.send.dev.json",
@@ -80,5 +115,5 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-21T13:53Z"
+ "updated_at": "2026-12-22T18:47Z"
 }
