@@ -25,3 +25,10 @@ Practice: depth clone, signatures checked, diff read; no keeper code run.
 - 006b506: good signature for cl-8.omkneehealth.mykneescore@dinis. Adds a test that build.mjs still resolves tools/site-address.mjs and calls siteAddress('_site') after the copy, and a HANDOVER section 10 note that build.mjs is seeded by SovereignWebsite__IaC and an org apply could drop the hook. At 006b506 build.mjs has the copy on line 26 and the hook on line 30, so the test holds today.
 - MK50-N3 (note): the order check compares against indexOf("cpSync('site', '_site'"); if the seed ever rewords that line, indexOf is -1 and the order check passes on its own. An assert that the copy text is found would close it.
 - Verdict unchanged: 3dc20f2..006b506 pass, final; MK50-R1 low open, notes N1 to N3.
+
+## Re-check 22 Dec ~17:20Z: 006b506..0107e44 (full range now 3dc20f2..0107e44)
+- 0107e44: good signature for cl-8.omkneehealth.mykneescore@dinis.
+- MK50-R1 closed: privacy.html now says the same folder and files are shared by every address with Google sign-in and names the four; the article says so too. True against config.js `origins`.
+- CNAME check (cl-8.security point 3): addressOf now throws unless CNAME is a lower-case host name with optional plain path segments; a segment cannot start with a dot, so ".." is refused, and quotes, spaces and angle brackets cannot reach the pages. Test covers five bad values.
+- MK50-N3 (order check vacuous if the copy line is reworded) still a note.
+- Verdict: 3dc20f2..0107e44 pass, final; no open lows; notes N1 to N3.
