@@ -76,7 +76,7 @@
   "signing_fingerprint": "sha256:71e854b72be7762f",
   "previous_generations": "none"
  },
- "title": "🟣 onboarding 🛠️ cl-1.send.dev@dinis (gen 1)",
+ "title": "<health> <activity> 🛠️ cl-1.send.dev@dinis (gen 1); 🟣 only while onboarding (S7)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -97,7 +97,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not yet asked"
+  "state": "round open: JML pass (Site__Agent__JML ae562bb); ABP and security-accountant conditions (Site__Agent__Licence-to-Operate 24126c0) answered in role.md and setup.json"
  },
  "credentials_used": {
   "used": [
@@ -115,7 +115,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-22T18:47Z",
+ "updated_at": "2026-12-22T18:54Z",
  "work_basis": {
   "words": "let's have a task, but then assign it to the dev here ... observability lane ... vaults ... a daily task to drain it (Issues__Send #206, #227, #228)",
   "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
@@ -124,5 +124,7 @@
    "5c9e1cc2-5f01-4b9c-8e2e-898ed32377e1 (2026-12-22T18:32:35Z)"
   ],
   "seen": "relayed by cl-1.send.conductor, not read first hand"
- }
+ },
+ "model": "by role: the coding model its parent chose for a development agent; no product or family name in pushed files (accountant A1)",
+ "secrets_incidents": []
 }
