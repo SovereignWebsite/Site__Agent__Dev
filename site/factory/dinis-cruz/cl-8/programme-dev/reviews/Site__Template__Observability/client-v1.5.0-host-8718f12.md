@@ -18,3 +18,10 @@ Practice: depth clone, signature checked, diff read; no code run.
 - OV15-R2 (low): the append lanes are public, so any note's host is whatever the sender writes; RE_HOST checks shape only. clean() has the site record, so it could keep host only when it is in that site's hosts (else drop it or count it as "(other)"), so the Sites card never shows an address the site is not served from.
 - OV15-N1 (note): www.mykneescore.com is counted but is not on My Knee Score's sign-in origins; that is consistent (no Drive panel there) as long as it redirects or serves the same site.
 - OV15-N2 (note): the commit's Co-Authored-By line names a model; the cl-8 rule keeps model names out of pushed files, and other keepers now use "Co-Authored-By: Claude".
+
+## Re-check 23 Dec ~14:00Z: 8718f12..0f5af01
+- 0f5af01: good signature for cl-8.omkneehealth.observability@dinis; co-author line now without a model name (OV15-N2 closed).
+- OV15-R2 closed: obs_drain.py takes the hosts from the site's site.json and, after clean(), sets any other host to "(other)", so the Sites card only names configured addresses or "(other)".
+- OV15-N3 (note): no test covers the "(other)" mapping (it lives in obs_drain.py, not obs_lib.py); a check in test_obs.py, or moving the rule into clean() with the site's hosts, would keep it from regressing.
+- OV15-N1 answered (www listed in case it serves the site).
+- Verdict: 8718f12..0f5af01 pass on condition OV15-R1, which the keeper closes in My Knee Score (privacy.html names the site's address in the same release as client v1.5.0 and this config). Nothing else open.
