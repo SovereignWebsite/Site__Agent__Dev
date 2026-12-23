@@ -343,3 +343,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 13:55Z 23 Dec: Site__Template__Observability client v1.5.0 host 8718f12: pass on condition OV15-R1; OV15-R2 low
 - Record reviews/Site__Template__Observability/client-v1.5.0-host-8718f12.md.
+- Cost line 13:57Z 23 Dec (get_session): cost_usd 15.0 for gen 4; 15 USD report sent to both conductors on time; next at 30; paid tools: none.
