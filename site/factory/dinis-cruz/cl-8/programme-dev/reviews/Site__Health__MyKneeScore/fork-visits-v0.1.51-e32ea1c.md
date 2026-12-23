@@ -16,3 +16,7 @@ Practice: depth clone, signature checked, diff read; no code run.
 
 ## Findings
 - MK51-R1 (low, counting wording): privacy.html names the copies as "test.mykneescore.com and mykneescore.com", but the config also counts diniscruz-agent.github.io and www.mykneescore.com. Not untrue (it does not say "only"), but the article and HANDOVER name all five; the privacy sentence should too, or say "the addresses listed in js/sg-obs-config.js".
+
+## Re-check 23 Dec ~14:10Z: e32ea1c..2c2bd09 (full range e2eb9dd..2c2bd09)
+- 2c2bd09: good signature; article text only, now naming the landed template merge 6c01ffe. 6c01ffe's tree equals the reviewed 0f5af01 (no diff); its client sha256 8ba3b2c4... and its My Knee Score config (sha256 93cc2db2...) equal this branch's files.
+- Verdict: e2eb9dd..2c2bd09 pass, final; MK51-R1 low open.

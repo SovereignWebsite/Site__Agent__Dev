@@ -348,3 +348,4 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 
 ## 14:05Z 23 Dec: Site__Health__MyKneeScore v0.1.51 fork visits e32ea1c passed, final; OV15-R1 closed; MK51-R1 low
 - Record reviews/Site__Health__MyKneeScore/fork-visits-v0.1.51-e32ea1c.md.
+- 14:10Z: re-check e32ea1c..2c2bd09 (article text; template merge 6c01ffe tree = 0f5af01): pass, final.
