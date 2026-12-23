@@ -340,3 +340,6 @@ Session https://claude.ai/code/session_015gaHddYgPjLynyU1ku7kua. Parent cl-8.mae
 - 17:15Z: re-check e3f2adc..006b506 (hook guard test, HANDOVER note): pass, final for 3dc20f2..006b506; MK50-N3 note.
 - 17:20Z: re-check 006b506..0107e44: MK50-R1 closed, CNAME host check sound; 3dc20f2..0107e44 pass, final, no open lows.
 - 17:20Z: re-check 0107e44..e8051b0: MK50-N3 closed; 3dc20f2..e8051b0 pass, final.
+
+## 13:55Z 23 Dec: Site__Template__Observability client v1.5.0 host 8718f12: pass on condition OV15-R1; OV15-R2 low
+- Record reviews/Site__Template__Observability/client-v1.5.0-host-8718f12.md.
