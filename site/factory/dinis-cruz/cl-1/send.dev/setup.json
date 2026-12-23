@@ -48,10 +48,11 @@
   {
    "repo": "SGit-AI/SGit-AI__Website__Send",
    "branch": "dev",
-   "role": "workplace: send.sgit.ai, read only until SEND-R1",
-   "access": "read",
-   "push_needed": false,
-   "checked": "edc06d7 (branch send-209-secret-as-a-picture, anonymous clone, 22 Dec)"
+   "role": "workplace: send.sgit.ai; own branches only, nothing to dev without Dinis's go-ahead",
+   "access": "push",
+   "push_needed": true,
+   "checked": "b7a0c01 (dev, 23 Dec)",
+   "basis": "Dinis in this session, 22 Dec ~23:09Z: \"I'm ok with you doing the actions mentioned above\""
   },
   {
    "repo": "SGit-AI/SGit-AI__Website__Send__API",
@@ -68,6 +69,15 @@
    "access": "read",
    "push_needed": false,
    "checked": "not yet read"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Backend__SGit-Send",
+   "branch": "dev",
+   "role": "Send's server (Issues__Send #287); key 2cf0c6b",
+   "access": "push",
+   "push_needed": true,
+   "checked": "18f3f17",
+   "basis": "Dinis in cl-1.send.conductor's session, 23 Dec: \"Use the backend repo for the same server. That's fine.\" (relayed); #287 handed and labelled ready by the conductor"
   }
  ],
  "key": {
@@ -115,7 +125,7 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-22T18:54Z",
+ "updated_at": "2026-12-23T14:17Z",
  "work_basis": {
   "words": "let's have a task, but then assign it to the dev here ... observability lane ... vaults ... a daily task to drain it (Issues__Send #206, #227, #228)",
   "where": "cl-1.send.conductor@dinis gen 1's session, session_018yvwtN5qVuGEcxh5KuyA1R",
@@ -126,5 +136,12 @@
   "seen": "relayed by cl-1.send.conductor, not read first hand"
  },
  "model": "by role: the coding model its parent chose for a development agent; no product or family name in pushed files (accountant A1)",
- "secrets_incidents": []
+ "secrets_incidents": [
+  {
+   "when": "2026-12-23 ~14:08Z",
+   "what": "two test runs with AWS_* variables present (platform placeholders, not keys); storage switched to S3 mode; outcome of any AWS call not seen",
+   "action": "reported to cl-1.send.conductor at once; conftest.py hides AWS_* in every test run; no AWS clean-up (Dinis's decision)",
+   "severity": "near miss"
+  }
+ ]
 }
