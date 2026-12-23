@@ -20,3 +20,7 @@ Practice: depth clone, signature checked, diff read; no code run.
 ## Re-check 23 Dec ~14:10Z: e32ea1c..2c2bd09 (full range e2eb9dd..2c2bd09)
 - 2c2bd09: good signature; article text only, now naming the landed template merge 6c01ffe. 6c01ffe's tree equals the reviewed 0f5af01 (no diff); its client sha256 8ba3b2c4... and its My Knee Score config (sha256 93cc2db2...) equal this branch's files.
 - Verdict: e2eb9dd..2c2bd09 pass, final; MK51-R1 low open.
+
+## Re-check 23 Dec ~14:15Z: 2c2bd09..aa91963 (full range e2eb9dd..aa91963, the last before merge)
+- aa91963: good signature; text only. privacy.html now names all four copies counted (test.mykneescore.com, mykneescore.com, www.mykneescore.com, diniscruz-agent.github.io), matching sg-obs-config.js hosts; article bullet to match. MK51-R1 closed.
+- Verdict: e2eb9dd..aa91963 pass, final; no open findings.
