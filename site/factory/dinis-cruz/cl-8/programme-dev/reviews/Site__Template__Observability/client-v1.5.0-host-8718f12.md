@@ -25,3 +25,4 @@ Practice: depth clone, signature checked, diff read; no code run.
 - OV15-N3 (note): no test covers the "(other)" mapping (it lives in obs_drain.py, not obs_lib.py); a check in test_obs.py, or moving the rule into clean() with the site's hosts, would keep it from regressing.
 - OV15-N1 answered (www listed in case it serves the site).
 - Verdict: 8718f12..0f5af01 pass on condition OV15-R1, which the keeper closes in My Knee Score (privacy.html names the site's address in the same release as client v1.5.0 and this config). Nothing else open.
+- 14:05Z: OV15-R1 closed in My Knee Score v0.1.51 e32ea1c (privacy.html names the site's address); 8718f12..0f5af01 pass, final. Record reviews/Site__Health__MyKneeScore/fork-visits-v0.1.51-e32ea1c.md.
