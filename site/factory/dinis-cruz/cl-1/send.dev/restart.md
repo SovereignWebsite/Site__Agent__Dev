@@ -8,7 +8,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - 2026-12-24 ~17:20 UTC, gen 1, licensed (licence/licence.json). Context 756k before a compaction; Dinis's rule for this cell: compact, do not recycle.
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
-- NOW (conductor 20:56Z): #280 step 2, the drawing, still no page, same branch, one new commit:
+- DONE ~21:35Z as 5478715 (waits for review): #280 step 2, the drawing, still no page, same branch, one new commit:
   - art(width, rows) as its own module (e.g. website/assets/secret/file-picture-art.mjs): pale paper waves first (look: Issues__Send issues/send-280/work/waves.jpg, try-the-waves.cjs), night and dusk second; no sun, no moon.
   - the card on top: logo Fold + "SGit Send" as on the picture of a file in #418 (secret/file-card.mjs and its drawings), "A file for you, 5 MB", who can open it, "Open this picture at send.sgit.ai", "Send it as a file, not as a photo". No file name on it.
   - a person's own photo as the drawing only if small to add, else say so and leave it.
