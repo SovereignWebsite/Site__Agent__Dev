@@ -8,7 +8,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - 2026-12-24 ~17:20 UTC, gen 1, licensed (licence/licence.json). Context 756k before a compaction; Dinis's rule for this cell: compact, do not recycle.
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
-- #280: drawing 5478715, security round 46 9a7c395, repairs bc2ed84 (random bits, sizeFor, slices, no worker). Step 3 (the page in the home box, "In a picture, no server") planned on #280 (comment 8046439927); build only on the conductor's word; check #406 live.mjs first.
+- #280: steps 1-3 handed in on SGit-AI__Website__Send send-280-file-picture (latest c588289: the page in the home box). Waits for the conductor's review, then security. /send/ is at 110 of 110 KB (6 bytes spare): any send.js change needs a trim or a budget word from Dinis. FIRST_WAY in send.js is the default card (Dinis decides).
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
