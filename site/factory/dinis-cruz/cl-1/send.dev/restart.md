@@ -9,7 +9,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
 - #280: joined by the conductor as send-48-next 193c608b (v0.1.48). Leave send-280-file-picture as it is; security findings come via the conductor.
-- #410 (key card v2: encrypt key, ECDSA P-256 sign key, name, date, mailbox, self-signed; answer sealed for the asker; signed messages per #400): plan on #410 comment 8048036208. Build only on the conductor's word; format and module first, no page. Open: does sgit pki sign?
+- #410: format + module handed in, send-410-key-card fde2e4dd (key-card.mjs; format tests/key-card-format.md; 15 tests). Waits for the conductor and security; page only on their word.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
