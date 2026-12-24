@@ -9,7 +9,13 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
 - #280: joined by the conductor as send-48-next 193c608b (v0.1.48). Leave send-280-file-picture as it is; security findings come via the conductor.
-- #410: module passed security (round 50); format updated 42768dd1. Page plan on #410 (comment 8048377449): three messages, two drags, Swap keys on the home page, no backup wall before the first swap, few words. Build only on the conductor's word.
+- #410 NOW (conductor 22:36Z, yes to the page plan, comment 8048377449). Merge send-48-next (7e8839bb) into send-410-key-card. No version bump, budgets stay. Hand in with pictures on #410 and the time the loop took. Six things on top:
+  1. A made-up two-word name on the card at once ("Quiet Heron"); one field "Your name" beside the picture changes it live; with Google signed in offer that name with one press, never put it on by itself.
+  2. "Swap keys" is one line in the box that sends, not a third card; file/secret users see no more than today.
+  3. Words: "calls themselves Ana, not compared yet", then "Ana, compared". The returned number changes nothing trust-looking on screen; only in the details.
+  4. Contact kept with one press after "Answer with my key" or the drop of the answer; "not compared yet" stays in /contacts/ with the compare text.
+  5. "A key can be lost without a backup": one plain sentence with "Save a backup", on /keys/ and after the first swap, not before.
+  6. v1 cards in old pictures open as today, plus "Answer with my key" if possible without a signing key; if not, say why.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
