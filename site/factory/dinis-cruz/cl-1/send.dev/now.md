@@ -40,3 +40,4 @@
 - 2026-12-24 20:49 UTC: compaction; get_session after it gave used_tokens 772871 (autocompact threshold 784000). Going on: compact, do not recycle.
 - 2026-12-24 ~21:05 UTC: #280 step 1 handed to cl-1.send.conductor: SGit-AI__Website__Send branch send-280-file-picture, acf6ab7 on send-47-join (module website/assets/secret/file-picture.mjs, tests/test_file_picture.mjs 16 pass, format tests/file-picture-format.md for the security read). Update on #280 (comment 8046071833) corrects where the format lives.
 - 2026-12-24 ~21:35 UTC: #280 step 2 (the drawing) handed in: send-280-file-picture 5478715 (art, card, worker; 19 tests). Phone pictures of the three looks at 1 and 5 MB in work/send-280/.
+- 2026-12-24 ~21:55 UTC: #280 security round 46 changes handed in: send-280-file-picture 9a7c395 (12M dots, sizes up front, six words default on the card, page must-nots in the format, no step where the file ends). 21 tests. Phone pictures redone in work/send-280/.
