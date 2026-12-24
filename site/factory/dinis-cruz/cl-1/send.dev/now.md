@@ -35,3 +35,4 @@
 - 2026-12-24 ~17:05 UTC: #385 on send-46-join: branch send-385-e, one commit 4f1167e (Sign in from the start, buttons alike, title line, Example label, stale-note sweep). Slip: a screenshot script ran in the repo; two PNGs of the first screen were in my first push (d9955dc), caught by the gate, removed, own branch force-pushed with lease. Lesson: run scripts that write files only from the scratchpad. Note on #395 written.
 - 2026-12-24 ~17:15 UTC: rebased onto the conductor's send-46-join (8408bc4, which has my 3cf3a6c): branch send-385-f, one commit b13ab3a with only the four new things. send-385-e superseded.
 - 2026-12-24 ~17:20 UTC: #385 joined by the conductor (send-46-join). New task #280 given; not started: context 756k, compaction near. State and requirements in restart.md.
+- 2026-12-24 18:36 UTC: v0.1.45 live (dev 43e74359) with the #385 first screen, per the conductor. #280 branches from dev.
