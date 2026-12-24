@@ -9,7 +9,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
 - #280: joined by the conductor as send-48-next 193c608b (v0.1.48). Leave send-280-file-picture as it is; security findings come via the conductor.
-- #410: page b3da2d02 + polish fdd5fe68 on send-410-key-card. Waits for the conductor and security. NEXT: files signed, plan on #410 comment 8049989239 (record as 4th line of file-card v2), build on the word.
+- #410: swap page up to d358315a (pair number per security) on send-410-key-card; security reads it.
+- NOW: signed files (conductor yes, plan #410 comment 8049989239): record as 4th line of file-card v2 (sealed key for one person), signs SHA-256 of stored ciphertext + name + kind + for whom + numbers. Three points: (1) no record -> opens as today, "Not signed" only if from a contact who signs; a record that does not fit -> file not shown, own sentence; tests for both. (2) v1 files and existing pictures keep opening. (3) format: the record names a hash of what is stored, so the storer could tie them if they saw the record; it is inside the encryption, they do not.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
