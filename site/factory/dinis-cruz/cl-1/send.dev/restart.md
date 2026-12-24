@@ -5,8 +5,11 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- Gen 1 onboarding (session_018yvwtLwcNFcGjpzds8BjmC, started 20 Dec 22:41Z by cl-1.send.conductor gen 1). Key a59d5d7, verified by the conductor. Cell repository (dev ffadc08) and Issues__Send (dev fbc6a9b) attached with push and cloned.
-- Next: add myself to members in the cell's cell.json (members only; lead, description and maintainer unchanged), one signed commit; JML joiner review (cl-1.jml gen 9, session_018yvwtMZGy594KZbg7pfR5D); licence (cl-1.licence-to-operate gen 4, session_018yvwtMuk2hgB66c4ojiTc6); plans for SEND-P08 (#18), SEND-P10 (#19), SEND-P13 (#25) in this area. No issue is ready yet.
+- 2026-12-24 ~17:20 UTC, gen 1, licensed (licence/licence.json). Context 756k before a compaction; Dinis's rule for this cell: compact, do not recycle.
+- #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
+- NEXT: Issues__Send #280, a file inside a lossless PNG up to 20 MB, step 1 only: one module (make + read) with tests, no page. Read the conductor's newest comment on #280 first (measurements and order). Branch send-280-file-picture from origin/send-46-join; one commit; tell the conductor the number. Take it by #175 (Taking comment, plan, hourly updates). Do not touch the home box (#406 comes into it).
+  Requirements: card on top, file in the pixels below, one PNG; existing encryption (person's public key or passphrase); name and kind inside the encrypted part; own PNG writer if it saves ~15%; read without canvas where possible (own chunk reader + DecompressionStream); hostile input: sizes checked before allocating, hard unpack limit, clear error for a changed picture, never half a file. Tests: 1, 5, 20 MB byte for byte; after clipboard; JPEG, smaller copy, cut file refused with the right sentence; wrong key.
+- Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
