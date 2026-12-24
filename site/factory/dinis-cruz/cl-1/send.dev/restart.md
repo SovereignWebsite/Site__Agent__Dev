@@ -7,7 +7,13 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 ## Open now (keep this block current)
 - 2026-12-24 ~17:20 UTC, gen 1, licensed (licence/licence.json). Context 756k before a compaction; Dinis's rule for this cell: compact, do not recycle.
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
-- #280 step 1 handed in ~21:05Z: SGit-AI__Website__Send send-280-file-picture acf6ab7 (module, 16 tests, format in tests/file-picture-format.md). Waits for the conductor's review and the security read; step 2 (the page: pale waves, Fold logo "SGit Send", "the picture is the key" for whoever has it, a person's photo as drawing later) only when handed. Do not touch the home box (#406).
+- #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
+- NOW (conductor 20:56Z): #280 step 2, the drawing, still no page, same branch, one new commit:
+  - art(width, rows) as its own module (e.g. website/assets/secret/file-picture-art.mjs): pale paper waves first (look: Issues__Send issues/send-280/work/waves.jpg, try-the-waves.cjs), night and dusk second; no sun, no moon.
+  - the card on top: logo Fold + "SGit Send" as on the picture of a file in #418 (secret/file-card.mjs and its drawings), "A file for you, 5 MB", who can open it, "Open this picture at send.sgit.ai", "Send it as a file, not as a photo". No file name on it.
+  - a person's own photo as the drawing only if small to add, else say so and leave it.
+  - off the main thread (worker) or in slices so 20 MB does not freeze a phone; measure in Chromium with CPU throttled 4x (CDP Emulation.setCPUThrottlingRate).
+  - pictures of all three looks with 1 and 5 MB at phone size, for Dinis (keep them in work/send-280/ here, made from the scratchpad).
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
