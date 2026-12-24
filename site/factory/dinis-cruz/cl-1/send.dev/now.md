@@ -36,3 +36,6 @@
 - 2026-12-24 ~17:15 UTC: rebased onto the conductor's send-46-join (8408bc4, which has my 3cf3a6c): branch send-385-f, one commit b13ab3a with only the four new things. send-385-e superseded.
 - 2026-12-24 ~17:20 UTC: #385 joined by the conductor (send-46-join). New task #280 given; not started: context 756k, compaction near. State and requirements in restart.md.
 - 2026-12-24 18:36 UTC: v0.1.45 live (dev 43e74359) with the #385 first screen, per the conductor. #280 branches from dev.
+- 2026-12-24 20:48 UTC: #280 taken (comment on the issue); base send-47-join ea9eddcd. Format to be written in issues/send-280/work/ for security (pushing files there: only via the conductor? the licence says I never push files to Issues__Send: send the format text to the conductor instead).
+- 2026-12-24 20:49 UTC: compaction; get_session after it gave used_tokens 772871 (autocompact threshold 784000). Going on: compact, do not recycle.
+- 2026-12-24 ~21:05 UTC: #280 step 1 handed to cl-1.send.conductor: SGit-AI__Website__Send branch send-280-file-picture, acf6ab7 on send-47-join (module website/assets/secret/file-picture.mjs, tests/test_file_picture.mjs 16 pass, format tests/file-picture-format.md for the security read). Update on #280 (comment 8046071833) corrects where the format lives.
