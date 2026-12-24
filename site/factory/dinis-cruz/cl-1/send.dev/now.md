@@ -49,3 +49,4 @@
 - 2026-12-24 22:52 UTC: #410 page in progress on send-410-key-card (uncommitted in the site clone): swap.js, signed.js, key-card-paper.mjs, send.js/open.js/picture.js/carry.mjs/keystore.js/people.js/live.mjs/mykey.js edits, tests/test_swap.mjs. Loop passes in 12.5 s. Found and fixed: send.js used saveAs without importing it (Save the picture for a secret failed).
 - 2026-12-24 23:28 UTC: #410 page handed in: SGit-AI__Website__Send send-410-key-card b3da2d02 (merge of send-48-next 7e8839bb, f0f0256b, then one commit). Loop ~15 s test time; test_swap 8, test_key_card 16, regressions pass (home flaky once under load, 74/74 alone twice). Pictures in work/send-410/.
 - 2026-12-24 23:49 UTC: #410 polish 1-8 handed in: send-410-key-card fdd5fe68 (merge of send-48-next a4f73059 first). New pictures in work/send-410/. Next: files signed.
+- 2026-12-24 23:51 UTC: #410 signed-files plan posted (comment 8049989239); waiting for the conductor's word.
