@@ -73,3 +73,4 @@
 - 2026-12-25 09:20 UTC: v0.1.56 joined (send-56-join). 411 plan posted as a comment on Issues__Send 411. Free until the conductor writes.
 - 2026-12-25 ~11:40 UTC: v0.1.56 live. v0.1.58 on send-58-tools f07fe23a, CI green: 415 second slice (save as a file, for one person; /open/ takes the .txt). 411 plan v2 posted on 411 after security round 69.
 - 2026-12-25 ~12:00 UTC: 450 (photo data off by default) on send-58-photo 36e2d540, CI green, as v0.1.58; send-58-tools waits as v0.1.59. Lesson: a whole-file read of a photo breaks test_secret's 20 MB rule; work on Blob slices.
+- 2026-12-25 ~13:10 UTC: 450 reworked after security round 71 (keep-list, odd unchanged, read again, decode check, photo.jpg offer), send-58-photo 05696db8, CI green. The conductor's messages of 11:01Z and 11:08Z reached this session at 11:52Z.
