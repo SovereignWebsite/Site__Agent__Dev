@@ -55,3 +55,4 @@
 - 2026-12-25 00:19 UTC: #410 signed files handed in: send-410-key-card 52a19fe4 (record in file-card v2 4th line; ESIGNED when it does not fit; swap test 10). Waits for the conductor and security.
 - 2026-12-25 00:33 UTC: #410 security repair c1b709d2 ("compared belongs to a card") and round 54 e7d57aa2 handed in on send-410-key-card; swap test 12. Waits for the conductor, then security again; then signed files.
 - 2026-12-25 00:35 UTC: v0.1.48 live (00:15Z, per the conductor). #410: merged dev 85ccdf26 (216534df, no content change), wording 0f861eef. Security reads swap and files at 0f861eef.
+- 2026-12-25 00:40 UTC: security closed the Medium (round 58, now public). Round 58 last four 84c2620c; merged send-49-photo 78f2f9d1 (e0ee724f, one conflict in send.js lookAt: both additions kept). CI on the branch running; the earlier failure was only the version check (the conductor sets the version: v0.1.50).
