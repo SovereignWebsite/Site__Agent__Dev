@@ -60,3 +60,4 @@
 - 2026-12-25 01:04 UTC: merged send-50-button into send-410-key-card (f9bb0cdc), budget trim 423738e0. CI 70/71: home test 7 (#426, 320x568) red, also red on send-50-button's own c16c40b8; told the conductor.
 - 2026-12-25 01:08 UTC: v0.1.51 on send-51-keys: item 1 b85f855a (no unsigned picture when signing fails). #418 plan posted; waiting for the word.
 - 2026-12-25 01:17 UTC: #418 built: send-51-keys 7cb6a378 (keys-picture.js, /keys/ pictures: own, test_keys_picture 2, policy list). Next: test forcing the signing failure; item 3 link and picture signed.
+- 2026-12-25 01:57 UTC: v0.1.50 live ~01:53Z with the swap (conductor: loop 18 s on the live site). send-51-keys: merged dev e2788f4a (58a33075), test_problems fix 101f542a. Next: forced-signing-failure test, then signed link-and-picture.
