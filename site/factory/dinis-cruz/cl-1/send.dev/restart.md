@@ -13,7 +13,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #410 done: v0.1.50 is the conductor's send-50-button 9fbc1dae (holds my e0ee724f; my 423738e0 not needed). Security round 60 passed.
 - NOW v0.1.51 (conductor 01:05Z), new branch from 9fbc1dae, in order:
   1. DONE b85f855a on send-51-keys.
-  2. PLAN POSTED on #418, wait for the word. #418 (account B ask): /keys/ gives the picture of a sent file again: a button "Make the picture"; the link says it does not open alone. PLAN in five lines on #418 first, incl. what the keyring holds for a file with six words or for one person (the key itself is not kept): what can be made and what cannot.
+  2. #418 YES (conductor 01:09Z), build on send-51-keys: "Make the picture" on /keys/ for whoever-has-it entries (keyring <id>/<key>), same one picture as at sending (file-card pack + live.mjs keepCard, like hand-over.js); six words/one person: one sentence + the link with the locked key; "Copy link" becomes "Copy the address", with "The address alone opens nothing" beside it; stopped/ended: nothing. Tests: picture from /keys/ opens on /open/ in another browser byte for byte; none for words/person. Also: if cheap, a test forcing the item-1 signing failure (a CryptoKey that may not sign). Line posted on #418 that words/person pictures are possible later (address + sealed key), not built.
   3. A link and a picture, signed.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
