@@ -72,3 +72,4 @@
 - 2026-12-25 ~09:50 UTC: send-56-tools (from send-55-reality e88156be): 90ea38ff 415 first slice (tools hand on what they made), 744ec2c3 /tools/uuid/. 411 plan only: work/send-411/plan.md, waits for security and Dinis. Posted 'Taking this task' on Issues__Send 415.
 - 2026-12-25 09:20 UTC: v0.1.56 joined (send-56-join). 411 plan posted as a comment on Issues__Send 411. Free until the conductor writes.
 - 2026-12-25 ~11:40 UTC: v0.1.56 live. v0.1.58 on send-58-tools f07fe23a, CI green: 415 second slice (save as a file, for one person; /open/ takes the .txt). 411 plan v2 posted on 411 after security round 69.
+- 2026-12-25 ~12:00 UTC: 450 (photo data off by default) on send-58-photo 36e2d540, CI green, as v0.1.58; send-58-tools waits as v0.1.59. Lesson: a whole-file read of a photo breaks test_secret's 20 MB rule; work on Blob slices.
