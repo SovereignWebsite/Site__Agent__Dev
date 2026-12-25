@@ -52,3 +52,4 @@
 - 2026-12-24 23:51 UTC: #410 signed-files plan posted (comment 8049989239); waiting for the conductor's word.
 - 2026-12-24 23:55 UTC: #410 pair compare and three fixes: send-410-key-card 883af07f. Pictures refreshed.
 - 2026-12-25 23:58 UTC: #410 pair number per security (keys hashed, 128 bits, 40 digits) on its own commit d358315a; security reads the swap. Starting signed files (conductor yes, three points).
+- 2026-12-25 00:19 UTC: #410 signed files handed in: send-410-key-card 52a19fe4 (record in file-card v2 4th line; ESIGNED when it does not fit; swap test 10). Waits for the conductor and security.
