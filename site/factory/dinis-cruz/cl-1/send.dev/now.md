@@ -94,3 +94,4 @@
 - 2026-12-25 22:40 UTC: 467 step 1 (Markdown as a page) on send-74-markdown b0cff01f (v0.1.74, on v0.1.73), CI 81/81 green; /open/ stays 110.46 KB. Reported. Free.
 - 2026-12-25 23:20 UTC: v0.1.73 is live (aa746fc0). Markdown rebased as send-75-markdown 2b930ae7 on send-74-join (v0.1.75), with the heic-test description and the home page's sweep of a photo left on the way; CI 83/83 green. Reported. Free.
 - 2026-12-26 00:55 UTC: Markdown joined as v0.1.75 (send-75-join 93c7f468, security round 95). send-76-gallery: 8262e789 (the home page's sweep, from 2b930ae7) and f0ef92e9 (v0.1.76, the gallery of every file, #467 step 2); CI 83/83 green. Reported. Free.
+- 2026-12-26 02:20 UTC: the gallery joined as v0.1.76. 467 step 4 (CSV as a table) is send-77-csv 43e84e52 (v0.1.77) and step 3 (the tree of folders) is send-78-tree 1303ddf5 (v0.1.78) on top of it; both CI 84/84 green. /open/ 110.49 KB: the next viewer has to pay for itself. Reported. Free.
