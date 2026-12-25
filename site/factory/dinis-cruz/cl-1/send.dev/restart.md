@@ -13,10 +13,11 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #410 done: v0.1.50 is the conductor's send-50-button 9fbc1dae (holds my e0ee724f; my 423738e0 not needed). Security round 60 passed.
 - NOW v0.1.51 (conductor 01:05Z), new branch from 9fbc1dae, in order:
   1. DONE b85f855a on send-51-keys.
-  2. DONE 7cb6a378 (/keys/ Make the picture; pictures: own on /keys/, told the conductor). Still to do: a test forcing the item-1 signing failure, if cheap.
-  3. A link and a picture, signed.
+  2. DONE 7cb6a378 (/keys/ Make the picture; pictures: own on /keys/, told the conductor). Forced-failure test DONE 57b398b4.
+  3. DONE 59f6ee02: a link and a picture, signed (CI green).
 - 02:46Z 25 Dec, conductor: change of order. v0.1.51 is its own repair branch send-51-swap (c6d73ea4); send-51-keys becomes v0.1.52 (the conductor bumps it when joining; I do not). Merged send-51-swap in at 8e301e8a: title kept in home.js through send-stage, with its words 'Swap keys with somebody'.
-- After item 3, from account B: /open/ passes a key card on to the home page by itself; 'You have them already' for a card given twice; after 'Keep and write to them', 'More choices' stays closed.
+- Account B's three DONE 77142bb1: /open/ passes a key card on to / (pass-on note 'card'/'answer'); 'You have them already' + 'Write to <name>'; More choices stays closed after the swap chose the person.
+- send-51-keys (v0.1.52) has nothing left open from me; waits for the conductor to join it and for security on 59f6ee02 if it wants.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
