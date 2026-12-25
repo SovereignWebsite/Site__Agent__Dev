@@ -17,6 +17,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
   3. DONE 59f6ee02: a link and a picture, signed (CI green).
 - 02:46Z 25 Dec, conductor: change of order. v0.1.51 is its own repair branch send-51-swap (c6d73ea4); send-51-keys becomes v0.1.52 (the conductor bumps it when joining; I do not). Merged send-51-swap in at 8e301e8a: title kept in home.js through send-stage, with its words 'Swap keys with somebody'.
 - Account B's three DONE 77142bb1: /open/ passes a key card on to / (pass-on note 'card'/'answer'); 'You have them already' + 'Write to <name>'; More choices stays closed after the swap chose the person.
+- v0.1.52 passed security (round 62), joined as send-52-join a528200d. v0.1.53 (conductor 04:12Z): branch send-53-dev from a528200d: items 1 to 3 pushed; item 4 (#348 swoosh) is a plan only, work/send-348/swoosh-plan.md, not to be built without Dinis's yes.
 - Security round 61 Low (sent by the conductor at 02:50Z, 03:07Z and 03:38Z; reached me only at 03:49Z): DONE 48dca16e (mineCard per contact).
 - send-51-keys (v0.1.52) has nothing left open from me; waits for the conductor to join it and for security on 59f6ee02 if it wants.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
