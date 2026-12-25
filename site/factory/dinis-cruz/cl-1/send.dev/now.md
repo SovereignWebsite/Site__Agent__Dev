@@ -78,3 +78,4 @@
 - 2026-12-25 ~14:30 UTC: 450 joined as v0.1.60. 451 first slice (/tools/photo-data/, see and remove) on send-61-photo-tool 9dad13a5, CI green, as v0.1.61.
 - 2026-12-25 ~15:00 UTC: 450 tests from 9cb1439a brought onto the v0.1.60 module, send-61-photo-tool 4f4ae1ed, CI green; one repair: JFXX named as a preview.
 - 2026-12-25 ~15:55 UTC: 451 joined as v0.1.61 (f14847f3). Second slice on send-62-photo-tool 000fbd22, CI green after one re-run of a race on /send/: one kind at a time, change, Send it (photo-edit.mjs, photo-in.js). Lesson: takeNote removes any note, so check the noun first.
+- 2026-12-25 16:25 UTC: v0.1.62 joined. Free until the conductor writes.
