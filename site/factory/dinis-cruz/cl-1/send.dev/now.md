@@ -62,3 +62,5 @@
 - 2026-12-25 01:17 UTC: #418 built: send-51-keys 7cb6a378 (keys-picture.js, /keys/ pictures: own, test_keys_picture 2, policy list). Next: test forcing the signing failure; item 3 link and picture signed.
 - 2026-12-25 01:57 UTC: v0.1.50 live ~01:53Z with the swap (conductor: loop 18 s on the live site). send-51-keys: merged dev e2788f4a (58a33075), test_problems fix 101f542a. Next: forced-signing-failure test, then signed link-and-picture.
 - 2026-12-25 02:02 UTC: send-51-keys: home title "Swap keys" over a swap (8af2b45d). Next: forced-signing-failure test, then signed link-and-picture.
+- 2026-12-25 ~02:47 UTC: compaction (context 783k before; the hook fired). Reloaded restart.md, now.md, get_session.
+- 2026-12-25 03:00 UTC: change of order from the conductor (02:46Z): v0.1.51 is send-51-swap; send-51-keys is v0.1.52. Merged send-51-swap into send-51-keys (8e301e8a); one conflict, swap.js title: kept the send-stage event, took the conductor's words into the home page's data-swap. swap 14, home 76, contacts 40, keys_picture 2, policy 31, file 19, problems 17 pass.

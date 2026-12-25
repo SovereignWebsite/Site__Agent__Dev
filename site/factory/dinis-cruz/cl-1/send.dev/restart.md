@@ -15,6 +15,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
   1. DONE b85f855a on send-51-keys.
   2. DONE 7cb6a378 (/keys/ Make the picture; pictures: own on /keys/, told the conductor). Still to do: a test forcing the item-1 signing failure, if cheap.
   3. A link and a picture, signed.
+- 02:46Z 25 Dec, conductor: change of order. v0.1.51 is its own repair branch send-51-swap (c6d73ea4); send-51-keys becomes v0.1.52 (the conductor bumps it when joining; I do not). Merged send-51-swap in at 8e301e8a: title kept in home.js through send-stage, with its words 'Swap keys with somebody'.
+- After item 3, from account B: /open/ passes a key card on to the home page by itself; 'You have them already' for a card given twice; after 'Keep and write to them', 'More choices' stays closed.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
