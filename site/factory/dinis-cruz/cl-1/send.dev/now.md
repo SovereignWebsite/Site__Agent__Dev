@@ -61,3 +61,4 @@
 - 2026-12-25 01:08 UTC: v0.1.51 on send-51-keys: item 1 b85f855a (no unsigned picture when signing fails). #418 plan posted; waiting for the word.
 - 2026-12-25 01:17 UTC: #418 built: send-51-keys 7cb6a378 (keys-picture.js, /keys/ pictures: own, test_keys_picture 2, policy list). Next: test forcing the signing failure; item 3 link and picture signed.
 - 2026-12-25 01:57 UTC: v0.1.50 live ~01:53Z with the swap (conductor: loop 18 s on the live site). send-51-keys: merged dev e2788f4a (58a33075), test_problems fix 101f542a. Next: forced-signing-failure test, then signed link-and-picture.
+- 2026-12-25 02:02 UTC: send-51-keys: home title "Swap keys" over a swap (8af2b45d). Next: forced-signing-failure test, then signed link-and-picture.
