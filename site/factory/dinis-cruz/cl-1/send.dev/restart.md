@@ -10,7 +10,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
 - #280: joined by the conductor as send-48-next 193c608b (v0.1.48). Leave send-280-file-picture as it is; security findings come via the conductor.
 - #410: swap page up to d358315a (pair number per security) on send-410-key-card; security reads it.
-- #410: signed files 52a19fe4, repair c1b709d2 ("compared belongs to a card"), round 54 e7d57aa2. Waits for the conductor and security. Point 3 of round 54 ("usually signs") not made: no sender without a record; told the conductor.
+- #410: signed files 52a19fe4, repair c1b709d2, round 54 e7d57aa2, dev merged 216534df, wording 0f861eef. Security reads all at 0f861eef. Point 3 of round 54 ("usually signs") not made: no sender without a record; told the conductor.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
