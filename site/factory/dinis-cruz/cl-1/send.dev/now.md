@@ -57,3 +57,4 @@
 - 2026-12-25 00:35 UTC: v0.1.48 live (00:15Z, per the conductor). #410: merged dev 85ccdf26 (216534df, no content change), wording 0f861eef. Security reads swap and files at 0f861eef.
 - 2026-12-25 00:40 UTC: security closed the Medium (round 58, now public). Round 58 last four 84c2620c; merged send-49-photo 78f2f9d1 (e0ee724f, one conflict in send.js lookAt: both additions kept). CI on the branch running; the earlier failure was only the version check (the conductor sets the version: v0.1.50).
 - 2026-12-25 00:51 UTC: CI green on send-410-key-card e0ee724f (run 51695556726, 71/71). Told the conductor; it joins as v0.1.50.
+- 2026-12-25 01:04 UTC: merged send-50-button into send-410-key-card (f9bb0cdc), budget trim 423738e0. CI 70/71: home test 7 (#426, 320x568) red, also red on send-50-button's own c16c40b8; told the conductor.
