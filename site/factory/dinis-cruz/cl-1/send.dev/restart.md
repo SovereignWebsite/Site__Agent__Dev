@@ -10,7 +10,11 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - #280 step 1 handed in ~21:05Z: send-280-file-picture acf6ab7; conductor: 16 tests pass there, format copied to Issues__Send issues/send-280/work/file-picture/format-1.md, security reading it (may change format or the "whoever has it" default; conductor will say).
 - #280: joined by the conductor as send-48-next 193c608b (v0.1.48). Leave send-280-file-picture as it is; security findings come via the conductor.
 - #410: swap page up to d358315a (pair number per security) on send-410-key-card; security reads it.
-- #410: all security rounds done (58); last commits 84c2620c, merge of send-49-photo e0ee724f. Conductor joins it as v0.1.50 after v0.1.49 is live; I do not bump. Report when the whole CI is green on send-410-key-card.
+- #410 done: v0.1.50 is the conductor's send-50-button 9fbc1dae (holds my e0ee724f; my 423738e0 not needed). Security round 60 passed.
+- NOW v0.1.51 (conductor 01:05Z), new branch from 9fbc1dae, in order:
+  1. DONE b85f855a on send-51-keys.
+  2. PLAN POSTED on #418, wait for the word. #418 (account B ask): /keys/ gives the picture of a sent file again: a button "Make the picture"; the link says it does not open alone. PLAN in five lines on #418 first, incl. what the keyring holds for a file with six words or for one person (the key itself is not kept): what can be made and what cannot.
+  3. A link and a picture, signed.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
 ## After every compaction
