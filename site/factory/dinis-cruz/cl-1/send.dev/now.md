@@ -138,3 +138,4 @@
 - 2026-12-26 13:47 UTC: security round 143 PASS on sign-out; Info done: send-212-signout-words 6da28e01. Waiting for security on Plan C (sealed key).
 - 2026-12-26 13:48 UTC: security round 144 PASS on send-507-accounts 7198ce9d..6379dc5b (round 142 Low closed). Plan C (sealed key) still awaiting security's word.
 - 2026-12-26 13:58 UTC: security yes to plan C. Sealed key first part pushed: send-507-accounts cf674494 (sealed-key.mjs, mykey-sealed.js; words + recovery; check of clear copy). With security. Next: passkey way, unlock/swap use, then Google way.
+- 2026-12-26 14:09 UTC: security round 147 PASS (sealed key part one; must 5 met on /keys/). Passkey part pushed: send-507-accounts bd4448ff (passkey.mjs, good.py passkey_calls). Next: unlock/swap/signed/device in an account use the sealed key.
