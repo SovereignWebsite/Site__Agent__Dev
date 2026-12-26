@@ -147,3 +147,5 @@
 - 2026-12-26 14:35 UTC: conductor joined send-507-accounts as v0.2.13 (send-213-join e39f3e84). Google way continues on send-508-google (6c3c138c, 4220fbc5). Next: google.js scopes.
 - 2026-12-26 14:42 UTC: plan D part two pushed: send-508-google 5029a841 (scopes: two only; wide forgotten, not revoked; /google/ policy []). /send/ at 110.498 KB (2 bytes margin), told the conductor. Next: the account kept in Drive.
 - 2026-12-26 14:49 UTC: sent the conductor the costs of 'Sign in' in the bar (not built). Plan D part three module pushed: send-508-google 16823f57 (account-drive.mjs, readRevision; test_account_drive 7). Next: the /login/ UI for Drive.
+- 2026-12-26 14:58 UTC: compaction (after: 666669 tokens); back on the own-words rule test (send-213-own-words).
+- 2026-12-26 15:12 UTC: conductor (1) done: send-213-own-words 7c786601 (the same rule for own words on both pages; one easy() in given.mjs; test in test_secret pages). Tests pass (secret pages 29, live 12, given 7, pictures 19, lock 24, access 20); budgets fit. Reported to the conductor and security. (2) waits for Dinis on the word list.
