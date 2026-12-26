@@ -136,3 +136,4 @@
 - 2026-12-26 13:40 UTC: security round 142 PASS on #507 step 2; its Low fixed in 6379dc5b (current() throws with a pointer); Infos said on the page. Next: sealed key (must 5).
 - 2026-12-26 13:44 UTC: conductor took sign-out into v0.2.12. /sent/ 'from this account' done; send-507-accounts rebased on send-212-join (11955dbf). Plan C (sealed key at first need) sent to security by message; waiting for its answer before code.
 - 2026-12-26 13:47 UTC: security round 143 PASS on sign-out; Info done: send-212-signout-words 6da28e01. Waiting for security on Plan C (sealed key).
+- 2026-12-26 13:48 UTC: security round 144 PASS on send-507-accounts 7198ce9d..6379dc5b (round 142 Low closed). Plan C (sealed key) still awaiting security's word.
