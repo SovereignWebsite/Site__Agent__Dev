@@ -125,3 +125,4 @@
 - 2026-12-26 12:09 UTC: #508 conductor wishes done: send-508-places on send-210-join 7143a9af, 5bca9ee6 (names: word or word/newId; many() kept/ok per place; browser lasting()/persist(), Safari 7 days). Next #507 (use the /me/ words); recorder #416 points 1-4 after #507.
 - 2026-12-26 12:21 UTC: security round 133 (3 Lows, 3 Infos on places.mjs) repaired in 6d84d681; range 7143a9af..6d84d681 with security. Next #507.
 - 2026-12-26 12:34 UTC: security round 135 Infos done (453e9f58). #507 first step pushed: send-507-login 2afa2cb8 (/login/, account.mjs, test_login 4 pass). Waiting: conductor on whether the account makes a key now; then the Google way; then #416 points 1-4.
+- 2026-12-26 12:38 UTC: security round 137 PASS on #508 part one; Info done 4080f741. Heads: send-508-places 4080f741, send-507-login ed4f338b. Waiting on the conductor (account key?) and security (login range).
