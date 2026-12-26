@@ -142,3 +142,4 @@
 - 2026-12-26 14:15 UTC: security round 148 PASS (passkey); Info done e56e7b3c. Next: unlock/swap/signed/device in an account.
 - 2026-12-26 14:24 UTC: sealed key part three pushed: send-507-accounts b578c2da (open-sealed.js, sealed-form.js; /open/ opens for the sealed key). With security. Next: Google way (or signing key, if the conductor says).
 - 2026-12-26 14:26 UTC: security round 149 PASS. send-507-accounts replayed onto dev c426798f (v0.2.12), head c4792fbf. Sent the conductor what can go live quietly and five iPhone steps for Dinis. Next: Google way (plan to security first), then the signing key.
+- 2026-12-26 14:29 UTC: security round 150 PASS (must 5 holds in an account); Info done a2bc0b27. Plan D (Google) with security.
