@@ -146,3 +146,4 @@
 - 2026-12-26 14:32 UTC: security yes to plan D (Google) with 6 points. Part one pushed: send-507-accounts bdefd9ae (places.mjs headRevisionId, ids, raced, twins). Next: google.js scopes/keep(), then the account in Drive.
 - 2026-12-26 14:35 UTC: conductor joined send-507-accounts as v0.2.13 (send-213-join e39f3e84). Google way continues on send-508-google (6c3c138c, 4220fbc5). Next: google.js scopes.
 - 2026-12-26 14:42 UTC: plan D part two pushed: send-508-google 5029a841 (scopes: two only; wide forgotten, not revoked; /google/ policy []). /send/ at 110.498 KB (2 bytes margin), told the conductor. Next: the account kept in Drive.
+- 2026-12-26 14:49 UTC: sent the conductor the costs of 'Sign in' in the bar (not built). Plan D part three module pushed: send-508-google 16823f57 (account-drive.mjs, readRevision; test_account_drive 7). Next: the /login/ UI for Drive.
