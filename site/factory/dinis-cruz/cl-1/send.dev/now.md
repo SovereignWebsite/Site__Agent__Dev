@@ -140,3 +140,4 @@
 - 2026-12-26 13:58 UTC: security yes to plan C. Sealed key first part pushed: send-507-accounts cf674494 (sealed-key.mjs, mykey-sealed.js; words + recovery; check of clear copy). With security. Next: passkey way, unlock/swap use, then Google way.
 - 2026-12-26 14:09 UTC: security round 147 PASS (sealed key part one; must 5 met on /keys/). Passkey part pushed: send-507-accounts bd4448ff (passkey.mjs, good.py passkey_calls). Next: unlock/swap/signed/device in an account use the sealed key.
 - 2026-12-26 14:15 UTC: security round 148 PASS (passkey); Info done e56e7b3c. Next: unlock/swap/signed/device in an account.
+- 2026-12-26 14:24 UTC: sealed key part three pushed: send-507-accounts b578c2da (open-sealed.js, sealed-form.js; /open/ opens for the sealed key). With security. Next: Google way (or signing key, if the conductor says).
