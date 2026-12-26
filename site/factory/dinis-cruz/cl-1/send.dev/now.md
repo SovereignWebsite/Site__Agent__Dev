@@ -126,3 +126,4 @@
 - 2026-12-26 12:21 UTC: security round 133 (3 Lows, 3 Infos on places.mjs) repaired in 6d84d681; range 7143a9af..6d84d681 with security. Next #507.
 - 2026-12-26 12:34 UTC: security round 135 Infos done (453e9f58). #507 first step pushed: send-507-login 2afa2cb8 (/login/, account.mjs, test_login 4 pass). Waiting: conductor on whether the account makes a key now; then the Google way; then #416 points 1-4.
 - 2026-12-26 12:38 UTC: security round 137 PASS on #508 part one; Info done 4080f741. Heads: send-508-places 4080f741, send-507-login ed4f338b. Waiting on the conductor (account key?) and security (login range).
+- 2026-12-26 12:51 UTC: conductor's 4 points on /login/: (3)(4) done 1c1c1cd3; (1) step 1 done 34fad9f0 (account holds everything, bring-in, Take it with you, end = removeAll, day end via account-end.js on Your Send pages; nav.js too heavy for budgets). Next: step 2 or the Google way, as the conductor says.
