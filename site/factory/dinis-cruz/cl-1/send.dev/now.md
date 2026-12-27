@@ -202,3 +202,4 @@
 - 2026-12-27 06:02 UTC: security round 204 PASS; its Info (pairNumber uses mineCard key) fixed in 80617bcb. Next: 25 checks on site pages, agent.py open-only.
 - 2026-12-27 06:13 UTC: security round 205 PASS; nit fixed in b1a47ce2 (no number when my swapped key is gone). Next: 25 checks on site pages, agent.py open-only.
 - 2026-12-27 06:17 UTC: local branch fast-forwarded to send-228-join bfb0e0fd (b1a47ce2 + test_secret via the common helper). Next: the 25 checks on top.
+- 2026-12-27 06:18 UTC: security round 206 PASS; nothing open from security on send-574-letters. Next: the 25 checks on site pages.
