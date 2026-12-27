@@ -258,3 +258,5 @@
 - 2026-12-27 19:34 UTC: conductor opened send-234-join 11267a8d (from my 7d417fd3). send-234-dev rebased: 11267a8d..5f8077c2 (CRLF; take() checks with read() before saving, names entries, size). Next: tab key in IndexedDB (round 235) on this head.
 
 - 2026-12-27 19:50 UTC: security r241: piece F nothing open but two nits. Tab key in IndexedDB (round 235) = send-234-dev 77b22af3, own commit; sent to conductor and security (asked security for its test list and sweep age). Next: counter forget (obs v1.6.1).
+
+- 2026-12-27 20:11 UTC: send-234-dev rebased on send-234-join ccc0099c: 3169b9fa keyscan named exception (check.py EXCEPTIONS by sha256 of the line, test_keyscan_exception), d17c7617 tab key (Web Lock per tab, 14-day age for unheld, swept message, api.js sweep outside identity). Sent to conductor and security. Next: counter forget (obs v1.6.1).
