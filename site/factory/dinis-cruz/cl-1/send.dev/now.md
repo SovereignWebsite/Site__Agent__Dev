@@ -203,3 +203,4 @@
 - 2026-12-27 06:13 UTC: security round 205 PASS; nit fixed in b1a47ce2 (no number when my swapped key is gone). Next: 25 checks on site pages, agent.py open-only.
 - 2026-12-27 06:17 UTC: local branch fast-forwarded to send-228-join bfb0e0fd (b1a47ce2 + test_secret via the common helper). Next: the 25 checks on top.
 - 2026-12-27 06:18 UTC: security round 206 PASS; nothing open from security on send-574-letters. Next: the 25 checks on site pages.
+- 2026-12-27 06:56 UTC: on send-228-join f8d3d8ed + bb2f9d7a (help links to /learn/problems/letter/ parts). Lesson: swap.js sentences need Portuguese too (home page list since today). Next: the 25 checks.
