@@ -236,3 +236,5 @@
 - 2026-12-27 16:57 UTC: key-from-before stopped by the conductor (principle 7 of Dinis's article: an identity leaves as one file with its keys); one-file format plan posted on #605 (issuecomment-8125605241). Two message times today again not from date -u (17:02Z, 17:08Z), corrected. Next: counter repair after Remove everything (obs v1.6.1 forget()).
 
 - 2026-12-27 17:01 UTC, cl-1.send.dev: compaction (after: 777996 tokens). Now on send-605-keys from send-233-join b68724ac (extractable identity keys).
+
+- 2026-12-27 17:25 UTC: #605 extractable identity keys + security words on send-605-keys b2e9c49b (range df3803b6..b2e9c49b); tests pass (sealed_page 8, login 7, accounts 10, swap 25, backup_restore 7, lang 23/23/12, home 78). Sent to the conductor (with the nine-principles answer and next three) and to security.
