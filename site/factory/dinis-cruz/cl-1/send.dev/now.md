@@ -282,3 +282,5 @@
 - 2026-12-27 21:15 UTC: security r250 pass (slices 1-2) with 2 Infos, answered in send-235-dev 1cf50db1. Slice 3 note: keep locally only what read() gives back. Next: slice 3 UI behind a switch.
 
 - 2026-12-27 21:40 UTC: security r251 pass (slices 1-2 repairs). Piece E slice 3 = send-235-dev 1ce39c6d (UI behind GOOGLE.identities=false; /login/ policy [server, drive] flagged to security). Sent to security and conductor. Lesson again: a // comment swallowed a status() call in sent.js; caught by test_sent.
+
+- 2026-12-27 22:02 UTC: security r252: slice 3 code passes, /login/ policy refused; conductor agrees. Done in send-235-dev 50cdf36a: /login/ back to [], Drive parts on /login/drive/ ([server, drive], why: policy.js only with server, tests need it), identity-store.mjs shared. Sent to both.
