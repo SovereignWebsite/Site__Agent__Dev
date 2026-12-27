@@ -193,3 +193,4 @@
 - 2026-12-27 05:01 UTC: security round 197 PASS A3 with one Low (myKeys.get ignored until): fixed in 2416e3c8 with the wording Info. Next: A5.
 - 2026-12-27 05:08 UTC: A3 rebased onto send-227-join 88990901 (v0.2.27 base): send-574-letters d2992e5f + 3e44dae7. lang 22, swap 25, letter_page 6 pass. A5 next, with an agent command to mark a number compared (#578).
 - 2026-12-27 05:10 UTC: security round 199 PASS on the A3 fix. Starting A5.
+- 2026-12-27 05:13 UTC: A5 scope asked of the conductor: (a) trial agent.mjs + paper.mjs as one Node program on the site code (key, who, write, open, end, compared #578) + try.cjs 25 checks, agent.py open-only; or (b) writing in agent.py too (a Python drawing engine). Waiting for its answer before building.
