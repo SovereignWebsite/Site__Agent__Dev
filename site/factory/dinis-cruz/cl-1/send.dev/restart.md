@@ -44,6 +44,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 - 27 Dec 13:42Z NOW: v0.2.31 closed by the conductor at send-231-join 7cc04a57 (holds my c1e42472). My 05fa6c27 and fd372eee are dead: never merge. New branch send-232-backup on 7cc04a57: (a) test_backup_restore + parts.json line, (b) signingOnly sentence in unlock.js + pt (shared-wrong.json), (c) round 219 Info: key-card.mjs readRecord checks content hash before notForMe. Then STEP 2 (security yes, Site__Platform__Semgrep 0d3668f): restore both blocks of a swap file; extractable import once for x,y then non-extractable, overwrite bytes, test exportKey fails; ask the name; rebuild card (same id); check against contacts' mineCard ("the card that N of your contacts have", warn if none match but some name a mineCard); one-block file says card is new; signing-only refused; never overwrite an entry that has a card; tests: old letter opens after restore, same number, compared holds.
 
+- 27 Dec 14:45Z NOW: v0.2.32 = send-232-join be5807f4 (security 222 passed; nit: unhide #backup-name-box when ENAME is thrown, do it in the next commit). test_device: assertion prints what is left (send-233-device 6e21e551); counter-number finding with the conductor. Signing-only plan (v0.2.33) with security. NEXT: Issues__Send #601 on send-233-join: "Open a letter" second button to /open/ on /use-cases/write-to-each-other/, chat example address a link, card/key sentence under the two buttons (320x640), the issue's three checks as a test; English only.
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
