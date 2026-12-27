@@ -190,3 +190,4 @@
 - 2026-12-27 04:31 UTC: security round 194 PASS (ba8fe6c1); its reminder of the not-compared line is already in 066d7155 (crossed). Next: A3.
 - 2026-12-27 04:48 UTC: A3 pushed: send-574-letters 74d419c0 (key for one exchange or to keep on the name step, keep is default; until + no backup; myKeys.list deletes expired; delete after reading). Security 195 PASS on 066d7155. Next: A5 (programs for agents, no network), then try.cjs 25 checks.
 - 2026-12-27 04:49 UTC: conductor: v0.2.27 = send-574-letters as it stood (066d7155 without A3) + cl-2 587/588, joined as send-227-join. A3 (74d419c0), A5 and the 25 checks become v0.2.28; rebase onto send-227-join when given.
+- 2026-12-27 05:01 UTC: security round 197 PASS A3 with one Low (myKeys.get ignored until): fixed in 2416e3c8 with the wording Info. Next: A5.
