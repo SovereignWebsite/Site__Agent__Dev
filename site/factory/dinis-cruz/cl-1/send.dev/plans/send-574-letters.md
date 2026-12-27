@@ -5,7 +5,7 @@ By cl-1.send.dev@dinis, 27 Dec 2026, for the conductor's order of 01:00 UTC (Din
 ## Security's three points (Advice: #574)
 1. `readRecord` in assets/secret/key-card.mjs takes `purpose` as an argument and refuses any other; every caller names its own ('file', 'secret' or 'text').
 2. Every letter is 2,469 bytes (letter.mjs LIMITS: 9 + 512 + 28 + 1,920 inside, zero-filled). Keep exactly.
-3. The two stamp sentences word for word. One is in format.md: "The stamp helps you recognise a key. It is not a proof: only the number you compare together is." Ask the conductor or security for the second if it is not in the trial code.
+3. The two stamp sentences word for word. One is in format.md: "The stamp helps you recognise a key. It is not a proof: only the number you compare together is." The second, for the switch (from the conductor, 02:07 UTC): "Your name and your stamp are shown on the picture. Anyone who sees two of your letters can tell they come from the same key." The stamp is never on while the names are off; with the names off its place shows the same plain lock for everybody.
 
 ## Where things go
 - `website/assets/secret/letter.mjs`: letter.mjs as is (writeLetter, readLetter, toStrip, fromStrip, LetterError, SAY), with readRecord({ ..., purpose: 'text' }).
@@ -20,6 +20,10 @@ By cl-1.send.dev@dinis, 27 Dec 2026, for the conductor's order of 01:00 UTC (Din
 - A4: the words on the pictures: where it opens (send.sgit.ai/open/). Letters made on the trial page are not promised to open.
 - A5: agent.mjs and paper.mjs as tools/letters/ (no browser, no packages), with the site's code; try.cjs's 25 checks as a test.
 - Portuguese for every new sentence on /open/, /secret/ and /secret/share/ (assets/lang/pt.mjs; test_lang).
+
+## Also
+- versions.py --keep-live: fetch origin dev first, or stop with a clear word when origin/dev is old (conductor, 02:07 UTC).
+- A1 with #573 may go live alone as v0.2.25; A2 is v0.2.26.
 
 ## Before every push
 good.py, pictures, lang, the WHERE variant of test_secret, every touched part one file at a time, and the GitHub run read by me.
