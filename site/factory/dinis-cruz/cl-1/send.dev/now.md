@@ -268,3 +268,5 @@
 - 2026-12-27 20:46 UTC: security r244 pass (keyscan exception, tab key); its sentence Info already true in conductor b6817e16. Asked security to read b6817e16..8b37d709 (1bf7519d + counter). Waiting.
 
 - 2026-12-27 20:57 UTC: v0.2.34 closed at send-234-join ac8878e9 (all my commits in). v0.2.35: piece E plan posted on #605 issuecomment-8130063687 (drive.file, piece F file, merge for two devices, there/back, end() deletes from Drive on yes). Waiting on security; piece B waits for Dinis.
+
+- 2026-12-27 20:48 UTC: security r247 pass (counter forget); v0.2.34 has nothing open from security. Waiting on piece E plan reading.
