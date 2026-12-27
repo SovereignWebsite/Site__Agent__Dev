@@ -274,3 +274,5 @@
 - 2026-12-27 20:58 UTC: security read piece E plan, agrees with conditions; addendum #605 issuecomment-8130121744. Two-device drive.file trial needs Dinis (asked conductor). Waiting.
 
 - 2026-12-27 20:56 UTC: v0.2.35 branch send-235-dev (from send-234-join ac8878e9): ebd9a14b /admin/drive-trial/ (google.js listMine, test_google). Trial steps for Dinis in #605 issuecomment-8130229109. Next: piece E behind a Drive stand-in, off on the site.
+
+- 2026-12-27 21:00 UTC: security r249 pass (drive-trial). Starting piece E behind a Drive stand-in.
