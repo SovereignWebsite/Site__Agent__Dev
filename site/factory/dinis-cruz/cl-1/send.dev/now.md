@@ -288,3 +288,5 @@
 - 2026-12-27 22:09 UTC: security r253 pass (1ce39c6d..50cdf36a); round 252 closed; [server, drive] accepted. All of send-235-dev ac8878e9..50cdf36a passed by security. Waiting for the conductor to join v0.2.35.
 
 - 2026-12-27 22:25 UTC: v0.2.35 joined at send-235-join 944287d1 (from my 50cdf36a). EKEYS choice (two buttons) = send-236-dev 98188212; sent to conductor and security. Rule: run speed:speed when a page gets a new module. Then rest; piece B waits for Dinis.
+
+- 2026-12-27 22:36 UTC: security r255 pass (EKEYS choice) with Info + nit, answered in send-236-dev e392c25a. Resting until new work; piece B waits for Dinis; Drive switch waits for his trial.
