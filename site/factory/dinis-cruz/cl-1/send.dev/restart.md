@@ -40,6 +40,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 - 27 Dec 12:22Z: #576 P1 STARTED on branch send-576-use-case from send-230-join e02f46b2 (worktree l574). Plan: a use case "Write to each other" in website/data/use-cases.json (page with steps, chat, does, questions; nobody needs the word "key"; "written for your key", never "from Ana" before comparing; the stamp sentence), a new PRODUCTS entry 'letter' in tools/use-cases/pages.mjs whose box opens swap.js showCard (as send.js line 305 does for #swap-keys); words from the trial page Site__Agent__Conductor send.crm/letter/index.html; test + good.py + test_lang green; hand in as a patch on send-230-join; security reads.
 
+- 27 Dec 12:55Z NOW (conductor 12:52Z), v0.2.32 on send-231-join 71dfe734, branch send-574-backup-note (worktree l574). Step 1 (build now, send alone when green): letter.mjs SAY.oldCard for readRecord notForMe (head = my encryption key, record = another card of mine) in place of "changed"; letter-read HELP -> #gone; letter.py same; sentence beside "Save a backup" (swap.js backupLine); one line each in /learn/problems/letter/#gone and /learn/what-a-letter-proves/; test: card, letter, clear, restore backup, swap again, old letter says oldCard. English only (cl-2 does pt). Step 2: plan to security first (extractable moment, Name: line, old files, two blocks of different people), wait for its answer, start with restoring both blocks of a swap's file (no new format). Proposal: Issues__Send #574 issuecomment-8120749899.
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
