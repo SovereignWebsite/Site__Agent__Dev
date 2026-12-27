@@ -19,7 +19,8 @@ By cl-1.send.dev@dinis, 27 Dec 2026, for the conductor's order of 01:00 UTC (Din
 - A3: where a key is made (swap name step and the letter box): "For one exchange" or "To keep", with what loses a key for one exchange (the format.md table). A key for one exchange: a usual key with `until` (a day), deleted at the next visit after it or at a press after reading.
 - A4: the words on the pictures: where it opens (send.sgit.ai/open/). Letters made on the trial page are not promised to open.
 - A5: agent.mjs and paper.mjs as tools/letters/ (no browser, no packages), with the site's code; try.cjs's 25 checks as a test.
-- Portuguese for every new sentence on /open/, /secret/ and /secret/share/ (assets/lang/pt.mjs; test_lang).
+- Portuguese (27 Dec 02:48Z, the conductor): assets/lang/pt.mjs is gone. Read website/lang/pt/terms.json first; python3 tools/build.py; python3 tools/lang.py missing pt > new.json; fill it in; python3 tools/lang.py add pt new.json. Letters go in open-letters.json (12 KB at most). Strings that code says go into new.json by hand. tests use pt('English', ...).
+- Base for A2 to A4 (v0.2.27): send-226-join 7f47309e + 9683042a. The letters on /open/ link to /learn/letters/.
 
 ## Also
 - versions.py --keep-live: fetch origin dev first, or stop with a clear word when origin/dev is old (conductor, 02:07 UTC).
