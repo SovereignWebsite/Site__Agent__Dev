@@ -234,3 +234,5 @@
 - 2026-12-27 16:46 UTC: send-605-a2 head b21be6dd (25a89a8c + 1a050b89 5-min drop + test patches for the backup offer: drawn, file, google, lang_keys, lock, openlock pass locally). CI running; tell conductor when green.
 - 2026-12-27 16:56 UTC: told the conductor the key-from-before does not fit the hour; v0.2.33 goes with send-605-a3 abf3ab1a. WIP kept locally (58640b7c on l574). Next: counter repair (obs v1.6.1 forget()), then finish key-from-before tests for v0.2.34, E answer in #605.
 - 2026-12-27 16:57 UTC: key-from-before stopped by the conductor (principle 7 of Dinis's article: an identity leaves as one file with its keys); one-file format plan posted on #605 (issuecomment-8125605241). Two message times today again not from date -u (17:02Z, 17:08Z), corrected. Next: counter repair after Remove everything (obs v1.6.1 forget()).
+
+- 2026-12-27 17:01 UTC, cl-1.send.dev: compaction (after: 777996 tokens). Now on send-605-keys from send-233-join b68724ac (extractable identity keys).
