@@ -204,3 +204,4 @@
 - 2026-12-27 06:17 UTC: local branch fast-forwarded to send-228-join bfb0e0fd (b1a47ce2 + test_secret via the common helper). Next: the 25 checks on top.
 - 2026-12-27 06:18 UTC: security round 206 PASS; nothing open from security on send-574-letters. Next: the 25 checks on site pages.
 - 2026-12-27 06:56 UTC: on send-228-join f8d3d8ed + bb2f9d7a (help links to /learn/problems/letter/ parts). Lesson: swap.js sentences need Portuguese too (home page list since today). Next: the 25 checks.
+- 2026-12-27 08:46 UTC: conductor (08:45Z): v0.2.28 (send-228-join 9eaf8023) green and passed, waits for Dinis. v0.2.29 on send-229-join: (1) 25 checks on site pages, (2) counting steps secret.read + picture not read (cl-1.observability), (3) agent.py open-only. State written to restart.md (context near limit). The 25 checks had not been started: I had gone idle after bb2f9d7a.
