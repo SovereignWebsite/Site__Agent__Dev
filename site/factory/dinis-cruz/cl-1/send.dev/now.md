@@ -248,3 +248,5 @@
 - 2026-12-27 18:55 UTC: v0.2.34 branch send-234-dev (SGit-AI__Website__Send) = d45b5b42 + 80a05bab + da26a4dd (one name rule, secret/name-rule.mjs). Told conductor and security. Next: piece F.
 
 - 2026-12-27 19:01 UTC: piece F on send-234-dev 59f725bc (identity-file.mjs, login.js Take it with you + From a file, test_identity_file 4). Sent to conductor and security. Waiting: security first-line advice. Next: tab key in IndexedDB (round 235), separate commit.
+
+- 2026-12-27 19:11 UTC: security r237/r238 pass; file advice applied in send-234-dev 23594be3 (first line, checksum, .txt name, delete reminder, parts.json, swap fits from name-rule). Rule: run node tests/run.mjs --list with the gate. Next: tab key in IndexedDB (round 235).
