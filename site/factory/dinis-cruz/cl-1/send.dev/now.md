@@ -201,3 +201,4 @@
 - 2026-12-27 05:55 UTC: on send-228-join a41ada99 (conductor) + 0289fe61: v0.2.28 version, its versions.json entry, features row letters-agents. Next: 25 checks on site pages, agent.py open-only.
 - 2026-12-27 06:02 UTC: security round 204 PASS; its Info (pairNumber uses mineCard key) fixed in 80617bcb. Next: 25 checks on site pages, agent.py open-only.
 - 2026-12-27 06:13 UTC: security round 205 PASS; nit fixed in b1a47ce2 (no number when my swapped key is gone). Next: 25 checks on site pages, agent.py open-only.
+- 2026-12-27 06:17 UTC: local branch fast-forwarded to send-228-join bfb0e0fd (b1a47ce2 + test_secret via the common helper). Next: the 25 checks on top.
