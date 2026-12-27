@@ -256,3 +256,5 @@
 - 2026-12-27 19:26 UTC: security r240 pass (piece F whole); CRLF nit fixed send-234-dev e4ebcb50. Next: tab key in IndexedDB (round 235).
 
 - 2026-12-27 19:34 UTC: conductor opened send-234-join 11267a8d (from my 7d417fd3). send-234-dev rebased: 11267a8d..5f8077c2 (CRLF; take() checks with read() before saving, names entries, size). Next: tab key in IndexedDB (round 235) on this head.
+
+- 2026-12-27 19:50 UTC: security r241: piece F nothing open but two nits. Tab key in IndexedDB (round 235) = send-234-dev 77b22af3, own commit; sent to conductor and security (asked security for its test list and sweep age). Next: counter forget (obs v1.6.1).
