@@ -38,6 +38,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
   - NEXT (conductor 11:52Z): when those are green, #576 P1, the use case of a letter. Base: send-230-join once pushed (else c00dbe68/4bb3d81e).
   - Rules learnt today: `python3 tools/check.py --history origin/dev..HEAD` before every push (the tripwire reads every commit; no PNG in tests: make JPEG at run time); `git add -A` with www/ too; every time in a message from date -u; look at 390 px and once in Portuguese before a UI hand-in; /test-agents/ prompt holds agent.py whole, under 36,000 characters; read notifications after every long run.
 
+- 27 Dec 12:22Z: #576 P1 STARTED on branch send-576-use-case from send-230-join e02f46b2 (worktree l574). Plan: a use case "Write to each other" in website/data/use-cases.json (page with steps, chat, does, questions; nobody needs the word "key"; "written for your key", never "from Ana" before comparing; the stamp sentence), a new PRODUCTS entry 'letter' in tools/use-cases/pages.mjs whose box opens swap.js showCard (as send.js line 305 does for #swap-keys); words from the trial page Site__Agent__Conductor send.crm/letter/index.html; test + good.py + test_lang green; hand in as a patch on send-230-join; security reads.
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
