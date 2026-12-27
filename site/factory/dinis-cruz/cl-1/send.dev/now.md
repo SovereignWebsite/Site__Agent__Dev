@@ -270,3 +270,5 @@
 - 2026-12-27 20:57 UTC: v0.2.34 closed at send-234-join ac8878e9 (all my commits in). v0.2.35: piece E plan posted on #605 issuecomment-8130063687 (drive.file, piece F file, merge for two devices, there/back, end() deletes from Drive on yes). Waiting on security; piece B waits for Dinis.
 
 - 2026-12-27 20:48 UTC: security r247 pass (counter forget); v0.2.34 has nothing open from security. Waiting on piece E plan reading.
+
+- 2026-12-27 20:58 UTC: security read piece E plan, agrees with conditions; addendum #605 issuecomment-8130121744. Two-device drive.file trial needs Dinis (asked conductor). Waiting.
