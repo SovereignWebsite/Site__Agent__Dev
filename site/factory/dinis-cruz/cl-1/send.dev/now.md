@@ -276,3 +276,5 @@
 - 2026-12-27 20:56 UTC: v0.2.35 branch send-235-dev (from send-234-join ac8878e9): ebd9a14b /admin/drive-trial/ (google.js listMine, test_google). Trial steps for Dinis in #605 issuecomment-8130229109. Next: piece E behind a Drive stand-in, off on the site.
 
 - 2026-12-27 21:00 UTC: security r249 pass (drive-trial). Starting piece E behind a Drive stand-in.
+
+- 2026-12-27 21:07 UTC: piece E slices 1-2 on send-235-dev 7d4103c2 (drive-merge.mjs) and 548b0224 (google.js identity calls, drive-identity.mjs sync, pretend routes, test_google). Sent to security and conductor. Next: slice 3 UI behind a switch (off).
