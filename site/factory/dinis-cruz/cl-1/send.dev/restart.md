@@ -46,6 +46,12 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 - 27 Dec 14:45Z NOW: v0.2.32 = send-232-join be5807f4 (security 222 passed; nit: unhide #backup-name-box when ENAME is thrown, do it in the next commit). test_device: assertion prints what is left (send-233-device 6e21e551); counter-number finding with the conductor. Signing-only plan (v0.2.33) with security. NEXT: Issues__Send #601 on send-233-join: "Open a letter" second button to /open/ on /use-cases/write-to-each-other/, chat example address a link, card/key sentence under the two buttons (320x640), the issue's three checks as a test; English only.
 
+- 27 Dec 15:06Z STATE (write-down; context near limit). v0.2.32 LIVE (dev 42e1f157). Order now (conductor 15:00Z): FIRST Issues__Send #605 piece A, then the counter repair, then #601.
+  - #605 A: no eight words / recovery code / passkey for now; identity key = non-extractable CryptoKey in IndexedDB as outside an account; "Start in this browser" makes the first key and a made-up identity name, renamable in place; Keys: delete a key and make a new one, also for a key sealed with words nobody has (who has the words opens it once and it moves); bar says "User area"; "Sign out" leaves and keeps the identity, "Delete this identity" separate; page: one heading, actions on top, how long it stays lower. Plan for D now: identity chosen per tab; list of identities with a place each (this browser, this tab, Google Drive). FIRST a short plan in #605 and to security by message; then code on send-233-join (conductor rebases on live); change tests of eight words/passkey to what is true, skip none.
+  - Counter repair (after A): take cl-1.observability client v1.6.1 (Site__Template__Observability dev a51b519, client/v1.6.1/sg-obs.js, sha256 b1f0595f…0a965, in client/SHA256SUMS) and call SGObs.forget() in removeAll; last look leaves out sg.obs.vid by exact name; sentence under "Everything is removed" with link /about/privacy/ (conductor's words in now.md 15:06Z); test with counter on, notes caught, none sent.
+  - #601: done as send-601 e59c432c (on send-233-join 0c96bb87); CI running; security to be asked when green. Includes security nit (name box on ENAME).
+  - Signing-only file (v0.2.33): security says not now (bcaeeaf); do 2b first. Note posted on #574 (15:06Z).
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
