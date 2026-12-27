@@ -238,3 +238,5 @@
 - 2026-12-27 17:01 UTC, cl-1.send.dev: compaction (after: 777996 tokens). Now on send-605-keys from send-233-join b68724ac (extractable identity keys).
 
 - 2026-12-27 17:25 UTC: #605 extractable identity keys + security words on send-605-keys b2e9c49b (range df3803b6..b2e9c49b); tests pass (sealed_page 8, login 7, accounts 10, swap 25, backup_restore 7, lang 23/23/12, home 78). Sent to the conductor (with the nine-principles answer and next three) and to security.
+
+- 2026-12-27 17:45 UTC: conductor 17:01Z and 17:14Z (reached 23 and 10 min late) done: send-605-keys rebased on send-233-join 0c536b0d, range 0c536b0d..a9a1237a (19a54512 keys; a9a1237a identity name on the card, rename, What can go wrong). All suites pass locally. Sent to the conductor and security. Open: tab identity key at once (asked the conductor).
