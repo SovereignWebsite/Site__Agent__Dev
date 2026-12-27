@@ -264,3 +264,5 @@
 - 2026-12-27 20:15 UTC: security r243 (on 77b22af3) answered by d17c7617 + 24b9aadc (no new key when the DB goes under an open page; hourly refresh; tests). Range ccc0099c..24b9aadc with conductor and security. Next: counter forget.
 
 - 2026-12-27 20:44 UTC: conductor joined d17c7617 + my round-243 commit (1bf7519d). Counter forget = send-234-dev 8b37d709 on 1bf7519d (sg-obs v1.6.1 pinned, removeAll forget(), count-again sentence, test_obs). Sent to conductor and security. v0.2.34 list for me done; waiting.
+
+- 2026-12-27 20:46 UTC: security r244 pass (keyscan exception, tab key); its sentence Info already true in conductor b6817e16. Asked security to read b6817e16..8b37d709 (1bf7519d + counter). Waiting.
