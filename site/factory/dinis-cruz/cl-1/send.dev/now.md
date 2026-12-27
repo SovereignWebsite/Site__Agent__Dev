@@ -199,3 +199,4 @@
 - 2026-12-27 05:26 UTC: a2fa045a: readLetter says changed only for a CardError; other errors say the page could not check it (conductor). Next: the 25 checks on the site pages, then agent.py.
 - 2026-12-27 05:50 UTC: security rounds 201 (A5) and 203 (changed/broken) PASS. Done: send.crm findings on letters.mjs (number/compared with typed number, sentences, repeat), contacts page shows pair number for card contacts, key.json atomic write (Info). Rebased onto send-228-tests 5b52b1eb: head bca8c82a. All touched parts green. Next: the 25 checks on site pages, then agent.py open-only.
 - 2026-12-27 05:55 UTC: on send-228-join a41ada99 (conductor) + 0289fe61: v0.2.28 version, its versions.json entry, features row letters-agents. Next: 25 checks on site pages, agent.py open-only.
+- 2026-12-27 06:02 UTC: security round 204 PASS; its Info (pairNumber uses mineCard key) fixed in 80617bcb. Next: 25 checks on site pages, agent.py open-only.
