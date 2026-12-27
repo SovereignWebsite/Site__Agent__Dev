@@ -252,3 +252,5 @@
 - 2026-12-27 19:11 UTC: security r237/r238 pass; file advice applied in send-234-dev 23594be3 (first line, checksum, .txt name, delete reminder, parts.json, swap fits from name-rule). Rule: run node tests/run.mjs --list with the gate. Next: tab key in IndexedDB (round 235).
 
 - 2026-12-27 19:15 UTC: security r239 pass (piece F) with 4 Infos + nit; answered in send-234-dev 7d417fd3 (about field, no take for tab identity, contact names fits, endpoints in ENDPOINTS; tripwire exception left to security/conductor). Next: tab key in IndexedDB (round 235).
+
+- 2026-12-27 19:26 UTC: security r240 pass (piece F whole); CRLF nit fixed send-234-dev e4ebcb50. Next: tab key in IndexedDB (round 235).
