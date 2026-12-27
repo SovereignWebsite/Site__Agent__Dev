@@ -27,6 +27,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - send-51-keys (v0.1.52) has nothing left open from me; waits for the conductor to join it and for security on 59f6ee02 if it wants.
 - Lessons today: put any `// comment` at the END of a JS line (several times a comment swallowed code); run scripts that write files only from the scratchpad (two PNGs once went into a push); check modules with `node --input-type=module --check < file`.
 
+- 27 Dec 01:00Z NOW (conductor, on Dinis 00:57Z "Now let's put this on the main site as a fully supported workflow"): all of #574 rows A1 to A5 by me alone. Start code: Site__Agent__Conductor e0d4967+ site/factory/dinis-cruz/cl-1/send.crm/letter/ (format.md, letter.mjs, stamp.mjs, envelope.mjs, page.mjs, agent.mjs, paper.mjs, test.mjs, try.cjs). Security advice: purpose an argument of readRecord; every letter 2,469 bytes; the two stamp sentences word for word. Order: (1) file halves not started, leave; (2) #573 with A1 (same button); (3) A2 to A4; (4) A5; then #522 step two, then reading time (security conditions in now.md 00:04Z). Base send-222-join 6d215318 (v0.2.24). Every new sentence needs Portuguese in assets/lang/pt.mjs. Tell the conductor when A1 is on a branch (#576 pages build on it). /secret/ is full: letter code loads only when a letter is given. Before every push: good.py, pictures, lang, the WHERE variant, and read the GitHub run.
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
