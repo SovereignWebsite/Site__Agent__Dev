@@ -292,3 +292,5 @@
 - 2026-12-27 22:36 UTC: security r255 pass (EKEYS choice) with Info + nit, answered in send-236-dev e392c25a. Resting until new work; piece B waits for Dinis; Drive switch waits for his trial.
 
 - 2026-12-27 22:42 UTC: trial page renamed /admin/drive-check/ by the conductor; my #605 comment edited. send-236-dev rebased on send-235-join e67c8f5c: e67c8f5c..54a0e4a2 (EKEYS choice + r255), for v0.2.36.
+
+- 2026-12-27 22:44 UTC: security r256 pass (98188212..e392c25a, same content as rebased dd5b7c92..54a0e4a2); piece E has nothing open from security. Resting.
