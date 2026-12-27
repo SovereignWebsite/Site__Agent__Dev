@@ -286,3 +286,5 @@
 - 2026-12-27 22:02 UTC: security r252: slice 3 code passes, /login/ policy refused; conductor agrees. Done in send-235-dev 50cdf36a: /login/ back to [], Drive parts on /login/drive/ ([server, drive], why: policy.js only with server, tests need it), identity-store.mjs shared. Sent to both.
 
 - 2026-12-27 22:09 UTC: security r253 pass (1ce39c6d..50cdf36a); round 252 closed; [server, drive] accepted. All of send-235-dev ac8878e9..50cdf36a passed by security. Waiting for the conductor to join v0.2.35.
+
+- 2026-12-27 22:25 UTC: v0.2.35 joined at send-235-join 944287d1 (from my 50cdf36a). EKEYS choice (two buttons) = send-236-dev 98188212; sent to conductor and security. Rule: run speed:speed when a page gets a new module. Then rest; piece B waits for Dinis.
