@@ -294,3 +294,5 @@
 - 2026-12-27 22:42 UTC: trial page renamed /admin/drive-check/ by the conductor; my #605 comment edited. send-236-dev rebased on send-235-join e67c8f5c: e67c8f5c..54a0e4a2 (EKEYS choice + r255), for v0.2.36.
 
 - 2026-12-27 22:44 UTC: security r256 pass (98188212..e392c25a, same content as rebased dd5b7c92..54a0e4a2); piece E has nothing open from security. Resting.
+
+- 2026-12-27 23:27 UTC: v0.2.36 small three done on send-236-dev (971592da..d875a22c): keyboard patch (cg-1.send.design) 645c8f96, use cases pt (cl-2.send.conductor) 6fd0f0b3, #617 hint d875a22c (claimed on the issue). Lessons: never build while a suite runs (did it again; reran); run home for any new page.
