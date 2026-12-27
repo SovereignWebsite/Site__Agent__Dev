@@ -192,3 +192,4 @@
 - 2026-12-27 04:49 UTC: conductor: v0.2.27 = send-574-letters as it stood (066d7155 without A3) + cl-2 587/588, joined as send-227-join. A3 (74d419c0), A5 and the 25 checks become v0.2.28; rebase onto send-227-join when given.
 - 2026-12-27 05:01 UTC: security round 197 PASS A3 with one Low (myKeys.get ignored until): fixed in 2416e3c8 with the wording Info. Next: A5.
 - 2026-12-27 05:08 UTC: A3 rebased onto send-227-join 88990901 (v0.2.27 base): send-574-letters d2992e5f + 3e44dae7. lang 22, swap 25, letter_page 6 pass. A5 next, with an agent command to mark a number compared (#578).
+- 2026-12-27 05:10 UTC: security round 199 PASS on the A3 fix. Starting A5.
