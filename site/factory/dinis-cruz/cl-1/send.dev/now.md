@@ -242,3 +242,5 @@
 - 2026-12-27 17:45 UTC: conductor 17:01Z and 17:14Z (reached 23 and 10 min late) done: send-605-keys rebased on send-233-join 0c536b0d, range 0c536b0d..a9a1237a (19a54512 keys; a9a1237a identity name on the card, rename, What can go wrong). All suites pass locally. Sent to the conductor and security. Open: tab identity key at once (asked the conductor).
 
 - 2026-12-27 18:19 UTC: conductor 17:28Z/17:29Z (17 and 15 min late) and security round 231 pass. a9a1237a joined by the conductor. New: send-605-keys 8c39b39b..9ade3a47 (tab identity key at once; risks one sentence each; swap line whole; pt). #605 note on principle 6: issuecomment-8126619909. Next: piece F, then counter forget.
+
+- 2026-12-27 18:40 UTC: conductor 17:46Z/17:57Z and security r233 (22 to 33 min late). Conductor did tab key + fits() itself (f3e7872c); my duplicate name-rule.mjs dropped. Gap repaired: send-605-keys d45b5b42..80a05bab (swap.mine fits() for names stored before the rule, with a test). Lesson: read notifications before starting a requested change; the conductor may already be doing it.
