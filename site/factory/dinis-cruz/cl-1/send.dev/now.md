@@ -217,3 +217,4 @@
 - 2026-12-27 12:07 UTC: security rounds 213 and 214 passed the letter page; round 213's two Infos done in 9423684b (send-576-letter-page). 4bb3d81e CI green on re-run; 9423684b CI queued. Waiting for send-230-join, then #576 P1.
 - 2026-12-27 12:32 UTC: #576 P1 pushed: send-576-use-case 17e0d7b5 on send-230-join e02f46b2 (/use-cases/write-to-each-other/, closed page). With the conductor and security; CI running.
 - 2026-12-27 12:39 UTC: P1 joined by the conductor as send-231-join 29f66944; its five repairs (true wording on who opens a letter, no 'we keep nothing', envelope drawing, step 2 fits, card = picture of your key) in ebb55943 on send-576-use-case-2. With security.
+- 2026-12-27 12:52 UTC: P1 all in send-231-join 71dfe734. Proposal (no code) on Issues__Send #574 for a backup that brings back the whole card: issuecomment-8120749899. Waiting for the conductor's choice.
