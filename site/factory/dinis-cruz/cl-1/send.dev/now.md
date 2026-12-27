@@ -216,3 +216,4 @@
 - 2026-12-27 11:55 UTC: conductor (11:52Z, read 11:55Z): the page and letter.py are in send-230-join; next #576 P1 when green; write state and compact. State written to restart.md.
 - 2026-12-27 12:07 UTC: security rounds 213 and 214 passed the letter page; round 213's two Infos done in 9423684b (send-576-letter-page). 4bb3d81e CI green on re-run; 9423684b CI queued. Waiting for send-230-join, then #576 P1.
 - 2026-12-27 12:32 UTC: #576 P1 pushed: send-576-use-case 17e0d7b5 on send-230-join e02f46b2 (/use-cases/write-to-each-other/, closed page). With the conductor and security; CI running.
+- 2026-12-27 12:39 UTC: P1 joined by the conductor as send-231-join 29f66944; its five repairs (true wording on who opens a letter, no 'we keep nothing', envelope drawing, step 2 fits, card = picture of your key) in ebb55943 on send-576-use-case-2. With security.
