@@ -61,6 +61,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
   - test_home.mjs:103: bar says "User area".
   - Also check: test_keyring (module, should still pass), test_browser_notes :115, test_feedback_page :27, test_device (accounts), test_lang (new English strings on pt pages? /pt/login exists?).
 
+- 27 Dec 15:42Z #605 A ADDITIONS (conductor 15:08Z, read 15:40Z; A is pushed as send-605-a fd8c7921 on 49a49211, head now send-233-join 3434500d): (1) mykey.js OUTSIDE an identity: make the key at once too; "Save a backup" small and optional like the swap's, never asked for or called needed; (2) after Sign out the page lists identities with "Use this one" and "New identity" (list exists in ways(); add a "New identity" label/button); (3) first start: bring the key from before in too, without asking if safe (CryptoKeys clone into the identity's DB), say it in one line; (4) a test of Dinis's exact case: old sealed key made as live today, no words -> remove and make new (test_sealed_page 4 does it via S.make; say so or drive the live flow). Leave website/assets/secret/pass-on.mjs alone (dev-ops). Also for E (do not build): write in #605 whether Drive needs drive.appdata or works with drive.file in a normal folder, and what each means for Google's consent screen and a second device. Dinis 15:10Z: a Drive identity asks nothing to remember; Google may read it.
+
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:
 1. `date -u`; `git pull` on dev.
