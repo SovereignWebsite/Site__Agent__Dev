@@ -246,3 +246,5 @@
 - 2026-12-27 18:40 UTC: conductor 17:46Z/17:57Z and security r233 (22 to 33 min late). Conductor did tab key + fits() itself (f3e7872c); my duplicate name-rule.mjs dropped. Gap repaired: send-605-keys d45b5b42..80a05bab (swap.mine fits() for names stored before the rule, with a test). Lesson: read notifications before starting a requested change; the conductor may already be doing it.
 
 - 2026-12-27 18:55 UTC: v0.2.34 branch send-234-dev (SGit-AI__Website__Send) = d45b5b42 + 80a05bab + da26a4dd (one name rule, secret/name-rule.mjs). Told conductor and security. Next: piece F.
+
+- 2026-12-27 19:01 UTC: piece F on send-234-dev 59f725bc (identity-file.mjs, login.js Take it with you + From a file, test_identity_file 4). Sent to conductor and security. Waiting: security first-line advice. Next: tab key in IndexedDB (round 235), separate commit.
