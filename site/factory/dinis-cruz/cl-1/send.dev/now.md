@@ -188,3 +188,4 @@
 - 2026-12-27 04:24 UTC: conductor tried c9de694c (EN + PT, PNG and JPEG 960): works. Three changes done in ba8fe6c1 (no /learn/letters/ link, quiet repeat line, Write a letter right after a card or answer). Next: A3, A5, the 25 checks.
 - 2026-12-27 04:30 UTC: security round 193 PASS (writing) with two Infos, fixed in 066d7155 (not-compared line in the write box; their name in the switch note). Dev-ops no-network test patch taken as 0a6df388. Next: A3, A5 (programs must work with no network), the 25 checks.
 - 2026-12-27 04:31 UTC: security round 194 PASS (ba8fe6c1); its reminder of the not-compared line is already in 066d7155 (crossed). Next: A3.
+- 2026-12-27 04:48 UTC: A3 pushed: send-574-letters 74d419c0 (key for one exchange or to keep on the name step, keep is default; until + no backup; myKeys.list deletes expired; delete after reading). Security 195 PASS on 066d7155. Next: A5 (programs for agents, no network), then try.cjs 25 checks.
