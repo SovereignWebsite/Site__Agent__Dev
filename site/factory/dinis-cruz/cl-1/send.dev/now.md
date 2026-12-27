@@ -254,3 +254,5 @@
 - 2026-12-27 19:15 UTC: security r239 pass (piece F) with 4 Infos + nit; answered in send-234-dev 7d417fd3 (about field, no take for tab identity, contact names fits, endpoints in ENDPOINTS; tripwire exception left to security/conductor). Next: tab key in IndexedDB (round 235).
 
 - 2026-12-27 19:26 UTC: security r240 pass (piece F whole); CRLF nit fixed send-234-dev e4ebcb50. Next: tab key in IndexedDB (round 235).
+
+- 2026-12-27 19:34 UTC: conductor opened send-234-join 11267a8d (from my 7d417fd3). send-234-dev rebased: 11267a8d..5f8077c2 (CRLF; take() checks with read() before saving, names entries, size). Next: tab key in IndexedDB (round 235) on this head.
