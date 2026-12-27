@@ -244,3 +244,5 @@
 - 2026-12-27 18:19 UTC: conductor 17:28Z/17:29Z (17 and 15 min late) and security round 231 pass. a9a1237a joined by the conductor. New: send-605-keys 8c39b39b..9ade3a47 (tab identity key at once; risks one sentence each; swap line whole; pt). #605 note on principle 6: issuecomment-8126619909. Next: piece F, then counter forget.
 
 - 2026-12-27 18:40 UTC: conductor 17:46Z/17:57Z and security r233 (22 to 33 min late). Conductor did tab key + fits() itself (f3e7872c); my duplicate name-rule.mjs dropped. Gap repaired: send-605-keys d45b5b42..80a05bab (swap.mine fits() for names stored before the rule, with a test). Lesson: read notifications before starting a requested change; the conductor may already be doing it.
+
+- 2026-12-27 18:55 UTC: v0.2.34 branch send-234-dev (SGit-AI__Website__Send) = d45b5b42 + 80a05bab + da26a4dd (one name rule, secret/name-rule.mjs). Told conductor and security. Next: piece F.
