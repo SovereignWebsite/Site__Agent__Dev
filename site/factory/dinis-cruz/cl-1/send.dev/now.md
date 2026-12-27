@@ -215,3 +215,4 @@
 - 2026-12-27 11:50 UTC: #576 P2 page pushed: send-576-letter-page 4bb3d81e (on c00dbe68): /learn/what-a-letter-proves/, linked under every opened letter and from /learn/. With the conductor and security. CI of c00dbe68 and 4bb3d81e running.
 - 2026-12-27 11:55 UTC: conductor (11:52Z, read 11:55Z): the page and letter.py are in send-230-join; next #576 P1 when green; write state and compact. State written to restart.md.
 - 2026-12-27 12:07 UTC: security rounds 213 and 214 passed the letter page; round 213's two Infos done in 9423684b (send-576-letter-page). 4bb3d81e CI green on re-run; 9423684b CI queued. Waiting for send-230-join, then #576 P1.
+- 2026-12-27 12:32 UTC: #576 P1 pushed: send-576-use-case 17e0d7b5 on send-230-join e02f46b2 (/use-cases/write-to-each-other/, closed page). With the conductor and security; CI running.
