@@ -117,6 +117,14 @@
   {
    "picture": "p20",
    "refused": "too small"
+  },
+  {
+   "picture": "p21",
+   "is": "secret",
+   "opens": "person",
+   "to": "sha256:f83654de98b396f7",
+   "signed": "by a key whose card is not in this set",
+   "text": "Signed inside, and made up."
   }
  ]
 }

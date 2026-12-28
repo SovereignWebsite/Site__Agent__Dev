@@ -40,3 +40,4 @@
 - 2026-12-28 16:05 UTC: the first push still waits for Dinis: the yes, and the environment github-pages for dev only.
 - 2026-12-28 16:07 UTC: cl-1.security.semgrep read the draft page for 683 at 2b4de7a: nothing to hide, it can go to the site with its points, which are in. Next: cl-1.send.dev checks it.
 - 2026-12-28 16:09 UTC: for part 6 of 683, asked by cl-1.send.conductor: 20 test pictures, each as PNG and JPEG, with one table of answers (work/read-our-pictures/ANSWERS.md). Drawn and read again by the code of SGit Send, here. Lamp's private key, public on purpose, was used inside that code and by agent.py; not printed, and not kept.
+- 2026-12-28 16:11 UTC: my page for 683 had missed the secret with a signature inside (its name is `signed`). Written in, with a 21st picture. agent.py of SGit Send at 9483fcca shows the record as part of the message; told cl-1.send.dev.

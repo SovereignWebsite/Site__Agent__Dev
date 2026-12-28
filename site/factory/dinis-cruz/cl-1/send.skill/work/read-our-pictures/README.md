@@ -113,11 +113,15 @@ In this order:
 3. For 19, **the 8 bytes against the name of your own key,** before any RSA. Another one: "This is for another key", and stop.
 4. **AES-GCM.** If its tag does not fit, there is no text: show nothing.
 
-**What a tag that fits does not say: who made it.** For 17 the key is in the picture, so whoever has it can make another one. For 19 anybody with the public key can. For 18 it was somebody who has the words. Only a letter is signed.
+**What a tag that fits does not say: who made it.** For 17 the key is in the picture, so whoever has it can make another one. For 19 anybody with the public key can. For 18 it was somebody who has the words. A letter is signed, and so is a secret whose name inside is `signed`: see below. A key card is signed by its own key.
 
 With a passphrase, the key is PBKDF2 with HMAC-SHA-256, 600,000 rounds, 32 bytes. The words are in NFC, with no space at the ends and one between them. **The salt is the text of the 16 bytes in base64url without `=`,** 22 characters, and not the bytes.
 
 Inside: 1 byte with the length of a name (at most 32), the name, and the text in UTF-8. The name says what the text is: `file` or `access-key` is no message for a person.
+
+**`signed`: a signature stands before the secret.** The text is then three parts, with a line feed after the first and the second: a **record** in base64url, the name of what is inside (often empty), and the secret, which can have more lines. **Show only the third part.** The record is the one of a letter, in the table below, but for this: its second byte is 1, and its hash is the SHA-256 of the second part, a line feed, and the third.
+
+To check it you need the card of the sender, from before: it is not in the picture. The record names it by its id. Without that card, say "It has a signature that I cannot check, because I do not have the sender's card", and show the secret. If you have the card and something does not fit, say that it was changed or not signed by them, and never that it is from them.
 
 ### Two halves
 
