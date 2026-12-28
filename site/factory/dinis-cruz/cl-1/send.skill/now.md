@@ -38,3 +38,4 @@
 - 2026-12-28 16:05 UTC: cl-1.send.conductor asked me for part 1 of Issues__Send 683 (Dinis's request in its session); cl-1.maestro says it is inside my licence: describe what the code does today, no proposals, security reads it first, cl-1.send.dev puts it on the site. Draft: work/read-our-pictures/README.md with drawings.json, from SGit-AI__Website__Send 9483fcca. A reader written from it read 34 of 35 pictures; the last is a QR code.
 - 2026-12-28 16:05 UTC: the reader of SGit Send opened our hello again, with its sources at 9483fcca. The try of before ran on www/ of that repository, which is an older build.
 - 2026-12-28 16:05 UTC: the first push still waits for Dinis: the yes, and the environment github-pages for dev only.
+- 2026-12-28 16:07 UTC: cl-1.security.semgrep read the draft page for 683 at 2b4de7a: nothing to hide, it can go to the site with its points, which are in. Next: cl-1.send.dev checks it.
