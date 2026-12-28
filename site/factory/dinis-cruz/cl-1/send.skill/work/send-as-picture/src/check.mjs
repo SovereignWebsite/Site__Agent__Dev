@@ -1,11 +1,15 @@
-/* check.mjs: a picture (pixels) to what it says, and what was checked. It never says that a picture is safe, or who made it. */
+/* check.mjs: a picture (pixels) to what it says. It never says that a picture is safe, who made it, or that its front is right. */
 import { readMessage } from './message.mjs'
 import { drawMessage, findMessage } from './carrier.mjs'
 import { drawFront, compareFront, FrontError } from './front.mjs'
-/** Throws when there is no message that fits its signature. Else { kind, content, id, key, front: { status, places } }. status: 'same', 'changed', 'shape' (cut, or not alone), 'letters' (this version cannot draw it).
- *  Believe the content, and never the front: 'same' does not find a change as small as a comma. */
+export const WARNINGS = {
+    changed: 'The words drawn on this picture are not the signed ones.', shape: 'This picture was cut, or has something around it. What is drawn on it can differ from what is signed.', letters: 'This version cannot draw the letters of this message. What is drawn on the picture can differ from what is signed.',
+}
+/** Throws when there is no message that fits its signature. Else { kind, content, id, key, signer, warning, drawn }.
+ *  Show the content, or drawn: the front, drawn again from what is signed (null when it cannot be). Never the picture that came.
+ *  warning: a key of WARNINGS, or null. NULL IS NOT GOOD NEWS: the comparison does not see small changes, and nobody may be told that a front was checked. */
 export async function checkPicture(picture) {
-    const bytes = findMessage(picture), message = await readMessage(bytes); let front
-    try { front = compareFront(picture, await drawFront(message), drawMessage(bytes).height) } catch (e) { if (!(e instanceof FrontError)) throw e; front = { status: 'letters', most: null, places: [] } }
-    return { ...message, front }
+    const bytes = findMessage(picture), message = await readMessage(bytes); let drawn = null, warning
+    try { drawn = await drawFront(message); const { status } = compareFront(picture, drawn, drawMessage(bytes).height); warning = status === 'same' ? null : status } catch (e) { if (!(e instanceof FrontError)) throw e; warning = 'letters' }
+    return { ...message, warning, drawn }
 }

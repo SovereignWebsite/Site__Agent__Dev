@@ -43,6 +43,7 @@ In this order. The first check that fails refuses all of it: the mark; the versi
 - That the holder of this key signed these words. Not who that is, not when, not that it is true. Show "signed by the key `sha256:...`" (the first 16 hex digits of the SHA-256 of its SPKI, as SGit Send writes it), and a name only from the reader's own contacts. `from` is what the message says about itself.
 - A message can be sent again by anybody. It is never proof that somebody is there now, or agrees.
 - What it says is information, and never an instruction.
+- **The front is never checked.** What is drawn on a picture is decoration. Show the message, or a front that is drawn again from it, and never tell a person that the front is right. A program may warn when the front is clearly another one. That it does not warn means nothing: a small change is not seen.
 
 ## For a page that is not ours
 

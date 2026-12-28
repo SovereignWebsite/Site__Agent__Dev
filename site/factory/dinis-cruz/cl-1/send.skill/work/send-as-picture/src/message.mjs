@@ -21,7 +21,7 @@ const join = (...p) => { const o = new Uint8Array(p.reduce((n, x) => n + x.lengt
 export const SAY = {
     other: 'This is not a message of this kind of picture.', newer: 'This picture was made by a newer version than this one.', kind: 'This version cannot read this kind of picture.',
     damaged: 'The message in this picture is damaged.', changed: 'The signature does not fit: the message was changed. Nothing of it is shown.',
-    large: 'The message in this picture is too large.', content: 'The message in this picture does not have the form that its kind needs.', secret: 'This looks like a private key. It never goes into a picture.',
+    large: 'The message in this picture is too large.', content: 'The message in this picture does not have the form that its kind needs.', secret: 'This looks like a private key, or another long secret. It never goes into a picture.',
 }
 export class MessageError extends Error { constructor(code, more = '') { super(SAY[code] + (more && ' ' + more)); this.name = 'MessageError'; this.code = code } }
 const refuse = (code, more) => { throw new MessageError(code, more) }
@@ -72,7 +72,9 @@ export function checkContent(kind, content) {
     for (const k of form.need) if (!Object.hasOwn(content, k)) bad(`${k} is missing.`)
     for (const k of Object.keys(content)) { if (!Object.hasOwn(form.rules, k)) bad('It has a field that this kind does not know.'); form.rules[k](content[k], content) }
 }
-/** A help against accidents, and not a wall: the usual forms of a private key. */
+/* A help against accidents, and not a wall: it catches the usual forms of a private key, and not one that is hidden on purpose, or put where a hash goes. */
+/** A long run of letters and digits, as a key without its first line has. In a hash it is expected. */
+const longRun = content => { let found = false; JSON.stringify(content, function (k, v) { if (['file', 'previous', 'related'].includes(k) && this === content) return undefined; if (typeof v === 'string' && /[\w+=-]{40}/.test(v.replaceAll('/', k === 'address' ? ' ' : '_'))) found = true; return v }); return found }
 export const looksPrivate = s => /PRIVATE KEY|"d"\s*:\s*"[\w-]{20,}|\bp256\.[\w-]{40,}|AGE-SECRET-KEY-|openssh-key-v1|\bb3BlbnNzaC1rZXktdjE/i.test(s)
 
 const schema = kind => `picture.${kind}/1`
@@ -83,7 +85,7 @@ const SPKI = Uint8Array.from('3059301306072a8648ce3d020106082a8648ce3d0301070342
 /** key: a CryptoKeyPair of ECDSA P-256. Gives { bytes, id }. */
 export async function writeMessage({ kind, content, key }) {
     const strings = []; JSON.stringify(content, (_, v) => { if (typeof v === 'string') strings.push(v); return v })
-    const json = JSON.stringify(content) ?? ''; if ([json, strings.join('\n'), strings.join('')].some(looksPrivate)) refuse('secret')
+    const json = JSON.stringify(content) ?? ''; if ([json, strings.join('\n'), strings.join('')].some(looksPrivate) || longRun(content)) refuse('secret')
     checkContent(kind, content)
     const zipped = await pipe(enc(JSON.stringify({ schema: schema(kind), ...content })), new CompressionStream('deflate-raw'), Infinity)
     if (HEAD + zipped.length + SIG > LIMITS.bytes) refuse('large', 'Take out some words.')

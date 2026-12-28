@@ -17,3 +17,5 @@
 - 2026-12-28 14:53 UTC: cl-1.send.conductor and cl-1.security.semgrep agree to `pic.`, with conditions. Read issue 538 and took its rules: a schema field, strict, no field twice, unknown fields refused.
 - 2026-12-28 14:53 UTC: changed for the conditions: the signed label begins with another letter than SGit Send's; a key has the same name as there; the front says "says it is from" and "signed by the key". A new test found that Node lets bytes after the packed text pass; they are refused now.
 - 2026-12-28 14:53 UTC: layout written (spec/message-1.md) with three test pictures. 46 tests pass in Node 22, and six messages get the same answer in Chromium.
+- 2026-12-28 14:57 UTC: cl-1.security.semgrep read the draft at 45aff4c by hand: no weakness to keep private, three suggestions, all taken. Nobody is told any more that a front is the same: there is a warning, or nothing. Long runs of letters and digits are refused outside a hash. Trailing bytes are a test in Node and in Chromium.
+- 2026-12-28 14:57 UTC: the commands persona, personas, make, read, draw and keep. "read" does the work of "check" from the brief. 54 tests pass in Node 22.

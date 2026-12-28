@@ -52,7 +52,9 @@ test('no signature counts here and at SGit Send, and a key has the same name in 
 })
 test('a private key is refused before anything is made', async () => {
     const pem = ['-----BEGIN', 'PRIVATE', 'KEY-----'].join(' '), jwk = JSON.stringify(await subtle.exportKey('jwk', key.privateKey))
-    for (const note of [pem, pem.toLowerCase(), jwk, 'p256.' + 'A'.repeat(60)]) await refused(writeMessage({ kind: 'label', content: { ...LABEL, note }, key }), 'secret')
+    for (const note of [pem, pem.toLowerCase(), jwk, 'p256.' + 'A'.repeat(60), 'Qz7'.repeat(15), 'ab'.repeat(32), 'aB+/'.repeat(11)]) await refused(writeMessage({ kind: 'label', content: { ...LABEL, note }, key }), 'secret')
+    await refused(writeMessage({ kind: 'knowledge', content: { ...GRAPH, address: 'https://example.com/#' + 'Qz7'.repeat(15) }, key }), 'secret')
+    await writeMessage({ kind: 'knowledge', content: { ...GRAPH, previous: 'ab'.repeat(32), address: 'https://example.com/articles/a/long/road/with/many/parts/in/it.html' }, key })
     // Known limit, written down here: a key that is cut in pieces, with other words between them, is not found.
     const pieces = { ...GRAPH, things: [['a', pem.slice(0, 15)], ['b', pem.slice(15)]], statements: [[0, 'x', 1]] }; await writeMessage({ kind: 'knowledge', content: pieces, key })
 })
