@@ -66,8 +66,14 @@ node picture.mjs read label.png --file budget.xlsx
 - "You have no name for this key" means that nobody knows yet whose it is. The person asks the other one by another way, and compares the key. Only then, and only when your user says so: `node picture.mjs keep label.png Ana`
 - Nothing was read? The picture may be too small a copy, or cut. Ask for it again, as a file and not as a photo.
 
+## Hello
+
+`node picture.mjs hello --as work --name "Ana" --out hello.png` makes a picture that says "here is my key". **Only to try it, for now:** this program cannot open yet what somebody encrypts for that key. Say so before you make one.
+
+When you read one, it says "here is my key", and no more. Anybody can send it again. The person compares the text "to compare" with its owner, on a call or face to face.
+
 ## What it cannot do
 
-Encrypt. Send. Say who somebody is. Show letters that are not Latin. Take back what was sent. A chat was not tried yet: copies as JPEG down to 640 dots wide were read on our own computer.
+Encrypt or open what is encrypted. Read the pictures that SGit Send draws. Send. Say who somebody is. Show letters that are not Latin. Take back what was sent. A chat was not tried yet: copies as JPEG down to 640 dots wide were read on our own computer.
 
 All fields and limits: `../spec/message-1.md`.

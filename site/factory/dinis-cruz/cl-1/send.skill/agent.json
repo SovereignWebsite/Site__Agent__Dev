@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; layout of version 1 fixed; draft with commands and SKILL.md in work/send-as-picture; the workplace repository does not exist yet",
- "updated": "2026-12-28T14:59Z",
+ "state": "licence round open; layout and examples fixed; draft with label, knowledge, hello, commands and SKILL.md in work/send-as-picture; the workplace repository does not exist yet",
+ "updated": "2026-12-28T15:01Z",
  "waiting_on": [
   {
    "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",

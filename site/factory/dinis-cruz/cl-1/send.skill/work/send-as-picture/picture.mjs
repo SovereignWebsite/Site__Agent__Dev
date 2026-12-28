@@ -4,6 +4,7 @@
   node picture.mjs persona NAME                    makes a new persona: a key that signs, on this computer
   node picture.mjs personas                        lists them
   node picture.mjs make KIND FILE.json --as NAME --out PICTURE.png      KIND is label or knowledge. Shows the words. A person looks, and a person sends
+  node picture.mjs hello --as NAME --name "What you call yourself" --out HELLO.png      "here is my key": the key card of SGit Send
   node picture.mjs read PICTURE ...                what is signed in each picture, and how they are linked. --file FILE: is this the file of the label?
   node picture.mjs draw PICTURE --out FRONT.png    draws the front again from what is signed
   node picture.mjs keep PICTURE NAME               remembers the key of this picture under a name that YOU give it
@@ -20,10 +21,11 @@ import { writeMessage, readMessage, keyName, MessageError } from './src/message.
 import { compose, CarrierError } from './src/carrier.mjs'
 import { drawFront, FrontError } from './src/front.mjs'
 import { toPng, toPixels, ImageError, LIMITS } from './src/image.mjs'
-import { checkPicture, WARNINGS } from './src/check.mjs'
+import { checkPicture, ElsewhereError, WARNINGS } from './src/check.mjs'
+import { writeHello, readHello, CardError } from './src/hello.mjs'
 class Stop extends Error {}
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'-]{0,39}$/u
-const stop = m => { throw new Stop(m) }, { subtle } = globalThis.crypto, P256 = { name: 'ECDSA', namedCurve: 'P-256' }, say = s => console.log(s)
+const stop = m => { throw new Stop(m) }, { subtle } = globalThis.crypto, P256 = { name: 'ECDSA', namedCurve: 'P-256' }, RSA = { name: 'RSA-OAEP', hash: 'SHA-256' }, say = s => console.log(s)
 
 // ---- the personas: one file for each, for the owner only, and never inside a repository
 function home() {
@@ -34,7 +36,14 @@ function home() {
 }
 const nameOf = n => (typeof n === 'string' && /^[a-z0-9][a-z0-9-]{0,31}$/.test(n) ? n : stop('A name of a persona has 1 to 32 small letters, digits and hyphens.'))
 const WINDOWS = process.platform === 'win32', mine = f => { const s = lstatSync(f); return s.isFile() && (WINDOWS || !(s.mode & 0o077)) }          // a file, not a link, and only its owner can read or write it
-const place = n => path.join(home(), 'personas', nameOf(n) + '.jwk')
+const place = n => path.join(home(), 'personas', nameOf(n) + '.jwk'), opener = n => path.join(home(), 'personas', nameOf(n) + '.opens.jwk')
+/** The public half of the key that opens what is encrypted for this persona. The key is made at the first hello, and kept beside the one that signs. */
+async function openerOf(n) {
+    const f = opener(n)
+    if (!existsSync(f)) { const k = await subtle.generateKey({ ...RSA, modulusLength: 4096, publicExponent: Uint8Array.of(1, 0, 1) }, true, ['encrypt', 'decrypt']); fresh(f, JSON.stringify(await subtle.exportKey('jwk', k.privateKey)), 0o600); return { made: true, key: k.publicKey } }
+    if (!mine(f)) stop(`Other people on this computer can read a key of ${n}, so it is not used.`)
+    try { const { kty, n: modulus, e } = JSON.parse(readFileSync(f, 'utf8')); return { made: false, key: await subtle.importKey('jwk', { kty, n: modulus, e }, RSA, true, ['encrypt']) } } catch { return stop(`A key of ${n} cannot be read.`) }
+}
 async function load(n) {
     const f = place(n); if (!existsSync(f)) stop(`There is no persona ${n}. Make it: node picture.mjs persona ${n}`)
     if (!mine(f)) stop(`Other people on this computer can read the key of ${n}, so it is not used.`)
@@ -57,6 +66,7 @@ const file = f => { let s; try { s = statSync(f) } catch { stop(`${f} cannot be 
 // ---- what a message says, as lines of text. The message has no control characters, so nothing in it can end a line
 const day = () => new Date().toISOString().slice(0, 10)
 function words({ kind, content: c }) {
+    if (kind === 'hello') return [`says their name is: ${c.name}`, `to compare: ${c.compare}`, `the key that encrypts: ${c.opens}`, `says it was made on: ${c.date}`, ...c.mailbox ? [`mailbox: ${c.mailbox}`] : []]
     const l = [`title: ${c.title}`, `version: ${c.version}`]
     if (kind === 'label') l.push(`class: ${c.class}`, `for: ${c.for.join(' | ')}`, `says it is from: ${c.from}`); if (c.note) l.push(`note: ${c.note}`); if (c.until) l.push(`good until: ${c.until}`); if (c.date) l.push(`says it was made on: ${c.date}`)
     if (kind === 'knowledge') { const n = i => `${c.things[i][0]} "${c.things[i][1]}"`; c.statements.forEach(([a, r, b]) => l.push(`statement: ${n(a)} -> ${r} -> ${n(b)}`)); const used = new Set(c.statements.flatMap(s => [s[0], s[2]])); c.things.forEach((_, i) => used.has(i) || l.push(`thing: ${n(i)}`)); c.words?.forEach(([w, m]) => l.push(`the word "${w}": ${m}`)); if (c.address) l.push(`address: ${c.address}`) }
@@ -66,7 +76,7 @@ const framed = lines => { const w = randomBytes(6).toString('hex'); say(`---- ${
 
 const DO = {
     async persona([n]) { const f = place(n), key = await subtle.generateKey(P256, true, ['sign', 'verify']); fresh(f, JSON.stringify(await subtle.exportKey('jwk', key.privateKey)), 0o600); say(`The persona ${n} is made. Its key is ${await signerOf(key)}.\nIts private half is in ${f}. Whoever has that file can sign as ${n}. Never send it, print it or commit it, and keep it out of folders that Dropbox, iCloud or OneDrive copies.${WINDOWS ? '\nOn Windows this tool cannot check who can read the key.' : ''}`) },
-    async personas() { const all = readdirSync(path.join(home(), 'personas')).filter(f => f.endsWith('.jwk')).sort(); if (!all.length) say('There is no persona yet.'); for (const f of all) { const n = f.slice(0, -4); say(`${n}  ${await signerOf(await load(n))}`) } },
+    async personas() { const all = readdirSync(path.join(home(), 'personas')).filter(f => /^[a-z0-9-]+\.jwk$/.test(f)).sort(); if (!all.length) say('There is no persona yet.'); for (const f of all) { const n = f.slice(0, -4); say(`${n}  ${await signerOf(await load(n))}`) } },
     async make([kind, json], { as, out }) {
         if (!['label', 'knowledge'].includes(kind)) stop('KIND is label or knowledge. The others are not built yet.'); if (!as) stop('Say which persona signs: --as NAME'); if (!out?.endsWith('.png')) stop('Say where the picture goes: --out PICTURE.png')
         if (existsSync(out)) stop(`${out} is there already. Nothing was written over.`)
@@ -74,13 +84,20 @@ const DO = {
         const { bytes, id } = await writeMessage({ kind, content, key: await load(as) }), m = await readMessage(bytes); fresh(out, toPng(compose(await drawFront(m), bytes)))
         say(`${out} is made, signed by the persona ${as}, ${m.signer}. It is NOT encrypted, and it was not sent.\nIts number is ${id}\nEverybody who gets it can read this:`); words(m).forEach(x => say('  ' + x)); say('Show these words and the picture to the person. The person decides, and the person sends it, as a file if that is possible.')
     },
+    async hello(_, { as, name, out }) {
+        if (!as || !name || !out?.endsWith('.png')) stop('node picture.mjs hello --as NAME --name "What you call yourself" --out HELLO.png'); if (existsSync(out)) stop(`${out} is there already. Nothing was written over.`)
+        const signing = await load(as), { made, key } = await openerOf(as), bytes = await writeHello({ encryptKey: key, signing, name: name.normalize('NFC') }), m = await readHello(bytes); fresh(out, toPng(compose(await drawFront(m), bytes)))
+        say(`${out} is made: the public keys of the persona ${as}. It was not sent.\nEverybody who gets it can read this:`); words(m).forEach(x => say('  ' + x))
+        if (made) say(`A key that opens was made for it: ${opener(as)}. Whoever has that file can open what is encrypted for ${as}. Lost, nobody can open it.`)
+        say('This program does not open what is encrypted yet, and SGit Send in a browser does not know this key. So do not use it for something real yet.')
+    },
     async read(files, { file: other }) {
         if (!files.length) stop('Give one picture or more.'); const names = known(), all = []; let failed = 0
-        for (const f of files) { try { all.push({ f, ...await checkPicture(toPixels(file(f))) }) } catch (e) { if (![Stop, MessageError, CarrierError, ImageError].some(k => e instanceof k)) throw e; failed++; say(`${f}: nothing was read. ${e.message}`) } }
+        for (const f of files) { try { all.push({ f, ...await checkPicture(toPixels(file(f))) }) } catch (e) { if (![Stop, MessageError, CarrierError, ImageError, CardError, ElsewhereError].some(k => e instanceof k)) throw e; failed++; say(`${f}: nothing was read. ${e.message}`) } }
         const by = new Map(all.map(x => [x.id, x])), print = other ? createHash('sha256').update(file(other)).digest('hex') : null
         for (const x of all) {
             const c = x.content, who = Object.hasOwn(names, x.key) ? `, the key that you call ${names[x.key]}` : '. You have no name for this key: ask the person, by another way, if it is theirs'
-            say(`${x.f}: a ${x.kind} message. The signature fits the key ${x.signer}${who}.\nThe number of this picture: ${x.id}`); framed(words(x)); say('What this does not say: who the person is, when it was signed, or that it is true.')
+            say(`${x.f}: ${x.kind === 'hello' ? 'a hello, the key card of somebody' : `a ${x.kind} message`}. The signature fits the key ${x.signer}${who}.\nThe number of this picture: ${x.id}`); framed(words(x)); say(x.kind === 'hello' ? 'It says "here is my key", and no more. Anybody can send it again. It does not say who the person is, that they are there now, or that they agree to something.' : 'What this does not say: who the person is, when it was signed, or that it is true.')
             if (x.warning) say(`WARNING: ${WARNINGS[x.warning]} Believe the words above.`)
             if (c.until && c.until < day()) say(`Its date has passed: ${c.until}.`)
             if (c.previous) { const p = by.get(c.previous); say(p ? `It follows ${p.f}, which is here${p.key === x.key ? ', signed by the same key' : '. ANOTHER KEY signed that one'}.` : `It follows a picture that is not here (${c.previous.slice(0, 16)}).`) }
@@ -99,7 +116,7 @@ const DO = {
 }
 async function main([what, ...rest]) {
     if (!Object.hasOwn(DO, what ?? '')) stop(readFileSync(new URL(import.meta.url), 'utf8').match(/\n\n([\s\S]*?)\n\n/)[1])
-    const args = [], flags = {}; for (let i = 0; i < rest.length; i++) { if (!rest[i].startsWith('--')) { args.push(rest[i]); continue } const k = rest[i].slice(2); if (!['as', 'out', 'file'].includes(k) || rest[i + 1] === undefined) stop(`${rest[i]} is not known here, or has nothing after it.`); flags[k] = rest[++i] }
+    const args = [], flags = {}; for (let i = 0; i < rest.length; i++) { if (!rest[i].startsWith('--')) { args.push(rest[i]); continue } const k = rest[i].slice(2); if (!['as', 'out', 'file', 'name'].includes(k) || rest[i + 1] === undefined) stop(`${rest[i]} is not known here, or has nothing after it.`); flags[k] = rest[++i] }
     await DO[what](args, flags)
 }
-main(process.argv.slice(2)).catch(e => { console.error([Stop, MessageError, CarrierError, ImageError, FrontError].some(k => e instanceof k) ? e.message : `A fault of this program, not of your picture: ${e.name}`); process.exitCode = 1 })
+main(process.argv.slice(2)).catch(e => { console.error([Stop, MessageError, CarrierError, ImageError, FrontError, CardError, ElsewhereError].some(k => e instanceof k) ? e.message : `A fault of this program, not of your picture: ${e.name}`); process.exitCode = 1 })

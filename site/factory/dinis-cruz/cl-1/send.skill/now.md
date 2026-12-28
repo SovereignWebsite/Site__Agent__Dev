@@ -21,3 +21,5 @@
 - 2026-12-28 14:57 UTC: the commands persona, personas, make, read, draw and keep. "read" does the work of "check" from the brief. 54 tests pass in Node 22.
 - 2026-12-28 14:59 UTC: cl-1.security.semgrep read the commands at 6bf67d9 by hand: fine to go public, four small points. All in: contacts.json is guarded and written whole, the words on synced folders and backups, the words on Windows (not tried on Windows), tests for a worktree and for a link.
 - 2026-12-28 14:59 UTC: first draft of skill/SKILL.md, with tests that its examples and commands work. No agent has tried it. 58 tests pass in Node 22.
+- 2026-12-28 15:01 UTC: cl-1.send.conductor: all five conditions are met on paper. The header and the three files in examples/ stay as they are; a test holds them.
+- 2026-12-28 15:01 UTC: hello made: the key card v2 of SGit Send, unchanged. The reader of SGit Send (3d55775, run here, not the live site) opened one as PNG and as a JPEG 800 wide. 64 tests pass in Node 22. Not read by security yet.
