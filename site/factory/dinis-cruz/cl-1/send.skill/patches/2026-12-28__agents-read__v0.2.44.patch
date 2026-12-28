@@ -1,5 +1,5 @@
 diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
-index 068a47e..2377eca 100644
+index 068a47e..1879109 100644
 --- a/website/pages/agents/read/index.md
 +++ b/website/pages/agents/read/index.md
 @@ -14,6 +14,8 @@ It describes what the code of this site does, read at SGit-AI/SGit-AI__Website__
@@ -44,7 +44,7 @@ index 068a47e..2377eca 100644
  
 +## 8. If you make a picture
 +
-+Everything above is for a reader. A maker has to choose, and this is what our code chooses, at v0.2.43. **Never make one with an encryption of your own,** and make every key, nonce, salt and letter from the random numbers of your system.
++Everything above is for a reader. A maker has to choose, and this is what our code chooses, at v0.2.43, or, where it says so, a rule for you. **Never make one with an encryption of your own,** and make every key, nonce, salt and letter from the random numbers of your system.
 +
 +### The bytes
 +
@@ -59,8 +59,8 @@ index 068a47e..2377eca 100644
 +
 +### The strip
 +
-+- **Rows and columns:** for each R from 8 to 160, the smallest D, a multiple of 8, that holds the data. Of these, take the one that gives the largest cells in the place that you have. A cell is a whole number of pixels, the same in both directions. Our card gives it 936 x 640 in a picture of 1080 x 1350.
-+- **At least 6 pixels for a cell.** With 5 or 4 not every JPEG copy could be read. No room for 6? Then the message is too long for this picture.
++- **Rows and columns:** a good way is to try each R from 8 to 160, with the smallest D, a multiple of 8, that holds the data, and to take the one that gives the largest cells in the place that you have. Our code is simpler: it tries strips from 1.25 to 5 times as wide as high. A cell is a whole number of pixels, the same in both directions. Our card gives it 936 x 640 in a picture of 1080 x 1350.
++- **A rule for you: at least 6 pixels for a cell,** and a shorter message when there is no room for that. Our own card goes lower. It takes the largest cell that fits, and refuses only under 3 pixels: in its place that is 6 pixels up to about 2,500 bytes, 5 at 3,000, and 4 at 4,000 to 4,500, which is the most that it takes. JPEG copies of such cards, 640 to 1080 wide at quality 70, were all read. What counts is the cell in the copy: under 2 pixels not every one was read.
 +- Leave the light border of 2 cells free on every side.
 +
 +### The drawing
@@ -68,8 +68,8 @@ index 068a47e..2377eca 100644
 +- **The size of the marks** is the largest of the 24 that holds the data. Our cards take at most 2,600 bytes.
 +- **The scale:** a point (x, y) of the plan is at (0.75 x, 0.75 y) in a picture of 1200 x 1500, where the middle of pixel i is at i + 0.5.
 +- **A mark** fills its place but for a small gap: from 0.055 to 0.945 of its length along the row, and of the height of the row. For sizes under 12 it is 0.025 to 0.975. So mark j of n reaches from l x (j + 0.055) / n to l x (j + 0.945) / n, between the two lines of its row. Paint it as a shape with these corners, and with a point in the middle of its long sides where the row is bent. A round dot in the middle, a third of a mark in radius, was read as well, and needs no repair in the blossom, where a few marks of the full shape miss their own middle.
-+- **What lies under the marks** is the colour of `00`, and a mark of `00` is not painted. Outside the patches the ground can be anything. If all of the picture has a colour of the key, a reader may try many wrong plans before the right one.
-+- **The marks after the last byte** get the numbers 0, 1, 2, 3 in turn. No reader looks at them.
++- **What lies under the marks** is the colour of `00` in our drawings, and a mark of `00` is not painted. A reader does not check that. Outside the patches the ground can be anything. If all of the picture has a colour of the key, a reader may try many wrong plans before the right one.
++- **The marks after the last byte** get the number of the mark, counted from 0, modulo 4. So they go on from where the data ends, and do not always begin with 0. No reader looks at them.
 +- **The four colours** go from dark to light in about even steps, `00` the darkest and `11` the lightest. No two may be nearer than 25 by the distance above, and further is better. In the round marks the dark rings have the colour of `00`, the light one that of `11`, and the small disc that of `10`, which has to be light enough to count as light: over 118.
 +- Keep words and ornaments away from the round marks, the key and the patches.
 +
