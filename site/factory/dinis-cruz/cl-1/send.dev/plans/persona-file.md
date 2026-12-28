@@ -76,7 +76,23 @@ The reader checks each key before it keeps anything: the private key opens what 
 
 ### 2.4 `sent` and `other`
 
-Entries of the keyring as the page keeps them. Each has a `kind` (a text of at most 100) and may have an `id` (at most 200). **An entry with an `endpoint` that is not one of Send's own servers is refused** (`https://send.sgraph.ai`, `https://dev.send.sgraph.ai`, `http://localhost:8787`), so that a file cannot point the page at a server of somebody else. The other fields of an entry (the key of a transfer, the secret that deletes it) are taken as they are.
+Entries of the keyring as the page keeps them (`send-keyring.js` of the API). Each has a `kind` (a text of at most 100) and may have an `id` (at most 200). **An entry with an `endpoint` that is not one of Send's own servers is refused** (`https://send.sgraph.ai`, `https://dev.send.sgraph.ai`, `http://localhost:8787`), so that a file cannot point the page at a server of somebody else. The comparison is of the exact text: no slash at the end, no other case, nothing before the host.
+
+The fields an entry can have, as the pages of v0.2.42 write them:
+
+| Field | In | What |
+|---|---|---|
+| `kind` | all | `send-transfer`, `sgit-vault-key`, `sgit-read-key` or `send-access-token` |
+| `id`, `created` | all | the keyring's own id, and when the entry was made |
+| `label` | all | a text for the person: the name of the file and how it opens, the name of a vault, or the host of an access key |
+| `value` | all | the key: for a transfer `<id>/<key part>`, for Google Drive `<address>/<key part>`, a vault key, a read key, or an access key |
+| `endpoint` | transfer, vault keys, access key | the server: checked as above |
+| `transferId`, `deleteSecret`, `size`, `ends`, `most` | transfer | its id at the server, the secret that deletes it, the size, when it ends, how many downloads |
+| `where`, `fileId` | a file in Google Drive | `"google-drive"`, and the id of the file in that Drive |
+| `link` | transfer, Google Drive | the address that opens it, on send.sgit.ai |
+| `vaultId` | vault keys | the id of the vault |
+
+Which of these hold an address, and must be checked like `endpoint` before a reader keeps them, is with security (see 5).
 
 ### 2.5 `removed`
 
@@ -105,14 +121,16 @@ When a key of the file is already in this browser, in another persona, the page 
 
 ## 4. For an agent that makes one
 
-1. Make the keys yourself, and keep the file where only the person gets it: it is the persona.
-2. Plain JSON is enough: `format`, `version: 1`, `made`, `identity` (`name`, `ends: "never"`, `until: null`), `keys` with at least one RSA key (and, for a card, a P-256 key and its card), and empty `contacts`, `sent` and `other`.
+1. Make the keys yourself, and keep the file where only the person gets it: it is the persona. **A persona that an agent makes is one that the agent has held.** Say so to the person, and tell them that a new persona made in their own browser has never left it.
+2. RSA keys of **4096 bits with the exponent 65537**, and no other size: the formats of Send depend on it (a letter is always 2,469 bytes with blocks of 512, an answer has 512 bytes, and a key card takes an SPKI of 500 to 600 bytes). Plain JSON is enough: `format`, `version: 1`, `made`, `identity` (`name`, `ends: "never"`, `until: null`), `keys` with at least one RSA key (and, for a card, a P-256 key and its card), and empty `contacts`, `sent` and `other`.
 3. Without a `sign` and a `card` the persona can open and send, but has no card to swap; the page can make one later.
 4. Never put a server of your own in an entry: the page refuses the whole file.
 5. Hand the file to the person by a way that is meant for it, never in a chat that keeps it. Tell them to delete it once it is in their browser.
 
-## 5. Open questions for security
+## 5. Agreed with security (28 Dec 2026, 20:36Z), for the code that comes
 
-- Should a file made by an agent be marked as such (a field the page shows), so that a person knows they did not make it in a browser?
-- Should the page refuse a key smaller than 4096 bits, or accept what Web Crypto accepts?
-- `made` is not checked when read. Should a file from the future, or too old, say so?
+- **No mark of the maker is trusted.** The page says on every file that it brings in: "Whoever made this file has had its private keys. If that was not you, or a program you trust on your own computer, make a new persona instead." A `made_by` text, if there is one, is shown as the maker's own words, and never as a reason to trust.
+- **Only RSA of 4096 bits with the exponent 65537** is taken, with words that say so (in EPAIR, or a code of its own). A smaller key would make a persona whose letters and cards break later, far from the cause.
+- **`made`** is never refused for its date, and never used for a decision. The page shows it as "the file says it was made on ...". A date that cannot be read stays EFIELD.
+- **Every field of an entry that holds an address or a host** is checked like `endpoint`, as an exact text against Send's own. The list in 2.4 says which fields there are.
+- Plain JSON with no checksum stays: the checksum was never security.
