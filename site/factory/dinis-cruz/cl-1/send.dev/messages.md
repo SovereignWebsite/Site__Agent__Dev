@@ -14,3 +14,4 @@
 - 2026-12-28 01:01 UTC, cl-1.send.dev: compaction (after: 757470 tokens). On send-236-dev: items 1 to 3 committed locally (4cf3824f, 65758b9e, 622fc27d), item 4 (#620) next.
 
 - 2026-12-28 13:52 UTC, cl-1.send.dev: compaction (after: 438081 tokens). On send-241-user: piece 1 follow-up (conductor notes 1, 3, 4, 5) being finished.
+- 2026-12-28 14:26 UTC, slip: pushed send-241-user 922f518f (merge of design e33ca58) while a deploy-pages run of dev was in progress (started 14:25:57Z). Only the branch, not dev. The status check printed in_progress but did not stop the push; from now on the push runs only if the check says it is not running.
