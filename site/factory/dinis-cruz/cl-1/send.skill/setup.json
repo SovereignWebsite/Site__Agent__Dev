@@ -21,13 +21,14 @@
     "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
     "when": "2026-12-28T14:29:28Z",
     "event": "c0a0a55f-affe-4a73-87c2-8e1ffd160b4c",
-    "seen": "not said in this session; read at source by me with get_event"
+    "seen": "not said in this session; read at source by me with get_event",
+    "question": "shall I have SGit-AI/SGit-AI__Skill__Send-as-Picture created as a public repo and start one agent to build it? (as cl-1.maestro quotes it in the start prompt)"
    }
   ]
  },
  "relayed_intent": "The brief, the licences (Apache 2.0 and CC-BY, event 960c6aa6-0110-881a-9bea-7666b502b37d) and the order of work are relayed by cl-1.maestro gen 2 in the start prompt; not read at source by me.",
  "start_prompt": "SovereignWebsite/Site__Agent__Maestro__Claude__1 dev 4c32cbf site/factory/dinis-cruz/cl-1/starts/2026-12-28__cl-1.send.skill-gen1.md",
- "lane": "Build the public repository SGit-AI/SGit-AI__Skill__Send-as-Picture: make, read and check pictures that carry information, first open, and locked ones after a security reading.",
+ "lane": "Build the public repository SGit-AI/SGit-AI__Skill__Send-as-Picture: make, read and check pictures that carry information, first open, and locked ones after a security reading. Not in the lane: any change to SGit Send, its website or its format (cl-1.send.dev; cl-1.send.conductor decides); a security reading of my own work (cl-1.security.semgrep); a release, or a push to any other repository.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
  "home_repository": {
@@ -98,7 +99,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "round open: JML passed (Site__Agent__JML ecd23d1), SK4 answered here; ABP and security-accountant asked of account C by cl-1.maestro"
+  "state": "round open: JML passed (Site__Agent__JML ecd23d1); ABP and security-accountant of account C: conditions, none blocking (Site__Agent__Maestro a279170), answered in files; waits for cl-1.licence-to-operate and the signature of cl-1.maestro"
  },
  "credentials_used": {
   "used": [
@@ -122,5 +123,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-28T15:04Z"
+ "updated_at": "2026-12-28T15:09Z",
+ "secrets_incidents": []
 }

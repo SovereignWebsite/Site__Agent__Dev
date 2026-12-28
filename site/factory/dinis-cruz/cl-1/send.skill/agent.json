@@ -16,15 +16,20 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
  "state": "licence round open; the first push of the workplace is ready in work/, and not pushed",
- "updated": "2026-12-28T15:06Z",
+ "updated": "2026-12-28T15:09Z",
  "waiting_on": [
   {
-   "what": "licence: ABP and security-accountant, then the signature",
-   "who": "account C, asked by cl-1.maestro@dinis; cl-1.licence-to-operate@dinis",
+   "what": "licence: the draft, and the signature",
+   "who": "cl-1.licence-to-operate@dinis, then cl-1.maestro@dinis",
    "since": "2026-12-28"
   },
   {
-   "what": "a setting of the workplace, wished by security: only dev may deploy to the environment github-pages",
+   "what": "the yes to the first push, which publishes the page (SS3), and a rule for later pushes; asked by cl-1.maestro",
+   "who": "Dinis Cruz",
+   "since": "2026-12-28"
+  },
+  {
+   "what": "a setting of the workplace: only dev may deploy to the environment github-pages (K1)",
    "who": "Dinis Cruz, through cl-1.maestro@dinis",
    "since": "2026-12-28"
   }

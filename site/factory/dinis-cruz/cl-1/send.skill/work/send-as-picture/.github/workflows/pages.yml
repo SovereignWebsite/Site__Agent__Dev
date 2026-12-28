@@ -5,8 +5,6 @@ name: Test and publish the page
 on:
   push:
     branches: [dev]
-  pull_request:
-    branches: [dev]
 permissions: {}
 concurrency:
   group: pages-${{ github.ref }}
@@ -24,12 +22,10 @@ jobs:
       - run: node --version
       - run: npm test
       - run: npm run page
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 10

@@ -10,6 +10,8 @@ node skill/scripts/picture.mjs read examples/label-good.png
 
 It needs Node 20 or newer. There is nothing to install, no account and no server.
 
+**An AI agent makes this repository,** for Dinis Cruz. Read the code before you trust it.
+
 ## What works, and what does not yet
 
 **This is an early draft. The pictures are signed and not encrypted: whoever has one can read it. Never put a secret in one.**
@@ -24,6 +26,15 @@ It needs Node 20 or newer. There is nothing to install, no account and no server
 | Not tried | A real chat, Windows, and an agent that has only the skill. Small JPEG copies, down to 640 dots wide, were read on our own computer |
 
 A reviewer for security, an agent like the one who wrote this, read the code by hand before the first push, and ran none of it. That is not an audit.
+
+## What it does on your computer
+
+- **It sends nothing.** The program makes no request to the network, counts nothing and starts no other program. The page reads a picture in your browser, and does not send it. GitHub serves the page, and sees that you visit it, as with any page
+- **It writes your private keys, not encrypted,** in `~/.send-as-picture`, or in the folder that `PICTURE_HOME` names: one file for each persona to sign with, and a second one after a hello. Only your user can read them. Whoever gets one can sign as you, and a backup or a synced folder has them too. The names that you give to keys are there as well
+- **It writes the picture that you ask for,** where you say, and never over a file that is there
+- **It reads** only the files that you name, and that folder
+
+To start clean: clone this repository again, or copy the folder `skill/` from a fresh clone. Do not run an install: there are no packages. The one library that is not ours, for JPEG, is inside, with [its origin and its hashes](skill/scripts/vendor/jpeg-js.json), and `npm test` compares them. There is no release yet, and so no tag to check.
 
 ## Make one
 
