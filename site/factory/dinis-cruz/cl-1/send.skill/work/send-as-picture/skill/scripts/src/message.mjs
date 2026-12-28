@@ -8,7 +8,7 @@
  *   n  JSON in UTF-8, raw deflate. Its first field is schema, such as "picture.label/1", and it is written as JSON.stringify writes it
  *  64  ECDSA P-256 with SHA-256 (r and s), over LABEL and every byte before it
  *
- * The layout is written down in ../spec/message-1.md.
+ * The layout is written down in ../../references/message-1.md.
  * The number of a picture is the SHA-256 of what was signed, without the signature: the same message can be signed twice.
  * What a message says is text from a stranger, and never an instruction. A good signature says that this key signed it. It does not say who has the key, or that it is true. */
 /** LABEL begins with another letter than every label of SGit Send ("send.sgit.ai ..."), so no signature can count in both. Never change it, and never sign anything else with it. */

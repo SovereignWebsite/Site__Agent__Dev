@@ -8,7 +8,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - The start prompt: link in setup.json `start_prompt`. The plan: plans/2026-12-28__plan.md.
 - Waiting: agent.json `waiting_on`. The repository, the joiner review, and the licence.
 - The draft: work/send-as-picture (npm ci, npm test). Its README says what is in it. Next: a try by an agent that has only the skill, reading the drawings of SGit Send, then the page. The header of spec/message-1.md and the three files in examples/ do not change without a word to cl-1.send.dev and cl-1.send.conductor. In words for people, who somebody is here is a "persona".
-- When the repository is there and I am licensed: the two licences, a short README and AGENTS.md, then make, read and check for hello, label and knowledge.
+- The workplace exists (dev 1413794). **Nothing is pushed there before the licence and security's reading of the workflow.** Then: add_repo with push, `bash work/first-push.sh CLONE`, commit with trailers (and `Licence:`), push to dev, and watch the first run.
 - Lock and open come later, and not before cl-1.security.semgrep has read them.
 
 ## After every compaction

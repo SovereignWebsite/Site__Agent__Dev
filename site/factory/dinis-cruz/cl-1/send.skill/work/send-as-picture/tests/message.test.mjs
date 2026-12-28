@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { deflateRawSync } from 'node:zlib'
-import { writeMessage, readMessage, KINDS, LIMITS } from '../src/message.mjs'
+import { writeMessage, readMessage, KINDS, LIMITS } from '../skill/scripts/src/message.mjs'
 import { newKey, forge, subtle, LABEL, GRAPH } from './help.mjs'
 const key = await newKey(), refused = (p, code) => assert.rejects(p, e => (assert.equal(e.code, code, e.stack), true))
 
@@ -46,7 +46,7 @@ test('the schema fits the kind, and there is one way to write a message', async 
 })
 test('a wrong length is refused, though the signature fits', async () => { for (const length of [0, 1, 99, 65535]) await refused(readMessage(await forge({ key, content: LABEL, length })), 'damaged') })
 test('no signature counts here and at SGit Send, and a key has the same name in both', async () => {
-    const { readFileSync } = await import('node:fs'), source = readFileSync(new URL('../src/message.mjs', import.meta.url), 'utf8'); assert.match(source, /LABEL = 'picture message v1\\n'/); assert.notEqual('picture'[0], 'send.sgit.ai'[0])
+    const { readFileSync } = await import('node:fs'), source = readFileSync(new URL('../skill/scripts/src/message.mjs', import.meta.url), 'utf8'); assert.match(source, /LABEL = 'picture message v1\\n'/); assert.notEqual('picture'[0], 'send.sgit.ai'[0])
     const { bytes } = await writeMessage({ kind: 'label', content: LABEL, key }), { createHash } = await import('node:crypto'), spki = Buffer.from(await subtle.exportKey('spki', key.publicKey))
     assert.equal((await readMessage(bytes)).signer, 'sha256:' + createHash('sha256').update(spki).digest('hex').slice(0, 16))
 })

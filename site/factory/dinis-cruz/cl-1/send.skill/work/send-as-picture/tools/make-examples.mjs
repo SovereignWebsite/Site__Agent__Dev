@@ -4,9 +4,9 @@
 import path from 'node:path'
 import { writeFileSync } from 'node:fs'
 import { deflateRawSync } from 'node:zlib'
-import { compose } from '../src/carrier.mjs'
-import { drawFront } from '../src/front.mjs'
-import { toPng } from '../src/image.mjs'
+import { compose } from '../skill/scripts/src/carrier.mjs'
+import { drawFront } from '../skill/scripts/src/front.mjs'
+import { toPng } from '../skill/scripts/src/image.mjs'
 import { newKey, forge, subtle, LABEL } from '../tests/help.mjs'
 const text = JSON.stringify({ schema: 'picture.label/1', ...LABEL }), n = deflateRawSync(Buffer.from(text)).length
 for (const [name, more] of [['label-good', {}], ['label-wrong-length', { length: n + 1 }], ['label-newer', { version: 2 }]]) {

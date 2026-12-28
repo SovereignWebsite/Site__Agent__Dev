@@ -1,0 +1,17 @@
+// The page in Chromium, under a folder as on GitHub Pages: npm run page, then node tests/browser-page.cjs "$PWD". Needs Playwright.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict'); const root = process.argv[2], site = path.join(root, '_site')
+;(async () => {
+    const h = await import(root + '/tests/help.mjs'), i = await import(root + '/skill/scripts/src/image.mjs'), c = await import(root + '/skill/scripts/src/carrier.mjs'), f = await import(root + '/skill/scripts/src/front.mjs'), m = await import(root + '/skill/scripts/src/message.mjs')
+    const types = { '.html': 'text/html', '.css': 'text/css', '.png': 'image/png' }, s = http.createServer((q, r) => { const p = path.join(site, path.normalize(q.url.replace(/^\/x\//, '/').replace(/\/$/, '/index.html'))); r.setHeader('content-type', types[path.extname(p)] ?? 'text/javascript'); fs.createReadStream(p).on('error', () => { r.statusCode = 404; r.end() }).pipe(r) }).listen(0, '127.0.0.1'); await new Promise(y => s.once('listening', y))
+    const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }), wrong = [], home = `http://127.0.0.1:${s.address().port}/`; p.on('console', x => x.type() === 'error' && wrong.push(x.text())); p.on('pageerror', e => wrong.push(String(e))); p.on('request', q => q.url().startsWith(home) || q.url().startsWith('blob:') || wrong.push('asked for ' + q.url()))
+    try {
+        await p.goto(home + 'x/'); const give = async (name, buffer) => { await p.setInputFiles('#file', { name, mimeType: 'image/png', buffer }); await p.waitForFunction(() => !document.querySelector('#say').textContent.startsWith('Reading')); return { say: await p.textContent('#say'), shown: await p.isVisible('#got'), words: await p.locator('#words').textContent(), warning: await p.isVisible('#warning') } }
+        await p.click('#example'); await p.waitForSelector('#got:not([hidden])'); assert.match(await p.textContent('#words'), /Budget 2027/); assert.equal(await p.isVisible('#warning'), false); if (process.argv[3]) await p.screenshot({ path: process.argv[3], fullPage: true })
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390)
+        const key = await h.newKey(), title = '<img src=x onerror=alert(1)><b>x</b>', w = await m.writeMessage({ kind: 'label', content: { ...h.LABEL, title }, key }), r = await m.readMessage(w.bytes); let x = await give('html.png', i.toPng(c.compose(await f.drawFront(r), w.bytes)))
+        assert.ok(x.words.includes(title)); assert.equal(await p.locator('#words img, #words b').count(), 0)
+        x = await give('front.png', i.toPng(c.compose(await f.drawFront({ ...r, content: { ...h.LABEL, title: 'Another' } }), w.bytes))); assert.ok(x.warning && x.words.includes(title))
+        for (const [n, say] of [['label-newer', /newer version/], ['label-wrong-length', /damaged/]]) { x = await give(n, fs.readFileSync(`${root}/examples/${n}.png`)); assert.match(x.say, say); assert.equal(x.shown, false) }
+        x = await give('no.png', Buffer.from('hello')); assert.match(x.say, /kind of picture is not read here/); assert.equal(x.shown, false); assert.deepEqual(wrong, []); console.log('The page: all as it should be')
+    } finally { await b.close(); s.close() }
+})().catch(e => { console.error(e); process.exit(1) })

@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import jpeg from 'jpeg-js'
-import { writeMessage, readMessage } from '../src/message.mjs'
-import { compose } from '../src/carrier.mjs'
-import { drawFront } from '../src/front.mjs'
-import { checkPicture } from '../src/check.mjs'
-import { toPixels } from '../src/image.mjs'
+import jpeg from '../skill/scripts/vendor/jpeg-js/index.js'
+import { writeMessage, readMessage } from '../skill/scripts/src/message.mjs'
+import { compose } from '../skill/scripts/src/carrier.mjs'
+import { drawFront } from '../skill/scripts/src/front.mjs'
+import { checkPicture } from '../skill/scripts/src/check.mjs'
+import { toPixels } from '../skill/scripts/src/image.mjs'
 import { newKey, smaller, cut, LABEL, GRAPH } from './help.mjs'
 const key = await newKey(), copy = (p, w, q) => toPixels(jpeg.encode(smaller(p, w), q).data)
 const make = async (kind, content) => { const w = await writeMessage({ kind, content, key }), m = await readMessage(w.bytes); return { ...w, m, picture: compose(await drawFront(m), w.bytes) } }

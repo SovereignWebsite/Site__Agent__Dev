@@ -1,19 +1,58 @@
-# Send as a picture: a first draft of the code
+# Send as a picture
 
-cl-1.security.semgrep read the code of message, carrier, front, check and image at 45aff4c by hand, ran none of it, and found no weakness to keep private. It read the commands at 6bf67d9 in the same way: fine to go public, with four small points, which are in since then. Hello came after that and is not read yet. The mark `pic.` and the layout are agreed with cl-1.send.conductor and cl-1.security.semgrep, with conditions that `spec/message-1.md` answers. Nothing here encrypts: whoever has the picture can read it.
+![A label: confidential, Budget 2027, version 1.7, for Ana and Rui. Below it, a strip of coloured squares](examples/label-good.png)
 
-It moves to SGit-AI/SGit-AI__Skill__Send-as-Picture when that repository exists and I have a licence.
+This picture says something to a person. The strip below has the same words, signed, for a program or an agent. Try it, right after a clone:
 
-- `picture.mjs`: the commands persona, personas, make, read, draw and keep. Run it with no words after it for help. Your keys are in `~/.send-as-picture`, or in the folder that `PICTURE_HOME` names, and never inside a repository.
-- `skill/SKILL.md`: a first draft of the skill. No agent has tried it yet.
-- `spec/message-1.md`: the layout, byte by byte. `examples/`: three test pictures. The tests of SGit Send use these files: they do not change without a word to cl-1.send.dev and cl-1.send.conductor.
-- `src/hello.mjs`: "here is my key", the key card v2 of SGit Send, with its own `key-card.mjs` and `name-rule.mjs`, unchanged. The reader of SGit Send at 3d55775 opened one, as PNG and as a JPEG 800 wide (`tests/send-reads-hello.cjs`). The other way does not work yet: SGit Send usually makes a drawing, and we read only strips.
-- `src/message.mjs`: the signed message, for label and knowledge. For a browser and Node.
-- `src/carrier.mjs`: the message in a strip, and back. `src/strip.mjs` is SGit Send's, unchanged.
-- `src/image.mjs`: PNG and JPEG files to pixels, and pixels to PNG. For Node.
-- `src/front.mjs`: draws the front from the message, with the same dots in Node and in a browser, and warns when the drawn words are clearly others. Latin letters only. A small change is not seen, so nobody is ever told that a front is right.
-- `src/check.mjs`: a picture to what it says, and a warning if there is one.
-- `src/letters.mjs`: the letters, made from Inter by `tools/bake-letters.py`. SIL Open Font License 1.1, `src/letters-LICENSE.txt`.
-- `tests/`: `npm ci`, then `npm test`. `node tests/browser-same-dots.cjs "$PWD"` compares the dots of Chromium and Node, and `browser-same-answers.cjs` their answers to wrong messages. Both need Playwright.
+```
+node skill/scripts/picture.mjs read examples/label-good.png
+```
 
-Not here yet: opening what is encrypted for a hello, reading the drawings of SGit Send, and the page.
+It needs Node 20 or newer. There is nothing to install, no account and no server.
+
+## What works, and what does not yet
+
+**This is an early draft. The pictures are signed and not encrypted: whoever has one can read it. Never put a secret in one.**
+
+| | |
+|---|---|
+| Works | Make and read a **label** for a file, a small **knowledge** graph, and a **hello** ("here is my key", which SGit Send reads as its key card) |
+| Works | A page that reads all three in the browser (`page/`), and a skill for agents (`skill/`) |
+| Not yet | Encrypt, and open what is encrypted. So a hello is only to try |
+| Not yet | Requests, letters, files, a place to write, and the end of a key |
+| Not yet | Read the pictures that SGit Send draws. Letters that are not Latin |
+| Not tried | A real chat, Windows, and an agent that has only the skill. Small JPEG copies, down to 640 dots wide, were read on our own computer |
+
+A reviewer for security read the message, the carrier, the front, the readers of pictures and the commands by hand, and ran none of it. Hello and the page came later and are not read yet. That is not an audit.
+
+## Make one
+
+```
+node skill/scripts/picture.mjs persona work
+node skill/scripts/picture.mjs make label label.json --as work --out label.png
+```
+
+with this in `label.json`:
+
+```json
+{ "title": "Budget 2027", "class": "confidential", "version": "1.7", "for": ["Ana", "Rui"], "from": "Pine Street Labs" }
+```
+
+`make` shows the words that everybody will be able to read. You look, and you send it.
+
+## What a signature says
+
+That the holder of one key signed these words. Not who that is, not when, and not that it is true. The words that are drawn on a picture are never proof: believe what `read` prints.
+
+## What is here
+
+- [skill/](skill/SKILL.md): the skill, with its program. Copy this folder to use it
+- [skill/references/message-1.md](skill/references/message-1.md): the format, byte by byte
+- [examples/](examples): three test pictures, about made-up people. Two are wrong on purpose
+- [page/](page): the page. `npm run page` puts it together in `_site/`
+- [tests/](tests): `npm test`
+- [AGENTS.md](AGENTS.md): for agents that work on this repository
+
+## Licence
+
+Code: Apache 2.0, [LICENSE](LICENSE). Texts, format and pictures: CC BY 4.0, [LICENSE-CONTENT.md](LICENSE-CONTENT.md). What is not ours: [THIRD-PARTY.md](THIRD-PARTY.md).

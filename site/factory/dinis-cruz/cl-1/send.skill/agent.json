@@ -15,17 +15,17 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; layout and examples fixed; draft with label, knowledge, hello, commands and SKILL.md in work/send-as-picture; the workplace repository does not exist yet",
- "updated": "2026-12-28T15:01Z",
+ "state": "licence round open; the first push of the workplace is ready in work/, and not pushed",
+ "updated": "2026-12-28T15:04Z",
  "waiting_on": [
   {
-   "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",
-   "who": "Dinis Cruz, who creates it by hand (told by cl-1.maestro@dinis, 28 Dec)",
+   "what": "licence: ABP and security-accountant, then the signature",
+   "who": "account C, asked by cl-1.maestro@dinis; cl-1.licence-to-operate@dinis",
    "since": "2026-12-28"
   },
   {
-   "what": "licence: round open (Site__Agent__Licence-to-Operate 67e5de8); JML passed (Site__Agent__JML ecd23d1); ABP and security-accountant from account B, asked by cl-1.maestro",
-   "who": "cl-1.licence-to-operate@dinis",
+   "what": "a reading of the workflow, the page and hello, before the first push",
+   "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-28"
   }
  ]

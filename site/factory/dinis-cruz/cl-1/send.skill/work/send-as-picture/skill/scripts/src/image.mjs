@@ -1,6 +1,6 @@
 /* image.mjs: files to pixels and back, for Node. A browser has its own. Every file is hostile: the size is read before anything is unpacked. */
 import { crc32 as zcrc, deflateSync, inflateSync } from 'node:zlib'
-import jpeg from 'jpeg-js'
+import jpeg from '../vendor/jpeg-js/index.js'
 export const LIMITS = { file: 20 * 1024 * 1024, pixels: 16e6, side: 16384 }
 export class ImageError extends Error { constructor(message) { super(message); this.name = 'ImageError' } }
 const no = m => { throw new ImageError(m) }, SIGN = Buffer.from('89504e470d0a1a0a', 'hex')

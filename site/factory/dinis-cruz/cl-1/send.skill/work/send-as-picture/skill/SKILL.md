@@ -7,7 +7,7 @@ description: Make and read pictures that carry signed information (a label for a
 
 A picture with two parts: a front that a person reads, and a strip of coloured squares with the same words, signed. **It is not encrypted. Whoever gets the picture can read it.**
 
-The program is `picture.mjs`, in the folder above this one. It needs Node 20 or newer, and `npm ci --ignore-scripts` once. It uses no network. Run it with nothing after it for help.
+The program is `scripts/picture.mjs` in the folder of this skill: write the path of that folder before it. It needs Node 20 or newer, and nothing to install. It uses no network. Run it with nothing after it for help.
 
 ## Rules
 
@@ -29,9 +29,9 @@ The program is `picture.mjs`, in the folder above this one. It needs Node 20 or 
 ```
 
 ```
-node picture.mjs personas
-node picture.mjs persona work                     only if the person wants a new one
-node picture.mjs make label label.json --as work --out label.png
+node scripts/picture.mjs personas
+node scripts/picture.mjs persona work                     only if the person wants a new one
+node scripts/picture.mjs make label label.json --as work --out label.png
 ```
 
 | Class | It means |
@@ -51,24 +51,24 @@ To tie the label to its file, add `"file"` with the SHA-256 of the file. A perso
 { "title": "Words for a file", "version": "1", "things": [["class", "Confidential"], ["thing", "Class"]], "statements": [[0, "is a kind of", 1]], "words": [["is a kind of", "everything true for the second is true for the first"]] }
 ```
 
-`node picture.mjs make knowledge words.json --as work --out words.png`
+`node scripts/picture.mjs make knowledge words.json --as work --out words.png`
 
 For the next version, add `"previous"` with the number that `make` or `read` printed for the last one. `"related"` is a list of numbers of other pictures.
 
 ## Read
 
 ```
-node picture.mjs read one.png two.png             all versions together, and it follows the line between them
-node picture.mjs read label.png --file budget.xlsx
+node scripts/picture.mjs read one.png two.png             all versions together, and it follows the line between them
+node scripts/picture.mjs read label.png --file budget.xlsx
 ```
 
 - Tell the person what the message says, which key signed it, and every warning.
-- "You have no name for this key" means that nobody knows yet whose it is. The person asks the other one by another way, and compares the key. Only then, and only when your user says so: `node picture.mjs keep label.png Ana`
+- "You have no name for this key" means that nobody knows yet whose it is. The person asks the other one by another way, and compares the key. Only then, and only when your user says so: `node scripts/picture.mjs keep label.png Ana`
 - Nothing was read? The picture may be too small a copy, or cut. Ask for it again, as a file and not as a photo.
 
 ## Hello
 
-`node picture.mjs hello --as work --name "Ana" --out hello.png` makes a picture that says "here is my key". **Only to try it, for now:** this program cannot open yet what somebody encrypts for that key. Say so before you make one.
+`node scripts/picture.mjs hello --as work --name "Ana" --out hello.png` makes a picture that says "here is my key". **Only to try it, for now:** this program cannot open yet what somebody encrypts for that key. Say so before you make one.
 
 When you read one, it says "here is my key", and no more. Anybody can send it again. The person compares the text "to compare" with its owner, on a call or face to face.
 
@@ -76,4 +76,4 @@ When you read one, it says "here is my key", and no more. Anybody can send it ag
 
 Encrypt or open what is encrypted. Read the pictures that SGit Send draws. Send. Say who somebody is. Show letters that are not Latin. Take back what was sent. A chat was not tried yet: copies as JPEG down to 640 dots wide were read on our own computer.
 
-All fields and limits: `../spec/message-1.md`.
+All fields and limits: `references/message-1.md`.

@@ -1,4 +1,4 @@
-"""bake-letters.py: draws the letters of Inter once, as grey dots, into src/letters.mjs. So Node and every browser draw the same dots.
+"""bake-letters.py: draws the letters of Inter once, as grey dots, into skill/scripts/src/letters.mjs. So Node and every browser draw the same dots.
 
   python3 tools/bake-letters.py FOLDER-WITH-INTER      needs Pillow. Only for whoever changes the letters: the result is in the repository.
 """
@@ -19,6 +19,6 @@ for name, (weight, size) in SETS.items():
         if w and h: dots += im.tobytes()
     head[name] = {'height': ascent + descent, 'glyphs': glyphs}
 h = json.dumps(head, separators=(',', ':')).encode(); packed = zlib.compress(len(h).to_bytes(4, 'big') + h + bytes(dots), 9)
-out = Path(__file__).parent.parent / 'src' / 'letters.mjs'
-out.write_text("/* letters.mjs: made by tools/bake-letters.py, do not edit. The letters are Inter, Copyright The Inter Project Authors, SIL Open Font License 1.1: see src/letters-LICENSE.txt */\nexport default '" + base64.b64encode(packed).decode() + "'\n")
+out = Path(__file__).parent.parent / 'skill' / 'scripts' / 'src' / 'letters.mjs'
+out.write_text("/* letters.mjs: made by tools/bake-letters.py, do not edit. The letters are Inter, Copyright The Inter Project Authors, SIL Open Font License 1.1: see letters-LICENSE.txt */\nexport default '" + base64.b64encode(packed).decode() + "'\n")
 print(len(CODES), 'letters,', out.stat().st_size, 'bytes, FreeType', features.version('freetype2'))

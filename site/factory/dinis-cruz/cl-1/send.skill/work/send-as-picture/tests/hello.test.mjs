@@ -5,12 +5,12 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import jpeg from 'jpeg-js'
-import { writeHello, readHello } from '../src/hello.mjs'
-import { compose } from '../src/carrier.mjs'
-import { drawFront } from '../src/front.mjs'
-import { checkPicture } from '../src/check.mjs'
-import { toPixels, toPng } from '../src/image.mjs'
+import jpeg from '../skill/scripts/vendor/jpeg-js/index.js'
+import { writeHello, readHello } from '../skill/scripts/src/hello.mjs'
+import { compose } from '../skill/scripts/src/carrier.mjs'
+import { drawFront } from '../skill/scripts/src/front.mjs'
+import { checkPicture } from '../skill/scripts/src/check.mjs'
+import { toPixels, toPng } from '../skill/scripts/src/image.mjs'
 import { newKey, smaller, subtle } from './help.mjs'
 const signing = await newKey(), rsa = await subtle.generateKey({ name: 'RSA-OAEP', hash: 'SHA-256', modulusLength: 4096, publicExponent: Uint8Array.of(1, 0, 1) }, true, ['encrypt', 'decrypt'])
 const bytes = await writeHello({ encryptKey: rsa.publicKey, signing, name: 'Ana' }), m = await readHello(bytes), picture = compose(await drawFront(m), bytes)
@@ -27,7 +27,7 @@ test('other pictures of SGit Send are named, and a private key gets its warning'
     for (const [mark, say] of [['letter.', /a letter, of SGit Send/], ['answer.', /send\.sgit\.ai\/open/], ['private.', /PRIVATE key/]]) await assert.rejects(checkPicture(compose(await drawFront(m), new Uint8Array(Buffer.from(mark + 'x'.repeat(200))))), e => (assert.match(e.message, say), true))
 })
 test('the command: the same persona signs both, and the keys stay at home', () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'hello-')), program = fileURLToPath(new URL('../picture.mjs', import.meta.url)), PICTURE_HOME = path.join(dir, 'keys'), run = (...a) => { const r = spawnSync(process.execPath, [program, ...a], { cwd: dir, encoding: 'utf8', env: { ...process.env, PICTURE_HOME } }); return r.stdout + r.stderr }
+    const dir = mkdtempSync(path.join(tmpdir(), 'hello-')), program = fileURLToPath(new URL('../skill/scripts/picture.mjs', import.meta.url)), PICTURE_HOME = path.join(dir, 'keys'), run = (...a) => { const r = spawnSync(process.execPath, [program, ...a], { cwd: dir, encoding: 'utf8', env: { ...process.env, PICTURE_HOME } }); return r.stdout + r.stderr }
     try {
         const signer = run('persona', 'work').match(/sha256:[0-9a-f]{16}/)[0], made = run('hello', '--as', 'work', '--name', 'Ana', '--out', 'h.png'), f = path.join(PICTURE_HOME, 'personas', 'work.opens.jwk'), key = JSON.parse(readFileSync(f, 'utf8'))
         assert.match(made, /do not use it for something real yet/); assert.ok(![key.d, key.p, key.q].some(x => made.includes(x))); if (process.platform !== 'win32') assert.equal(statSync(f).mode & 0o777, 0o600)

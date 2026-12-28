@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LABEL, GRAPH } from './help.mjs'
-const program = fileURLToPath(new URL('../picture.mjs', import.meta.url)), dir = mkdtempSync(path.join(tmpdir(), 'picture-')), PICTURE_HOME = path.join(dir, 'keys'), at = f => path.join(dir, f)
+const program = fileURLToPath(new URL('../skill/scripts/picture.mjs', import.meta.url)), dir = mkdtempSync(path.join(tmpdir(), 'picture-')), PICTURE_HOME = path.join(dir, 'keys'), at = f => path.join(dir, f)
 test.after(() => rmSync(dir, { recursive: true }))
 const run = (...a) => { const r = spawnSync(process.execPath, [program, ...a], { cwd: dir, encoding: 'utf8', env: { ...process.env, PICTURE_HOME } }); return { ok: r.status === 0, text: r.stdout + r.stderr } }
 const good = (...a) => { const r = run(...a); assert.ok(r.ok, r.text); return r.text }, no = (match, ...a) => { const r = run(...a); assert.ok(!r.ok, r.text); assert.match(r.text, match); return r.text }

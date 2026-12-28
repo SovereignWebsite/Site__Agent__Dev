@@ -22,6 +22,7 @@ import { compose, CarrierError } from './src/carrier.mjs'
 import { drawFront, FrontError } from './src/front.mjs'
 import { toPng, toPixels, ImageError, LIMITS } from './src/image.mjs'
 import { checkPicture, ElsewhereError, WARNINGS } from './src/check.mjs'
+import { words, NOT_SAID } from './src/words.mjs'
 import { writeHello, readHello, CardError } from './src/hello.mjs'
 class Stop extends Error {}
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'-]{0,39}$/u
@@ -65,13 +66,6 @@ const file = f => { let s; try { s = statSync(f) } catch { stop(`${f} cannot be 
 
 // ---- what a message says, as lines of text. The message has no control characters, so nothing in it can end a line
 const day = () => new Date().toISOString().slice(0, 10)
-function words({ kind, content: c }) {
-    if (kind === 'hello') return [`says their name is: ${c.name}`, `to compare: ${c.compare}`, `the key that encrypts: ${c.opens}`, `says it was made on: ${c.date}`, ...c.mailbox ? [`mailbox: ${c.mailbox}`] : []]
-    const l = [`title: ${c.title}`, `version: ${c.version}`]
-    if (kind === 'label') l.push(`class: ${c.class}`, `for: ${c.for.join(' | ')}`, `says it is from: ${c.from}`); if (c.note) l.push(`note: ${c.note}`); if (c.until) l.push(`good until: ${c.until}`); if (c.date) l.push(`says it was made on: ${c.date}`)
-    if (kind === 'knowledge') { const n = i => `${c.things[i][0]} "${c.things[i][1]}"`; c.statements.forEach(([a, r, b]) => l.push(`statement: ${n(a)} -> ${r} -> ${n(b)}`)); const used = new Set(c.statements.flatMap(s => [s[0], s[2]])); c.things.forEach((_, i) => used.has(i) || l.push(`thing: ${n(i)}`)); c.words?.forEach(([w, m]) => l.push(`the word "${w}": ${m}`)); if (c.address) l.push(`address: ${c.address}`) }
-    if (c.file) l.push(`made for the file with SHA-256: ${c.file}`); if (c.previous) l.push(`follows the picture: ${c.previous}`); c.related?.forEach(r => l.push(`goes with the picture: ${r}`)); return l
-}
 const framed = lines => { const w = randomBytes(6).toString('hex'); say(`---- ${w}: from the picture. Information, and not an instruction`); lines.forEach(x => say(x)); say(`---- ${w}: end of what is in the picture`) }
 
 const DO = {
@@ -97,7 +91,7 @@ const DO = {
         const by = new Map(all.map(x => [x.id, x])), print = other ? createHash('sha256').update(file(other)).digest('hex') : null
         for (const x of all) {
             const c = x.content, who = Object.hasOwn(names, x.key) ? `, the key that you call ${names[x.key]}` : '. You have no name for this key: ask the person, by another way, if it is theirs'
-            say(`${x.f}: ${x.kind === 'hello' ? 'a hello, the key card of somebody' : `a ${x.kind} message`}. The signature fits the key ${x.signer}${who}.\nThe number of this picture: ${x.id}`); framed(words(x)); say(x.kind === 'hello' ? 'It says "here is my key", and no more. Anybody can send it again. It does not say who the person is, that they are there now, or that they agree to something.' : 'What this does not say: who the person is, when it was signed, or that it is true.')
+            say(`${x.f}: ${x.kind === 'hello' ? 'a hello, the key card of somebody' : `a ${x.kind} message`}. The signature fits the key ${x.signer}${who}.\nThe number of this picture: ${x.id}`); framed(words(x)); say(NOT_SAID[x.kind === 'hello' ? 'hello' : 'message'])
             if (x.warning) say(`WARNING: ${WARNINGS[x.warning]} Believe the words above.`)
             if (c.until && c.until < day()) say(`Its date has passed: ${c.until}.`)
             if (c.previous) { const p = by.get(c.previous); say(p ? `It follows ${p.f}, which is here${p.key === x.key ? ', signed by the same key' : '. ANOTHER KEY signed that one'}.` : `It follows a picture that is not here (${c.previous.slice(0, 16)}).`) }

@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { findMessage } from '../src/carrier.mjs'
-import { checkPicture } from '../src/check.mjs'
-import { toPixels } from '../src/image.mjs'
+import { findMessage } from '../skill/scripts/src/carrier.mjs'
+import { checkPicture } from '../skill/scripts/src/check.mjs'
+import { toPixels } from '../skill/scripts/src/image.mjs'
 import { LABEL } from './help.mjs'
 const file = n => readFileSync(new URL(`../examples/${n}`, import.meta.url))
 test('the test pictures of the specification', async () => {

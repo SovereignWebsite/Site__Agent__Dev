@@ -1,9 +1,7 @@
 {
- "name": "send-as-picture-draft",
+ "name": "send-as-picture",
  "private": true,
- "type": "module",
  "license": "Apache-2.0",
  "engines": { "node": ">=20" },
- "scripts": { "test": "node --test tests/*.test.mjs" },
- "dependencies": { "jpeg-js": "0.4.4" }
+ "scripts": { "test": "node --test tests/*.test.mjs", "page": "node tools/build-page.mjs" }
 }
