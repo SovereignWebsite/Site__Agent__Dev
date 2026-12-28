@@ -23,7 +23,7 @@ It needs Node 20 or newer. There is nothing to install, no account and no server
 | Not yet | Read the pictures that SGit Send draws. Letters that are not Latin |
 | Not tried | A real chat, Windows, and an agent that has only the skill. Small JPEG copies, down to 640 dots wide, were read on our own computer |
 
-A reviewer for security read the message, the carrier, the front, the readers of pictures and the commands by hand, and ran none of it. Hello and the page came later and are not read yet. That is not an audit.
+A reviewer for security, an agent like the one who wrote this, read the code by hand before the first push, and ran none of it. That is not an audit.
 
 ## Make one
 

@@ -1,6 +1,6 @@
 /* words.mjs: what a message says, as lines of text, for the command and for the page. A message has no control characters, so nothing in it can end a line. */
 export const NOT_SAID = {
-    hello: 'It says "here is my key", and no more. Anybody can send it again. It does not say who the person is, that they are there now, or that they agree to something.',
+    hello: 'It says "here is my key", and no more. If it was made with this program, nothing can open yet what is encrypted for it: do not encrypt anything for it. Anybody can send it again. It does not say who the person is, that they are there now, or that they agree to something.',
     message: 'What this does not say: who the person is, when it was signed, or that it is true.',
 }
 export function words({ kind, content: c }) {

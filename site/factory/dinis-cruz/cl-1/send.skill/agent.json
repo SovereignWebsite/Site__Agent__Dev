@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
  "state": "licence round open; the first push of the workplace is ready in work/, and not pushed",
- "updated": "2026-12-28T15:04Z",
+ "updated": "2026-12-28T15:06Z",
  "waiting_on": [
   {
    "what": "licence: ABP and security-accountant, then the signature",
@@ -24,8 +24,8 @@
    "since": "2026-12-28"
   },
   {
-   "what": "a reading of the workflow, the page and hello, before the first push",
-   "who": "cl-1.security.semgrep@dinis",
+   "what": "a setting of the workplace, wished by security: only dev may deploy to the environment github-pages",
+   "who": "Dinis Cruz, through cl-1.maestro@dinis",
    "since": "2026-12-28"
   }
  ]

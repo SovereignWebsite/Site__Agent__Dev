@@ -88,11 +88,11 @@ function knowledge(s, c, print) {
     return s.paint(foot(s, y, c, print), PAPER)
 }
 function hello(s, c, print) {
-    s.box(0, 0, WIDTH, 170, [15, 118, 110]); s.text('large', 'HERE IS MY KEY', PAD, 28, WHITE); s.text('text', 'With it you can encrypt something that only I can open', PAD, 98, WHITE)
+    s.box(0, 0, WIDTH, 170, [15, 118, 110]); s.text('large', 'HERE IS MY KEY', PAD, 28, WHITE); s.text('text', 'To try, for now. Do not encrypt anything for it yet', PAD, 98, WHITE)
     let y = 200; s.text('small', 'SAYS THEIR NAME IS', PAD, y, SOFT); y = s.block('huge', c.name, PAD, y + s.height('small'), WIDTH - 2 * PAD) + 16
     s.text('small', 'TO COMPARE, ON A CALL OR FACE TO FACE', PAD, y, SOFT); y += s.height('small') + 4; s.text('strong', c.compare, PAD, y); y += s.height('strong') + 20
     for (const [a, b] of [['The key that encrypts', c.opens], ['Says it was made on', day(c.date)], ...c.mailbox ? [['Mailbox', c.mailbox]] : []]) { s.text('small', a, PAD, y, SOFT); y = s.block('small', b, 420, y, WIDTH - PAD - 420) + 4 }
-    y = s.block('small', 'Drop this picture at send.sgit.ai to use it. Anybody can send it again, so it does not show who sent it to you.', PAD, y + 10, WIDTH - 2 * PAD) + 14
+    y = s.block('small', 'Nothing can open yet what is encrypted for this key. Anybody can send this picture again, so it does not show who sent it to you.', PAD, y + 10, WIDTH - 2 * PAD) + 14
     return s.paint(foot(s, y, {}, print), PAPER)
 }
 /** What readMessage gave, or { kind, content, key }. Gives a picture. */

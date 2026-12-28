@@ -1,6 +1,7 @@
 name: Test and publish the page
 # On a push to dev: the tests, and then the page. A failed test stops it. Nothing is installed: the code has no packages to fetch.
-# Each action is pinned by its full commit. The only right of the test job is to read this repository.
+# Each action that is named here is pinned by its full commit. upload-pages-artifact calls one more by itself, actions/upload-artifact, by its own pin.
+# The only right of the test job is to read this repository.
 on:
   push:
     branches: [dev]
