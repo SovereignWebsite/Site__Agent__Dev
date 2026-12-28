@@ -1,0 +1,119 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.send.skill@dinis",
+ "session": "https://claude.ai/code/session_018yvwtQXVACgm5564kVGgks",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "started_at": "2026-12-28T14:30:58Z",
+ "basis": {
+  "words": "ask the maestro on this account to Create the repo for the kit and skill (and the agent to build it)",
+  "where": "the newsroom journalist's session, session_01Cgtti2EfE4ZFMxiERZYXXV",
+  "when": "2026-12-28T14:22:47Z",
+  "event": "b2b525fb-1e0c-4314-b831-e1c87e1b26ec",
+  "seen": "not said in this session; read at source by me with get_event"
+ },
+ "basis_public": {
+  "words": "Create it as public",
+  "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
+  "when": "2026-12-28T14:29:28Z",
+  "event": "c0a0a55f-affe-4a73-87c2-8e1ffd160b4c",
+  "seen": "not said in this session; read at source by me with get_event"
+ },
+ "relayed_intent": "The brief, the licences (Apache 2.0 and CC-BY, event 960c6aa6-0110-881a-9bea-7666b502b37d) and the order of work are relayed by cl-1.maestro gen 2 in the start prompt; not read at source by me.",
+ "start_prompt": "SovereignWebsite/Site__Agent__Maestro__Claude__1 dev 4c32cbf site/factory/dinis-cruz/cl-1/starts/2026-12-28__cl-1.send.skill-gen1.md",
+ "lane": "Build the public repository SGit-AI/SGit-AI__Skill__Send-as-Picture: make, read and check pictures that carry information, first open, and locked ones after a security reading.",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/send.skill/",
+  "access": "push",
+  "push_works": "fcb69d5"
+ },
+ "working_repositories": [
+  {
+   "repo": "SGit-AI/SGit-AI__Skill__Send-as-Picture",
+   "branch": "dev",
+   "role": "workplace",
+   "access": "none yet",
+   "push_needed": true,
+   "checked": "does not exist yet (told by cl-1.maestro, 28 Dec)"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send",
+   "branch": "dev",
+   "role": "how SGit Send makes and opens pictures: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "3d55775"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Newsroom",
+   "branch": "dev",
+   "role": "prototypes, articles, the journalist's notes: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "3a897093"
+  },
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "the principles of Send: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "d9c4c6f"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-1.send.skill.json",
+  "commit": "fcb69d5",
+  "signing_fingerprint": "sha256:51be2501b7ee00ab",
+  "previous_generations": "none"
+ },
+ "title": "<health> <activity> 🖼️ cl-1.send.skill@dinis (gen 1)",
+ "wake": "by message or by Dinis; no schedule",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
+  "mode": "compact (start prompt: \"you compact, you do not recycle, until told otherwise\")",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.maestro@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not yet issued; asked on 28 Dec 2026"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh"
+  ],
+  "present_not_used": [
+   "proxy credential for api.mistral.ai",
+   "proxy credential for dev.send.sgraph.ai",
+   "Google Drive connector",
+   "Claude Docs connector",
+   "claude-artifacts connector",
+   "Higgsfield connector",
+   "gcloud, bq and gsutil CLIs"
+  ],
+  "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-28T14:35Z"
+}
