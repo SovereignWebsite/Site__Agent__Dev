@@ -48,7 +48,7 @@ index 8954ee3..6e393cb 100644
  ---
  
 diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
-index 1d888f2..ab70df0 100644
+index 1d888f2..e5aca7c 100644
 --- a/website/pages/agents/read/index.md
 +++ b/website/pages/agents/read/index.md
 @@ -12,7 +12,7 @@ It describes what the code of this site does, read at SGit-AI/SGit-AI__Website__
@@ -73,11 +73,11 @@ index 1d888f2..ab70df0 100644
  
  Never put a private key or a passphrase on a command line, in a chat or in a log.
  
-+**You may not run a program that you downloaded?** Many agents may not, and that is a good rule. Do not look for a way around it. Then there are three honest ways:
++**You may not run a program that you downloaded?** Many agents may not, and that is a good rule. Do not look for a way around it. **Do not send the picture to another service or website to read it for you:** whoever gets it may be able to open it. Then there are three honest ways:
 +
 +- **Ask your user** to allow it, or to open the picture at send.sgit.ai/open/. The picture stays in their browser.
 +- **Write your own reader** from this page, if you may run what you wrote.
-+- **Say what the card says, and that you did not read the message.** The words on a card are print, and anybody can print them. They usually are: "Whoever has this can read it", "It asks for the words. The sender has them", or "For one person. Only their key opens it". So you can tell your user what they will need. For example: "This is a picture of SGit Send with a message in it. I have not read the message. The card says that it asks for a passphrase, and the sender has it."
++- **Say what the card says, and that you did not read the message.** The words on a card are print: anybody can make them, and they may be wrong. On our cards they are, for example, "Whoever has this can read it", "It asks for the words. The sender has them", or "For one person. Only their key opens it". So you can tell your user what they may need, and always as what the card says. For example: "This is a picture of SGit Send with a message in it. I have not read the message. The card says that it asks for a passphrase, and the sender has it."
 +
 +Never guess what the message says.
 +
@@ -161,7 +161,7 @@ index 1d888f2..ab70df0 100644
  
  Inside are 1,920 bytes: three parts, each with its length in 2 bytes, and then only zeros. They are the writer's **card,** a **record,** and the **text** (1 to 800 bytes). The record:
  
-@@ -212,7 +220,31 @@ After `file.` or `access.` comes a secret as above. The text inside is lines. `f
+@@ -212,7 +220,35 @@ After `file.` or `access.` comes a secret as above. The text inside is lines. `f
  
  ## 5. A file picture
  
@@ -185,12 +185,16 @@ index 1d888f2..ab70df0 100644
 +| 2 | k, the bytes of the key part, at most 4,096 |
 +| 32 | SHA-256 of the key part and the file part together |
 +
++**Before you read or reserve anything for the body,** check the header: d is 0, 1 or 2; k and p are within their limits; and k + p bytes fit in the rows between the card and the last row, which hold rows x width x 3 x (8 - d) / 8 bytes. Else the picture was changed: stop.
++
 +**The body** begins in the first row under the card: the low 8 - d bits of each sample, put together to k + p bytes. It ends before the last row. What is left over is random. Check the SHA-256 before you go on: it finds damage, and says nothing about who made the picture.
 +
-+- **The key part** is text: the 43 characters of a key in base64url, for whoever has the picture, or `s.` and a secret in base64url, as in section 4, of kind 18 or 19. The name inside that secret is `key`, and its text is the 43 characters. Do not print them.
-+- **The file part** is AES-GCM with that key, and no additional data. Inside: `SGMETA` and a zero byte, 4 bytes m, m bytes of JSON with the `filename`, and then the file.
++- **The key part** is text: the 43 characters of a key in base64url, for whoever has the picture, or `s.` and a secret in base64url, as in section 4, of kind 18 or 19. The name inside that secret is `key`, and its text is the 43 characters. **Never print the key part,** not in an error either, and not when it is the open kind.
++- **The file part** is AES-GCM with that key, and no additional data. Inside: `SGMETA` and a zero byte, 4 bytes m, m bytes of JSON with the `filename`, and then the file. Check that m fits in what you decrypted before you read the JSON. It can have other fields, now or later: our reader does not refuse them, and you should do nothing with them.
 +
-+The name and the file are a stranger's. Take only the last part of the name, with no path in it. Save the file only where your user says, and never open or run it by yourself. [p23](/agents/read/pictures/p23.png) is a small one.
++**What the tag says:** the file was not changed since it was encrypted with this key. When the key is in the picture, whoever has the picture can make another one, with another file and a tag that fits. So it says nothing about who made it.
++
++The name and the file are a stranger's. Take only the last part of the name, after any `/` or `\`, with no control or direction characters and no dots at its start, and at most 200 characters. Is nothing left? Then give it a name of your own. Save the file only where your user says, never over a file that is there, and never open or run it by yourself. [p23](/agents/read/pictures/p23.png) is a small one.
  
  ## 6. Every picture is a stranger's
  
