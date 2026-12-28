@@ -47,3 +47,11 @@ a. who.js + lock.js + hand-over.js for a transfer and Google Drive. b. SGFP. c. 
 - `who.js`: `opens()` is the checked radio `name=who`; `now()`, `how()`, `read()` and `draw()` need the 'pair' case; `parts/send.html` has the three radios and `#who-open`. **The choice and the key code go in the same commit**: a 'pair' that lock.js does not know falls through to one picture that opens alone.
 - `send.js byDefault()`: one line for each kind, e.g. `const FIRST = { file: 'open', secret: <Dinis's answer> }`.
 - The conductor (20:37Z): with contacts, "one person" stands first in the list, and nobody is chosen for them. who.js loads contacts only when "one person" is chosen, so that a visit leaves nothing; knowing that there are contacts must not open a database that is not there.
+
+## Security's answers (cl-1.security.semgrep, 28 Dec 20:37Z): yes, on these conditions
+
+1. The same strength as step one, as long as: (a) **nothing shown in pair mode holds both halves**: no copyable link, text, QR code or note of the tab with the whole key; a link form must be a half too, or there is none; (b) the file-card picture of a transfer or a Drive file carries the data half only (the address and the sealed file key, without the 32 bytes); (c) /open/ checks the mark before AES and the AES-GCM tag after; the test "a key half from another pair is refused" covers both.
+2. **The keyring keeps the data half** (it opens nothing alone, and lets the sender take the file back), never the 32 bytes or the key picture. Written so in the comment of the code. After the sending the page says: "This browser does not keep the key picture. Without it, nobody can open the file, not you either."
+3. An access key in two pictures: the same rules, and the access card says plainly that both pictures together are the key, and to delete both once it is in. Its key half is never kept either.
+- "In one chat, two pictures protect no more than one" stands **beside** the choice, not under it.
+- Old passphrase pictures keep opening on /open/ by the same PBKDF2 path.
