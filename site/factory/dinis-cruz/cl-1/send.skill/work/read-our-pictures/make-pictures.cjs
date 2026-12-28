@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
     const b = await chromium.launch(), p = await b.newPage(), home = `http://127.0.0.1:${s.address().port}/`; await p.goto(home)
     try {
         const got = await p.evaluate(async from => {
-            const A = '/assets/secret/', V = '/api/v0.1.3/send/', [E, St, En, P, KC, L, X, Kinds, Pic, Plain, StripK, QrK, FC, AC, png, sec, keys, cry] = await Promise.all([A + 'drawn/engine.mjs', A + 'drawn/stamp.mjs', A + 'drawn/envelope.mjs', A + 'pair.mjs', A + 'key-card.mjs', A + 'letter.mjs', A + 'carry.mjs', A + 'kinds/index.mjs', A + 'picture.mjs', A + 'card.mjs', A + 'kinds/strip.mjs', A + 'kinds/qr.mjs', A + 'file-card.mjs', A + 'access-card.mjs', A + 'drawn/png.mjs', V + 'send-secret.js', V + 'send-keys.js', V + 'send-crypto.js'].map(f => import(f)))
+            const A = '/assets/secret/', V = '/api/v0.1.3/send/', [E, St, En, P, KC, L, X, Kinds, Pic, Plain, StripK, QrK, FC, AC, png, sec, keys, cry, Words, FP, tr] = await Promise.all([A + 'drawn/engine.mjs', A + 'drawn/stamp.mjs', A + 'drawn/envelope.mjs', A + 'pair.mjs', A + 'key-card.mjs', A + 'letter.mjs', A + 'carry.mjs', A + 'kinds/index.mjs', A + 'picture.mjs', A + 'card.mjs', A + 'kinds/strip.mjs', A + 'kinds/qr.mjs', A + 'file-card.mjs', A + 'access-card.mjs', A + 'drawn/png.mjs', V + 'send-secret.js', V + 'send-keys.js', V + 'send-crypto.js', A + 'drawn/words.mjs', A + 'file-picture.mjs', V + 'send-transfers.js'].map(f => import(f)))
             const send = { crypto: cry }, enc = t => new TextEncoder().encode(t), hex = x => [...x].map(v => v.toString(16).padStart(2, '0')).join(''), read = async blob => Kinds.readPicture(await Pic.loadPicture(new File([blob], 'x')))
             const lampText = X.whatIs(await read(await (await fetch('/test-agents/lamp/private-key.png')).blob())).text, lamp = await keys.importPrivateKey(lampText)          // published, for tests
             const WORDS = 'maple otter lemon ridge cobalt wind', seal = o => sec.seal({ endsAt: null, ...o }), sign = await KC.makeSigningKey(), lampSign = await KC.makeSigningKey(), own = await crypto.subtle.generateKey({ name: 'RSA-OAEP', hash: 'SHA-256', modulusLength: 4096, publicExponent: Uint8Array.of(1, 0, 1) }, true, ['encrypt', 'decrypt'])
@@ -36,6 +36,8 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
                 [6, 1, await T('You should not see this one.'), { refused: 'cut off', do: 'cut' }], [3, 1, await T('You should not see this one.'), { refused: 'painted over', do: 'paint' }], [5, 0, await T('You should not see this one, it is far too small.', person), { refused: 'too small', do: 'small' }],
                 [1, 2, await (async () => { const text = 'Signed inside, and made up.', r = await KC.signRecord({ send, signer: { privateKey: sign.privateKey }, from: anaRead, to: me, content: enc('\n' + text), purpose: 'secret' }); return T(`${cry.bytesToBase64url(r.bytes)}\n\n${text}`, { ...person, template: 'signed' }) })(), { is: 'secret', opens: 'person', to: lamp.fingerprint, signed: 'by a key whose card is not in this set', text: 'Signed inside, and made up.' }],
             ]
+            const letters = Words.wordDrawing({ lines: ['HELLO'], colours: (await import(A + 'drawn/index.mjs')).DRAWINGS[0].moods[0] })
+            list.push([letters, 0, await T('In the letters, and made up.'), { is: 'secret', opens: 'open', text: 'In the letters, and made up.' }])
             const answers = [], files = [], b64 = async f => { let t = ''; for (const v of new Uint8Array(await f.arrayBuffer())) t += String.fromCharCode(v); return btoa(t) }
             const check = async (blob, want) => {          // SGit Send's own reader, on what will be in the folder
                 let bytes; try { bytes = await read(blob) } catch (e) { return want.do ? null : 'not read: ' + e.code } if (want.do) return 'was read, and should not be'
@@ -54,6 +56,10 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
                 if (want.do === 'cut') c = part(c.width, Math.round(c.height * .6), c.width, Math.round(c.height * .6)); if (want.do === 'small') c = part(c.width, c.height, 160, 200)
                 const small = want.do === 'small' ? c : part(c.width, c.height, 800, Math.round(c.height * 800 / c.width)), both = [[n + '.png', await png.toPng(c)], [n + '.jpg', await new Promise(ok => small.toBlob(ok, 'image/jpeg', .7))]], { do: _, ...say } = want
                 for (const [f, blob] of both) { const wrong = await check(blob, want); if (wrong) throw new Error(`${f}: ${wrong}`); files.push([f, await b64(blob)]) } answers.push({ picture: n, ...say })
+            }
+            if (from <= list.length + 1) {          // a file picture, much smaller than the page makes them, so that it is no 2 MB: the format does not mind
+                const text = 'A file in a picture, and made up.', f = await tr.lockFile({ bytes: enc(text), filename: 'note.txt' }), blob = await FP.makePicture({ keyPart: f.keyString, payload: f.payload, width: 240, minRows: 60, draw: 2 }), n = 'p' + (list.length + 1), bytes = new Uint8Array(await new Blob([blob]).arrayBuffer())
+                const got = await FP.openPicture({ link: await import(V + 'send-link.js'), openFile: tr.openFile, secret: sec }, bytes); if (new TextDecoder().decode(got.bytes) !== text) throw new Error(n + ': file'); files.push([n + '.png', await b64(new Blob([bytes]))]); answers.push({ picture: n, is: 'file-picture', opens: 'open', name: 'note.txt', text, png_only: true })
             }
             return { files, answers }
         }, +from)
