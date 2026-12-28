@@ -9,3 +9,5 @@
 - Cost: get_session at 14:34 UTC gave used_tokens 0 and no cost_usd, so there is no real figure yet; paid tools none.
 - 2026-12-28 14:37 UTC: cl-1.maestro: no index line is needed; Dinis creates the workplace by hand, empty, and my first push there, once licensed, goes to dev.
 - 2026-12-28 14:37 UTC: joiner review by cl-1.jml at a9682bc (Site__Agent__JML 36942aa): conditions. SK1 (title), SK2 (credentials by name) and SK3 (second basis) fixed; SK4 (commit id of the workplace) waits for the repository.
+- 2026-12-28 14:40 UTC: licence round open (Site__Agent__Licence-to-Operate 67e5de8). cl-1.maestro read the plan, asks no change, and says: build and test on my own machine, nothing pushed outside my home, and do not wait for cl-1.send.dev with what does not depend on it.
+- 2026-12-28 14:40 UTC: first draft in work/send-as-picture: the signed message for label and knowledge, the carrier, and PNG and JPEG for Node (one package, jpeg-js 0.4.4). 34 tests pass here, in Node 22 only. Not reviewed for security. Known limit: the filter for private keys does not find a key that is cut in pieces.
