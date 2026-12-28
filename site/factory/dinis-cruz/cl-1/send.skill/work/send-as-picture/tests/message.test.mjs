@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { deflateRawSync } from 'node:zlib'
-import { writeMessage, readMessage, KINDS, LIMITS } from '../skill/scripts/src/message.mjs'
+import { looksPrivate, writeMessage, readMessage, KINDS, LIMITS } from '../skill/scripts/src/message.mjs'
 import { newKey, forge, subtle, LABEL, GRAPH } from './help.mjs'
 const key = await newKey(), refused = (p, code) => assert.rejects(p, e => (assert.equal(e.code, code, e.stack), true))
 
@@ -53,6 +53,13 @@ test('no signature counts here and at SGit Send, and a key has the same name in 
 test('a private key is refused before anything is made', async () => {
     const pem = ['-----BEGIN', 'PRIVATE', 'KEY-----'].join(' '), jwk = JSON.stringify(await subtle.exportKey('jwk', key.privateKey))
     for (const note of [pem, pem.toLowerCase(), jwk, 'p256.' + 'A'.repeat(60), 'Qz7'.repeat(15), 'ab'.repeat(32), 'aB+/'.repeat(11)]) await refused(writeMessage({ kind: 'label', content: { ...LABEL, note }, key }), 'secret')
+    // SGit Send's own forms, with made-up bytes of the same length as a real one, whole and cut in pieces under 40, which the check for long runs does not see
+    const made = n => Buffer.from(Array.from({ length: n }, (_, i) => (i * i * 31 + i * 7 + 5) & 255)).toString('base64url'), cut = s => s.match(/.{1,36}/g)
+    for (const own of ['private.' + made(515), JSON.stringify({ name: 'Ana', opens: made(1218), people: {} }), JSON.stringify({ name: 'Ana', signs: made(138) }), '{"format": "send.sgit.ai identity", "version": 1}']) {
+        await refused(writeMessage({ kind: 'label', content: { ...LABEL, note: own }, key }), 'secret'); assert.ok(looksPrivate(own), own.slice(0, 12))
+        if (!own.includes('identity')) await refused(writeMessage({ kind: 'knowledge', content: { ...GRAPH, words: cut(own).map(w => ['w', w]) }, key }), 'secret')
+    }
+    for (const fine of ['This is private. ' + 'It stays with the family and nobody else '.repeat(20), 'private.key', '"opens": "at nine"', 'About the send.sgit.ai identity file']) assert.ok(!looksPrivate(fine), fine)
     await refused(writeMessage({ kind: 'knowledge', content: { ...GRAPH, address: 'https://example.com/#' + 'Qz7'.repeat(15) }, key }), 'secret')
     await writeMessage({ kind: 'knowledge', content: { ...GRAPH, previous: 'ab'.repeat(32), address: 'https://example.com/articles/a/long/road/with/many/parts/in/it.html' }, key })
     // Known limit, written down here: a key that is cut in pieces, with other words between them, is not found.

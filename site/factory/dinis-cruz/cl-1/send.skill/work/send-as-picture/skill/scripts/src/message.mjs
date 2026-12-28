@@ -75,7 +75,8 @@ export function checkContent(kind, content) {
 /* A help against accidents, and not a wall: it catches the usual forms of a private key, and not one that is hidden on purpose, or put where a hash goes. */
 /** A long run of letters and digits, as a key without its first line has. In a hash it is expected. */
 const longRun = content => { let found = false; JSON.stringify(content, function (k, v) { if (['file', 'previous', 'related'].includes(k) && this === content) return undefined; if (typeof v === 'string' && /[\w+=-]{40}/.test(v.replaceAll('/', k === 'address' ? ' ' : '_'))) found = true; return v }); return found }
-export const looksPrivate = s => /PRIVATE KEY|"d"\s*:\s*"[\w-]{20,}|\bp256\.[\w-]{40,}|AGE-SECRET-KEY-|openssh-key-v1|\bb3BlbnNzaC1rZXktdjE/i.test(s)
+/** Beside the usual forms, three of SGit Send's own: the private key of a test agent as text, also when it is cut by spaces or lines; the key.json of its letters.mjs; and the file of a whole identity. */
+export const looksPrivate = s => /PRIVATE KEY|\bprivate\.(?:[\w-]\s*){600}|"(?:opens|signs)"\s*:\s*"(?:[\w-]\s*){100}|"format"\s*:\s*"send\.sgit\.ai identity"|"d"\s*:\s*"[\w-]{20,}|\bp256\.[\w-]{40,}|AGE-SECRET-KEY-|openssh-key-v1|\bb3BlbnNzaC1rZXktdjE/i.test(s)
 
 const schema = kind => `picture.${kind}/1`
 /** The name of a key, as SGit Send writes it: sha256: and 16 hex digits of the SHA-256 of its SPKI. pub: the 65 bytes. A name of a person comes only from the reader's own contacts. */
