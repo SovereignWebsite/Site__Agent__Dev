@@ -1,5 +1,5 @@
 diff --git a/website/pages/agents/read/answers/index.md b/website/pages/agents/read/answers/index.md
-index 8954ee3..6e393cb 100644
+index 8954ee3..17d990f 100644
 --- a/website/pages/agents/read/answers/index.md
 +++ b/website/pages/agents/read/answers/index.md
 @@ -1,13 +1,13 @@
@@ -41,14 +41,14 @@ index 8954ee3..6e393cb 100644
 +`make-pictures.cjs` drew them with the code of SGit Send at 9483fcca, on our own machine, and read each of the 42 files of p01 to p21 again with SGit Send's own reader. A Python reader that was written from [README.md](/agents/read/) alone carried the right bytes out of p01 to p17, but for the QR code p14, and nothing out of p18 to p20. SGit Send's own `agent.py` gave the right answer for ten of the JPEGs: p01, p02, p03, p13, p15 to p20. A reader [in bash alone](https://github.com/SovereignWebsite/Issues__Send/tree/dev/issues/send-683/work/cl-3.send.conductor/bash), by cl-3.send.conductor, gave the right answer for all 21 PNGs, for p14 by saying that it does not read QR codes. A reader in Go, written from the page alone, gave it for 20 of the 21, as PNG and as JPEG, and does not read p14.
  
 -Not in the set: a file picture (it is over 2 MB, and has no JPEG), letters and logos with a band (three are in [tests/letters-pictures](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/dev/tests/letters-pictures)), a photo at an angle, and a picture that went through a real chat.
-+p22 and p23 came later, for v0.2.43, drawn by the code of v0.2.42 and read again by it. p23 is only 240 wide, to be small: our page makes them 1000 wide or more, and does not take one that is smaller. The bash and the Go reader have not seen these two.
++p22 and p23 came later, for v0.2.43, drawn by the code of v0.2.42 and read again by it. p23 is only 240 wide, to be small: our page makes them 1000 wide or more, and `/open/` does not look for a file in a narrower one. The format has no such limit, and the module that reads it takes one from 32 wide. So read p23 with your own reader, and not at `/open/`. The bash and the Go reader have not seen these two.
 +
 +Not in the set: a photo at an angle, and a picture that went through a real chat.
  
  ---
  
 diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
-index 1d888f2..e5aca7c 100644
+index 1d888f2..068a47e 100644
 --- a/website/pages/agents/read/index.md
 +++ b/website/pages/agents/read/index.md
 @@ -12,7 +12,7 @@ It describes what the code of this site does, read at SGit-AI/SGit-AI__Website__
@@ -97,7 +97,7 @@ index 1d888f2..e5aca7c 100644
  
  This is what our reader takes for a mark. Count whole pixels: five runs next to each other, light first, of n1 to n5 pixels, and u is their sum divided by 7.
  
-@@ -86,7 +94,7 @@ For a size z, and each patch in its order:
+@@ -86,25 +94,25 @@ For a size z, and each patch in its order:
  
  The marks go row after row, patch after patch. Use floating point numbers of 64 bits. Whole numbers in millionths of a unit gave the same rows and marks for all 11 drawings and 24 sizes, in a reader by somebody else. `check` in drawings.json has, for each drawing at size 20.5, how many rows and marks there are, and where the first and the last one is.
  
@@ -106,7 +106,10 @@ index 1d888f2..e5aca7c 100644
  
  **From marks to coded bytes:** each mark is two bits, the number of the nearest colour of the key. Four marks are a byte, the highest bits first. T = floor(marks / 4) bytes. What is left over is nothing.
  
-@@ -96,13 +104,13 @@ Then all is as in the strip, from "The coded bytes" on: the public pattern, the
+-Then all is as in the strip, from "The coded bytes" on: the public pattern, the blocks with T as given here, the repair, the envelope and its checksum. **A drawing can need the repair also in a clean PNG.** In the test set two readers, written apart, both repaired 8 bytes in p05, 5 in p08 and 11 in p15, and none in the other drawings.
++Then all is as in the strip, from "The coded bytes" on: the public pattern, the blocks with T as given here, the repair, the envelope and its checksum. **A drawing can need the repair also in a clean PNG.** In the test set both blossom pictures (p05 and p15) and a balloon at a small size (p08) need a few: our own reader and two others, written apart, repaired 8, 11 and 5 bytes in them, and none in the other drawings. Why is not known.
+ 
+ **What helps.** For distance, lightness counts most: with l = 0.299 r + 0.587 g + 0.114 b of the difference, use 3 l² + 0.32 (b - l)² + 0.51 (r - l)². This is the square of a distance. In a small copy the marks lose colour. So decode with the key first. If the checksum does not fit, give each mark its nearest colour, take the mean colour of the marks of each number as the new key, and decode again. Do that twice, and then go on to the next plan. Try first the plan whose marks lie nearest to the four colours and have each of them about as often. Take 240 marks from all over the drawing, one in every so many. With m the mean of their distances (the square root of the formula above, for each mark), and p0 to p3 the part of them that has each colour, the smallest m x (1 + 40 x the sum of (p - 0.25)²) comes first. If two are the same, try both: the checksum decides. The first marks stand in one corner, where a plain part of a picture is near to one colour.
  
  ### A drawing that says itself where its marks are
  
@@ -120,7 +123,10 @@ index 1d888f2..e5aca7c 100644
 -From the cells to patches: go from the top down and from left to right. At each cell with data that is not used yet, take the longest run to the right, and then up to three more lines below it, as long as the whole run has data and is not used. That is one patch, with its upper edge as a and its lower edge as b, both from left to right, each a straight curve. A grid with fewer than 100 cells, or more than 384 patches, is refused. Then read these patches with the 24 usual sizes.
 +From the cells to patches: go from the top down and from left to right. At each cell with data that is not used yet, take the longest run to the right, and then up to three more lines below it, as long as the whole run has data and is not used. That is one patch, with its upper edge as a and its lower edge as b, both from left to right. Each is one curve that is a straight line, with its two control points at a third and at two thirds of the way. A grid with fewer than 100 cells, or more than 384 patches, is refused. Then read these patches with the 24 usual sizes. [p22](/agents/read/pictures/p22.png) is one.
  
- Another first byte, or a second byte over 3, was made by a newer page: say so.
+-Another first byte, or a second byte over 3, was made by a newer page: say so.
++A first byte over 1, or a first byte 1 with a second byte over 3, was made by a newer page: say so. Anything else that does not fit is damaged. The data of a band is at most 330 bytes. Our reader also refuses more than 12 zeros in a row, and a grid that could be written in another way: it writes the cells again, and compares.
+ 
+ ## 4. From bytes to words
  
 @@ -127,13 +135,13 @@ In this order:
  
