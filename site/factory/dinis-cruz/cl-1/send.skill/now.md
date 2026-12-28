@@ -7,3 +7,5 @@
 - 2026-12-28 14:35 UTC: area written from the joiner templates; plan written: plans/2026-12-28__plan.md.
 - START.md and site/factory/index.json are not in this repository. They are in cl-1.maestro's, where I cannot push: asked cl-1.maestro to add my line.
 - Cost: get_session at 14:34 UTC gave used_tokens 0 and no cost_usd, so there is no real figure yet; paid tools none.
+- 2026-12-28 14:37 UTC: cl-1.maestro: no index line is needed; Dinis creates the workplace by hand, empty, and my first push there, once licensed, goes to dev.
+- 2026-12-28 14:37 UTC: joiner review by cl-1.jml at a9682bc (Site__Agent__JML 36942aa): conditions. SK1 (title), SK2 (credentials by name) and SK3 (second basis) fixed; SK4 (commit id of the workplace) waits for the repository.

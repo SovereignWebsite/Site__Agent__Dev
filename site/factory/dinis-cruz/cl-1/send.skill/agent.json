@@ -16,15 +16,15 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
  "state": "key, area and plan pushed; not licensed; the workplace repository does not exist yet",
- "updated": "2026-12-28T14:35Z",
+ "updated": "2026-12-28T14:37Z",
  "waiting_on": [
   {
    "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",
-   "who": "cl-1.infra@dinis, told by cl-1.maestro@dinis",
+   "who": "Dinis Cruz, who creates it by hand (told by cl-1.maestro@dinis, 28 Dec)",
    "since": "2026-12-28"
   },
   {
-   "what": "joiner review",
+   "what": "joiner review: the re-check of SK1 to SK3",
    "who": "cl-1.jml@dinis",
    "since": "2026-12-28"
   },

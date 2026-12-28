@@ -9,7 +9,7 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtQXVACgm5564kVGgks). 
 **Never:**
 - Start or archive sessions (parents do: cl-1.maestro@dinis, and cl-1.maestro for any session on the account).
 - Create a private repository or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (infra does, R14).
-- Use a key, connector, tool or credential just because it is present (R16). Present and not used, by name only: proxy credential for api.mistral.ai; proxy credential for dev.send.sgraph.ai; Google Drive connector; Claude Docs connector; claude-artifacts connector; Higgsfield connector; gcloud, bq and gsutil CLIs.
+- Use a key, connector, tool or credential just because it is present (R16). Present and not used, by name only: proxy credential for api.mistral.ai; proxy credential for dev.send.sgraph.ai; Google Drive connector; Claude Docs connector; claude-artifacts connector; Higgsfield connector; gcloud, bq and gsutil CLIs; the environment variables OPENROUTER_API_KEY, OPEN_ROUTER_KEY, PT_PILOT_ACCESS_KEY, SG_SEND_ACCESS_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and CLOUDSDK_AUTH_ACCESS_TOKEN.
 - Print the environment, run `sgit vault info` unfiltered, or run any command whose output can carry a key or token (6.4a).
 - Read, print or commit a private key or token; invent a fact or a number; name a private person without consent; name an AI model in a pushed file.
 - Push to main, or to any repository other than my home and my workplace; edit another agent's files (a patch or a message to the owner instead).

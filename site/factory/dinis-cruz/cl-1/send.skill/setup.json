@@ -14,14 +14,16 @@
   "where": "the newsroom journalist's session, session_01Cgtti2EfE4ZFMxiERZYXXV",
   "when": "2026-12-28T14:22:47Z",
   "event": "b2b525fb-1e0c-4314-b831-e1c87e1b26ec",
-  "seen": "not said in this session; read at source by me with get_event"
- },
- "basis_public": {
-  "words": "Create it as public",
-  "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
-  "when": "2026-12-28T14:29:28Z",
-  "event": "c0a0a55f-affe-4a73-87c2-8e1ffd160b4c",
-  "seen": "not said in this session; read at source by me with get_event"
+  "seen": "not said in this session; read at source by me with get_event",
+  "also": [
+   {
+    "words": "Create it as public",
+    "where": "cl-1.maestro@dinis gen 2's session, session_018yvwtQ8JszmVNHVrwRPTPC",
+    "when": "2026-12-28T14:29:28Z",
+    "event": "c0a0a55f-affe-4a73-87c2-8e1ffd160b4c",
+    "seen": "not said in this session; read at source by me with get_event"
+   }
+  ]
  },
  "relayed_intent": "The brief, the licences (Apache 2.0 and CC-BY, event 960c6aa6-0110-881a-9bea-7666b502b37d) and the order of work are relayed by cl-1.maestro gen 2 in the start prompt; not read at source by me.",
  "start_prompt": "SovereignWebsite/Site__Agent__Maestro__Claude__1 dev 4c32cbf site/factory/dinis-cruz/cl-1/starts/2026-12-28__cl-1.send.skill-gen1.md",
@@ -42,7 +44,7 @@
    "role": "workplace",
    "access": "none yet",
    "push_needed": true,
-   "checked": "does not exist yet (told by cl-1.maestro, 28 Dec)"
+   "checked": "does not exist yet: Dinis creates it by hand, empty (told by cl-1.maestro, 28 Dec)"
   },
   {
    "repo": "SGit-AI/SGit-AI__Website__Send",
@@ -75,7 +77,7 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab",
   "previous_generations": "none"
  },
- "title": "<health> <activity> 🖼️ cl-1.send.skill@dinis (gen 1)",
+ "title": "🟢 ⏳ 🖼️ cl-1.send.skill@dinis (gen 1)",
  "wake": "by message or by Dinis; no schedule",
  "budget": {
   "owner": "Dinis Cruz",
@@ -96,7 +98,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not yet issued; asked on 28 Dec 2026"
+  "state": "round open: JML review at a9682bc (Site__Agent__JML 36942aa), SK1 to SK3 answered, SK4 waits for the repository"
  },
  "credentials_used": {
   "used": [
@@ -109,11 +111,16 @@
    "Claude Docs connector",
    "claude-artifacts connector",
    "Higgsfield connector",
-   "gcloud, bq and gsutil CLIs"
+   "gcloud, bq and gsutil CLIs",
+   "OPENROUTER_API_KEY (environment variable, holds a value)",
+   "OPEN_ROUTER_KEY (environment variable, holds a value)",
+   "PT_PILOT_ACCESS_KEY (environment variable, holds a value)",
+   "SG_SEND_ACCESS_TOKEN (environment variable, holds a value)",
+   "AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and CLOUDSDK_AUTH_ACCESS_TOKEN (environment variables, platform placeholders)"
   ],
   "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-28T14:35Z"
+ "updated_at": "2026-12-28T14:37Z"
 }
