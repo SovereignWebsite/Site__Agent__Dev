@@ -78,7 +78,7 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab",
   "previous_generations": "none"
  },
- "title": "🟢 ⏳ 🖼️ cl-1.send.skill@dinis (gen 1)",
+ "title": "🟢 ⏳ 🪪 🖼️ cl-1.send.skill@dinis (gen 1)",
  "wake": "by message or by Dinis; no schedule",
  "budget": {
   "owner": "Dinis Cruz",
@@ -97,9 +97,9 @@
   "successor_started_by": "cl-1.maestro@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "round open: JML passed (Site__Agent__JML ecd23d1); ABP and security-accountant of account C: conditions, none blocking (Site__Agent__Maestro a279170), answered in files; waits for cl-1.licence-to-operate and the signature of cl-1.maestro"
+  "file": "site/factory/dinis-cruz/cl-1/send.skill/licence/licence.json",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 0cad6a0 (signed by cl-1.maestro, verified by me)",
+  "state": "issued 2026-12-28T15:11Z, licensed with conditions"
  },
  "credentials_used": {
   "used": [
@@ -123,6 +123,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-28T15:09Z",
+ "updated_at": "2026-12-28T15:13Z",
  "secrets_incidents": []
 }

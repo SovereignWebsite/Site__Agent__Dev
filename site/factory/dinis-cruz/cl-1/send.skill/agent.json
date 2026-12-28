@@ -15,14 +15,9 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; the first push of the workplace is ready in work/, and not pushed",
- "updated": "2026-12-28T15:09Z",
+ "state": "licensed; the first push of the workplace is ready in work/, and waits for Dinis's yes",
+ "updated": "2026-12-28T15:13Z",
  "waiting_on": [
-  {
-   "what": "licence: the draft, and the signature",
-   "who": "cl-1.licence-to-operate@dinis, then cl-1.maestro@dinis",
-   "since": "2026-12-28"
-  },
   {
    "what": "the yes to the first push, which publishes the page (SS3), and a rule for later pushes; asked by cl-1.maestro",
    "who": "Dinis Cruz",
