@@ -109,9 +109,11 @@ Numbers are big-endian. RSA is OAEP with SHA-256 for both hashes, 4096 bits, exp
 In this order:
 
 1. **The checksum.** It finds damage, and that is all. It is no security: anybody can compute it.
-2. **The end.** Nobody can change it, because it is in the additional data. But it is a promise of the readers that check it, and not a lock: a reader that skips this still opens the secret. So check it, and do not open one that has ended.
+2. **The end.** It is in the additional data, so it cannot be changed without the key. But it is a promise of the readers that check it, and not a lock: a reader that skips this still opens the secret. So check it, and do not open one that has ended.
 3. For 19, **the 8 bytes against the name of your own key,** before any RSA. Another one: "This is for another key", and stop.
-4. **AES-GCM.** Its tag is what proves that nothing was changed. Without it there is no text.
+4. **AES-GCM.** If its tag does not fit, there is no text: show nothing.
+
+**What a tag that fits does not say: who made it.** For 17 the key is in the picture, so whoever has it can make another one. For 19 anybody with the public key can. For 18 it was somebody who has the words. Only a letter is signed.
 
 With a passphrase, the key is PBKDF2 with HMAC-SHA-256, 600,000 rounds, 32 bytes. The words are in NFC, with no space at the ends and one between them. **The salt is the text of the 16 bytes in base64url without `=`,** 22 characters, and not the bytes.
 
