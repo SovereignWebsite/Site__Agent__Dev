@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
+- 28 Dec 13:3xZ: NOW the user area (#605 B) from Issues__Send issues/send-606/work/cl-2.send.conductor/user.html, plan on #605 (6 pieces), branch send-241-user (piece 1 at 0b308c44, on send-239-join f9ac2d98). cl-1.send.design looks at each piece first. Do not touch google.js (cl-1.send.drive); read its #658 patch before accounts.mjs or login-drive.js. send-240-dev (58d36575) waits for Dinis.
 - 28 Dec 04:2xZ: v0.2.36 closed (send-236-join d91866bf). Free until Dinis decides on the design; new work on d91866bf as v0.2.37. Rules: measure narrow layouts with GitHub fonts (scratchpad gh-fonts.conf hides Inter), 30 px margin; a fix of a live gap: the commit message says what the code does now, never what could go wrong; copy every time from date -u.
 - 2026-12-24 ~17:20 UTC, gen 1, licensed (licence/licence.json). Context 756k before a compaction; Dinis's rule for this cell: compact, do not recycle.
 - #385 (first screen is the box): done and joined by cl-1.send.conductor in send-46-join (my 4f1167e + account B repair 6f3bde7e). Waits for Dinis and the release. Follow-ups noted on #395 (send.js buttons before loadApi, drop gap on /send/).
