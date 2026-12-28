@@ -19,3 +19,5 @@
 - 2026-12-28 14:53 UTC: layout written (spec/message-1.md) with three test pictures. 46 tests pass in Node 22, and six messages get the same answer in Chromium.
 - 2026-12-28 14:57 UTC: cl-1.security.semgrep read the draft at 45aff4c by hand: no weakness to keep private, three suggestions, all taken. Nobody is told any more that a front is the same: there is a warning, or nothing. Long runs of letters and digits are refused outside a hash. Trailing bytes are a test in Node and in Chromium.
 - 2026-12-28 14:57 UTC: the commands persona, personas, make, read, draw and keep. "read" does the work of "check" from the brief. 54 tests pass in Node 22.
+- 2026-12-28 14:59 UTC: cl-1.security.semgrep read the commands at 6bf67d9 by hand: fine to go public, four small points. All in: contacts.json is guarded and written whole, the words on synced folders and backups, the words on Windows (not tried on Windows), tests for a worktree and for a link.
+- 2026-12-28 14:59 UTC: first draft of skill/SKILL.md, with tests that its examples and commands work. No agent has tried it. 58 tests pass in Node 22.

@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; layout of version 1 fixed; draft with commands in work/send-as-picture; the workplace repository does not exist yet",
- "updated": "2026-12-28T14:57Z",
+ "state": "licence round open; layout of version 1 fixed; draft with commands and SKILL.md in work/send-as-picture; the workplace repository does not exist yet",
+ "updated": "2026-12-28T14:59Z",
  "waiting_on": [
   {
    "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",
@@ -26,11 +26,6 @@
   {
    "what": "licence: round open (Site__Agent__Licence-to-Operate 67e5de8); JML passed (Site__Agent__JML ecd23d1); ABP and security-accountant from account B, asked by cl-1.maestro",
    "who": "cl-1.licence-to-operate@dinis",
-   "since": "2026-12-28"
-  },
-  {
-   "what": "a reading of the commands (picture.mjs); the rest was read at 45aff4c",
-   "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-28"
   }
  ]

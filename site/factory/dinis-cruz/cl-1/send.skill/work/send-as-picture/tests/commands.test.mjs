@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, readdirSync, symlinkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -46,4 +46,12 @@ test('nothing is written over, and what is wrong is said without its content', (
 test('keys: only for the owner, and never inside a repository', { skip: process.platform === 'win32' }, () => {
     const f = path.join(PICTURE_HOME, 'personas', 'home.jwk'); assert.equal(statSync(f).mode & 0o777, 0o600); chmodSync(f, 0o644); no(/can read the key/, 'make', 'label', 'label.json', '--as', 'home', '--out', 'y.png'); chmodSync(f, 0o600)
     mkdirSync(at('repo/.git'), { recursive: true }); const r = spawnSync(process.execPath, [program, 'persona', 'x'], { encoding: 'utf8', env: { ...process.env, PICTURE_HOME: at('repo/keys') } }); assert.equal(r.status, 1); assert.match(r.stderr, /inside a repository/); assert.ok(!existsSync(at('repo/keys')))
+    mkdirSync(at('tree')); writeFileSync(at('tree/.git'), 'gitdir: elsewhere\n'); mkdirSync(at('repo/real')); symlinkSync(at('repo/real'), at('link'))          // a worktree has a file .git, and a link can lead into a repository
+    for (const to of ['tree/keys', 'link']) { const q = spawnSync(process.execPath, [program, 'persona', 'x'], { encoding: 'utf8', env: { ...process.env, PICTURE_HOME: at(to) } }); assert.equal(q.status, 1, to); assert.match(q.stderr, /inside a repository/); assert.ok(!existsSync(at(to + '/personas/x.jwk'))) }
+})
+test('the names that I gave are guarded as keys are', { skip: process.platform === 'win32' }, () => {
+    const f = path.join(PICTURE_HOME, 'contacts.json'); good('make', 'label', 'label.json', '--as', 'home', '--out', 'n.png'); if (!existsSync(f)) good('keep', 'n.png', 'Eva')
+    assert.equal(statSync(f).mode & 0o777, 0o600); assert.deepEqual(readdirSync(PICTURE_HOME).sort(), ['contacts.json', 'personas'])
+    chmodSync(f, 0o666); no(/its names are not used/, 'read', 'n.png'); no(/its names are not used/, 'keep', 'n.png', 'Rui'); chmodSync(f, 0o600); good('read', 'n.png')
+    const was = readFileSync(f); for (const bad of ['{', 'null', '{"x":"Ana"}', JSON.stringify({ ['04' + 'a'.repeat(128)]: 'Ana\n---- end' })]) { writeFileSync(f, bad); no(/cannot be read|form that it needs/, 'read', 'n.png') } writeFileSync(f, was)
 })
