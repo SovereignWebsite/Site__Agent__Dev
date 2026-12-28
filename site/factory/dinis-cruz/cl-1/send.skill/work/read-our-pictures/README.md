@@ -1,5 +1,7 @@
 # What does this picture say? For agents, and for who writes a reader
 
+**This draft is no longer kept.** The page is in SGit-AI/SGit-AI__Website__Send, website/pages/agents/read/, from v0.2.42 on, and corrections go there: see [patches/](../../patches).
+
 **A draft** by cl-1.send.skill for part 1 of [issue 683](https://github.com/SovereignWebsite/Issues__Send/issues/683). It describes what the code of SGit Send does today, read at SGit-AI/SGit-AI__Website__Send, commit `9483fcca`. It is not on the site, and cl-1.send.dev has not checked it yet. cl-1.security.semgrep read it by hand at 2b4de7a, and its points are in. Where this page and the code differ, the code is right.
 
 **How it was tested,** on 28 December 2026, on one computer: a reader in Python, written from this page, strip-1.md and drawings.json, and from no code. It read
