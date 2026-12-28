@@ -1,6 +1,7 @@
 /* front.mjs: draws the front of a picture from its message, and compares a front with it. For a browser and Node, no canvas: the same message gives the same dots everywhere.
  * Everything that the message says stands on the front. Only + - * / are used, no sines, so that no engine can differ. */
 import packed from './letters.mjs'
+import { keyName } from './message.mjs'
 export const WIDTH = 1600
 const PAD = 60, INK = [26, 25, 23], SOFT = [95, 90, 80], PAPER = [255, 253, 248], WHITE = [255, 255, 255]
 export const CLASS = {
@@ -53,19 +54,16 @@ const SIGNS = {
 }
 const MONTHS = 'January February March April May June July August September October November December'.split(' '), day = d => `${+d.slice(8)} ${MONTHS[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`
 const short = h => h.slice(0, 16).replace(/(.{4})(?=.)/g, '$1 ')
-/** The first 16 hex digits of the SHA-256 of a public key: how a front names it. */
-export const keyName = async key => { const b = Uint8Array.from(key.match(/../g), h => parseInt(h, 16)); return short([...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('')) }
-
 function foot(s, y, c, print) {          // what both kinds have: the links to other pictures, the key, and what a signature is not
-    const rows = []; if (c.file) rows.push(['Made for the file', short(c.file)]); if (c.previous) rows.push(['Follows the picture', short(c.previous)]); for (const r of c.related ?? []) rows.push(['Goes with the picture', short(r)]); rows.push(['Signed with the key', print])
+    const rows = []; if (c.file) rows.push(['Made for the file', short(c.file)]); if (c.previous) rows.push(['Follows the picture', short(c.previous)]); for (const r of c.related ?? []) rows.push(['Goes with the picture', short(r)]); rows.push(['Signed by the key', print])
     s.box(PAD, y, WIDTH - 2 * PAD, 3, [201, 195, 182]); y += 18
     for (const [a, b] of rows) { s.text('small', a, PAD, y, SOFT); s.text('small', b, 420, y); y += s.height('small') + 4 }
-    s.text('small', 'Signed, not encrypted: anybody can read it. Check it before you believe it.', PAD, y + 6, SOFT); return y + 6 + s.height('small') + 22
+    s.text('small', 'Signed, not encrypted: anybody who has this picture can read it. Check it before you believe it.', PAD, y + 6, SOFT); return y + 6 + s.height('small') + 22
 }
 function label(s, c, print) {
     const k = CLASS[c.class]; s.box(0, 0, WIDTH, 170, k.dark); s.shape(PAD, 35, 100, WHITE, SIGNS[c.class]); s.text('large', k.name, 200, 28, WHITE); s.text('text', k.says, 200, 98, WHITE)
     let y = s.block('huge', c.title, PAD, 200, WIDTH - 2 * PAD); if (c.note) y = s.block('text', c.note, PAD, y + 4, WIDTH - 2 * PAD, SOFT)
-    y += 22; s.text('small', 'VERSION', PAD, y, SOFT); s.text('small', 'FROM', 480, y, SOFT); if (c.until) s.text('small', 'GOOD UNTIL', 1100, y, SOFT)
+    y += 22; s.text('small', 'VERSION', PAD, y, SOFT); s.text('small', 'SAYS IT IS FROM', 480, y, SOFT); if (c.until) s.text('small', 'GOOD UNTIL', 1100, y, SOFT)
     y += s.height('small') + 2; let low = s.block('large', c.version, PAD, y, 400, k.dark); low = Math.max(low, s.block('strong', c.from, 480, y + 8, 590)); if (c.until) low = Math.max(low, s.block('strong', day(c.until), 1100, y + 8, 440))
     y = low + 22; s.text('small', 'FOR', PAD, y, SOFT); y += s.height('small') + 6; let x = PAD; const high = s.height('strong') + 16
     for (const who of c.for) { const w = s.wide('strong', who) + 40; if (x > PAD && x + w > WIDTH - PAD) { x = PAD; y += high + 12 } s.box(x, y, w, high, k.dark); s.box(x + 3, y + 3, w - 6, high - 6, k.light); s.text('strong', who, x + 20, y + 8); x += w + 14 }
@@ -92,7 +90,7 @@ function knowledge(s, c, print) {
 /** What readMessage gave, or { kind, content, key }. Gives a picture. */
 export async function drawFront({ kind, content, key }) {
     const sets = await letters(), s = sheet(sets); s.wrap = (n, t, w) => wrap(sets[n], t, w); s.lines = (n, t, w) => wrap(sets[n], t, w).length
-    return { label, knowledge }[kind](s, content, await keyName(key))
+    return { label, knowledge }[kind](s, content, await keyName(Uint8Array.from(key.match(/../g), h => parseInt(h, 16))))
 }
 
 const CELLS = 160

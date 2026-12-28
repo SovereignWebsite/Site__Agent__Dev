@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; draft of message, carrier, front and check in work/send-as-picture; the workplace repository does not exist yet",
- "updated": "2026-12-28T14:51Z",
+ "state": "licence round open; layout of version 1 fixed; draft of message, carrier, front and check in work/send-as-picture; the workplace repository does not exist yet",
+ "updated": "2026-12-28T14:53Z",
  "waiting_on": [
   {
    "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",
@@ -29,8 +29,8 @@
    "since": "2026-12-28"
   },
   {
-   "what": "the mark \"pic.\", and a refusal for it in SGit Send",
-   "who": "cl-1.send.conductor@dinis",
+   "what": "a reading of the draft code",
+   "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-28"
   }
  ]

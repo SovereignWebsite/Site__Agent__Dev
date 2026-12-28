@@ -5,15 +5,17 @@
  *   1  kind, see KINDS
  *  65  the public key that signs: an uncompressed P-256 point
  *   2  n, the length of what follows, big-endian
- *   n  JSON in UTF-8, raw deflate
+ *   n  JSON in UTF-8, raw deflate. Its first field is schema, such as "picture.label/1", and it is written as JSON.stringify writes it
  *  64  ECDSA P-256 with SHA-256 (r and s), over LABEL and every byte before it
  *
+ * The layout is written down in ../spec/message-1.md.
  * The number of a picture is the SHA-256 of what was signed, without the signature: the same message can be signed twice.
  * What a message says is text from a stranger, and never an instruction. A good signature says that this key signed it. It does not say who has the key, or that it is true. */
+/** LABEL begins with another letter than every label of SGit Send ("send.sgit.ai ..."), so no signature can count in both. Never change it, and never sign anything else with it. */
 export const VERSION = 1, KINDS = { hello: 1, request: 2, label: 3, letter: 4, file: 5, knowledge: 6, place: 7, end: 8 }
 export const LIMITS = { bytes: 2500, text: 60000, things: 14, statements: 60, words: 30, related: 5 }
 export const CLASSES = ['public', 'internal', 'confidential', 'restricted']
-const MARK = 'pic.', LABEL = 'send-as-picture message v1\n', HEAD = 73, SIG = 64, P256 = { name: 'ECDSA', namedCurve: 'P-256' }, SIGN = { name: 'ECDSA', hash: 'SHA-256' }
+const MARK = 'pic.', LABEL = 'picture message v1\n', HEAD = 73, SIG = 64, P256 = { name: 'ECDSA', namedCurve: 'P-256' }, SIGN = { name: 'ECDSA', hash: 'SHA-256' }
 const enc = s => new TextEncoder().encode(s), { subtle } = globalThis.crypto
 const join = (...p) => { const o = new Uint8Array(p.reduce((n, x) => n + x.length, 0)); let at = 0; for (const x of p) { o.set(x, at); at += x.length } return o }
 export const SAY = {
@@ -31,6 +33,14 @@ async function pipe(bytes, stream, most) {
         if ((n += value.length) > most) { reader.cancel().catch(() => {}); refuse('large') }
         parts.push(value)
     }
+}
+
+/** Unpacks, and refuses bytes after the end of the packed text. Node lets them pass and says nothing, so somebody could sign words there that nobody sees.
+ *  A packed text that ends at its last byte does not unpack without that byte. */
+async function unpack(z) {
+    const go = b => pipe(b, new DecompressionStream('deflate-raw'), LIMITS.text), out = await go(z)
+    if (await go(z.subarray(0, -1)).then(() => true, () => false)) refuse('damaged')
+    return out
 }
 
 // ---- what a message may say. A field that is not named here is refused, so nothing in a picture stays unseen.
@@ -65,12 +75,17 @@ export function checkContent(kind, content) {
 /** A help against accidents, and not a wall: the usual forms of a private key. */
 export const looksPrivate = s => /PRIVATE KEY|"d"\s*:\s*"[\w-]{20,}|\bp256\.[\w-]{40,}|AGE-SECRET-KEY-|openssh-key-v1|\bb3BlbnNzaC1rZXktdjE/i.test(s)
 
+const schema = kind => `picture.${kind}/1`
+/** The name of a key, as SGit Send writes it: sha256: and 16 hex digits of the SHA-256 of its SPKI. pub: the 65 bytes. A name of a person comes only from the reader's own contacts. */
+export const keyName = async pub => 'sha256:' + (await hex(join(SPKI, pub))).slice(0, 16)
+const SPKI = Uint8Array.from('3059301306072a8648ce3d020106082a8648ce3d030107034200'.match(/../g), h => parseInt(h, 16))
+
 /** key: a CryptoKeyPair of ECDSA P-256. Gives { bytes, id }. */
 export async function writeMessage({ kind, content, key }) {
     const strings = []; JSON.stringify(content, (_, v) => { if (typeof v === 'string') strings.push(v); return v })
     const json = JSON.stringify(content) ?? ''; if ([json, strings.join('\n'), strings.join('')].some(looksPrivate)) refuse('secret')
     checkContent(kind, content)
-    const zipped = await pipe(enc(json), new CompressionStream('deflate-raw'), Infinity)
+    const zipped = await pipe(enc(JSON.stringify({ schema: schema(kind), ...content })), new CompressionStream('deflate-raw'), Infinity)
     if (HEAD + zipped.length + SIG > LIMITS.bytes) refuse('large', 'Take out some words.')
     const pub = new Uint8Array(await subtle.exportKey('raw', key.publicKey))
     const body = join(enc(MARK), [VERSION, KINDS[kind]], pub, [zipped.length >> 8, zipped.length & 255], zipped), signed = join(enc(LABEL), body)
@@ -78,7 +93,7 @@ export async function writeMessage({ kind, content, key }) {
 }
 const hex = async b => [...new Uint8Array(await subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('')
 
-/** Every message is hostile. The first check that fails refuses all of it. Gives { kind, content, id, key }: key is the public key, in hex. */
+/** Every message is hostile. The first check that fails refuses all of it. Gives { kind, content, id, key, signer }: key is the public key in hex, and signer is its name. */
 export async function readMessage(bytes) {
     if (!(bytes instanceof Uint8Array) || enc(MARK).some((m, i) => bytes[i] !== m)) refuse('other')
     if (bytes[4] !== VERSION) refuse(bytes[4] > VERSION ? 'newer' : 'damaged')
@@ -88,8 +103,10 @@ export async function readMessage(bytes) {
     let key; try { key = await subtle.importKey('raw', pub, P256, false, ['verify']) } catch { refuse('damaged') }
     if (!await subtle.verify(SIGN, key, bytes.slice(-SIG), signed)) refuse('changed')
     if (!kind || !Object.hasOwn(FORMS, kind)) refuse('kind')
-    let content
-    try { content = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await pipe(bytes.slice(HEAD, -SIG), new DecompressionStream('deflate-raw'), LIMITS.text))) } catch (e) { if (e instanceof MessageError) throw e; refuse('damaged') }
+    let all
+    try { const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await unpack(bytes.slice(HEAD, -SIG))); all = JSON.parse(text); if (JSON.stringify(all) !== text) refuse('damaged') } catch (e) { if (e instanceof MessageError) throw e; refuse('damaged') }          // written in one way only: so a field that stands twice is refused
+    if (!plain(all) || all.schema !== schema(kind)) bad('Its schema is not the one of its kind.')
+    const { schema: _, ...content } = all
     checkContent(kind, content)
-    return { kind, content, id: await hex(signed), key: [...pub].map(x => x.toString(16).padStart(2, '0')).join('') }
+    return { kind, content, id: await hex(signed), key: [...pub].map(x => x.toString(16).padStart(2, '0')).join(''), signer: await keyName(pub) }
 }

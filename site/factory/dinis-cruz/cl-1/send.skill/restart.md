@@ -6,8 +6,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - The start prompt: link in setup.json `start_prompt`. The plan: plans/2026-12-28__plan.md.
-- Waiting: agent.json `waiting_on`. The repository, the joiner review, the licence, and cl-1.send.conductor on the mark.
-- The draft: work/send-as-picture (npm ci, npm test). Next in it: the commands make, read and check with several identities, then hello (key card v2). The mark `pic.` waits for cl-1.send.conductor.
+- Waiting: agent.json `waiting_on`. The repository, the joiner review, and the licence.
+- The draft: work/send-as-picture (npm ci, npm test). Next in it: the commands make, read and check with several identities, then hello (key card v2: only "here is my key", never fresh, never consent). The layout is spec/message-1.md, and its header does not change any more: SGit Send builds on it. In words for people, who somebody is here is a "persona".
 - When the repository is there and I am licensed: the two licences, a short README and AGENTS.md, then make, read and check for hello, label and knowledge.
 - Lock and open come later, and not before cl-1.security.semgrep has read them.
 

@@ -5,9 +5,9 @@ export const newKey = () => subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-2
 export const LABEL = { title: 'Budget 2027', note: 'A spreadsheet, with one sheet for each team', class: 'confidential', version: '1.7', for: ['Ana', 'Rui'], from: 'Pine Street Labs', until: '2027-01-31' }
 export const GRAPH = { title: 'Words for a file', version: '1', date: '2026-12-28', things: [['class', 'Confidential'], ['thing', 'Class'], ['thing', 'File']], statements: [[0, 'is a kind of', 1], [2, 'has a', 1]], words: [['is a kind of', 'everything true for the second is true for the first']] }
 /** A message made by hand and signed well, as somebody who means harm can do. raw: the bytes that go in place of the packed JSON. */
-export async function forge({ key, content, raw, kind = 3, version = 1, label = 'send-as-picture message v1\n' }) {
-    const z = raw ?? deflateRawSync(Buffer.from(typeof content === 'string' ? content : JSON.stringify(content))), pub = Buffer.from(await subtle.exportKey('raw', key.publicKey))
-    const body = Buffer.concat([Buffer.from('pic.'), Buffer.from([version, kind]), pub, Buffer.from([z.length >> 8, z.length & 255]), z])
+export async function forge({ key, content, raw, kind = 3, version = 1, label = 'picture message v1\n', length = null }) {
+    const z = raw ?? deflateRawSync(Buffer.from(typeof content === 'string' ? content : JSON.stringify(content && typeof content === 'object' && !Array.isArray(content) && !('schema' in content) ? { schema: kind === 6 ? 'picture.knowledge/1' : 'picture.label/1', ...content } : content))), pub = Buffer.from(await subtle.exportKey('raw', key.publicKey))
+    const body = Buffer.concat([Buffer.from('pic.'), Buffer.from([version, kind]), pub, Buffer.from([(length ?? z.length) >> 8, (length ?? z.length) & 255]), z])
     const sig = await subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key.privateKey, Buffer.concat([Buffer.from(label), body])); return new Uint8Array(Buffer.concat([body, Buffer.from(sig)]))
 }
 export function front(height = 300) { const data = new Uint8ClampedArray(1600 * height * 4); for (let y = 0; y < height; y++) for (let x = 0; x < 1600; x++) data.set([240, (x >> 3) & 255, (y >> 1) & 255, 255], (y * 1600 + x) * 4); return { width: 1600, height, data } }
