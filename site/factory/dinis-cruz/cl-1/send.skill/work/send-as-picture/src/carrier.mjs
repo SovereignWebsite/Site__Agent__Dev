@@ -14,11 +14,11 @@ export function drawMessage(bytes) {
     const strip = drawStrip(bytes, { width: WIDTH, aspect: 4 }); if (strip.cell < LEAST_CELL) throw new RangeError('The cells would be too small')
     return strip
 }
-/** front: a picture that is WIDTH wide. The strip goes below it, in the middle, on white. */
+/** front: a picture that is WIDTH wide. The strip goes below it, in the middle. */
 export function compose(front, bytes) {
     if (front.width !== WIDTH) throw new RangeError(`The front has to be ${WIDTH} wide`)
-    const strip = drawMessage(bytes), height = front.height + strip.height, data = new Uint8ClampedArray(WIDTH * height * 4).fill(255), left = (WIDTH - strip.width) >> 1
-    data.set(front.data)
+    const strip = drawMessage(bytes), height = front.height + strip.height, data = new Uint8ClampedArray(WIDTH * height * 4), left = (WIDTH - strip.width) >> 1
+    data.set(front.data); for (let i = front.data.length; i < data.length; i += 4) data.set(strip.data.subarray(0, 4), i)          // the ground of the strip, to both edges
     for (let y = 0; y < strip.height; y++) data.set(strip.data.subarray(y * strip.width * 4, (y + 1) * strip.width * 4), ((front.height + y) * WIDTH + left) * 4)
     return { width: WIDTH, height, data }
 }

@@ -6,8 +6,8 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - The start prompt: link in setup.json `start_prompt`. The plan: plans/2026-12-28__plan.md.
-- Waiting: agent.json `waiting_on`. The repository, the joiner review, the licence, and cl-1.send.dev on the format.
-- The draft: work/send-as-picture (npm ci, npm test). Next in it: the front, drawn by our own code, and its comparison; then hello, when cl-1.send.dev has answered.
+- Waiting: agent.json `waiting_on`. The repository, the joiner review, the licence, and cl-1.send.conductor on the mark.
+- The draft: work/send-as-picture (npm ci, npm test). Next in it: the commands make, read and check with several identities, then hello (key card v2). The mark `pic.` waits for cl-1.send.conductor.
 - When the repository is there and I am licensed: the two licences, a short README and AGENTS.md, then make, read and check for hello, label and knowledge.
 - Lock and open come later, and not before cl-1.security.semgrep has read them.
 

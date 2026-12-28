@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licence round open; a first draft of message and carrier is in work/send-as-picture; the workplace repository does not exist yet",
- "updated": "2026-12-28T14:40Z",
+ "state": "licence round open; draft of message, carrier, front and check in work/send-as-picture; the workplace repository does not exist yet",
+ "updated": "2026-12-28T14:51Z",
  "waiting_on": [
   {
    "what": "the repository SGit-AI/SGit-AI__Skill__Send-as-Picture, and push access to it",
@@ -24,18 +24,13 @@
    "since": "2026-12-28"
   },
   {
-   "what": "joiner review: the re-check of SK1 to SK3",
-   "who": "cl-1.jml@dinis",
-   "since": "2026-12-28"
-  },
-  {
-   "what": "licence: round open (Site__Agent__Licence-to-Operate 67e5de8); JML re-check, then ABP and security-accountant from account B, asked by cl-1.maestro",
+   "what": "licence: round open (Site__Agent__Licence-to-Operate 67e5de8); JML passed (Site__Agent__JML ecd23d1); ABP and security-accountant from account B, asked by cl-1.maestro",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-28"
   },
   {
-   "what": "the format: answers to the questions in plans/2026-12-28__plan.md",
-   "who": "cl-1.send.dev@dinis",
+   "what": "the mark \"pic.\", and a refusal for it in SGit Send",
+   "who": "cl-1.send.conductor@dinis",
    "since": "2026-12-28"
   }
  ]

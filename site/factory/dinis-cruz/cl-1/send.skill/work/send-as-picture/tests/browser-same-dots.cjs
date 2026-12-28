@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');const root=process.argv[2]
+;(async()=>{const s=http.createServer((q,r)=>{const f=path.join(root,path.normalize(q.url));if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<!doctype html>')}r.setHeader('content-type','text/javascript');fs.createReadStream(f).on('error',()=>{r.statusCode=404;r.end()}).pipe(r)}).listen(0,'127.0.0.1');await new Promise(y=>s.once('listening',y))
+const {drawFront}=await import(root+'/src/front.mjs'),{LABEL,GRAPH}=await import(root+'/tests/help.mjs');const key='04'+'1b'.repeat(64),items=[{kind:'label',content:LABEL,key},{kind:'knowledge',content:GRAPH,key},...['public','internal','restricted'].map(c=>({kind:'label',content:{...LABEL,class:c},key}))]
+const b=await chromium.launch(),p=await b.newPage();await p.goto(`http://127.0.0.1:${s.address().port}/`)
+const got=await p.evaluate(async items=>{const{drawFront}=await import('/src/front.mjs'),o=[];for(const m of items){const f=await drawFront(m);o.push([...new Uint8Array(await crypto.subtle.digest('SHA-256',f.data))].map(x=>x.toString(16).padStart(2,'0')).join(''))}return o},items)
+for(let i=0;i<items.length;i++){const f=await drawFront(items[i]);console.log(items[i].kind,items[i].content.class??'',crypto.createHash('sha256').update(f.data).digest('hex')===got[i]?'same dots':'DIFFERENT')}
+await b.close();s.close()})()
