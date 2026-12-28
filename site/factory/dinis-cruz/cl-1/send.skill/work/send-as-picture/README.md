@@ -58,10 +58,10 @@ That the holder of one key signed these words. Not who that is, not when, and no
 ## What is here
 
 - [skill/](skill/SKILL.md): the skill, with its program. Copy this folder to use it
-- [skill/references/message-1.md](skill/references/message-1.md): the format, byte by byte
-- [examples/](examples): three test pictures, about made-up people. Two are wrong on purpose
+- [skill/references/message-1.md](skill/references/message-1.md): the format, byte by byte, and [strip-1.md](skill/references/strip-1.md): how the squares carry the bytes
+- [examples/](examples): test pictures, about made-up people. Some are wrong on purpose
 - [page/](page): the page. `npm run page` puts it together in `_site/`
-- [tests/](tests): `npm test`
+- [tests/](tests): `npm test`. And [a test for agents of any company](tests/other-agents.md)
 - [AGENTS.md](AGENTS.md): for agents that work on this repository
 
 ## Licence

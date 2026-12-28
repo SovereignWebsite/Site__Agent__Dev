@@ -29,8 +29,9 @@ const NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'-]{0,39}$/u
 const stop = m => { throw new Stop(m) }, { subtle } = globalThis.crypto, P256 = { name: 'ECDSA', namedCurve: 'P-256' }, RSA = { name: 'RSA-OAEP', hash: 'SHA-256' }, say = s => console.log(s)
 
 // ---- the personas: one file for each, for the owner only, and never inside a repository
+const folder = () => path.resolve(process.env.PICTURE_HOME || path.join(homedir(), '.send-as-picture'))
 function home() {
-    const at = path.resolve(process.env.PICTURE_HOME || path.join(homedir(), '.send-as-picture'))
+    const at = folder()
     const outside = from => { for (let d = from; ; d = path.dirname(d)) { if (existsSync(path.join(d, '.git'))) stop(`Your keys would be inside a repository (${d}), and could be published by accident. Set PICTURE_HOME to another folder.`); if (d === path.dirname(d)) return } }
     outside(at); mkdirSync(path.join(at, 'personas'), { recursive: true, mode: 0o700 }); const real = realpathSync(at); outside(real)          // the second time for a link that leads into one
     chmodSync(real, 0o700); chmodSync(path.join(real, 'personas'), 0o700); return real
@@ -54,6 +55,7 @@ const signerOf = async key => keyName(new Uint8Array(await subtle.exportKey('raw
 // The names that this person gave to keys. Who can write this file can give a stranger the name of a friend, so it is guarded as a key is.
 const contacts = () => path.join(home(), 'contacts.json')
 function known() {
+    if (!existsSync(folder())) return {}          // to read a picture makes no folder
     const f = contacts(); if (!existsSync(f)) return {}
     if (!mine(f)) stop(`Other people on this computer can read or change ${f}, so its names are not used. Look at the names in it, and then make it yours alone: chmod 600`)
     let all; try { all = JSON.parse(readFileSync(f, 'utf8')) } catch { stop(`${f} cannot be read.`) }

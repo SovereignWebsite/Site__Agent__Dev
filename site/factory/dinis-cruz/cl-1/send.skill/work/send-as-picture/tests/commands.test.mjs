@@ -19,6 +19,7 @@ test('make and read: the words, the persona, and never the private half', () => 
     const m = good('make', 'label', 'label.json', '--as', 'work', '--out', 'one.png'), r = good('read', 'one.png'); for (const t of [m, r]) { assert.match(t, /Budget 2027/); assert.match(t, /sha256:[0-9a-f]{16}/); assert.ok(!t.includes(secret)) }
     assert.match(m, /NOT encrypted, and it was not sent/); assert.match(r, /no name for this key/); assert.doesNotMatch(r, /WARNING/); assert.doesNotMatch(r, /\bsafe\b|\bsecure\b|front/i); assert.ok(!readFileSync(at('one.png')).includes(secret))
 })
+test('to read a picture writes nothing at all', () => { const none = at('none'), r = spawnSync(process.execPath, [program, 'read', fileURLToPath(new URL('../examples/label-good.png', import.meta.url))], { cwd: dir, encoding: 'utf8', env: { ...process.env, PICTURE_HOME: none } }); assert.equal(r.status, 0, r.stderr); assert.ok(!existsSync(none)) })
 test('two personas have two keys', () => { const l = good('personas').trim().split('\n'); assert.equal(l.length, 2); assert.notEqual(l[0].split('  ')[1], l[1].split('  ')[1]) })
 test('a chain of versions, a missing one, and another key', () => {
     const number = t => t.match(/number is ([0-9a-f]{64})/)[1]; json('g1.json', GRAPH); const a = number(good('make', 'knowledge', 'g1.json', '--as', 'work', '--out', 'g1.png'))

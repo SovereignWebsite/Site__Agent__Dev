@@ -1,5 +1,6 @@
 ---
 name: send-as-picture
+license: Apache-2.0 (code), CC-BY-4.0 (text and pictures)
 description: Make and read pictures that carry signed information (a label for a file, or a small knowledge graph), which people can send in a chat or an e-mail. Use it when somebody asks to label or classify a file with a picture, to send facts, a vocabulary or where something comes from as a picture, or to read or check a picture with a strip of coloured squares. Not for secrets, because these pictures are signed and not encrypted.
 ---
 
@@ -76,4 +77,4 @@ When you read one, it says "here is my key", and no more. Anybody can send it ag
 
 Encrypt or open what is encrypted. Read the pictures that SGit Send draws. Send. Say who somebody is. Show letters that are not Latin. Take back what was sent. A chat was not tried yet: copies as JPEG down to 640 dots wide were read on our own computer.
 
-All fields and limits: `references/message-1.md`.
+All fields and limits: `references/message-1.md`. How the squares carry the bytes: `references/strip-1.md`.

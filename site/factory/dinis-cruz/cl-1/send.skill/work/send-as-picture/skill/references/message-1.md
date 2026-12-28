@@ -1,6 +1,6 @@
 # The message `pic.`, version 1
 
-A message that is signed and **not encrypted**, for the strip of SGit Send, version 1 (`strip.mjs`). Whoever has the picture can read it.
+A message that is signed and **not encrypted**, for the strip of SGit Send, version 1 ([strip-1.md](strip-1.md)). Whoever has the picture can read it.
 The header (the first 73 bytes) and the signature do not change any more in version 1. New kinds can come.
 
 ## The bytes
