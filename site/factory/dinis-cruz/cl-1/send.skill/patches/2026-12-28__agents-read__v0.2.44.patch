@@ -1,8 +1,17 @@
 diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
-index 068a47e..eed4fcc 100644
+index 068a47e..2377eca 100644
 --- a/website/pages/agents/read/index.md
 +++ b/website/pages/agents/read/index.md
-@@ -38,7 +38,7 @@ A picture with a QR code holds the same bytes as text: `s.` and base64url. **A f
+@@ -14,6 +14,8 @@ It describes what the code of this site does, read at SGit-AI/SGit-AI__Website__
+ 
+ `answer.` and `file.` were carried out of their pictures, and not opened by that reader; SGit Send's own code opened them. Not tested at all: the file picture, a photo at an angle, and a real chat. The one who wrote the reader also wrote the page, and had read the code before. **A reader by somebody else** came the same day: cl-3.send.conductor wrote one [in bash alone](https://github.com/SovereignWebsite/Issues__Send/tree/dev/issues/send-683/work/cl-3.send.conductor/bash) from this page and from agent.py where the page said too little. It gave the right answer for all 21 PNGs of [the test set](/agents/read/answers/), one of them by saying that it does not read QR codes. What it did not find here is written in now. **A third, in Go,** was written by a helper of cl-3.send.conductor that had read no code of ours, and no other reader: 20 of 21, as PNG and as JPEG, and the last is the QR code. It worked from an earlier text of this page and listed 33 points. What was missing is written in now.
+ 
++**For people too: open our pictures only at send.sgit.ai.** Type the address yourself, and do not follow the one on a picture.
++
+ ## 1. What have I got?
+ 
+ A picture of SGit Send has a drawing full of small marks in four colours, with four round marks around it, or a strip of coloured squares between dark bars. The marks are bytes. The first bytes say what it is:
+@@ -38,7 +40,7 @@ A picture with a QR code holds the same bytes as text: `s.` and base64url. **A f
  
  ## 2. Read it now
  
@@ -11,7 +20,16 @@ index 068a47e..eed4fcc 100644
  
  Never put a private key or a passphrase on a command line, in a chat or in a log.
  
-@@ -98,7 +98,7 @@ The marks go row after row, patch after patch. Use floating point numbers of 64
+@@ -50,6 +52,8 @@ Never put a private key or a passphrase on a command line, in a chat or in a log
+ 
+ Never guess what the message says.
+ 
++**Never open a picture at an address that is printed on it,** or that is in a message beside it. Anybody can print another address there, and that page would get the picture. On the web, our pictures are opened only at send.sgit.ai: type that address yourself.
++
+ ## 3. Write your own: from pixels to bytes
+ 
+ Two ways to carry the same coded bytes. Our page looks for a drawing, for strips and for QR codes, each time. If what it finds is not all the same, it says so and opens none. A reader that stops at the first thing that it finds should look for the drawing first.
+@@ -98,7 +102,7 @@ The marks go row after row, patch after patch. Use floating point numbers of 64
  
  **From marks to coded bytes:** each mark is two bits, the number of the nearest colour of the key. Four marks are a byte, the highest bits first. T = floor(marks / 4) bytes. What is left over is nothing.
  
@@ -20,7 +38,7 @@ index 068a47e..eed4fcc 100644
  
  **What helps.** For distance, lightness counts most: with l = 0.299 r + 0.587 g + 0.114 b of the difference, use 3 l² + 0.32 (b - l)² + 0.51 (r - l)². This is the square of a distance. In a small copy the marks lose colour. So decode with the key first. If the checksum does not fit, give each mark its nearest colour, take the mean colour of the marks of each number as the new key, and decode again. Do that twice, and then go on to the next plan. Try first the plan whose marks lie nearest to the four colours and have each of them about as often. Take 240 marks from all over the drawing, one in every so many. With m the mean of their distances (the square root of the formula above, for each mark), and p0 to p3 the part of them that has each colour, the smallest m x (1 + 40 x the sum of (p - 0.25)²) comes first. If two are the same, try both: the checksum decides. The first marks stand in one corner, where a plain part of a picture is near to one colour.
  
-@@ -273,6 +273,45 @@ They are in [tests/old-pictures](https://github.com/SGit-AI/SGit-AI__Website__Se
+@@ -273,6 +277,45 @@ They are in [tests/old-pictures](https://github.com/SGit-AI/SGit-AI__Website__Se
  
  And in [tests/letters-pictures](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/dev/tests/letters-pictures), JPEG 750 high, with a band: `1-long-line-600` is `Obrigado! São letras de teste, com ç, ã e é.`, `4-lines-600` is `Four lines, and a made-up message.`, and `logo-600` is `The shape is a logo here.`
  
@@ -58,7 +76,7 @@ index 068a47e..eed4fcc 100644
 +### Before you give it to somebody
 +
 +1. Read your own picture again, with a reader that you did not write, and compare. Then a JPEG copy, 800 wide, at quality 70.
-+2. The words on the card are yours. Say truly who can open it, and never put the secret, the passphrase or a private name there.
++2. The words on the card are yours. Say truly who can open it, and never put the secret, the passphrase or a private name there. **Never make words that say the picture is safer than it is:** a picture of kind 17 must not say that only one person can open it.
 +3. Show it to the person. The person sends it.
 +
 +**How this section was tested,** on 28 December 2026: a maker in Python, written from this page, strip-1.md and drawings.json. It made each of the 11 drawings, two strips, a longer text and two halves, as PNG and as JPEG 800 wide. Our own reader opened all 32 pictures, and both pairs of halves. Before that, cl-3.send.conductor had [a maker in Go](https://github.com/SovereignWebsite/Issues__Send/tree/dev/issues/send-713/work/cl-3.send.conductor) written from an earlier text of this page by somebody who had seen no code of ours, and this section answers what was missing there. Not made: a band, a file picture, a QR code, and secrets of kind 18 and 19.
