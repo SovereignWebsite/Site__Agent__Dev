@@ -7,7 +7,7 @@
 - the pictures of section 7, all but the one with a QR code, which it cannot read
 - 12 pictures that the code of SGit Send drew here, as PNG and as JPEG 800 wide: each of the 11 drawings, with a secret of each kind, both halves, a public key, a key card, an access key and a letter. It put the halves together, and opened the letter and the secret for one person with keys that were made for this and thrown away
 
-Not tested: `answer.`, `file.`, the file picture, a photo at an angle, and a real chat. The one who wrote the reader also wrote the page, and had read the code before. So a reader by somebody else, part 4 of the issue, is still the real test.
+`answer.` and `file.` were carried out of their pictures, and not opened by that reader; SGit Send's own code opened them. Not tested at all: the file picture, a photo at an angle, and a real chat. The one who wrote the reader also wrote the page, and had read the code before. So a reader by somebody else, part 4 of the issue, is still the real test.
 
 ## 1. What have I got?
 
@@ -202,6 +202,8 @@ A PNG with the mark `SGFP` in the low bits of its last row. The whole format, wi
 
 ## 7. Pictures to test with
 
+**The pictures of today, each kind, and wrong ones: [ANSWERS.md](ANSWERS.md),** with one table of right answers for every reader. Below are older ones, from before the drawing carried the message.
+
 They are in [tests/old-pictures](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/dev/tests/old-pictures) of SGit Send, as JPEG 800 high. What is in them is made up, and public.
 
 | Picture | What a reader should say |
@@ -212,4 +214,3 @@ They are in [tests/old-pictures](https://github.com/SGit-AI/SGit-AI__Website__Se
 | `key-public` | A public key, `sha256:f83654de98b396f7` |
 
 And in [tests/letters-pictures](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/dev/tests/letters-pictures), JPEG 750 high, with a band: `1-long-line-600` is `Obrigado! São letras de teste, com ç, ã e é.`, `4-lines-600` is `Four lines, and a made-up message.`, and `logo-600` is `The shape is a logo here.`
-The old ones all have a strip, so **none of these tests the drawings of today.** Still to make: one picture of each drawing, one half without the other, a letter, a key card, one that is cut, one that is too small, and one of another version.

@@ -39,3 +39,4 @@
 - 2026-12-28 16:05 UTC: the reader of SGit Send opened our hello again, with its sources at 9483fcca. The try of before ran on www/ of that repository, which is an older build.
 - 2026-12-28 16:05 UTC: the first push still waits for Dinis: the yes, and the environment github-pages for dev only.
 - 2026-12-28 16:07 UTC: cl-1.security.semgrep read the draft page for 683 at 2b4de7a: nothing to hide, it can go to the site with its points, which are in. Next: cl-1.send.dev checks it.
+- 2026-12-28 16:09 UTC: for part 6 of 683, asked by cl-1.send.conductor: 20 test pictures, each as PNG and JPEG, with one table of answers (work/read-our-pictures/ANSWERS.md). Drawn and read again by the code of SGit Send, here. Lamp's private key, public on purpose, was used inside that code and by agent.py; not printed, and not kept.
