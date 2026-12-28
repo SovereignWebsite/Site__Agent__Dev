@@ -21,7 +21,7 @@ index f8cad25..8954ee3 100644
  Not in the set: a file picture (it is over 2 MB, and has no JPEG), letters and logos with a band (three are in [tests/letters-pictures](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/dev/tests/letters-pictures)), a photo at an angle, and a picture that went through a real chat.
  
 diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
-index 635c9e0..8e3b716 100644
+index 635c9e0..f1d642f 100644
 --- a/website/pages/agents/read/index.md
 +++ b/website/pages/agents/read/index.md
 @@ -12,7 +12,7 @@ It describes what the code of this site does, read at SGit-AI/SGit-AI__Website__
@@ -74,9 +74,12 @@ index 635c9e0..8e3b716 100644
  
  ### A drawing that says itself where its marks are
  
-@@ -104,7 +116,7 @@ Numbers are big-endian. RSA is OAEP with SHA-256 for both hashes, 4096 bits, exp
+@@ -102,9 +114,9 @@ Numbers are big-endian. RSA is OAEP with SHA-256 for both hashes, 4096 bits, exp
  
- | Bytes | |
+ ### A secret
+ 
+-| Bytes | |
++| Bytes | What |
  |---|---|
 -| 1 | 17, 18 or 19: version 1, and how it opens |
 +| 1 | The upper four bits are the version, 1. The lower four say how it opens: 1, 2 or 3. So it is 17, 18 or 19 |
@@ -97,6 +100,24 @@ index 635c9e0..8e3b716 100644
  
  **What a tag that fits does not say: who made it.** For 17 the key is in the picture, so whoever has it can make another one. For 19 anybody with the public key can. For 18 it was somebody who has the words. A letter is signed, and so is a secret whose name inside is `signed`: see below. A key card is signed by its own key.
  
+@@ -139,7 +152,7 @@ The four letters only help to find the pair: there are 923,521 of them, and two
+ 
+ ### A key card, `card.`
+ 
+-| Bytes | |
++| Bytes | What |
+ |---|---|
+ | 1 | version, 2 |
+ | 1 | 1 when a mailbox follows, else 0 |
+@@ -170,7 +183,7 @@ Always 2,469 bytes: 1 byte version, 1. 8 bytes that name the key. 512 bytes, an
+ 
+ Inside are 1,920 bytes: three parts, each with its length in 2 bytes, and then only zeros. They are the writer's **card,** a **record,** and the **text** (1 to 800 bytes). The record:
+ 
+-| Bytes | |
++| Bytes | What |
+ |---|---|
+ | 1 | version, 1 |
+ | 1 | 3: a text |
 @@ -203,8 +216,8 @@ A PNG with the mark `SGFP` in the low bits of its last row. The whole format, wi
  
  ## 6. Every picture is a stranger's
