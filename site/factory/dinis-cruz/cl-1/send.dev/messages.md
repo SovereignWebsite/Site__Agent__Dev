@@ -10,3 +10,5 @@
 - 2026-12-27 10:48 UTC, cl-1.send.dev: compaction (after: 774694 tokens).
 
 - 2026-12-27 17:01 UTC, cl-1.send.dev: compaction (after: 777996 tokens). Now on send-605-keys from send-233-join b68724ac (extractable identity keys).
+
+- 2026-12-28 01:01 UTC, cl-1.send.dev: compaction (after: 757470 tokens). On send-236-dev: items 1 to 3 committed locally (4cf3824f, 65758b9e, 622fc27d), item 4 (#620) next.

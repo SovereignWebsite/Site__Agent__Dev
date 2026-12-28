@@ -296,3 +296,5 @@
 - 2026-12-27 22:44 UTC: security r256 pass (98188212..e392c25a, same content as rebased dd5b7c92..54a0e4a2); piece E has nothing open from security. Resting.
 
 - 2026-12-27 23:27 UTC: v0.2.36 small three done on send-236-dev (971592da..d875a22c): keyboard patch (cg-1.send.design) 645c8f96, use cases pt (cl-2.send.conductor) 6fd0f0b3, #617 hint d875a22c (claimed on the issue). Lessons: never build while a suite runs (did it again; reran); run home for any new page.
+- 2026-12-28 01:01 UTC: compaction (after: 757470 tokens). v0.2.36 items 1 to 3 committed on send-236-dev, not pushed; #620 next.
+- 2026-12-28 01:23 UTC: v0.2.36 done on my side: send-236-dev pushed at 8158bfbc (range 971592da..8158bfbc). Items (1) identity notes 4cf3824f, (2) board 65758b9e, (3) #621 622fc27d, (4) #620 8158bfbc (#secret-text at 320x640: pt 917 to 589, en 710 to 538). Told the conductor (with the moving-contacts label note); hand-back on Issues__Send #620 (issuecomment-8135449469). Passed: cases 20, lang 23, lang_links 3, lang_home 12, home 78, gate. Nothing open tonight.
