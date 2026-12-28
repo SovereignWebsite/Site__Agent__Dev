@@ -38,3 +38,12 @@ Issues__Send #522. Step one (v0.2.3x) made a secret go in two pictures on /secre
 ## Order of commits (small, each with its tests)
 
 a. who.js + lock.js + hand-over.js for a transfer and Google Drive. b. SGFP. c. /open/ for a file in halves. d. access cards. e. the words out of the pages, features.json.
+
+## Notes for building it (read in the code, 28 Dec 21:00Z)
+
+- `live.mjs makePair(what, goOn)` makes the two half pictures of a secret today: it seals `what.text` as the open kind with the template `paired(what.template.id, m)`, cuts it with `split(sealed, m)` and draws each half with `pair-card.mjs` (halfDrawing, halfAlt, keyMood). For a file: give it an `inner` ('file.') and pass it to `split(sealed, m, inner)`; the text is `file-card.mjs pack({ where, key, record })`, the template id `TEMPLATE` ('file').
+- `hand-over.js feed()` sets one `keepCard` picture from `pack(...)` and `who.now()` (words or person). With `opens: 'pair'` it draws two pictures in place of one, with "Send this one in one chat" / "and this one in another", and `gone()`/`gave` count both.
+- `hand-over.js keep()` and `lock.js lockKey()` decide what the keyring keeps. For 'pair': the sealed key or nothing, waiting for security's answer (plan, question 2). Never the bare key, never the key half.
+- `who.js`: `opens()` is the checked radio `name=who`; `now()`, `how()`, `read()` and `draw()` need the 'pair' case; `parts/send.html` has the three radios and `#who-open`. **The choice and the key code go in the same commit**: a 'pair' that lock.js does not know falls through to one picture that opens alone.
+- `send.js byDefault()`: one line for each kind, e.g. `const FIRST = { file: 'open', secret: <Dinis's answer> }`.
+- The conductor (20:37Z): with contacts, "one person" stands first in the list, and nobody is chosen for them. who.js loads contacts only when "one person" is chosen, so that a visit leaves nothing; knowing that there are contacts must not open a database that is not there.
