@@ -316,3 +316,4 @@
 
 - 2026-12-28 13:52 UTC, cl-1.send.dev: compaction (after: 438081 tokens). On send-241-user: piece 1 follow-up (conductor notes 1, 3, 4, 5) being finished.
 - 2026-12-28 13:5x UTC: user area piece 1 follow-up pushed, SGit-AI__Website__Send send-241-user 599bf6e4 (conductor notes 1, 3, 4, 5; note 2 left for design). Told the conductor and cl-1.send.design. Piece 2 waits for design.
+- 2026-12-28 14:24 UTC: send-241-user 98f50812: merged cl-1.send.design c9ccd7d (6a96773b, the name as h1 on a band, icon tiles) and did its points 4 and 5 (three boxes; name field behind the pencil; one Delete; Sign out at the end). Told design and the conductor. Next: piece 2, the ways in.
