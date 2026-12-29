@@ -36,6 +36,8 @@ You have no shell? Then you can still say what a card says, tell them about the 
 
 Below, `SEND` stands for the whole path of send.mjs. Work in a folder of your own, outside any git repository.
 
+**What it touches.** Network: github.com, once, to get the program; a picture needs no address at all. It reads the files that you name, and writes only to the place after `--to` (and `--card`). It does not write over a file.
+
 ## Somebody gives you a picture
 
 ```
@@ -78,7 +80,7 @@ node SEND secret text.txt --halves --to two-pictures
 
 For a file: `node SEND file report.pdf --halves --to two-pictures`, up to 20 MB. A text has up to 1,500 bytes, and ends after 7 days: `--days 30` changes that. A file in a picture has no end.
 
-**3. Look at it before you give it away:** `node SEND what secret.png`, and open it again when you can.
+**3. Look at it before you give it away:** `node SEND what secret.png`. Two halves and a picture for anybody you also open again, and compare with the text. One for somebody else's key you cannot open: say so.
 
 **4. Give it to your user, and say:**
 
@@ -92,7 +94,7 @@ For a file: `node SEND file report.pdf --halves --to two-pictures`, up to 20 MB.
 
 ## A persona of your own
 
-To be written to, or to sign, you need a key. `node SEND persona new NAME --to FILE --card card.png` makes one. Ask your user first, and where the file goes: whoever has it is that persona. Give away only the card. Never use the persona of your user as your own. A person makes theirs on the page.
+To be written to, or to sign, you need a key. `node SEND persona new NAME --to FILE --card card.png` makes one. Ask your user first, and where the file goes: whoever has it is that persona. Give away only the card. Never use the persona of your user as your own. A person makes theirs on the page. When your user wants you to make it for them all the same, do it, and say that it was in your hands.
 
 With `--persona FILE`, a secret for a key card is signed. With `--from their-card.png`, `open` says whether that key signed it.
 
