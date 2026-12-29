@@ -1,0 +1,39 @@
+# #522 step e: no six words for sending; one open picture first (v0.2.45)
+
+Plan on paper, for cl-1.security.semgrep before any code, and for cl-1.send.design on a phone screen. Written 29 Dec 2026 ~00:20Z (date -u) on send-244-dev.
+
+## The basis
+
+Dinis, in the conductor's session (relayed by cl-1.send.conductor, 28 Dec 23:57Z, not read first hand): "For now make the picture with both the default, which should not be an issue when sending messages using a public key of a contact". As the conductor reads it, and I build it: for a secret, the first choice is ONE picture that holds the message and its key; two pictures stay the second choice; with a contact, the secret is encrypted for that contact's key.
+
+## What changes
+
+1. **The choices for sending, everywhere** (who.js, parts/send.html, /secret/'s maker in secret.mjs, the home box):
+   - first: **Whoever has the picture** (open kind), with security's sentence beside it, before the picture is made: "Anyone who gets this picture can read it, for as long as it lasts. Send it only where the right person alone will see it."
+   - second: **Two pictures, for two different chats**, with: "Two pictures, sent in two different chats, protect more. In one chat, two protect no more than one."
+   - **For one of your contacts (only their key opens it)**: when this browser has contacts, it stands FIRST, above the open picture, as plain as it; without contacts it stays where it is, with a line to add one.
+   - **No passphrase choice** for sending anything: no words are made, shown or asked for when sending. who.js keeps no passphrase box; parts/who.html loses it.
+2. **The end of an open secret**: 7 days unless the person chooses otherwise (the select #secret-days already starts at 7; it stays, and the sentence says "for as long as it lasts" with the date beside it).
+3. **The words on the picture** (live.mjs, message-card.mjs, key-card.mjs, file-card.mjs, file-picture-card.mjs): the same truth as the sentence beside the choice: "Whoever has this picture can read it" with the end date; for two pictures, each says it opens nothing alone; for a contact, "For one person. Only their key opens it."
+4. **Files**: the same three choices. A file in a picture (SGFP) and a link have no end inside them: the sentence beside the open choice says "for ever" there (as now: "Anyone who has this picture can open the file, for ever. It cannot be ended or taken back."). A file through Send ends with the transfer.
+5. **Access cards** (/keys/access-card/, access-card.js): step d gives them two pictures (pair.mjs inner `access.`), in place of words.
+6. **Opening stays**: /open/, /secret/, the home box, agent.py and agent.mjs still open an old picture or link with a passphrase (unlock.js and the readers keep that code). Only making goes.
+7. **The words in the pages**: the home page, designs 2 to 10, /use-cases/ (send-a-password, wifi-for-a-guest, for-one-person, between-agents, the index), /learn/start/, /open/, /agents/read/ (only where it says how to make), features.json ("secret" and the file rows): every sentence that tells a person to make or send six words goes, or says two pictures or a contact. /tools/passphrase/ stays: it is a tool to make a passphrase for anything else, not a way of sending.
+8. **Budget**: "/" back to 190 KB or less (it is 191 since step a), by the passphrase code and words that leave the home page.
+
+## For security
+
+- Nothing that opens today stops opening (a test with an old passphrase picture and an old passphrase link, on /open/, /secret/ and the home box).
+- No page makes, shows or asks for words when sending (a test over every page that sends: no #phrase, no "six words", no passphrase input in the sending form).
+- The open choice never stands without its sentence, above the picture and before Make; on a phone at 320 and 390 px the sentence is on the screen with the choice (screenshots for design).
+- A contact's choice uses only a key the person saved as a contact; the page never takes a key from a picture on its own.
+
+## Questions
+
+1. A file in a picture keeps no end date in its format (SGFP has none). Is "for ever" beside it enough, or should a file in a picture lead with two pictures? I propose: the same order as a secret, with "for ever" said.
+2. The photo flow (photo-in.js) chooses words today for a photo of a secret; it becomes the open picture with the 7-day end. Right?
+3. With contacts, "for one of your contacts" first: also when the person came to the page from a link meant for whoever has it? I propose yes: first when contacts exist, the person chooses.
+
+## Order of commits on send-245-dev (from dev when v0.2.44 is live; 0ae72f6a first, as the conductor asked)
+
+a. who.js, parts/send.html, send.js, secret.mjs: the choices and sentences, no passphrase for making; tests. b. the card words. c. access cards (step d of the old plan). d. the words out of the pages and features.json; "/" back to 190 KB.
