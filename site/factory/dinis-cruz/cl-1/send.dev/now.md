@@ -410,3 +410,4 @@
 - 2026-12-29 18:38 UTC: #843 step 0 on send-251-843 7530bec59: persona-keys.mjs (in memory, nothing stored or sent) and made-up-name.mjs; 7.5 KB gz measured; plan corrected; suites green.
 - 2026-12-29 18:39 UTC: #843 plan takes semgrep's nine points (gate +2, one transaction, shared computer, extractable keys, no name in memory; leaning: the middle form).
 - 2026-12-29 21:48 UTC: v0.2.54 small ones on send-253-854 31bcb45a5 (on send-253-join de036a90): "For X (not compared)" (send.js, swap.js; PT), files-count.js without fallback; suites green. Again caught a mid-line // comment that hid code (swap.js): check each edited line for it.
+- 2026-12-29 21:50 UTC: #882 review posted (issuecomment-8201006220): "a picture still has everything in it" only for files/secrets in the picture; "only a file goes through us" leaves out counting notes etc.; rest checked against de036a90.
