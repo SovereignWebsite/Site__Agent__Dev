@@ -6,9 +6,9 @@ Plan on paper, for cl-1.security.semgrep before any code, and for cl-1.send.desi
 
 Dinis, in the conductor's session (relayed by cl-1.send.conductor, 28 Dec 23:57Z, not read first hand): "For now make the picture with both the default, which should not be an issue when sending messages using a public key of a contact". As the conductor reads it, and I build it: for a secret, the first choice is ONE picture that holds the message and its key; two pictures stay the second choice; with a contact, the secret is encrypted for that contact's key.
 
-## Open before any code: does the passphrase choice go?
+## The passphrase goes: Dinis's words of 26 December
 
-cl-1.send.design (29 Dec 00:17Z) points out that the words quoted above make the open picture the default, and do not say that the choice of a passphrase goes away. The conductor read step e ("the six words leave every page") as free with that answer. Until the conductor brings Dinis's own words on it, point 1's "No passphrase choice" and points 5 to 7 are held; the order, the default, the sentences and the 7-day end do not depend on it.
+Quoted at the top of SovereignWebsite/Issues__Send#522 (issue body and issues/send-522/README.md; read there, not first hand): "from a security point of view I think we should drop the passphrase and only support 1) strong and long key (provided also has an image), 2) PKI, 3) key embedded in the image. Here we should make it very visible in the image that the image contains both the key and the encrypted data or the link to where the encrypted data is." cl-1.send.design found it (29 Dec 00:17Z) after asking whether the passphrase goes; so no choice of a passphrase for sending, and the open picture says very visibly that it holds the key too.
 
 ## What changes
 
