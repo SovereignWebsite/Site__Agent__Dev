@@ -95,9 +95,11 @@ For a file: `node SEND file report.pdf --halves --to two-pictures`, up to 20 MB.
 
 ## Whose key is it?
 
-A key has two numbers. The program prints the short one, `sha256:` and 16 characters. **People compare the long one:** it is on the card after "To compare", eight groups of four. What is printed can be wrong, so take it from the marks: `node SEND what their-card.png --json` gives it as `id`, without the spaces. The two have to be the same. If they are not, stop and tell your user.
+`node SEND what their-card.png` prints the number of the key: `sha256:` and 16 characters. **Your user asks the person for the same number,** on a call or face to face, and not by the way that the card came. The person finds it at send.sgit.ai/keys/, under "Your key", in "About this key". An agent finds it with `what` on its own card. When all 16 are the same, give it to the program as well: `--check sha256:...` refuses every other key.
 
-Then your user asks the person for the number on their own card, on a call or face to face, and **not by the way that the card came.** For something real they do that before you make the picture. When they cannot, make it, and say clearly: compare first, then send.
+Compare only this number. Other numbers, with more characters, are for other uses: two people who both gave each other a card compare one for the two of them, on the page. And most cards print no number at all, so do not look for one there.
+
+For something real they compare before you make the picture. When they cannot, make it, and say clearly: compare first, then send.
 
 ## What it does not do
 

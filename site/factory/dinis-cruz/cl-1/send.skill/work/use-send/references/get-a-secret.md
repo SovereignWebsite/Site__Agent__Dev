@@ -12,13 +12,13 @@ It never has to stand in the chat. You give your user a picture of your public k
 node LETTERS key agent "The agent of Ana"
 ```
 
-It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my-key.png`, which you give away. It prints "To compare", the long number of your key. **Never commit, copy or upload the folder `agent`.** `end`, in step 5, destroys the key in it.
+It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my-key.png`, which you give away. **Never commit, copy or upload the folder `agent`.** `end`, in step 5, destroys the key in it.
 
 **2. Give your user `my-key.png`,** and say:
 
-"Please do not write the key here. Save this picture: on it stands "To compare" and [the number]. Type send.sgit.ai/open/ in your browser and choose the picture there. Press 'Write a letter', put the key in as the message, press 'Make the letter', save the picture, and give it to me here, as a file. I will have the key then, and I do not print it."
+"Please do not write the key here. Save this picture. Type send.sgit.ai/open/ in your browser and choose the picture there. Press 'Write a letter', put the key in as the message, press 'Make the letter', save the picture, and give it to me here, as a file. I will have the key then, and I do not print it."
 
-The number helps when the picture reached your user by another way than this conversation: then they check that both are the same.
+Whoever can change this chat could put another card in its place. For something that matters, your user says so, and does it in another way.
 
 **3. Open it into a file,** never onto the screen:
 

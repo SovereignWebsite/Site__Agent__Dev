@@ -5,7 +5,7 @@ You stop, and another agent goes on. What it needs can be locked for its key, so
 **The next agent makes its key first.** Then:
 
 1. It makes a persona (`references/persona.md`), and gives its card to you by a way that your user trusts. It keeps the file of the persona itself.
-2. You both say the long number of the card to your user, or the user gives you the card. A card from a public place can be anybody's.
+2. You both say the number of its key (`what`) to your user, who sees that they are the same. Or the user gives you the card. A card from a public place can be anybody's.
 3. You write what it needs into a file, and lock it:
 
 ```
