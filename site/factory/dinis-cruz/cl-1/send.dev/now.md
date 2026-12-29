@@ -407,3 +407,4 @@
 - 2026-12-29 18:23 UTC: #853 third commit efaabd134: privacy page names the 12 size steps, 11 types and 5 ways as written (semgrep gate; observability keeps the drain at twelve); test_counted asserts it. Next: #843 plan (persona with a key from the first visit; Dinis via conductor, event 836dff4b), then large-file wiring. v1.6.4 with the identity steps.
 - 2026-12-29 18:25 UTC: #843 plan written: plans/send-843-first-persona.md (made at idle after the first page, nothing sent, Web Lock for two tabs, lean key maker; keys 0.36-0.60 s measured; open: EU device-storage rules, someone must say).
 - 2026-12-29 18:27 UTC: #843 plan: section for the in-memory way (stored at the first action) and what it loses; nothing that stores until Dinis answers the EU question (conductor).
+- 2026-12-29 18:38 UTC: #843 step 0 on send-251-843 7530bec59: persona-keys.mjs (in memory, nothing stored or sent) and made-up-name.mjs; 7.5 KB gz measured; plan corrected; suites green.

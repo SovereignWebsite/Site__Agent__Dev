@@ -43,7 +43,7 @@ Once, a small line under the bar: "You are Brave Falcon here, with a key of your
 - **Before it works:** nothing.
 - **After it is quiet**, measured on 29 Dec in Chromium at Pixel 7 size with the CPU slowed 4x:
   - the keys take 0.36 to 0.60 s, and on a computer 0.2 to 1.0 s. WebCrypto makes them off the main thread, so the page does not freeze.
-  - the code is about 20 to 25 KB zipped: accounts.mjs 5.6, the lean key maker with key-card.mjs and keystore.js about 10, the made-up name about 1 (moved out of swap.js, which is 12 KB), and the library where the page does not load it already.
+  - the code is about 13 KB zipped, measured on send-251-843 7530bec59: the lean key maker with key-card.mjs 7.5 (persona-keys.mjs 0.7, made-up-name.mjs 0.5, key-card.mjs 6.4) and accounts.mjs 5.6, plus keystore.js (2.6) to store and the library where the page does not load it already. The plan first said 20 to 25.
   - Not tried on a real phone.
 - **Every page after:** each page asks accounts.mjs before it works, as it does today for somebody with a persona. So everybody pays what `with_account` allows today: 2.5 to 4 KB more than a visitor without one on /send/, /open/ and the secret share page. The budgets' `kb` becomes the `with_account` value.
 
@@ -74,7 +74,7 @@ The rule for now: nothing that stores is built until Dinis has answered the ques
 **What is lost:**
 1. **It is not the same from page to page.** Each new page, a reload or a second tab makes another name and other keys, until one of them is stored. "Already logged in" is then only a look: the name in the bar changes with each page. That is the opposite of a feeling of one's own area (#843). It could be softened by not showing the name before it is stored, but then the visual clue Dinis asked for is gone too.
 2. **Its key cannot be given out before it is stored.** A card or a public key that somebody else keeps must stay openable. So showing "your key" with Copy, or swapping, has to store first, and that is the first thing one does. The key "at hand from the first second" then exists, but may not be handed on until then.
-3. **The cost on every page, not once:** 0.36 to 0.60 s of key making (off the main thread) and about 20 to 25 KB after the page is quiet, on each page view until the first action. Today's measurements make that bearable on a computer, and a waste on a phone that reads three pages.
+3. **The cost on every page, not once:** 0.36 to 0.60 s of key making (off the main thread) and about 8 KB (the lean maker) after the page is quiet, on each page view until the first action. Today's measurements make that bearable on a computer, and a waste on a phone that reads three pages.
 4. **The first action is slower:** storing at that moment adds the database and the card (a few hundred milliseconds), inside the press that someone waits for.
 5. **What it keeps:** nothing is stored for somebody who only reads, which is what the site says today. The persona then begins exactly when the person first does something, so the question of the rules may not arise.
 
