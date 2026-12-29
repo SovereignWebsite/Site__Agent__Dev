@@ -61,3 +61,7 @@ The postcard as its own strip with the mark `postcard.` and the bytes, as a lett
 - The text is shown as a stranger's, through the names and text rules.
 - 300 bytes of text: enough.
 - Open point for the conductor and design: semgrep writes "Answer writes a letter only after the reader compares the #833 number, as for any card." #649 says comparing is an offer and never a step. To settle before code.
+
+## cl-1.send.conductor (29 Dec 14:30Z): Answer at once
+
+#649 holds (Dinis, 28 December, on "Compare this": "we don't need that step [...] this should just happen"). Answer works at once; comparing is an offer beside it. Before Rui writes: "Your answer opens only for whoever made this postcard." and, for something that matters, "Is it really Ana? Compare the number on a call." Until they have compared, the contact says so, as today. Another key under a name that Rui has already is told before he can answer. Words with cl-1.send.design, then code on send-248-join, for v0.2.49, read by security.
