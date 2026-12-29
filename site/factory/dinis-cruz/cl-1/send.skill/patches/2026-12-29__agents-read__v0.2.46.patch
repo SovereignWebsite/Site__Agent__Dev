@@ -1,0 +1,22 @@
+diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
+index c0b58d0..45e5188 100644
+--- a/website/pages/agents/read/index.md
++++ b/website/pages/agents/read/index.md
+@@ -143,6 +143,8 @@ In this order:
+ 4. For 19, **the 8 bytes against the name of your own key,** before any RSA. Another one: "This is for another key", and stop.
+ 5. **AES-GCM.** If its tag does not fit, there is no text: show nothing.
+ 
++**The day on the card is earlier than the end in the data, and that is on purpose.** The card may say "Our page opens it until 3 January 2027" when the data says 5 January, 04:00 UTC. The card names no hour, and a day ends at another moment in each place. So it names a day that is over everywhere in the world, at UTC-12 too, before the real end comes. In UTC the real end is one or two days after the printed day. For a reader the data counts. To your user, say the day on the card: until then it opens wherever they are. A larger difference, or an end before the printed day is over, is not how our page writes it: say that the card and the data do not agree.
++
+ **What a tag that fits does not say: who made it.** For 17 the key is in the picture, so whoever has it can make another one. For 19 anybody with the public key can. For 18 it was somebody who has the words. A letter is signed, and so is a secret whose name inside is `signed`: see below. A key card is signed by its own key.
+ 
+ With a passphrase, the key is PBKDF2 with HMAC-SHA-256, 600,000 rounds, 32 bytes. The words are in NFC, with no space at the ends and one between them. If your language has no NFC, take words of plain ASCII as they are, and refuse others with that reason. **The salt is the text of the 16 bytes in base64url without `=`,** 22 characters, and not the bytes.
+@@ -311,7 +313,7 @@ The order is the reader's, turned around: the envelope, then zeros up to B x (L
+ ### Before you give it to somebody
+ 
+ 1. Read your own picture again, with a reader that you did not write, and compare. Then a JPEG copy, 800 wide, at quality 70.
+-2. The words on the card are yours. Say truly who can open it, and never put the secret, the passphrase or a private name there. **Never make words that say the picture is safer than it is:** a picture of kind 17 must not say that only one person can open it.
++2. The words on the card are yours. When there is an end, our card prints the day, in UTC, of 36 hours before it, and with 25 hours or less left no day at all. Say truly who can open it, and never put the secret, the passphrase or a private name there. **Never make words that say the picture is safer than it is:** a picture of kind 17 must not say that only one person can open it.
+ 3. Show it to the person. The person sends it.
+ 
+ **How this section was tested,** on 28 December 2026: a maker in Python, written from this page, strip-1.md and drawings.json. It made each of the 11 drawings, two strips, a longer text and two halves, as PNG and as JPEG 800 wide. Our own reader opened all 32 pictures, and both pairs of halves. Before that, cl-3.send.conductor had [a maker in Go](https://github.com/SovereignWebsite/Issues__Send/tree/dev/issues/send-713/work/cl-3.send.conductor) written from an earlier text of this page by somebody who had seen no code of ours, and this section answers what was missing there. Not made: a band, a file picture, a QR code, and secrets of kind 18 and 19.
