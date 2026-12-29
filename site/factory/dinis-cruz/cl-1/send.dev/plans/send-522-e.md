@@ -59,3 +59,4 @@ a. who.js, parts/send.html, send.js, secret.mjs: the choices and sentences, no p
 - c. Opening keeps working: tests with an old passphrase picture and link on /open/, /secret/, the home box and both agents.
 - d. A test that no sending page makes, shows or asks for words.
 - Answers: (1) a file in a picture, same order, "for ever" said; (2) the photo flow becomes the open picture with the 7-day end and the same sentence; (3) contacts listed first whenever there are any, with (b).
+- cl-1.send.design (29 Dec 00:27Z): take security's sentence. Under 700 px high the secret's field is two lines while the choices stand (it grows as one types). A test: at 320 x 640 the bottom of the sentence is at most 640, in English and in Portuguese; the button may begin just under the edge.
