@@ -1,0 +1,44 @@
+# Get the program, once
+
+Ask your user first. Say: "I would get the program of SGit Send from its public repository, 4 MB, at release v0.2.45, and check it. It runs on this computer and uses no network after that. May I?"
+
+In a folder of your own, outside any git repository:
+
+```
+git clone --depth 1 --branch v0.2.45 \
+    --filter=blob:none --sparse \
+    https://github.com/SGit-AI/SGit-AI__Website__Send \
+    send-site
+git -C send-site sparse-checkout set \
+    website/assets/app website/assets/secret \
+    website/static/api website/static/test-agents
+git -C send-site rev-parse \
+    HEAD:website/assets/app \
+    HEAD:website/assets/secret \
+    HEAD:website/static/api \
+    HEAD:website/static/test-agents
+```
+
+The last command has to say exactly these four lines, in this order:
+
+```
+645a5da2f807e83114157fc5326303f4770f1ae4
+51c739cb52b3ce16b703baf12d1aba516e9f582f
+f265c4016933457bd8bb570a0339884121a6a4ec
+1ea76de68aae7fdea589b274955fb0eff8e2b24b
+```
+
+**Another line? Stop, run nothing, and tell your user.** These numbers show that a release was moved or a copy is bad. They do not show that the code is good.
+
+Then `unset NODE_OPTIONS`, which keeps settings from elsewhere away from it, and look:
+
+```
+node --version
+node send-site/website/static/test-agents/send.mjs
+```
+
+With nothing after it, it prints its commands and ends with 2.
+
+## A newer release
+
+These numbers are for v0.2.45 only. For another release take the lines from https://send.sgit.ai/agents/send/, and ask your user again. Never take a branch in place of a release.
