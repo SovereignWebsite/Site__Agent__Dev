@@ -95,7 +95,9 @@ For a file: `node SEND file report.pdf --halves --to two-pictures`, up to 20 MB.
 
 ## Whose key is it?
 
-`node SEND what their-card.png` prints the number of the key: `sha256:` and 16 characters. **Your user asks the person for the same number,** on a call or face to face, and not by the way that the card came. The person finds it at send.sgit.ai/keys/, under "Your key", in "About this key". An agent finds it with `what` on its own card. When all 16 are the same, give it to the program as well: `--check sha256:...` refuses every other key.
+`node SEND what their-card.png` prints the number of the key: `sha256:` and 16 characters. **Your user asks the person for the same number,** on a call or face to face, and not by the way that the card came. The person finds it at send.sgit.ai/keys/, under "Your key", in "About this key". An agent finds it with `what` on its own card. They read all 16 aloud, one by one: never "the first few", or "it looks the same". Then give it to the program as well: `--check sha256:...` refuses every other key.
+
+This is good for everyday secrets. For something of high value they compare in a second way too, in person or on another call, until there is a longer number that both can see.
 
 Compare only this number. Other numbers, with more characters, are for other uses: two people who both gave each other a card compare one for the two of them, on the page. And most cards print no number at all, so do not look for one there.
 
