@@ -409,3 +409,4 @@
 - 2026-12-29 18:27 UTC: #843 plan: section for the in-memory way (stored at the first action) and what it loses; nothing that stores until Dinis answers the EU question (conductor).
 - 2026-12-29 18:38 UTC: #843 step 0 on send-251-843 7530bec59: persona-keys.mjs (in memory, nothing stored or sent) and made-up-name.mjs; 7.5 KB gz measured; plan corrected; suites green.
 - 2026-12-29 18:39 UTC: #843 plan takes semgrep's nine points (gate +2, one transaction, shared computer, extractable keys, no name in memory; leaning: the middle form).
+- 2026-12-29 21:48 UTC: v0.2.54 small ones on send-253-854 31bcb45a5 (on send-253-join de036a90): "For X (not compared)" (send.js, swap.js; PT), files-count.js without fallback; suites green. Again caught a mid-line // comment that hid code (swap.js): check each edited line for it.
