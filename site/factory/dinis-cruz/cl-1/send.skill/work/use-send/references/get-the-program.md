@@ -1,6 +1,6 @@
 # Get the program, once
 
-Ask your user first. Say: "I would get the program of SGit Send from its public repository, 4 MB, at release v0.2.45, and check it. It runs on this computer and uses no network after that. May I?"
+Ask your user first. Say: "I would get the program of SGit Send from its public repository, about 6 MB, at release v0.2.45, and check it. It runs on this computer and uses no network after that. May I?"
 
 In a folder of your own, outside any git repository:
 
@@ -30,7 +30,7 @@ f265c4016933457bd8bb570a0339884121a6a4ec
 
 **Another line? Stop, run nothing, and tell your user.** git works these numbers out from the files that it got. So when they fit, the files are exactly those of the release that this skill was written for. They do not show that the code is good.
 
-Then `unset NODE_OPTIONS`, which keeps settings from elsewhere away from it, and look:
+Settings for Node from elsewhere have to stay away from it. Put `unset NODE_OPTIONS;` before each command when your shell forgets between them. Then look:
 
 ```
 node --version
