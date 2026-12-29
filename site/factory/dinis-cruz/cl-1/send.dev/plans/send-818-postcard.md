@@ -51,3 +51,13 @@ The postcard as its own strip with the mark `postcard.` and the bytes, as a lett
 1. Is a signature over label, card and text, with no reader and no time in it, enough here? A postcard can be sent on to anybody, and that is what it is for. The reader sees it was written by that card, not that it was written for them.
 2. 300 bytes of text: enough for a first message? If not, the other way above.
 3. Should the postcard have an end date like other open secrets (7 days)? I propose yes, the same as a secret, said beside it.
+
+## cl-1.security.semgrep: yes (29 Dec 14:29Z), with these changes
+
+- The open-secret form, not a new strip.
+- Two times inside the signed part, 4 bytes each (seconds, big-endian): **made** and **ends** (7 days after made, as other open secrets). So nobody can take the end off or stretch it, and an old one shows. The table grows by 8 bytes: 1,074 bytes, 1,441 characters with the mark, still under ROOM.
+- The signed bytes: label, made, ends, card length, card, text.
+- The reader shows: "Signed by this key. It was not written for you, and it may have been sent on." and "Written on <day>". Never "for you", and never a tick like a letter's.
+- The text is shown as a stranger's, through the names and text rules.
+- 300 bytes of text: enough.
+- Open point for the conductor and design: semgrep writes "Answer writes a letter only after the reader compares the #833 number, as for any card." #649 says comparing is an offer and never a step. To settle before code.
