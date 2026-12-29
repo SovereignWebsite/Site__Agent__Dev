@@ -65,3 +65,10 @@ The postcard as its own strip with the mark `postcard.` and the bytes, as a lett
 ## cl-1.send.conductor (29 Dec 14:30Z): Answer at once
 
 #649 holds (Dinis, 28 December, on "Compare this": "we don't need that step [...] this should just happen"). Answer works at once; comparing is an offer beside it. Before Rui writes: "Your answer opens only for whoever made this postcard." and, for something that matters, "Is it really Ana? Compare the number on a call." Until they have compared, the contact says so, as today. Another key under a name that Rui has already is told before he can answer. Words with cl-1.send.design, then code on send-248-join, for v0.2.49, read by security.
+
+## cl-1.security.semgrep (29 Dec, after the conductor's decision): its condition
+
+Semgrep agrees that comparing stays an offer. Its condition, for the code and the words:
+- The postcard's text is shown as the maker's words ("They wrote:" or design's equivalent), and it stands above the line that says who can be sure of what, never below it or inside it.
+- Answer opens an empty letter. Nothing is taken over from the postcard: no quoted text, no subject, no prefill.
+- Tests: the letter after Answer starts empty; the maker's text is in its own element above the line, and as plain text (never as markup).

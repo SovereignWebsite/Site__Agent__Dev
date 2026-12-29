@@ -387,3 +387,4 @@
 - 2026-12-29 14:30 UTC: conductor: #818 Answer at once (#649 holds); words with design, then code on send-248-join for v0.2.49.
 - 2026-12-29 14:33 UTC: #18 large files: plan posted (issue comment 8188895064); private points to semgrep (unfinished uploads left behind; no cap per access key). Asked the conductor who owns the API library repo. #818 code waits for design words (v0.2.49).
 - 2026-12-29 14:38 UTC: api v0.1.5 (parts) built locally on SGit-AI__Website__Send__API aae8ebc: commit 76d9d92 (branch send-api-parts, local), patch work/send-api/0001-api-v0.1.5-parts.patch for the conductor (git format-patch with copy detection, 63 KB; on aae8ebc it rebuilds the commit's tree exactly); all 14 test files of the release green (parts 5/5), release check and gate PASSED.
+- 2026-12-29 14:40 UTC: postcard plan: semgrep's condition added (maker's words above the line, Answer opens empty); to design.
