@@ -64,3 +64,18 @@ Once, a small line under the bar: "You are Brave Falcon here, with a key of your
 ## Order
 
 Security reads this. Design draws the clue and the bar. Then the code, with the privacy page in the same commit. Somebody answers point 2 before it ships.
+
+## The other way: made in memory, stored at the first thing one does (cl-1.send.conductor, 29 Dec 18:26Z)
+
+The rule for now: nothing that stores is built until Dinis has answered the question of the EU rules. The lean key maker and the measurements go on.
+
+**The way:** on the first page the persona (name, colour, keys) is made in the page's memory only, and shown as above. It is stored only at the first thing that a person does with it: a send for one person, a swap, a letter, "Keep this", a name typed, a contact kept. Until then nothing of it is in the browser's storage, and nothing of it is sent.
+
+**What is lost:**
+1. **It is not the same from page to page.** Each new page, a reload or a second tab makes another name and other keys, until one of them is stored. "Already logged in" is then only a look: the name in the bar changes with each page. That is the opposite of a feeling of one's own area (#843). It could be softened by not showing the name before it is stored, but then the visual clue Dinis asked for is gone too.
+2. **Its key cannot be given out before it is stored.** A card or a public key that somebody else keeps must stay openable. So showing "your key" with Copy, or swapping, has to store first, and that is the first thing one does. The key "at hand from the first second" then exists, but may not be handed on until then.
+3. **The cost on every page, not once:** 0.36 to 0.60 s of key making (off the main thread) and about 20 to 25 KB after the page is quiet, on each page view until the first action. Today's measurements make that bearable on a computer, and a waste on a phone that reads three pages.
+4. **The first action is slower:** storing at that moment adds the database and the card (a few hundred milliseconds), inside the press that someone waits for.
+5. **What it keeps:** nothing is stored for somebody who only reads, which is what the site says today. The persona then begins exactly when the person first does something, so the question of the rules may not arise.
+
+**A middle form, if the answer is "ask first":** keep the keys in memory as above, show "You are Brave Falcon here" with one button "Keep this persona", and store at that press or at the first action, whichever comes first.
