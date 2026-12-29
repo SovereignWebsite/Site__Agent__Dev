@@ -16,7 +16,9 @@ It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my
 
 **2. Give your user `my-key.png`,** and say:
 
-"Please do not write the key here. Save this picture. Type send.sgit.ai/open/ in your browser and choose the picture there. The page shows my number: it should be [the number]. Press 'Write a letter', put the key in as the message, press 'Make the letter', save the picture, and give it to me here, as a file. I will have the key then, and I do not print it."
+"Please do not write the key here. Save this picture: on it stands "To compare" and [the number]. Type send.sgit.ai/open/ in your browser and choose the picture there. Press 'Write a letter', put the key in as the message, press 'Make the letter', save the picture, and give it to me here, as a file. I will have the key then, and I do not print it."
+
+The number helps when the picture reached your user by another way than this conversation: then they check that both are the same.
 
 **3. Open it into a file,** never onto the screen:
 
