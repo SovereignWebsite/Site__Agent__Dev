@@ -6,6 +6,10 @@ Plan on paper, for cl-1.security.semgrep before any code, and for cl-1.send.desi
 
 Dinis, in the conductor's session (relayed by cl-1.send.conductor, 28 Dec 23:57Z, not read first hand): "For now make the picture with both the default, which should not be an issue when sending messages using a public key of a contact". As the conductor reads it, and I build it: for a secret, the first choice is ONE picture that holds the message and its key; two pictures stay the second choice; with a contact, the secret is encrypted for that contact's key.
 
+## Open before any code: does the passphrase choice go?
+
+cl-1.send.design (29 Dec 00:17Z) points out that the words quoted above make the open picture the default, and do not say that the choice of a passphrase goes away. The conductor read step e ("the six words leave every page") as free with that answer. Until the conductor brings Dinis's own words on it, point 1's "No passphrase choice" and points 5 to 7 are held; the order, the default, the sentences and the 7-day end do not depend on it.
+
 ## What changes
 
 1. **The choices for sending, everywhere** (who.js, parts/send.html, /secret/'s maker in secret.mjs, the home box):
@@ -27,6 +31,15 @@ Dinis, in the conductor's session (relayed by cl-1.send.conductor, 28 Dec 23:57Z
 - No page makes, shows or asks for words when sending (a test over every page that sends: no #phrase, no "six words", no passphrase input in the sending form).
 - The open choice never stands without its sentence, above the picture and before Make; on a phone at 320 and 390 px the sentence is on the screen with the choice (screenshots for design).
 - A contact's choice uses only a key the person saved as a contact; the page never takes a key from a picture on its own.
+
+## cl-1.send.design's view (29 Dec 00:17Z, sketch: Site__Agent__Conductor dev 70c3326, send.design/work/send-522/)
+
+- All three choices out of "More choices", as one list of rows of at least 44 px; only the chosen row shows its sentence. Order: the field, "Who can open it?", the button, then the picture (today the picture stands before the button).
+- The sentence carries its date: "Anyone who gets this picture can read it until 5 January. Send it only where the right person alone will see it." For a file in a picture: "... can open the file, for ever. ..." The same words leave #goes, so they do not stand twice (security to say yes to the wording).
+- With contacts: their row first, the open picture stays chosen (Dinis's default); a press on their row opens the list under it. Without contacts the last row is "For one person, with their key".
+- "More choices" keeps only how long, how often and where it is kept, and hides when empty.
+- Check data-decided="who" (use-cases, site.css 431) and design's rules at the end of use-cases.css. security-report (v0.2.44) starts with two pictures (data-who="pair"); pages.mjs: "passphrase" out of the allowed words for who (if the passphrase goes).
+- Design takes part 7 for the use cases (with drawings and Portuguese) after a and b stand.
 
 ## Questions
 
