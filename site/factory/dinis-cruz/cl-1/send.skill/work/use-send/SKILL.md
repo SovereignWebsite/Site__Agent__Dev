@@ -81,7 +81,7 @@ node SEND secret text.txt --halves --to two-pictures
 
 For a file: `node SEND file report.pdf --halves --to two-pictures`, up to 20 MB. A text has up to 1,500 bytes, and ends after 7 days: `--days 30` changes that. A file in a picture has no end.
 
-**3. Check it before you give it away:** `node SEND what secret.png`. Two halves and a picture for anybody you also open again, with `--to check.txt`, and compare the two files with `cmp`, so that the text is not printed. The program leaves out a line end after the last line, so `cmp` may say "EOF" for that one character. One for somebody else's key you cannot open: say so.
+**3. Check it before you give it away:** `node SEND what secret.png`. Two halves and a picture for anybody you also open again, with `--to check.txt` in the same folder. Then `cmp -s text.txt check.txt`: it prints nothing, and ends with 0 when both are the same. It ends with 1 also when only text.txt has a line end after its last line, because the program leaves that out: so write text.txt without one. One for somebody else's key you cannot open: say so.
 
 **4. Give it to your user, and say:**
 
