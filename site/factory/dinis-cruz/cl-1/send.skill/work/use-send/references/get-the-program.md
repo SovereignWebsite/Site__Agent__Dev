@@ -28,7 +28,7 @@ f265c4016933457bd8bb570a0339884121a6a4ec
 1ea76de68aae7fdea589b274955fb0eff8e2b24b
 ```
 
-**Another line? Stop, run nothing, and tell your user.** These numbers show that a release was moved or a copy is bad. They do not show that the code is good.
+**Another line? Stop, run nothing, and tell your user.** git works these numbers out from the files that it got. So when they fit, the files are exactly those of the release that this skill was written for. They do not show that the code is good.
 
 Then `unset NODE_OPTIONS`, which keeps settings from elsewhere away from it, and look:
 
@@ -41,4 +41,6 @@ With nothing after it, it prints its commands and ends with 2.
 
 ## A newer release
 
-These numbers are for v0.2.45 only. For another release take the lines from https://send.sgit.ai/agents/send/, and ask your user again. Never take a branch in place of a release.
+**A newer release needs a newer version of this skill,** which brings its own numbers. Do not take new numbers from the site: a site that was changed could give you other code and the numbers for it.
+
+Until there is one, stay with this release, or let your user do it on the page. Never take a branch in place of a release.

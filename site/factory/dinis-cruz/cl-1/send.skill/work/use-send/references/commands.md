@@ -19,6 +19,19 @@ node SEND persona new NAME --to FILE [--card OUT]
 - **--to** never writes over a file. For `open` it puts a text into a new file that only you can read, and a file into a folder. In a folder that is there already, the file gets `received-` before its name.
 - A picture is a PNG, or a JPEG as a chat makes it. A large JPEG takes some seconds.
 
+## Hold it to its place, with Node
+
+Node 22.13 or newer can refuse what the program should not do. Whole paths, and the folder for `--to` has to be there:
+
+```
+node --permission --allow-fs-read=SITE \
+    --allow-fs-read=PICTURE SEND open PICTURE
+node --permission --allow-fs-read=/ \
+    --allow-fs-write=FOLDER SEND secret TEXT --halves --to FOLDER/two
+```
+
+`SITE` is the whole path of `send-site`. To say what a picture is and to open it, the program reads only the site and the files that you name, so name each of them. To make a picture it also looks for the fonts of this computer: that is why the second line lets it read everything, and write only to FOLDER. We tried this with Node 22.24.0 and 24.24.0 on Linux. It says "cannot be written there" when `--to` is outside FOLDER. It is a help against a mistake, and it does not close the network.
+
 ## The number at the end
 
 | | |
