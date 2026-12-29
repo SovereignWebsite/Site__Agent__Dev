@@ -12,7 +12,7 @@ It never has to stand in the chat. You give your user a picture of your public k
 node LETTERS key agent "The agent of Ana"
 ```
 
-It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my-key.png`, which you give away. It prints "To compare", the long number of your key.
+It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my-key.png`, which you give away. It prints "To compare", the long number of your key. **Never commit, copy or upload the folder `agent`.** `end`, in step 5, destroys the key in it.
 
 **2. Give your user `my-key.png`,** and say:
 
@@ -26,9 +26,11 @@ The number helps when the picture reached your user by another way than this con
 node LETTERS open agent letter.png secret.txt
 ```
 
+`secret.txt` is a new file that only you, on this computer, can read. The program never writes over a file: when there is one with that name, it stops. Keep it in your own folder, never in one that is synced, shared or a git repository.
+
 Say what the program says about who signed, and that you have it. A name in it is only what the writer calls themselves. "CAREFUL" is for your user, before you use anything.
 
-**4. Use it from the file.** A program reads `secret.txt`; you do not. Do not print it, do not put it on a command line, and take care that no error or log shows it. Is it more than one line, or not what you asked for? Do not use it, and ask.
+**4. Use it from the file.** A program reads `secret.txt`; you do not, also not with `cat` to see whether it is right. Do not print it, do not put it on a command line, and take care that no error or log shows it. Is it more than one line, or not what you asked for? Do not use it, and ask.
 
 **5. When the work is done,** offer to delete `secret.txt` and the picture, and to end the key: `node LETTERS end agent`. What was written for it can never be opened again. Remind your user to take the secret back where it was made.
 
