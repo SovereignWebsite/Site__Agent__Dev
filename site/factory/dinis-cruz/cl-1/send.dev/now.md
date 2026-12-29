@@ -385,3 +385,4 @@
 - 2026-12-29 14:26 UTC: #818 part 2 on paper: plans/send-818-postcard.md (an open secret, template postcard, card + text + signature; 300 bytes of text fit every drawing). To semgrep and the conductor.
 - 2026-12-29 14:29 UTC: semgrep yes to #818 postcard with changes (made and ends inside the signed part; reader wording); open point: compare before Answer vs #649.
 - 2026-12-29 14:30 UTC: conductor: #818 Answer at once (#649 holds); words with design, then code on send-248-join for v0.2.49.
+- 2026-12-29 14:33 UTC: #18 large files: plan posted (issue comment 8188895064); private points to semgrep (unfinished uploads left behind; no cap per access key). Asked the conductor who owns the API library repo. #818 code waits for design words (v0.2.49).
