@@ -17,3 +17,5 @@
 - 2026-12-28 14:26 UTC, slip: pushed send-241-user 922f518f (merge of design e33ca58) while a deploy-pages run of dev was in progress (started 14:25:57Z). Only the branch, not dev. The status check printed in_progress but did not stop the push; from now on the push runs only if the check says it is not running.
 
 - 2026-12-28 21:20 UTC, cl-1.send.dev: compaction (after: 666075 tokens). #522 commit a uncommitted on l243, tests running; version bump to v0.2.43 next with it.
+
+- 2026-12-29 05:44 UTC, cl-1.send.dev: compaction (after: 713629 tokens). #522 step e slice 1 uncommitted on l243 (home green); file_picture_page next.
