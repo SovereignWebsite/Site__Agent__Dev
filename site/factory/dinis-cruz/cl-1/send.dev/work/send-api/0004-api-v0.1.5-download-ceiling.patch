@@ -1,0 +1,220 @@
+From ce042e8e1fe091655b52dfcfd4b999470f0c6a90 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 15:03:59 +0000
+Subject: [PATCH] v0.1.5: a download is never read into more than the transfer
+ can have
+
+From cl-1.security.semgrep's reading of 0003: readInOne made a buffer of the
+Content-Length that the storage stated, before reading. Now:
+- LARGEST_PAYLOAD (200 MB and 64 KB) is a ceiling whatever a server says;
+- fetchPayload passes the transfer's own size from info plus 64 KB;
+- a stated length beyond it is EPROTOCOL before any buffer is made; a body
+  with no length is counted as it comes and stopped as soon as it passes.
+- tests: an endless body is refused before it is read; a hostile storage that
+  states 500 MB for a 6 MB transfer is refused.
+
+Agent: cl-1.send.dev@dinis
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC
+---
+ releases/v0.1.5/manifest.json          | 10 +++---
+ releases/v0.1.5/send/send-transfers.js | 46 ++++++++++++++++++--------
+ releases/v0.1.5/tests/memory.test.mjs  | 25 +++++++++++++-
+ www/llms-full.txt                      |  2 +-
+ www/releases/index.html                |  2 +-
+ www/releases/index.md                  |  2 +-
+ 6 files changed, 64 insertions(+), 23 deletions(-)
+
+diff --git a/releases/v0.1.5/manifest.json b/releases/v0.1.5/manifest.json
+index 5f28f07..d6df2f8 100644
+--- a/releases/v0.1.5/manifest.json
++++ b/releases/v0.1.5/manifest.json
+@@ -2,7 +2,7 @@
+   "release": "v0.1.5",
+   "date": "2026-12-23",
+   "files": 50,
+-  "bytes": 415813,
++  "bytes": 418789,
+   "note": "A complete, independent copy of the code. Never edited after publishing: a change is the next release.",
+   "entries": {
+     "README.md": {
+@@ -46,8 +46,8 @@
+       "sha256": "4d7096f2015a1dff8b804c0bb3544cacd155c4e6c4cc6570c93e0966f3f8cc3a"
+     },
+     "send/send-transfers.js": {
+-      "bytes": 19601,
+-      "sha256": "1dca6331507c35c484d66a5979d76534cbf4d085187ff86aed95bdfeeb865ca2"
++      "bytes": 20818,
++      "sha256": "a0a4d352cb838ee76300caa3a23d2afcfee06d58c213997434f93022cb9b9608"
+     },
+     "send/send-vault-expose.js": {
+       "bytes": 619,
+@@ -98,8 +98,8 @@
+       "sha256": "019dda29972b0645da7f0716e8bfde2cae190bb24635462822234ac0f68f6ebd"
+     },
+     "tests/memory.test.mjs": {
+-      "bytes": 5346,
+-      "sha256": "5a4d7234621cd4915220a3ea38884e6b45722c288811a272c16e1d9d8c9beef7"
++      "bytes": 7105,
++      "sha256": "dc28804be0ff1bc999eeb4f371204390f0b3e2d3b3e516b43d3cb8fe368bde1c"
+     },
+     "tests/parts.test.mjs": {
+       "bytes": 6572,
+diff --git a/releases/v0.1.5/send/send-transfers.js b/releases/v0.1.5/send/send-transfers.js
+index a0578c9..9dee78e 100644
+--- a/releases/v0.1.5/send/send-transfers.js
++++ b/releases/v0.1.5/send/send-transfers.js
+@@ -60,19 +60,37 @@ export async function openFile(payload, key) {
+     return { filename: meta.filename || '', meta, bytes, enveloped }
+ }
+ 
+-/** A response's body as one Uint8Array. With a Content-Length it is read straight into one buffer of that size, so a large
+- *  payload is not held twice (arrayBuffer() keeps the pieces and the whole); without one, or if the length was wrong, as arrayBuffer(). */
+-export async function readInOne(res) {
+-    const n = Number(res.headers.get('content-length')), enc = res.headers.get('content-encoding')
+-    if (!res.body || !(n > 0) || (enc && enc !== 'identity')) return new Uint8Array(await res.arrayBuffer())
+-    const out = new Uint8Array(n), reader = res.body.getReader(); let at = 0
++/** The most bytes that a download is read into, whatever a server says: a wrong or hostile server cannot make the page
++ *  set aside more than this. Twice the largest file the site offers (100 MB), with room for the envelope and the lock. */
++export const LARGEST_PAYLOAD = 200 * 1024 * 1024 + 65536
++
++/** A response's body as one Uint8Array, never more than most bytes (EPROTOCOL beyond, checked before any buffer is made).
++ *  With a Content-Length it is read straight into one buffer of that size, so a large payload is not held twice
++ *  (arrayBuffer() keeps the pieces and the whole); without one it is read in pieces and counted. A short body is ENETWORK. */
++export async function readInOne(res, most = LARGEST_PAYLOAD) {
++    most = Math.min(most, LARGEST_PAYLOAD)
++    const n = Number(res.headers.get('content-length')), enc = res.headers.get('content-encoding'), plain = !enc || enc === 'identity'
++    const tooMuch = () => new TransferError('EPROTOCOL', `the storage would send more than the ${most} bytes this transfer can have`)
++    if (plain && n > most) { res.body?.cancel?.().catch?.(() => {}); throw tooMuch() }
++    if (!res.body) { const b = new Uint8Array(await res.arrayBuffer()); if (b.length > most) throw tooMuch(); return b }
++    const reader = res.body.getReader()
++    if (plain && n > 0) {
++        const out = new Uint8Array(n); let at = 0
++        for (;;) {
++            const { done, value } = await reader.read(); if (done) break
++            if (at + value.length > n) { reader.cancel(); throw new TransferError('EPROTOCOL', 'the storage sent more bytes than it said') }
++            out.set(value, at); at += value.length
++        }
++        if (at !== n) throw new TransferError('ENETWORK', `the download ended at ${at} of ${n} bytes`, 0)
++        return out
++    }
++    const chunks = []; let total = 0
+     for (;;) {
+         const { done, value } = await reader.read(); if (done) break
+-        if (at + value.length > n) { reader.cancel(); throw new TransferError('EPROTOCOL', 'the storage sent more bytes than it said') }
+-        out.set(value, at); at += value.length
++        total += value.length; if (total > most) { reader.cancel(); throw tooMuch() }
++        chunks.push(value)
+     }
+-    if (at !== n) throw new TransferError('ENETWORK', `the download ended at ${at} of ${n} bytes`, 0)
+-    return out
++    return joinPieces(chunks)
+ }
+ 
+ /** An address for the storage, as the server gives it: https only, except a plain http address on this machine (a local test server).
+@@ -186,19 +204,19 @@ export class SendTransfers {
+     }
+ 
+     /** A payload that the direct download cannot carry comes from the storage, at an address that the server gives and that lives for a short time. */
+-    async downloadInOne(transferId) {
++    async downloadInOne(transferId, { most = LARGEST_PAYLOAD } = {}) {
+         const { download_url: url } = await (await this._call('GET', `/api/presigned/download-url/${encodeURIComponent(transferId)}`)).json()
+         if (!url) throw new TransferError('EPROTOCOL', 'the server gave no address for the download')
+         storageAddress(url)
+         let res; try { res = await this._fetch(url, { method: 'GET' }) } catch (e) { throw new TransferError('ENETWORK', `the storage could not be reached: ${e.message}`, 0) }
+         if (!res.ok) throw new TransferError(codeFor(res.status), `the storage answered ${res.status}`, res.status)
+-        return readInOne(res)
++        return readInOne(res, most)
+     }
+ 
+     /** The payload, by the way that fits its size (info first): direct, or from the storage. */
+     async fetchPayload(transferId) {
+-        const i = await this.info(transferId)
+-        return Math.max(Number(i.encrypted_size) || 0, Number(i.file_size_bytes) || 0) > DIRECT_UPLOAD_LIMIT ? this.downloadInOne(transferId) : this.download(transferId)
++        const i = await this.info(transferId), size = Math.max(Number(i.encrypted_size) || 0, Number(i.file_size_bytes) || 0)
++        return size > DIRECT_UPLOAD_LIMIT ? this.downloadInOne(transferId, { most: size + 65536 }) : this.download(transferId)          // the envelope and the lock add far less than 64 KB
+     }
+ 
+     async complete(transferId) {
+diff --git a/releases/v0.1.5/tests/memory.test.mjs b/releases/v0.1.5/tests/memory.test.mjs
+index 4eedb2c..919db1c 100644
+--- a/releases/v0.1.5/tests/memory.test.mjs
++++ b/releases/v0.1.5/tests/memory.test.mjs
+@@ -6,7 +6,7 @@ import { test, after } from 'node:test'
+ import assert from 'node:assert/strict'
+ import crypto from 'node:crypto'
+ import { startServer } from './server.mjs'
+-import { SendTransfers, lockFile, openFile, readInOne } from '../send/send-transfers.js'
++import { SendTransfers, lockFile, openFile, readInOne, LARGEST_PAYLOAD } from '../send/send-transfers.js'
+ import { encryptBytes, encryptPieces, joinPieces, spanOf, sizeOf, decryptBytes } from '../send/send-crypto.js'
+ import { wrap, wrapFile, unwrap } from '../send/send-envelope.js'
+ import { deriveKey } from '../send/send-friendly.js'
+@@ -69,3 +69,26 @@ test('readInOne: straight into one buffer of the length the storage said; a body
+     await assert.rejects(readInOne(new Response(bytes.subarray(0, 100), { headers: { 'content-length': '200' } })), e => e.code === 'ENETWORK')
+     await assert.rejects(readInOne(new Response(bytes.subarray(0, 300), { headers: { 'content-length': '200' } })), e => e.code === 'EPROTOCOL')
+ })
++
++test('readInOne never sets aside more than it should: a stated length beyond the ceiling is refused before any buffer is made, and a body without one is counted', async () => {
++    let pulled = 0
++    const endless = () => new ReadableStream({ pull(c) { pulled++; c.enqueue(new Uint8Array(MB)) } })
++    await assert.rejects(readInOne(new Response(endless(), { headers: { 'content-length': String(LARGEST_PAYLOAD + 1) } })), e => e.code === 'EPROTOCOL')
++    await assert.rejects(readInOne(new Response(endless(), { headers: { 'content-length': String(50 * MB) } }), 10 * MB), e => e.code === 'EPROTOCOL', 'beyond what the transfer can have')
++    assert.ok(pulled <= 2, 'refused before reading')
++    pulled = 0
++    await assert.rejects(readInOne(new Response(endless()), 5 * MB), e => e.code === 'EPROTOCOL'); assert.ok(pulled <= 7, 'stopped as soon as it passed')
++    assert.ok(Buffer.from(await readInOne(new Response(made(3 * MB)), 4 * MB)).length === 3 * MB, 'within it, read as before')
++})
++
++test('a server that states a larger download than the transfer it described is refused', async () => {
++    const s = await startServer({ partSize: 5 * MB }); servers.push(s)
++    const api = new SendTransfers({ endpoint: s.base, accessToken: s.token })
++    const sent = await api.send({ file: new Blob([made(6 * MB)]), filename: 'made-up.bin' })
++    const anon = new SendTransfers({ endpoint: s.base, fetch: async (url, o) => {
++        const r = await fetch(url, o)
++        if (!url.includes('/store/')) return r
++        return new Response(r.body, { status: 200, headers: { 'content-length': String(500 * MB) } })            // a hostile storage
++    } })
++    await assert.rejects(anon.fetchPayload(sent.transferId), e => e.code === 'EPROTOCOL')
++})
+diff --git a/www/llms-full.txt b/www/llms-full.txt
+index 9fd95a2..9453bd3 100644
+--- a/www/llms-full.txt
++++ b/www/llms-full.txt
+@@ -1228,7 +1228,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 50 | 415,813 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 50 | 418,789 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+diff --git a/www/releases/index.html b/www/releases/index.html
+index 5b44e2f..5684150 100644
+--- a/www/releases/index.html
++++ b/www/releases/index.html
+@@ -38,7 +38,7 @@
+ <main id="main">
+ <h1 id="releases">Releases</h1>
+ <p>A release is a directory under <code>/vX.Y.Z/</code> on this host, served exactly as it is in the repository, with a <code>manifest.json</code> of every file's size and SHA-256. The current one is named in <a href="/releases.json"><code>/releases.json</code></a>. A change to the code is the next directory, never an edit of this one; <a href="/docs/versioning/">independent releases</a> is the rule and the reason.</p>
+-<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>50</td><td>415,813</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
++<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>50</td><td>418,789</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
+ <p>The website around the releases has versions of its own, one per change that lands on <code>dev</code>; <a href="/versions/">the version history</a> has a line for each.</p>
+ </main>
+ 
+diff --git a/www/releases/index.md b/www/releases/index.md
+index d5ad3d9..3b6673c 100644
+--- a/www/releases/index.md
++++ b/www/releases/index.md
+@@ -12,7 +12,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 50 | 415,813 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 50 | 418,789 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+-- 
+2.43.0
+

@@ -1,0 +1,979 @@
+From 76d9d924ae56a97d46d4b250406e74f3887f3156 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 14:38:20 +0000
+Subject: [PATCH] api v0.1.5 (release, not yet published): a payload over 4 MB
+ goes up in parts straight into the storage, and comes back from it
+ (Issues__Send #18)
+
+- send-transfers.js: uploadInParts (initiate, one PUT for each part with no header of ours, ETags, complete), progress in bytes, three tries for each part with a pause that doubles, waiting while the browser is offline, Cancel by an AbortSignal, which throws the parts away (cancelParts); store() takes it over DIRECT_UPLOAD_LIMIT; fetchPayload and downloadInOne get a large payload from the storage, and receive() uses them.
+- tests/server.mjs: the presigned routes, with a storage in the same process that answers each part with its ETag, refuses the access token, and can be told to fail a part; parts.test.mjs: order and ETags, a part that fails twice, one that keeps failing, Cancel, a server without parts.
+- The format of the payload is unchanged: one AES-GCM payload, as every reader opens today.
+
+Agent: cl-1.send.dev@dinis
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC
+---
+ releases/{v0.1.3 => v0.1.5}/README.md         |  6 +-
+ releases/{v0.1.3 => v0.1.5}/manifest.json     | 50 ++++++-----
+ releases/{v0.1.3 => v0.1.5}/send/send-api.js  | 10 +--
+ .../{v0.1.3 => v0.1.5}/send/send-crypto.js    |  4 +-
+ .../{v0.1.2 => v0.1.5}/send/send-envelope.js  |  2 +-
+ .../{v0.1.3 => v0.1.5}/send/send-friendly.js  |  2 +-
+ .../{v0.1.2 => v0.1.5}/send/send-keyring.js   |  2 +-
+ releases/{v0.1.3 => v0.1.5}/send/send-keys.js |  2 +-
+ releases/{v0.1.3 => v0.1.5}/send/send-link.js |  2 +-
+ releases/{v0.1.2 => v0.1.5}/send/send-qr.js   |  2 +-
+ .../{v0.1.3 => v0.1.5}/send/send-secret.js    |  2 +-
+ .../{v0.1.3 => v0.1.5}/send/send-transfers.js | 88 +++++++++++++++++--
+ .../send/send-vault-expose.js                 |  2 +-
+ .../{v0.1.3 => v0.1.5}/send/send-vault.js     |  4 +-
+ .../{v0.1.2 => v0.1.5}/send/send-words.js     |  2 +-
+ releases/{v0.1.0 => v0.1.5}/tests/_lib.mjs    |  0
+ .../{v0.1.2 => v0.1.5}/tests/browser.html     |  6 +-
+ .../{v0.1.3 => v0.1.5}/tests/compat.test.mjs  |  0
+ .../{v0.1.3 => v0.1.5}/tests/crypto.test.mjs  |  0
+ .../tests/fixtures/v0.1.1.json                |  0
+ .../tests/fixtures/v0.1.2.json                |  0
+ .../{v0.1.0 => v0.1.5}/tests/keyring.test.mjs |  0
+ .../{v0.1.2 => v0.1.5}/tests/label.test.mjs   |  0
+ .../{v0.1.3 => v0.1.5}/tests/link.test.mjs    |  0
+ releases/v0.1.5/tests/parts.test.mjs          | 55 ++++++++++++
+ .../{v0.1.3 => v0.1.5}/tests/person.test.mjs  |  0
+ .../tests/qr-element.test.mjs                 |  0
+ releases/{v0.1.0 => v0.1.5}/tests/qr.test.mjs |  0
+ .../tests/reference/README.md                 |  0
+ .../tests/reference/label.mjs                 |  0
+ .../{v0.1.3 => v0.1.5}/tests/secret.test.mjs  |  0
+ releases/{v0.1.2 => v0.1.5}/tests/server.mjs  | 64 +++++++++++++-
+ .../tests/transfers.test.mjs                  |  0
+ .../{v0.1.3 => v0.1.5}/tests/vault.test.mjs   |  0
+ .../{v0.1.2 => v0.1.5}/tests/words.test.mjs   |  0
+ .../vendor/qrcode-generator/2.0.4/README.md   |  0
+ .../vendor/qrcode-generator/2.0.4/qrcode.mjs  |  0
+ .../vendor/sg-vault/v0.2.3/VENDOR.md          |  0
+ .../sg-vault/v0.2.3/sg-send/sg-send-crypto.js |  0
+ .../vendor/sg-vault/v0.2.3/sg-send/sg-send.js |  0
+ .../v0.2.3/sg-vault/sg-vault--branches.js     |  0
+ .../v0.2.3/sg-vault/sg-vault--file-ops.js     |  0
+ .../v0.2.3/sg-vault/sg-vault--folder-ops.js   |  0
+ .../v0.2.3/sg-vault/sg-vault--history.js      |  0
+ .../v0.2.3/sg-vault/sg-vault--sync.js         |  0
+ .../v0.2.3/sg-vault/sg-vault-commit.js        |  0
+ .../v0.2.3/sg-vault/sg-vault-crypto.js        |  0
+ .../v0.2.3/sg-vault/sg-vault-object-store.js  |  0
+ .../v0.2.3/sg-vault/sg-vault-ref-manager.js   |  0
+ .../sg-vault/v0.2.3/sg-vault/sg-vault.js      |  0
+ www/llms-full.txt                             |  1 +
+ www/releases/index.html                       |  2 +-
+ www/releases/index.md                         |  1 +
+ 53 files changed, 251 insertions(+), 58 deletions(-)
+ copy releases/{v0.1.3 => v0.1.5}/README.md (90%)
+ copy releases/{v0.1.3 => v0.1.5}/manifest.json (78%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-api.js (75%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-crypto.js (98%)
+ copy releases/{v0.1.2 => v0.1.5}/send/send-envelope.js (97%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-friendly.js (98%)
+ copy releases/{v0.1.2 => v0.1.5}/send/send-keyring.js (99%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-keys.js (99%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-link.js (99%)
+ copy releases/{v0.1.2 => v0.1.5}/send/send-qr.js (98%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-secret.js (99%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-transfers.js (63%)
+ copy releases/{v0.1.2 => v0.1.5}/send/send-vault-expose.js (92%)
+ copy releases/{v0.1.3 => v0.1.5}/send/send-vault.js (98%)
+ copy releases/{v0.1.2 => v0.1.5}/send/send-words.js (98%)
+ copy releases/{v0.1.0 => v0.1.5}/tests/_lib.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/browser.html (96%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/compat.test.mjs (100%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/crypto.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/fixtures/v0.1.1.json (100%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/fixtures/v0.1.2.json (100%)
+ copy releases/{v0.1.0 => v0.1.5}/tests/keyring.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/label.test.mjs (100%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/link.test.mjs (100%)
+ create mode 100644 releases/v0.1.5/tests/parts.test.mjs
+ copy releases/{v0.1.3 => v0.1.5}/tests/person.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/qr-element.test.mjs (100%)
+ copy releases/{v0.1.0 => v0.1.5}/tests/qr.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/reference/README.md (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/reference/label.mjs (100%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/secret.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/server.mjs (73%)
+ copy releases/{v0.1.1 => v0.1.5}/tests/transfers.test.mjs (100%)
+ copy releases/{v0.1.3 => v0.1.5}/tests/vault.test.mjs (100%)
+ copy releases/{v0.1.2 => v0.1.5}/tests/words.test.mjs (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/qrcode-generator/2.0.4/README.md (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/qrcode-generator/2.0.4/qrcode.mjs (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/VENDOR.md (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-send/sg-send-crypto.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-send/sg-send.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--branches.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--file-ops.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--folder-ops.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--history.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--sync.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-commit.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-crypto.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-object-store.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js (100%)
+ copy releases/{v0.1.0 => v0.1.5}/vendor/sg-vault/v0.2.3/sg-vault/sg-vault.js (100%)
+
+diff --git a/releases/v0.1.3/README.md b/releases/v0.1.5/README.md
+similarity index 90%
+copy from releases/v0.1.3/README.md
+copy to releases/v0.1.5/README.md
+index 28aaa89..befed78 100644
+--- a/releases/v0.1.3/README.md
++++ b/releases/v0.1.5/README.md
+@@ -1,11 +1,11 @@
+-# api.send.sgit.ai, release v0.1.3
++# api.send.sgit.ai, release v0.1.5
+ 
+ The client-side code that send.sgit.ai runs, published as one directory that is never edited
+ after it is on the default branch. A page pins it by its address and imports one module:
+ 
+ ```html
+ <script type="module">
+-  import * as send from 'https://api.send.sgit.ai/v0.1.3/send/send-api.js'
++  import * as send from 'https://api.send.sgit.ai/v0.1.5/send/send-api.js'
+ </script>
+ ```
+ 
+@@ -19,7 +19,7 @@ after it is on the default branch. A page pins it by its address and imports one
+ | `send/send-link.js` | The link grammar: transfer, link-only, friendly, vault key, read key, sealed secret; parse, build, read a locked key, and find a secret in a block of text |
+ | `send/send-secret.js` | One short secret, or the key of a file, sealed into a link, a QR code or a block of text: open, with a passphrase, or for one person. **Not reviewed for security yet** |
+ | `send/send-keys.js` | One person's key pair, of the kind that sgit makes: make, read, fingerprint, backup. **Not reviewed for security yet** |
+-| `send/send-transfers.js` | The transfer client: create, upload, complete, info, download, delete; `send()` and `receive()` |
++| `send/send-transfers.js` | The transfer client: create, upload, complete, info, download, delete; `send()` and `receive()`. New in v0.1.5: a payload over 4 MB goes up in parts straight into the storage (`uploadInParts`, with progress, three tries for each part, waiting while offline, and Cancel, which throws the parts away), and comes back from the storage (`fetchPayload`) |
+ | `send/send-qr.js` | A link as a QR code, drawn in the browser: as an SVG string, an element, or data |
+ | `send/send-vault.js` | Files in a vault: create, open, write, publish with compare-and-swap, read key to share |
+ | `send/send-keyring.js` | The per-device keyring in localStorage, with a kind on every entry |
+diff --git a/releases/v0.1.3/manifest.json b/releases/v0.1.5/manifest.json
+similarity index 78%
+copy from releases/v0.1.3/manifest.json
+copy to releases/v0.1.5/manifest.json
+index dd3b810..31a8971 100644
+--- a/releases/v0.1.3/manifest.json
++++ b/releases/v0.1.5/manifest.json
+@@ -1,65 +1,65 @@
+ {
+-  "release": "v0.1.3",
+-  "date": "2026-12-22",
+-  "files": 48,
+-  "bytes": 387666,
++  "release": "v0.1.5",
++  "date": "2026-12-23",
++  "files": 49,
++  "bytes": 402940,
+   "note": "A complete, independent copy of the code. Never edited after publishing: a change is the next release.",
+   "entries": {
+     "README.md": {
+-      "bytes": 4000,
+-      "sha256": "6a2fffe308c5eab121c56032d55b7e936d1457663871a8d80a741d86b0e53ed8"
++      "bytes": 4253,
++      "sha256": "17ab9db4260a5ced0b30d8db2e2d2764e056378fe74d4136ae86bd7eb2204f57"
+     },
+     "send/send-api.js": {
+       "bytes": 1233,
+-      "sha256": "c02bfae96a136840028bbb032bc787017341b87de951ec4eed67077035885f00"
++      "sha256": "1a5cd345fb6978744df4c73a15e405790a95e97d2d014f2250f4e9c8eeb4988c"
+     },
+     "send/send-crypto.js": {
+       "bytes": 8479,
+-      "sha256": "551f55494132e11216d32e51f4d1abecb760c42b5516389908cd5e333ba1487a"
++      "sha256": "efd7a162631d9e09dc09f257126d7e2058beaa52e8e2d93c49c90b493a3b43a8"
+     },
+     "send/send-envelope.js": {
+       "bytes": 2240,
+-      "sha256": "c1ea6c21611a189dce2da8cf6aa67bfbb9e87a1caadfed60da6aac678df54002"
++      "sha256": "a8ab8c2bcf37d5924319dec5b7a3d0b48c402cfa3b538abf2baedd04416c61e2"
+     },
+     "send/send-friendly.js": {
+       "bytes": 2978,
+-      "sha256": "92381e01c26e93ae8f73009fbf4e885c39fc627134d4b9aa8b8ae8703f2581b3"
++      "sha256": "3e41df6893629c5a707f25d8cd1043a055f38c8ff97c4f16583ac294e6b41dcf"
+     },
+     "send/send-keyring.js": {
+       "bytes": 4532,
+-      "sha256": "51737622c7f0fc92add85987b1cd4f38338bcdec28c8ec61bbde9eec6f11af60"
++      "sha256": "0f657b9646fa90b1a9b8aa4d63d02243ba0252a150727026d874bd92eb57d463"
+     },
+     "send/send-keys.js": {
+       "bytes": 11936,
+-      "sha256": "f9b094d6de858b92a67b72ef6bc95f2f807e780abdb0e184625113ef2b815e07"
++      "sha256": "9941d1088bd942469a0d1277bed42a5bbcbda82ae0bbe438fe587e44e15051d9"
+     },
+     "send/send-link.js": {
+       "bytes": 8619,
+-      "sha256": "97f86857212cd7d55e9cc3b25dc9e7d20d2158de1c4d4f71ec79914dcf21169a"
++      "sha256": "3aecfb92af0c1f0e20a1a7a0655b1477066340953cf3eb55b3af595aceaa403d"
+     },
+     "send/send-qr.js": {
+       "bytes": 3831,
+-      "sha256": "e62f9dc730dd0687a25f2e53b90496e8c19958c19669aab17c84f0419db2a884"
++      "sha256": "9f632a86293cc01a309436fbadbb67828f795c804347c4abe2cc3f359dd650d2"
+     },
+     "send/send-secret.js": {
+       "bytes": 13333,
+-      "sha256": "7999c14264ce10240be19abd60ff7c84d8105780ece1dd6e4715bf9a32049f18"
++      "sha256": "4d7096f2015a1dff8b804c0bb3544cacd155c4e6c4cc6570c93e0966f3f8cc3a"
+     },
+     "send/send-transfers.js": {
+-      "bytes": 11247,
+-      "sha256": "152bd4192fc02738975957fe768ee68cd234809ede11c23867cc6b9fb7078797"
++      "bytes": 17159,
++      "sha256": "1d2c9b0762dfa6adc83f935baa28cd95a65b6912bb681688f146bd601beabfd9"
+     },
+     "send/send-vault-expose.js": {
+       "bytes": 619,
+-      "sha256": "cb143fa6704bcfa7f8316db6cf30cb6ac5a65cc868b9ee65bc8e1f9f75da330d"
++      "sha256": "daee583ab0b15b0e59f9b89631beeb68c1fa2179b2e5830a2b68629dddf32b01"
+     },
+     "send/send-vault.js": {
+       "bytes": 11424,
+-      "sha256": "108fa212491f3a44149a3cb0874ad9f3e8d0d7ec0fffdff4e1e419943300a63b"
++      "sha256": "055c4ff0b7a8905afc5466bf2e183646a53df499ba2fca58b9ad0e1d8bfaa491"
+     },
+     "send/send-words.js": {
+       "bytes": 3713,
+-      "sha256": "2a5dd64a3fac218912e9d29e8daa580bf940a4fe4a4a1a18c750636a48d87555"
++      "sha256": "8c14807d24a8c1af1d7dfb52307458576df4b96cef4134e4b865deaab64644f7"
+     },
+     "tests/_lib.mjs": {
+       "bytes": 1509,
+@@ -67,7 +67,7 @@
+     },
+     "tests/browser.html": {
+       "bytes": 4533,
+-      "sha256": "754696b2744fc9684cea6cb0f5d6075d81f08a87ba030c01916d7c3f4b3b0679"
++      "sha256": "fa20d08e46f9a7b60cc02dcb98daba77ecbf7518d6f18b2dbb64a06c62dd050c"
+     },
+     "tests/compat.test.mjs": {
+       "bytes": 3768,
+@@ -97,6 +97,10 @@
+       "bytes": 4224,
+       "sha256": "019dda29972b0645da7f0716e8bfde2cae190bb24635462822234ac0f68f6ebd"
+     },
++    "tests/parts.test.mjs": {
++      "bytes": 4318,
++      "sha256": "0a57513b813c3100829227e43e3c6b855de073ed4f944a87cd7050743ede3cbf"
++    },
+     "tests/person.test.mjs": {
+       "bytes": 19965,
+       "sha256": "6417d90e89252fbca4a6ab41b3ae52a39795be82c72741444ca02610af74c086"
+@@ -122,8 +126,8 @@
+       "sha256": "19fd486a4abb81bb9538c866ea3c5620bf064992e8d4d3589f77e38c2faa018d"
+     },
+     "tests/server.mjs": {
+-      "bytes": 14663,
+-      "sha256": "8848d246752d21d46d6ee0fa600fa07119384867230b7bb2ba4624fe3c0be5bd"
++      "bytes": 19454,
++      "sha256": "a4d2d725fcf7fd44b3cc6a3dbf55dc45d4d100853ffce47870c50f4b9c53d5bb"
+     },
+     "tests/transfers.test.mjs": {
+       "bytes": 5979,
+diff --git a/releases/v0.1.3/send/send-api.js b/releases/v0.1.5/send/send-api.js
+similarity index 75%
+copy from releases/v0.1.3/send/send-api.js
+copy to releases/v0.1.5/send/send-api.js
+index a77314a..1e35da4 100644
+--- a/releases/v0.1.3/send/send-api.js
++++ b/releases/v0.1.5/send/send-api.js
+@@ -1,15 +1,15 @@
+-/* send-api.js, api.send.sgit.ai v0.1.3
++/* send-api.js, api.send.sgit.ai v0.1.5
+  *
+  * The one import for a page: every module of this release, re-exported, and the release's own version. A page
+  * pins the release by its address and imports from here:
+  *
+- *   import * as send from 'https://api.send.sgit.ai/v0.1.3/send/send-api.js'
++ *   import * as send from 'https://api.send.sgit.ai/v0.1.5/send/send-api.js'
+  *
+- * Each release directory is a complete, independent copy: nothing in v0.1.3 loads from any other version, and a
++ * Each release directory is a complete, independent copy: nothing in v0.1.5 loads from any other version, and a
+  * release is never edited after it is published. A fix is the next release.
+  */
+-export const VERSION = 'v0.1.3'
+-export const RELEASE = { version: VERSION, date: '2026-12-22', host: 'https://api.send.sgit.ai', path: '/v0.1.3/' }
++export const VERSION = 'v0.1.5'
++export const RELEASE = { version: VERSION, date: '2026-12-29', host: 'https://api.send.sgit.ai', path: '/v0.1.5/' }
+ 
+ export * as crypto   from './send-crypto.js'
+ export * as envelope from './send-envelope.js'
+diff --git a/releases/v0.1.3/send/send-crypto.js b/releases/v0.1.5/send/send-crypto.js
+similarity index 98%
+copy from releases/v0.1.3/send/send-crypto.js
+copy to releases/v0.1.5/send/send-crypto.js
+index 659bb98..7f67a13 100644
+--- a/releases/v0.1.3/send/send-crypto.js
++++ b/releases/v0.1.5/send/send-crypto.js
+@@ -1,4 +1,4 @@
+-/* send-crypto.js, api.send.sgit.ai v0.1.3
++/* send-crypto.js, api.send.sgit.ai v0.1.5
+  *
+  * The one cryptographic primitive every other module uses: AES-256-GCM through the Web Crypto API, with a fresh
+  * 12-byte IV in front of the ciphertext and GCM's 16-byte tag after it, exactly as send.sgraph.ai has stored
+@@ -117,7 +117,7 @@ export async function decryptBytes(key, payload, label = null) {
+     }
+ }
+ 
+-/** PBKDF2-HMAC-SHA256 to an AES-256-GCM key: the derivation friendly tokens and simple tokens use. Since v0.1.3 the key
++/** PBKDF2-HMAC-SHA256 to an AES-256-GCM key: the derivation friendly tokens and simple tokens use. Since v0.1.5 the key
+  *  cannot be taken out of the browser again, unless extractable says so: whoever needs it has the passphrase. */
+ export async function deriveKeyPbkdf2(passphrase, salt, iterations = 600000, { extractable = false } = {}) {
+     const enc      = new TextEncoder()
+diff --git a/releases/v0.1.2/send/send-envelope.js b/releases/v0.1.5/send/send-envelope.js
+similarity index 97%
+copy from releases/v0.1.2/send/send-envelope.js
+copy to releases/v0.1.5/send/send-envelope.js
+index 3c0afa5..ec17835 100644
+--- a/releases/v0.1.2/send/send-envelope.js
++++ b/releases/v0.1.5/send/send-envelope.js
+@@ -1,4 +1,4 @@
+-/* send-envelope.js, api.send.sgit.ai v0.1.2
++/* send-envelope.js, api.send.sgit.ai v0.1.5
+  *
+  * The SGMETA envelope: the file name (and any other metadata) travels inside the plaintext, so it is encrypted
+  * with the file and never reaches the server. The server sees only a content_type_hint the sender chooses.
+diff --git a/releases/v0.1.3/send/send-friendly.js b/releases/v0.1.5/send/send-friendly.js
+similarity index 98%
+copy from releases/v0.1.3/send/send-friendly.js
+copy to releases/v0.1.5/send/send-friendly.js
+index 50f5d8e..3a3f77d 100644
+--- a/releases/v0.1.3/send/send-friendly.js
++++ b/releases/v0.1.5/send/send-friendly.js
+@@ -1,4 +1,4 @@
+-/* send-friendly.js, api.send.sgit.ai v0.1.3
++/* send-friendly.js, api.send.sgit.ai v0.1.5
+  *
+  * Friendly tokens: "river-cloud-3847". One short string that is the whole credential for one transfer, easy to
+  * read out, to type, or to carry in a QR code. From the token both sides derive the same two things, so the server
+diff --git a/releases/v0.1.2/send/send-keyring.js b/releases/v0.1.5/send/send-keyring.js
+similarity index 99%
+copy from releases/v0.1.2/send/send-keyring.js
+copy to releases/v0.1.5/send/send-keyring.js
+index a0cad21..bd3b623 100644
+--- a/releases/v0.1.2/send/send-keyring.js
++++ b/releases/v0.1.5/send/send-keyring.js
+@@ -1,4 +1,4 @@
+-/* send-keyring.js, api.send.sgit.ai v0.1.2
++/* send-keyring.js, api.send.sgit.ai v0.1.5
+  *
+  * The keyring: where a browser keeps the keys this site makes, so a vault created on Tuesday can be opened on
+  * Thursday and a transfer sent this morning can be revoked this afternoon. It is one JSON document in the page's
+diff --git a/releases/v0.1.3/send/send-keys.js b/releases/v0.1.5/send/send-keys.js
+similarity index 99%
+copy from releases/v0.1.3/send/send-keys.js
+copy to releases/v0.1.5/send/send-keys.js
+index 5d69ec3..5c64d55 100644
+--- a/releases/v0.1.3/send/send-keys.js
++++ b/releases/v0.1.5/send/send-keys.js
+@@ -1,4 +1,4 @@
+-/* send-keys.js, api.send.sgit.ai v0.1.3
++/* send-keys.js, api.send.sgit.ai v0.1.5
+  *
+  * NOT REVIEWED FOR SECURITY YET (issue 173 of SovereignWebsite/Issues__Send). Do not use it for a real secret.
+  *
+diff --git a/releases/v0.1.3/send/send-link.js b/releases/v0.1.5/send/send-link.js
+similarity index 99%
+copy from releases/v0.1.3/send/send-link.js
+copy to releases/v0.1.5/send/send-link.js
+index b38bbce..a8f1ba3 100644
+--- a/releases/v0.1.3/send/send-link.js
++++ b/releases/v0.1.5/send/send-link.js
+@@ -1,4 +1,4 @@
+-/* send-link.js, api.send.sgit.ai v0.1.3
++/* send-link.js, api.send.sgit.ai v0.1.5
+  *
+  * The share link grammar. Everything that identifies or unlocks a thing travels in the URL fragment, after "#",
+  * which a browser never sends to the server that serves the page. These shapes are recognised:
+diff --git a/releases/v0.1.2/send/send-qr.js b/releases/v0.1.5/send/send-qr.js
+similarity index 98%
+copy from releases/v0.1.2/send/send-qr.js
+copy to releases/v0.1.5/send/send-qr.js
+index 8ccf0e5..69a1e6c 100644
+--- a/releases/v0.1.2/send/send-qr.js
++++ b/releases/v0.1.5/send/send-qr.js
+@@ -1,4 +1,4 @@
+-/* send-qr.js, api.send.sgit.ai v0.1.2
++/* send-qr.js, api.send.sgit.ai v0.1.5
+  *
+  * A share link as a QR code, drawn as SVG in the browser from the vendored qrcode-generator 2.0.4 (Kazuhiko Arase,
+  * MIT). Nothing is fetched and nothing leaves the page. The same drawing comes three ways: toSvg is a string, toElement
+diff --git a/releases/v0.1.3/send/send-secret.js b/releases/v0.1.5/send/send-secret.js
+similarity index 99%
+copy from releases/v0.1.3/send/send-secret.js
+copy to releases/v0.1.5/send/send-secret.js
+index 3d88785..71bd6c8 100644
+--- a/releases/v0.1.3/send/send-secret.js
++++ b/releases/v0.1.5/send/send-secret.js
+@@ -1,4 +1,4 @@
+-/* send-secret.js, api.send.sgit.ai v0.1.3
++/* send-secret.js, api.send.sgit.ai v0.1.5
+  *
+  * NOT REVIEWED FOR SECURITY YET (issue 173 of SovereignWebsite/Issues__Send). Do not use it for a real secret.
+  *
+diff --git a/releases/v0.1.3/send/send-transfers.js b/releases/v0.1.5/send/send-transfers.js
+similarity index 63%
+copy from releases/v0.1.3/send/send-transfers.js
+copy to releases/v0.1.5/send/send-transfers.js
+index 871c2f8..f514d26 100644
+--- a/releases/v0.1.3/send/send-transfers.js
++++ b/releases/v0.1.5/send/send-transfers.js
+@@ -1,4 +1,4 @@
+-/* send-transfers.js, api.send.sgit.ai v0.1.3
++/* send-transfers.js, api.send.sgit.ai v0.1.5
+  *
+  * The transfer client: one encrypted payload, uploaded once, handed over as one link. It speaks to the SG/Send
+  * transfer API (https://send.sgraph.ai, or any host that serves the same routes, including the in-memory server in
+@@ -13,6 +13,14 @@
+  *   DELETE /api/transfers/delete/{id}         token + x-sgraph-transfer-delete-auth
+  *   GET  /api/info/health, /api/info/version  public   the server's own health and version
+  *
++ * Over DIRECT_UPLOAD_LIMIT the payload goes up in parts, straight into the storage (v0.1.5, Issues__Send #18):
++ *
++ *   POST /api/presigned/initiate              token    { transfer_id, num_parts: 0, file_size_bytes } -> { upload_id, part_urls, part_size }
++ *   PUT  <part_url>                           none     one part of the payload; the storage answers with its ETag
++ *   POST /api/presigned/complete              token    { transfer_id, upload_id, parts: [{ part_number, etag }] }
++ *   POST /api/presigned/cancel/{id}/{upload}  token    what was put is thrown away
++ *   GET  /api/presigned/download-url/{id}     public   -> { download_url }, for a payload that the direct download cannot carry
++ *
+  * Two secrets that must never be confused: the access token authorises *you* to upload and goes in a header, never
+  * a URL; the decryption key lets *anyone* read and goes in the link's fragment, never to the server. This module
+  * never logs either. The high-level send() and receive() do the whole job: envelope, encrypt, create, upload,
+@@ -22,7 +30,7 @@ import { generateKey, exportKey, importKey, encryptBytes, decryptBytes, sha256He
+ import { wrap, unwrap } from './send-envelope.js'
+ import { deriveKey as friendlyKey, deriveTransferId as friendlyId, isFriendlyToken } from './send-friendly.js'
+ 
+-export const DIRECT_UPLOAD_LIMIT = 4 * 1024 * 1024                              // the working limit for a direct upload; larger needs presigned (PROPOSED here)
++export const DIRECT_UPLOAD_LIMIT = 4 * 1024 * 1024                              // the working limit for a direct upload; larger goes up in parts
+ export const TOKEN_HEADER        = 'x-sgraph-access-token'
+ export const DELETE_HEADER       = 'x-sgraph-transfer-delete-auth'
+ 
+@@ -91,11 +99,78 @@ export class SendTransfers {
+ 
+     async upload(transferId, bytes) {
+         const b = toBytes(bytes)
+-        if (b.length > DIRECT_UPLOAD_LIMIT) throw new TransferError('ETOOLARGE', `a direct upload is kept under ${DIRECT_UPLOAD_LIMIT} bytes; this payload is ${b.length}. Presigned uploads are not in this release`)
++        if (b.length > DIRECT_UPLOAD_LIMIT) throw new TransferError('ETOOLARGE', `a direct upload is kept under ${DIRECT_UPLOAD_LIMIT} bytes; this payload is ${b.length}. Use uploadInParts`)
+         const res = await this._call('POST', `/api/transfers/upload/${encodeURIComponent(transferId)}`, { auth: true, headers: { 'content-type': 'application/octet-stream' }, body: b })
+         return res.json()
+     }
+ 
++    // --- in parts, for a payload over DIRECT_UPLOAD_LIMIT ---------------------------------------------------------
++
++    async capabilities() {
++        const res = await this._call('GET', '/api/presigned/capabilities')
++        return res.json()
++    }
++
++    /**
++     * Put a payload that is already locked into the storage in parts, and end the upload. The access token goes only to
++     * the endpoint; a part goes to the address that the endpoint gave, with no header of ours. Gives { uploadId, parts }.
++     *   onBytes(sent, all)   after every part that the storage took
++     *   signal               an AbortSignal: Cancel. What was put is then thrown away (cancelParts)
++     *   parallel             parts on their way at the same time
++     *   tries                for each part; between two tries the pause doubles, and while the browser says it is offline it waits for 'online'
++     */
++    async uploadInParts(transferId, bytes, { onBytes = () => {}, signal = null, parallel = 3, tries = 3, pause = 500 } = {}) {
++        const b = toBytes(bytes)
++        const init = await (await this._call('POST', '/api/presigned/initiate', { auth: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transfer_id: transferId, num_parts: 0, file_size_bytes: b.length }) })).json()
++        const { upload_id: uploadId, part_urls: urls, part_size: size } = init
++        if (!uploadId || !Array.isArray(urls) || !urls.length || !(size > 0) || urls.length !== Math.ceil(b.length / size)) throw new TransferError('EPROTOCOL', 'the server did not give the parts of an upload')
++        const tags = new Array(urls.length), stop = () => { if (signal?.aborted) throw new TransferError('ECANCELLED', 'stopped') }
++        let next = 0, sent = 0
++        const one = async i => {
++            const { part_number: n, upload_url: url } = urls[i], part = b.subarray(i * size, Math.min(b.length, (i + 1) * size))
++            for (let t = 1; ; t++) {
++                stop()
++                try {
++                    let res
++                    try { res = await this._fetch(url, { method: 'PUT', body: part, ...(signal ? { signal } : {}) }) }
++                    catch (e) { throw new TransferError(signal?.aborted ? 'ECANCELLED' : 'ENETWORK', `part ${n} did not reach the storage: ${e.message}`, 0) }
++                    if (!res.ok) throw new TransferError(codeFor(res.status), `part ${n} -> ${res.status}`, res.status)
++                    const etag = res.headers.get('etag'); if (!etag) throw new TransferError('EPROTOCOL', 'the storage gave no ETag; it must expose it to this page')
++                    tags[i] = { part_number: n, etag }; sent += part.length; onBytes(sent, b.length); return
++                } catch (e) {
++                    if (signal?.aborted || t >= tries || ['EPROTOCOL', 'EAUTH', 'EFORBIDDEN'].includes(e.code)) throw e
++                    if (globalThis.navigator?.onLine === false) await new Promise(ok => { globalThis.addEventListener?.('online', ok, { once: true }); signal?.addEventListener('abort', ok, { once: true }) })
++                    else await new Promise(ok => setTimeout(ok, pause * 2 ** (t - 1)))
++                }
++            }
++        }
++        try { await Promise.all(Array.from({ length: Math.min(parallel, urls.length) }, async () => { while (next < urls.length) await one(next++) })) }
++        catch (e) { await this.cancelParts(transferId, uploadId).catch(() => {}); throw e }
++        stop()
++        await this._call('POST', '/api/presigned/complete', { auth: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transfer_id: transferId, upload_id: uploadId, parts: tags }) })
++        return { uploadId, parts: tags.length }
++    }
++
++    async cancelParts(transferId, uploadId) {
++        const res = await this._call('POST', `/api/presigned/cancel/${encodeURIComponent(transferId)}/${encodeURIComponent(uploadId)}`, { auth: true })
++        return res.json()
++    }
++
++    /** A payload that the direct download cannot carry comes from the storage, at an address that the server gives and that lives for a short time. */
++    async downloadInOne(transferId) {
++        const { download_url: url } = await (await this._call('GET', `/api/presigned/download-url/${encodeURIComponent(transferId)}`)).json()
++        if (!url) throw new TransferError('EPROTOCOL', 'the server gave no address for the download')
++        let res; try { res = await this._fetch(url, { method: 'GET' }) } catch (e) { throw new TransferError('ENETWORK', `the storage could not be reached: ${e.message}`, 0) }
++        if (!res.ok) throw new TransferError(codeFor(res.status), `the storage answered ${res.status}`, res.status)
++        return new Uint8Array(await res.arrayBuffer())
++    }
++
++    /** The payload, by the way that fits its size (info first): direct, or from the storage. */
++    async fetchPayload(transferId) {
++        const i = await this.info(transferId)
++        return Math.max(Number(i.encrypted_size) || 0, Number(i.file_size_bytes) || 0) > DIRECT_UPLOAD_LIMIT ? this.downloadInOne(transferId) : this.download(transferId)
++    }
++
+     async complete(transferId) {
+         const res = await this._call('POST', `/api/transfers/complete/${encodeURIComponent(transferId)}`, { auth: true })
+         return res.json()
+@@ -153,7 +228,7 @@ export class SendTransfers {
+      * Store bytes that are already locked, see lockFile. The key is not asked for, so it cannot be sent by accident.
+      * Returns { transferId, deleteSecret }. friendlyToken: the id then comes from the token.
+      */
+-    async store({ payload, fileSizeBytes = 0, contentTypeHint = 'application/octet-stream', friendlyToken = null, maxDownloads = 0, expiresAt = 0, revocable = false, onProgress = () => {} } = {}) {
++    async store({ payload, fileSizeBytes = 0, contentTypeHint = 'application/octet-stream', friendlyToken = null, maxDownloads = 0, expiresAt = 0, revocable = false, onProgress = () => {}, onBytes = () => {}, signal = null } = {}) {
+         const transferId = friendlyToken ? await friendlyId(friendlyToken) : null
+         let deleteSecret = null, deleteAuthHash = null
+         if (revocable) {
+@@ -165,7 +240,8 @@ export class SendTransfers {
+         const id = created.transfer_id
+         if (!id) throw new TransferError('EPROTOCOL', 'create returned no transfer_id')
+         onProgress('upload')
+-        await this.upload(id, payload)
++        if (toBytes(payload).length > DIRECT_UPLOAD_LIMIT) await this.uploadInParts(id, payload, { onBytes, signal })
++        else await this.upload(id, payload)
+         onProgress('complete')
+         await this.complete(id)
+         return { transferId: id, deleteSecret }
+@@ -180,7 +256,7 @@ export class SendTransfers {
+             key = await importKey(keyString, ['decrypt'])
+         }
+         onProgress('download')
+-        const payload = await this.download(id)
++        const payload = await this.fetchPayload(id)
+         onProgress('decrypt')
+         return { transferId: id, ...await openFile(payload, key) }
+     }
+diff --git a/releases/v0.1.2/send/send-vault-expose.js b/releases/v0.1.5/send/send-vault-expose.js
+similarity index 92%
+copy from releases/v0.1.2/send/send-vault-expose.js
+copy to releases/v0.1.5/send/send-vault-expose.js
+index d6f042f..3312e23 100644
+--- a/releases/v0.1.2/send/send-vault-expose.js
++++ b/releases/v0.1.5/send/send-vault-expose.js
+@@ -1,4 +1,4 @@
+-/* send-vault-expose.js, api.send.sgit.ai v0.1.2
++/* send-vault-expose.js, api.send.sgit.ai v0.1.5
+  *
+  * A classic script, loaded after the twelve vendored vault library files. Those files declare their classes with
+  * top-level `class` statements, which in a classic script are global lexical bindings and not properties of
+diff --git a/releases/v0.1.3/send/send-vault.js b/releases/v0.1.5/send/send-vault.js
+similarity index 98%
+copy from releases/v0.1.3/send/send-vault.js
+copy to releases/v0.1.5/send/send-vault.js
+index d3899da..ed9e97d 100644
+--- a/releases/v0.1.3/send/send-vault.js
++++ b/releases/v0.1.5/send/send-vault.js
+@@ -1,4 +1,4 @@
+-/* send-vault.js, api.send.sgit.ai v0.1.3
++/* send-vault.js, api.send.sgit.ai v0.1.5
+  *
+  * Files in a vault instead of a one-shot transfer: versioned, browsable, updatable, clonable with sgit. This is a
+  * thin layer over the vendored vault library (vendor/sg-vault/v0.2.3, the twelve files that run dev.vault.sgraph.ai,
+@@ -33,7 +33,7 @@ export const LIBRARY_HASHES = Object.freeze({
+     'sg-vault/sg-vault--sync.js': 'sha256-ufUh57cMpm9tEZc3gzf5VN7qTtNGhTXsMGQUnHzx/MY=',
+     'sg-vault/sg-vault--history.js': 'sha256-JlshXichatJej6fIO0fIMHt5kKCj+4glTuIUnSg13S0=',
+     'sg-vault/sg-vault--branches.js': 'sha256-vB7si7wjJqc+wYCe1YjSbz/nURvyS1LkdEDD2QUm89E=',
+-    'send-vault-expose.js': 'sha256-yxQ/pnBLz6f4MW22zzDLasWmXMhoue5lvI4fn3XaMw0=',
++    'send-vault-expose.js': 'sha256-2u5YOrCxWw5Z+biWMb7raMH6IXmy5YMKK2hind3zKwE=',
+ })
+ export const CLONE_BRANCH_KEY = 'send.sgit.ai.clone-branch'
+ 
+diff --git a/releases/v0.1.2/send/send-words.js b/releases/v0.1.5/send/send-words.js
+similarity index 98%
+copy from releases/v0.1.2/send/send-words.js
+copy to releases/v0.1.5/send/send-words.js
+index 0c9cd10..b0978de 100644
+--- a/releases/v0.1.2/send/send-words.js
++++ b/releases/v0.1.5/send/send-words.js
+@@ -1,4 +1,4 @@
+-/* send-words.js, api.send.sgit.ai v0.1.2
++/* send-words.js, api.send.sgit.ai v0.1.5
+  *
+  * The 320 words a friendly token is made of: two words and four digits, "river-cloud-3847". The list is the one
+  * send.sgraph.ai has used since its v0.2.6 (V026_WORDS), copied so that a token made here opens there and a token
+diff --git a/releases/v0.1.0/tests/_lib.mjs b/releases/v0.1.5/tests/_lib.mjs
+similarity index 100%
+copy from releases/v0.1.0/tests/_lib.mjs
+copy to releases/v0.1.5/tests/_lib.mjs
+diff --git a/releases/v0.1.2/tests/browser.html b/releases/v0.1.5/tests/browser.html
+similarity index 96%
+copy from releases/v0.1.2/tests/browser.html
+copy to releases/v0.1.5/tests/browser.html
+index 401ab07..a248f9a 100644
+--- a/releases/v0.1.2/tests/browser.html
++++ b/releases/v0.1.5/tests/browser.html
+@@ -3,11 +3,11 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>api.send.sgit.ai v0.1.2, browser smoke test</title>
++<title>api.send.sgit.ai v0.1.5, browser smoke test</title>
+ <style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}li.ok{color:#0a7}li.fail{color:#c22}#qr svg{width:160px;height:160px}</style>
+ </head>
+ <body>
+-<h1>api.send.sgit.ai v0.1.2: the modules on a page</h1>
++<h1>api.send.sgit.ai v0.1.5: the modules on a page</h1>
+ <p>Give the page the API endpoint and the access token in the query string: <code>?endpoint=http://localhost:8787&amp;token=local-dev-token</code>. Nothing here is stored or sent anywhere but that endpoint.</p>
+ <ul id="results"></ul>
+ <div id="qr"></div>
+@@ -20,7 +20,7 @@
+     const results = []
+     const check = (ok, what) => { results.push({ ok, what }); const li = document.createElement('li'); li.className = ok ? 'ok' : 'fail'; li.textContent = `${ok ? 'ok' : 'FAIL'} ${what}`; ul.appendChild(li) }
+     try {
+-        check(send.VERSION === 'v0.1.2', `VERSION is ${send.VERSION}`)
++        check(send.VERSION === 'v0.1.5', `VERSION is ${send.VERSION}`)
+         const key = await send.crypto.generateKey()
+         const ct = await send.crypto.encryptBytes(key, 'hello from a page')
+         check(new TextDecoder().decode(await send.crypto.decryptBytes(key, ct)) === 'hello from a page', 'encrypt and decrypt on the page')
+diff --git a/releases/v0.1.3/tests/compat.test.mjs b/releases/v0.1.5/tests/compat.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/compat.test.mjs
+copy to releases/v0.1.5/tests/compat.test.mjs
+diff --git a/releases/v0.1.3/tests/crypto.test.mjs b/releases/v0.1.5/tests/crypto.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/crypto.test.mjs
+copy to releases/v0.1.5/tests/crypto.test.mjs
+diff --git a/releases/v0.1.2/tests/fixtures/v0.1.1.json b/releases/v0.1.5/tests/fixtures/v0.1.1.json
+similarity index 100%
+copy from releases/v0.1.2/tests/fixtures/v0.1.1.json
+copy to releases/v0.1.5/tests/fixtures/v0.1.1.json
+diff --git a/releases/v0.1.3/tests/fixtures/v0.1.2.json b/releases/v0.1.5/tests/fixtures/v0.1.2.json
+similarity index 100%
+copy from releases/v0.1.3/tests/fixtures/v0.1.2.json
+copy to releases/v0.1.5/tests/fixtures/v0.1.2.json
+diff --git a/releases/v0.1.0/tests/keyring.test.mjs b/releases/v0.1.5/tests/keyring.test.mjs
+similarity index 100%
+copy from releases/v0.1.0/tests/keyring.test.mjs
+copy to releases/v0.1.5/tests/keyring.test.mjs
+diff --git a/releases/v0.1.2/tests/label.test.mjs b/releases/v0.1.5/tests/label.test.mjs
+similarity index 100%
+copy from releases/v0.1.2/tests/label.test.mjs
+copy to releases/v0.1.5/tests/label.test.mjs
+diff --git a/releases/v0.1.3/tests/link.test.mjs b/releases/v0.1.5/tests/link.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/link.test.mjs
+copy to releases/v0.1.5/tests/link.test.mjs
+diff --git a/releases/v0.1.5/tests/parts.test.mjs b/releases/v0.1.5/tests/parts.test.mjs
+new file mode 100644
+index 0000000..7e66be8
+--- /dev/null
++++ b/releases/v0.1.5/tests/parts.test.mjs
+@@ -0,0 +1,55 @@
++/* parts.test.mjs (v0.1.5, Issues__Send #18): a payload over DIRECT_UPLOAD_LIMIT goes up in parts, straight into the storage, and comes
++ * back whole. Against the in-memory server, whose "storage" answers each part with its ETag and can be told to fail a part. Made-up bytes only. */
++import { test, after } from 'node:test'
++import assert from 'node:assert/strict'
++import crypto from 'node:crypto'
++import { startServer } from './server.mjs'
++import { SendTransfers, DIRECT_UPLOAD_LIMIT } from '../send/send-transfers.js'
++
++const MB = 1024 * 1024, servers = []
++const serve = async opts => { const s = await startServer({ partSize: 5 * MB, ...opts }); servers.push(s); return { s, api: new SendTransfers({ endpoint: s.base, accessToken: s.token }), anon: new SendTransfers({ endpoint: s.base }) } }
++after(() => Promise.all(servers.map(s => s.close())))
++const made = n => crypto.randomBytes(n)
++
++test('a file of 23 MB: five parts, in order, each with its ETag; the access token never reaches the storage; it comes back byte for byte', async () => {
++    const { s, api, anon } = await serve(), bytes = made(23 * MB)
++    const sent = await api.send({ bytes, filename: 'made-up film.mp4', onProgress: () => {}, revocable: false })
++    assert.equal(s.stats.parts, 5); assert.ok(s.log.filter(l => /^PUT \/store\//.test(l)).length === 5)
++    assert.ok(!s.log.some(l => l.includes('/api/transfers/upload/')), 'no direct upload')
++    const got = await anon.receive({ transferId: sent.transferId, keyString: sent.keyString })
++    assert.equal(got.filename, 'made-up film.mp4'); assert.ok(Buffer.from(got.bytes).equals(bytes))
++    assert.ok(s.log.some(l => l.startsWith('GET /api/presigned/download-url/')), 'a large payload comes from the storage')
++    const small = await api.send({ bytes: made(1000), filename: 'small.txt' }); assert.ok(s.log.some(l => l === `POST /api/transfers/upload/${small.transferId} -> 200`), 'under the limit, as before')
++})
++
++test('onBytes counts up to the whole payload; a part that fails twice is tried again and the file is whole', async () => {
++    const { s, api, anon } = await serve({ failPart: (n, t) => n === 2 && t <= 2 ? 503 : 0 }), bytes = made(12 * MB), counts = []
++    const lockedLen = { n: 0 }
++    void bytes
++    const created = await api.create({ fileSizeBytes: bytes.length }), payload = made(DIRECT_UPLOAD_LIMIT * 3)
++    await api.uploadInParts(created.transfer_id, payload, { onBytes: (n, all) => { counts.push(n); lockedLen.n = all }, pause: 1 })
++    await api.complete(created.transfer_id)
++    assert.equal(counts.at(-1), payload.length); assert.equal(lockedLen.n, payload.length); assert.ok(counts.every((n, i) => i === 0 || n > counts[i - 1]))
++    assert.ok(Buffer.from(await anon.fetchPayload(created.transfer_id)).equals(payload))
++    assert.ok(s.log.filter(l => / -> 503$/.test(l)).length >= 2)
++})
++
++test('a part that keeps failing ends the upload, and what was put is thrown away (cancel)', async () => {
++    const { s, api } = await serve({ failPart: n => n === 3 ? 500 : 0 }), created = await api.create({ fileSizeBytes: 15 * MB })
++    await assert.rejects(api.uploadInParts(created.transfer_id, made(15 * MB), { pause: 1, tries: 3 }), e => e.code === 'EHTTP')
++    assert.equal(s.stats.cancelled, 1); assert.equal(s.uploads.size, 0)
++    await assert.rejects(api.complete(created.transfer_id), e => e.status === 400, 'nothing to complete')
++})
++
++test('Cancel: an AbortSignal stops the parts on their way and throws the upload away', async () => {
++    const { s, api } = await serve(), created = await api.create({ fileSizeBytes: 30 * MB }), stop = new AbortController()
++    const going = api.uploadInParts(created.transfer_id, made(30 * MB), { signal: stop.signal, parallel: 1, onBytes: n => { if (n >= 5 * MB) stop.abort() } })
++    await assert.rejects(going, e => e.code === 'ECANCELLED')
++    assert.equal(s.stats.cancelled, 1); assert.ok(s.stats.parts < 6, 'it stopped before the end')
++})
++
++test('a server without parts answers as one with no S3: the error says so, and nothing is half made', async () => {
++    const { api } = await serve({ parts: false }), created = await api.create({ fileSizeBytes: 6 * MB })
++    assert.equal((await api.capabilities()).multipart, false)
++    await assert.rejects(api.uploadInParts(created.transfer_id, made(6 * MB)), e => e.status === 400)
++})
+diff --git a/releases/v0.1.3/tests/person.test.mjs b/releases/v0.1.5/tests/person.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/person.test.mjs
+copy to releases/v0.1.5/tests/person.test.mjs
+diff --git a/releases/v0.1.2/tests/qr-element.test.mjs b/releases/v0.1.5/tests/qr-element.test.mjs
+similarity index 100%
+copy from releases/v0.1.2/tests/qr-element.test.mjs
+copy to releases/v0.1.5/tests/qr-element.test.mjs
+diff --git a/releases/v0.1.0/tests/qr.test.mjs b/releases/v0.1.5/tests/qr.test.mjs
+similarity index 100%
+copy from releases/v0.1.0/tests/qr.test.mjs
+copy to releases/v0.1.5/tests/qr.test.mjs
+diff --git a/releases/v0.1.2/tests/reference/README.md b/releases/v0.1.5/tests/reference/README.md
+similarity index 100%
+copy from releases/v0.1.2/tests/reference/README.md
+copy to releases/v0.1.5/tests/reference/README.md
+diff --git a/releases/v0.1.2/tests/reference/label.mjs b/releases/v0.1.5/tests/reference/label.mjs
+similarity index 100%
+copy from releases/v0.1.2/tests/reference/label.mjs
+copy to releases/v0.1.5/tests/reference/label.mjs
+diff --git a/releases/v0.1.3/tests/secret.test.mjs b/releases/v0.1.5/tests/secret.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/secret.test.mjs
+copy to releases/v0.1.5/tests/secret.test.mjs
+diff --git a/releases/v0.1.2/tests/server.mjs b/releases/v0.1.5/tests/server.mjs
+similarity index 73%
+copy from releases/v0.1.2/tests/server.mjs
+copy to releases/v0.1.5/tests/server.mjs
+index 587c413..b549116 100644
+--- a/releases/v0.1.2/tests/server.mjs
++++ b/releases/v0.1.5/tests/server.mjs
+@@ -10,6 +10,10 @@
+  *   vault       read, write, delete, batch with compare-and-swap (a miss is {"status":"conflict"} inside a 200 and
+  *               nothing after it is applied), list, public-info; presigned answers 400 as a server without S3 does
+  *   info        /api/info/health and /api/info/version, as the hosted service serves them; /api/health is a 404 there too
++ *   presigned   (v0.1.5) initiate, complete, cancel and download-url, as the server with S3 storage answers them; the
++ *               "storage" is this process too, at /store/..., which answers a part with its ETag. opts.parts: false
++ *               answers 400 as a server without S3 does. opts.failPart(partNumber, attempt) gives a status to answer
++ *               a part with (0: take it), for the tests of what goes wrong
+  *
+  * CORS as measured on the real host: any origin, the sgraph headers allowed, X-API-Key refused. Keys never appear in
+  * its log: it records methods, paths and statuses.
+@@ -35,7 +39,9 @@ export async function startServer(opts = {}) {
+     const store     = new Map()        // "vid/path" -> Buffer
+     const owners    = new Map()        // vid -> sha256(write key hex)
+     const log       = []
+-    const stats     = { reads: 0, writes: 0, batches: 0, conflicts: 0, downloads: 0 }
++    const stats     = { reads: 0, writes: 0, batches: 0, conflicts: 0, downloads: 0, parts: 0, cancelled: 0 }
++    const uploads   = new Map()        // upload id -> { tid, size, parts: Map(n -> Buffer), tags: Map(n -> etag), tries: Map(n -> count) }
++    const PART      = opts.partSize || 10 * 1024 * 1024
+ 
+     const body = req => new Promise((resolve, reject) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => resolve(Buffer.concat(c))); req.on('error', reject) })
+     const tokenOk = req => req.headers['x-sgraph-access-token'] === token
+@@ -65,21 +71,71 @@ export async function startServer(opts = {}) {
+                 res.writeHead(204, { ...CORS, 'access-control-allow-methods': 'GET,PUT,POST,DELETE,OPTIONS', 'access-control-allow-headers': ALLOWED_HEADERS.join(', '), 'access-control-max-age': '600' }); res.end(); return
+             }
+             const parts = u.pathname.split('/').filter(Boolean)
++            if (parts[0] === 'store') return storage(parts[1], parts[2], parts[3])
+             if (parts[0] !== 'api') return done(404, { detail: 'not found' })
+             if (parts[1] === 'info' && m === 'GET') {                                   // the routes the hosted service serves: /api/info/health, /api/info/version
+                 if (parts[2] === 'health')  return done(200, { status: 'ok', time: new Date().toISOString() })
+-                if (parts[2] === 'version') return done(200, { version: 'in-memory', release: 'v0.1.2' })
++                if (parts[2] === 'version') return done(200, { version: 'in-memory', release: 'v0.1.5' })
+                 return done(404, { detail: 'not found' })
+             }
+             if (parts[1] === 'health' && m === 'GET') return done(404, { detail: 'Not Found' })                 // as production answers: the health route is under /api/info/
+             if (parts[1] === 'transfers') return transfer(parts[2], parts[3])
+             if (parts[1] === 'vault')     return vault(parts[2], parts[3], parts.slice(4).map(p => decodeURIComponent(p)).join('/'))
+-            if (parts[1] === 'presigned' && parts[2] === 'capabilities') return done(200, { direct: true, presigned: false, multipart: false })
++            if (parts[1] === 'presigned') return presigned(parts[2], parts[3], parts[4])
+             return done(404, { detail: 'not found' })
+         } catch (e) {
+             return done(500, { detail: String(e && e.message || e) })
+         }
+ 
++        async function presigned(verb, a, b) {
++            const on = opts.parts !== false
++            if (verb === 'capabilities' && m === 'GET') return done(200, { direct: true, presigned: on, multipart: on, max_part_size: PART, min_part_size: 5 * 1024 * 1024, max_parts: 10000 })
++            if (!on) return done(400, { detail: 'S3 storage mode required for presigned uploads' })
++            if (verb === 'download-url' && m === 'GET') {
++                const t = transfers.get(a); if (!t) return done(404, { detail: 'Transfer not found' })
++                if (t.meta.status !== 'ready') return done(409, { detail: 'Transfer not completed' })
++                return done(200, { transfer_id: a, download_url: `http://${req.headers.host}/store/${a}/object` })
++            }
++            if (!tokenOk(req)) return done(401, { detail: 'access token required' })
++            let j = {}; if (m === 'POST' && verb !== 'cancel') { try { j = JSON.parse((await body(req)).toString('utf8') || '{}') } catch (e) { return done(400, { detail: 'bad json' }) } }
++            if (verb === 'initiate' && m === 'POST') {
++                const t = transfers.get(j.transfer_id); if (!t) return done(404, { detail: 'Transfer not found' })
++                if (t.meta.status !== 'created') return done(400, { detail: 'transfer_not_pending' })
++                const size = Number(j.file_size_bytes) || 0, n = Math.max(1, Math.ceil(size / PART)), id = crypto.randomBytes(12).toString('hex')
++                uploads.set(id, { tid: j.transfer_id, size, parts: new Map(), tags: new Map(), tries: new Map() })
++                return done(200, { transfer_id: j.transfer_id, upload_id: id, part_size: PART, part_urls: Array.from({ length: n }, (_, i) => ({ part_number: i + 1, upload_url: `http://${req.headers.host}/store/${j.transfer_id}/${id}/${i + 1}` })) })
++            }
++            if (verb === 'complete' && m === 'POST') {
++                const up = uploads.get(j.upload_id); if (!up || up.tid !== j.transfer_id) return done(404, { detail: 'Transfer not found' })
++                const got = [...(j.parts || [])].sort((x, y) => x.part_number - y.part_number)
++                if (got.length !== up.parts.size || got.some(p => up.tags.get(p.part_number) !== p.etag)) return done(400, { detail: 'InvalidPart' })
++                const t = transfers.get(up.tid); t.payload = Buffer.concat(got.map(p => up.parts.get(p.part_number))); t.meta.encrypted_size = t.payload.length; t.meta.status = 'uploaded'; uploads.delete(j.upload_id)
++                return done(200, { transfer_id: up.tid, status: 'assembled', etag: '"whole"' })
++            }
++            if (verb === 'cancel' && m === 'POST') {
++                const up = uploads.get(b); if (!up || up.tid !== a) return done(404, { detail: 'Transfer not found' })
++                uploads.delete(b); stats.cancelled++
++                return done(200, { transfer_id: a, status: 'cancelled' })
++            }
++            return done(404, { detail: 'not found' })
++        }
++
++        async function storage(tid, upload, n) {
++            if (upload === 'object' && m === 'GET') {
++                const t = transfers.get(tid); if (!t || t.meta.status !== 'ready') return done(404, { detail: 'NoSuchKey' })
++                t.meta.download_count++; stats.downloads++
++                return done(200, t.payload)
++            }
++            const up = uploads.get(upload); if (m !== 'PUT' || !up || up.tid !== tid) { await body(req); return done(404, { detail: 'NoSuchUpload' }) }
++            if (req.headers['x-sgraph-access-token']) { await body(req); return done(400, { detail: 'the access token must never reach the storage' }) }
++            const k = Number(n), tries = (up.tries.get(k) || 0) + 1; up.tries.set(k, tries)
++            const p = await body(req), fail = opts.failPart ? opts.failPart(k, tries) : 0
++            if (fail) return done(fail, { detail: 'made-up failure' })
++            const etag = '"' + crypto.createHash('md5').update(p).digest('hex') + '"'
++            up.parts.set(k, p); up.tags.set(k, etag); stats.parts++
++            return done(200, {}, { etag })
++        }
++
+         async function transfer(verb, id) {
+             if (verb === 'create' && m === 'POST') {
+                 if (!tokenOk(req)) return done(401, { detail: 'access token required' })
+@@ -190,7 +246,7 @@ export async function startServer(opts = {}) {
+     await new Promise(r => server.listen(opts.port || 0, '127.0.0.1', r))
+     const port = server.address().port
+     return {
+-        token, transfers, store, owners, log, stats, port, server,
++        token, transfers, uploads, store, owners, log, stats, port, server,
+         base: `http://127.0.0.1:${port}`, baseLocalhost: `http://localhost:${port}`,
+         vaults: () => [...new Set([...store.keys()].map(k => k.split('/')[0]))],
+         files: vid => [...store.keys()].filter(k => k.startsWith(vid + '/')).map(k => k.slice(vid.length + 1)),
+diff --git a/releases/v0.1.1/tests/transfers.test.mjs b/releases/v0.1.5/tests/transfers.test.mjs
+similarity index 100%
+copy from releases/v0.1.1/tests/transfers.test.mjs
+copy to releases/v0.1.5/tests/transfers.test.mjs
+diff --git a/releases/v0.1.3/tests/vault.test.mjs b/releases/v0.1.5/tests/vault.test.mjs
+similarity index 100%
+copy from releases/v0.1.3/tests/vault.test.mjs
+copy to releases/v0.1.5/tests/vault.test.mjs
+diff --git a/releases/v0.1.2/tests/words.test.mjs b/releases/v0.1.5/tests/words.test.mjs
+similarity index 100%
+copy from releases/v0.1.2/tests/words.test.mjs
+copy to releases/v0.1.5/tests/words.test.mjs
+diff --git a/releases/v0.1.0/vendor/qrcode-generator/2.0.4/README.md b/releases/v0.1.5/vendor/qrcode-generator/2.0.4/README.md
+similarity index 100%
+copy from releases/v0.1.0/vendor/qrcode-generator/2.0.4/README.md
+copy to releases/v0.1.5/vendor/qrcode-generator/2.0.4/README.md
+diff --git a/releases/v0.1.0/vendor/qrcode-generator/2.0.4/qrcode.mjs b/releases/v0.1.5/vendor/qrcode-generator/2.0.4/qrcode.mjs
+similarity index 100%
+copy from releases/v0.1.0/vendor/qrcode-generator/2.0.4/qrcode.mjs
+copy to releases/v0.1.5/vendor/qrcode-generator/2.0.4/qrcode.mjs
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/VENDOR.md b/releases/v0.1.5/vendor/sg-vault/v0.2.3/VENDOR.md
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/VENDOR.md
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/VENDOR.md
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-send/sg-send-crypto.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-send/sg-send-crypto.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-send/sg-send-crypto.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-send/sg-send-crypto.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-send/sg-send.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-send/sg-send.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-send/sg-send.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-send/sg-send.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--branches.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--branches.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--branches.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--branches.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--file-ops.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--file-ops.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--file-ops.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--file-ops.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--folder-ops.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--folder-ops.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--folder-ops.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--folder-ops.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--history.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--history.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--history.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--history.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--sync.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--sync.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--sync.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault--sync.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-commit.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-commit.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-commit.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-commit.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-crypto.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-crypto.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-crypto.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-crypto.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-object-store.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-object-store.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-object-store.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-object-store.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault-ref-manager.js
+diff --git a/releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault.js b/releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault.js
+similarity index 100%
+copy from releases/v0.1.0/vendor/sg-vault/v0.2.3/sg-vault/sg-vault.js
+copy to releases/v0.1.5/vendor/sg-vault/v0.2.3/sg-vault/sg-vault.js
+diff --git a/www/llms-full.txt b/www/llms-full.txt
+index 99d3777..5c52d1f 100644
+--- a/www/llms-full.txt
++++ b/www/llms-full.txt
+@@ -1228,6 +1228,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
++| **v0.1.5** | 2026-12-23 | 49 | 402,940 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+diff --git a/www/releases/index.html b/www/releases/index.html
+index 17140a9..ed6bd20 100644
+--- a/www/releases/index.html
++++ b/www/releases/index.html
+@@ -38,7 +38,7 @@
+ <main id="main">
+ <h1 id="releases">Releases</h1>
+ <p>A release is a directory under <code>/vX.Y.Z/</code> on this host, served exactly as it is in the repository, with a <code>manifest.json</code> of every file's size and SHA-256. The current one is named in <a href="/releases.json"><code>/releases.json</code></a>. A change to the code is the next directory, never an edit of this one; <a href="/docs/versioning/">independent releases</a> is the rule and the reason.</p>
+-<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
++<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>49</td><td>402,940</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
+ <p>The website around the releases has versions of its own, one per change that lands on <code>dev</code>; <a href="/versions/">the version history</a> has a line for each.</p>
+ </main>
+ 
+diff --git a/www/releases/index.md b/www/releases/index.md
+index d482d4d..a164b46 100644
+--- a/www/releases/index.md
++++ b/www/releases/index.md
+@@ -12,6 +12,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
++| **v0.1.5** | 2026-12-23 | 49 | 402,940 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+-- 
+2.43.0
+

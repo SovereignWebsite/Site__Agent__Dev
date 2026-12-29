@@ -1,0 +1,438 @@
+From 57550202f441592005fff26e4e820186b04064e8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 14:58:17 +0000
+Subject: [PATCH] v0.1.5: a large file is held fewer times in the page; the
+ bytes sent are unchanged
+
+Issues__Send #18, measured first (Chromium at a phone's size): sending 100 MB
+peaked at 880 MB in the page, opening at 571 MB.
+- send-envelope.js: wrapFile(meta, blob) reads a File straight into the
+  envelope, so file.arrayBuffer() and wrap no longer hold it twice.
+- send-crypto.js: encryptPieces gives [IV, ciphertext]; encryptBytes is
+  joinPieces of it, so its bytes are unchanged. spanOf, sizeOf.
+- send-transfers.js: send() and lockFile() take file; a large payload stays
+  in pieces and only a part across the two pieces is joined. readInOne reads
+  a download straight into one buffer of its Content-Length.
+- tests/memory.test.mjs: the same file, key and IV the old and the new way give
+  the same bytes; a file sent in parts is stored as the old way makes it and
+  opens with the v0.1.3 reader. The test server sends Content-Length.
+
+Agent: cl-1.send.dev@dinis
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC
+---
+ releases/v0.1.5/manifest.json          | 24 +++++----
+ releases/v0.1.5/send/send-crypto.js    | 38 ++++++++++++--
+ releases/v0.1.5/send/send-envelope.js  | 19 +++++++
+ releases/v0.1.5/send/send-transfers.js | 54 ++++++++++++++------
+ releases/v0.1.5/tests/memory.test.mjs  | 71 ++++++++++++++++++++++++++
+ releases/v0.1.5/tests/server.mjs       |  2 +-
+ www/llms-full.txt                      |  2 +-
+ www/releases/index.html                |  2 +-
+ www/releases/index.md                  |  2 +-
+ 9 files changed, 179 insertions(+), 35 deletions(-)
+ create mode 100644 releases/v0.1.5/tests/memory.test.mjs
+
+diff --git a/releases/v0.1.5/manifest.json b/releases/v0.1.5/manifest.json
+index c53d33d..5f28f07 100644
+--- a/releases/v0.1.5/manifest.json
++++ b/releases/v0.1.5/manifest.json
+@@ -1,8 +1,8 @@
+ {
+   "release": "v0.1.5",
+   "date": "2026-12-23",
+-  "files": 49,
+-  "bytes": 406238,
++  "files": 50,
++  "bytes": 415813,
+   "note": "A complete, independent copy of the code. Never edited after publishing: a change is the next release.",
+   "entries": {
+     "README.md": {
+@@ -14,12 +14,12 @@
+       "sha256": "1a5cd345fb6978744df4c73a15e405790a95e97d2d014f2250f4e9c8eeb4988c"
+     },
+     "send/send-crypto.js": {
+-      "bytes": 8479,
+-      "sha256": "efd7a162631d9e09dc09f257126d7e2058beaa52e8e2d93c49c90b493a3b43a8"
++      "bytes": 9937,
++      "sha256": "0987e51b1099eac69138a6c029711f7422f98c59159cf3bf6b6ee59fc5316f54"
+     },
+     "send/send-envelope.js": {
+-      "bytes": 2240,
+-      "sha256": "a8ab8c2bcf37d5924319dec5b7a3d0b48c402cfa3b538abf2baedd04416c61e2"
++      "bytes": 3307,
++      "sha256": "048b782c8976466d19a707b3f7987d77feb9753899e0558e71b4a151a028ccbe"
+     },
+     "send/send-friendly.js": {
+       "bytes": 2978,
+@@ -46,8 +46,8 @@
+       "sha256": "4d7096f2015a1dff8b804c0bb3544cacd155c4e6c4cc6570c93e0966f3f8cc3a"
+     },
+     "send/send-transfers.js": {
+-      "bytes": 17927,
+-      "sha256": "e53e1c36a870c281c2698e12bf8c6d45dac6edba2ab15d518c637042c43786a8"
++      "bytes": 19601,
++      "sha256": "1dca6331507c35c484d66a5979d76534cbf4d085187ff86aed95bdfeeb865ca2"
+     },
+     "send/send-vault-expose.js": {
+       "bytes": 619,
+@@ -97,6 +97,10 @@
+       "bytes": 4224,
+       "sha256": "019dda29972b0645da7f0716e8bfde2cae190bb24635462822234ac0f68f6ebd"
+     },
++    "tests/memory.test.mjs": {
++      "bytes": 5346,
++      "sha256": "5a4d7234621cd4915220a3ea38884e6b45722c288811a272c16e1d9d8c9beef7"
++    },
+     "tests/parts.test.mjs": {
+       "bytes": 6572,
+       "sha256": "33f4197ad786584c95ba2ee7c4159feecaf5c3a2d78d37f0e5618988e669d09a"
+@@ -126,8 +130,8 @@
+       "sha256": "19fd486a4abb81bb9538c866ea3c5620bf064992e8d4d3589f77e38c2faa018d"
+     },
+     "tests/server.mjs": {
+-      "bytes": 19730,
+-      "sha256": "c882f0cb081f2c194e61a06a232cbecc64d686b87c798228ec909e957480a9d0"
++      "bytes": 19760,
++      "sha256": "24a0724d5376d0f3bd6bde799b65dce4beda109d9396b6528396363a46c5edac"
+     },
+     "tests/transfers.test.mjs": {
+       "bytes": 5979,
+diff --git a/releases/v0.1.5/send/send-crypto.js b/releases/v0.1.5/send/send-crypto.js
+index 7f67a13..962b360 100644
+--- a/releases/v0.1.5/send/send-crypto.js
++++ b/releases/v0.1.5/send/send-crypto.js
+@@ -95,14 +95,44 @@ const gcm = (iv, label) => label == null ? { name: ALGORITHM, iv } : { name: ALG
+  * then opens only with exactly the same label. An empty label protects nothing: it is the same as no label.
+  */
+ export async function encryptBytes(key, plaintext, label = null) {
++    return joinPieces(await encryptPieces(key, plaintext, label))
++}
++
++/** The same bytes as encryptBytes, as two pieces [IV, ciphertext || tag], for a payload too large to join into a third
++ *  copy: what is sent or stored is the pieces one after the other (joinPieces), byte for byte encryptBytes's output. */
++export async function encryptPieces(key, plaintext, label = null) {
+     const iv = randomBytes(IV_BYTES)
+-    const ct = new Uint8Array(await subtle().encrypt(gcm(iv, label), key, toBytes(plaintext)))
+-    const out = new Uint8Array(iv.length + ct.length)
+-    out.set(iv, 0)
+-    out.set(ct, iv.length)
++    return [iv, new Uint8Array(await subtle().encrypt(gcm(iv, label), key, toBytes(plaintext)))]
++}
++
++/** Pieces of bytes (an array of Uint8Array) as one Uint8Array. A Uint8Array is given back as it is. */
++export function joinPieces(pieces) {
++    if (!Array.isArray(pieces)) return toBytes(pieces)
++    const out = new Uint8Array(pieces.reduce((n, p) => n + p.length, 0))
++    let at = 0; for (const p of pieces) { out.set(p, at); at += p.length }
++    return out
++}
++
++/** Bytes [from, to) of pieces laid end to end: a view when they lie in one piece, else a copy of just that span. */
++export function spanOf(pieces, from, to) {
++    if (!Array.isArray(pieces)) return toBytes(pieces).subarray(from, to)
++    let at = 0
++    for (const p of pieces) {
++        if (from >= at && to <= at + p.length) return p.subarray(from - at, to - at)
++        at += p.length
++    }
++    const out = new Uint8Array(to - from); let w = 0; at = 0
++    for (const p of pieces) {
++        const a = Math.max(from, at), b = Math.min(to, at + p.length)
++        if (a < b) { out.set(p.subarray(a - at, b - at), w); w += b - a }
++        at += p.length
++    }
+     return out
+ }
+ 
++/** The length of bytes or of pieces. */
++export const sizeOf = data => Array.isArray(data) ? data.reduce((n, p) => n + p.length, 0) : toBytes(data).length
++
+ /** The plaintext back, or an error with code EDECRYPT when the key, the bytes or the label are wrong. */
+ export async function decryptBytes(key, payload, label = null) {
+     const data = toBytes(payload)
+diff --git a/releases/v0.1.5/send/send-envelope.js b/releases/v0.1.5/send/send-envelope.js
+index ec17835..82b4f48 100644
+--- a/releases/v0.1.5/send/send-envelope.js
++++ b/releases/v0.1.5/send/send-envelope.js
+@@ -26,6 +26,25 @@ export function wrap(meta, bytes) {
+     return out
+ }
+ 
++/** As wrap, from a Blob or File, read in pieces straight into the envelope: the file is never whole in the page twice
++ *  (file.arrayBuffer() and then wrap would hold it twice). The bytes are the same as wrap(meta, await file.arrayBuffer()). */
++export async function wrapFile(meta, file) {
++    const metaB = new TextEncoder().encode(JSON.stringify(meta || {})), head = MAGIC.length + 4 + metaB.length
++    const out = new Uint8Array(head + file.size)
++    out.set(MAGIC, 0)
++    new DataView(out.buffer).setUint32(MAGIC.length, metaB.length, false)
++    out.set(metaB, MAGIC.length + 4)
++    let at = head
++    const reader = file.stream().getReader()
++    for (;;) {
++        const { done, value } = await reader.read(); if (done) break
++        if (at + value.length > out.length) { reader.cancel(); throw Object.assign(new Error('the file grew while it was read'), { code: 'EFILE' }) }
++        out.set(value, at); at += value.length
++    }
++    if (at !== out.length) throw Object.assign(new Error('the file was shorter than its size'), { code: 'EFILE' })
++    return out
++}
++
+ export function hasEnvelope(bytes) {
+     const b = toBytes(bytes)
+     if (b.length < MAGIC.length + 4) return false
+diff --git a/releases/v0.1.5/send/send-transfers.js b/releases/v0.1.5/send/send-transfers.js
+index 2293f75..a0578c9 100644
+--- a/releases/v0.1.5/send/send-transfers.js
++++ b/releases/v0.1.5/send/send-transfers.js
+@@ -26,8 +26,8 @@
+  * never logs either. The high-level send() and receive() do the whole job: envelope, encrypt, create, upload,
+  * complete; download, decrypt, unwrap.
+  */
+-import { generateKey, exportKey, importKey, encryptBytes, decryptBytes, sha256Hex, toBytes, bytesToBase64url, base64urlToBytes } from './send-crypto.js'
+-import { wrap, unwrap } from './send-envelope.js'
++import { generateKey, exportKey, importKey, encryptBytes, encryptPieces, joinPieces, spanOf, sizeOf, decryptBytes, sha256Hex, toBytes, bytesToBase64url, base64urlToBytes } from './send-crypto.js'
++import { wrap, wrapFile, unwrap } from './send-envelope.js'
+ import { deriveKey as friendlyKey, deriveTransferId as friendlyId, isFriendlyToken } from './send-friendly.js'
+ 
+ export const DIRECT_UPLOAD_LIMIT = 4 * 1024 * 1024                              // the working limit for a direct upload; larger goes up in parts
+@@ -42,12 +42,16 @@ const codeFor = (status) => status === 401 ? 'EAUTH' : status === 403 ? 'EFORBID
+                           : status === 410 ? 'EGONE' : status === 413 ? 'ETOOLARGE' : 'EHTTP'
+ 
+ /** The name and the file in one envelope, encrypted under a fresh key. Nothing is sent and nothing is stored: what comes
+- *  back, { payload, keyString }, can be kept anywhere. With a friendly token the key comes from it, and keyString is null. */
+-export async function lockFile({ bytes, filename = '', friendlyToken = null, meta = {}, onProgress = () => {} }) {
++ *  back, { payload, keyString }, can be kept anywhere. With a friendly token the key comes from it, and keyString is null.
++ *  file: a Blob or File instead of bytes, read straight into the envelope (the page then never holds the file twice).
++ *  pieces: true gives the payload as [IV, ciphertext] (see encryptPieces), the same bytes without a third whole copy. */
++export async function lockFile({ bytes, file = null, filename = '', friendlyToken = null, meta = {}, pieces = false, onProgress = () => {} }) {
+     if (friendlyToken && !isFriendlyToken(friendlyToken)) throw new TransferError('ETOKEN', 'not a friendly token (word-word-1234)')
+     const key = friendlyToken ? await friendlyKey(friendlyToken) : await generateKey()
++    let plain = file ? await wrapFile({ filename, ...meta }, file) : wrap({ filename, ...meta }, bytes)
+     onProgress('encrypt')
+-    return { payload: await encryptBytes(key, wrap({ filename, ...meta }, bytes)), keyString: friendlyToken ? null : await exportKey(key) }
++    const payload = await (pieces ? encryptPieces : encryptBytes)(key, plain); plain = null
++    return { payload, keyString: friendlyToken ? null : await exportKey(key) }
+ }
+ 
+ /** The file back from its locked bytes, wherever they came from: { filename, meta, bytes, enveloped }. key: the 43 characters, or a CryptoKey. */
+@@ -56,6 +60,21 @@ export async function openFile(payload, key) {
+     return { filename: meta.filename || '', meta, bytes, enveloped }
+ }
+ 
++/** A response's body as one Uint8Array. With a Content-Length it is read straight into one buffer of that size, so a large
++ *  payload is not held twice (arrayBuffer() keeps the pieces and the whole); without one, or if the length was wrong, as arrayBuffer(). */
++export async function readInOne(res) {
++    const n = Number(res.headers.get('content-length')), enc = res.headers.get('content-encoding')
++    if (!res.body || !(n > 0) || (enc && enc !== 'identity')) return new Uint8Array(await res.arrayBuffer())
++    const out = new Uint8Array(n), reader = res.body.getReader(); let at = 0
++    for (;;) {
++        const { done, value } = await reader.read(); if (done) break
++        if (at + value.length > n) { reader.cancel(); throw new TransferError('EPROTOCOL', 'the storage sent more bytes than it said') }
++        out.set(value, at); at += value.length
++    }
++    if (at !== n) throw new TransferError('ENETWORK', `the download ended at ${at} of ${n} bytes`, 0)
++    return out
++}
++
+ /** An address for the storage, as the server gives it: https only, except a plain http address on this machine (a local test server).
+  *  So a wrong server cannot send the page's bytes to a plain address. Returns the URL, or throws EPROTOCOL. */
+ export function storageAddress(url) {
+@@ -129,15 +148,15 @@ export class SendTransfers {
+      *   tries                for each part; between two tries the pause doubles, and while the browser says it is offline it waits for 'online'
+      */
+     async uploadInParts(transferId, bytes, { onBytes = () => {}, signal = null, parallel = 3, tries = 3, pause = 500 } = {}) {
+-        const b = toBytes(bytes)
+-        const init = await (await this._call('POST', '/api/presigned/initiate', { auth: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transfer_id: transferId, num_parts: 0, file_size_bytes: b.length }) })).json()
++        const b = Array.isArray(bytes) ? bytes : toBytes(bytes), total = sizeOf(b)          // bytes, or pieces laid end to end (encryptPieces)
++        const init = await (await this._call('POST', '/api/presigned/initiate', { auth: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transfer_id: transferId, num_parts: 0, file_size_bytes: total }) })).json()
+         const { upload_id: uploadId, part_urls: urls, part_size: size } = init
+-        if (!uploadId || !Array.isArray(urls) || !urls.length || !(size > 0) || urls.length !== Math.ceil(b.length / size)) throw new TransferError('EPROTOCOL', 'the server did not give the parts of an upload')
++        if (!uploadId || !Array.isArray(urls) || !urls.length || !(size > 0) || urls.length !== Math.ceil(total / size)) throw new TransferError('EPROTOCOL', 'the server did not give the parts of an upload')
+         const tags = new Array(urls.length), stop = () => { if (signal?.aborted) throw new TransferError('ECANCELLED', 'stopped') }
+         let next = 0, sent = 0
+         const one = async i => {
+             const { part_number: n, upload_url: url } = urls[i]; storageAddress(url)
+-            const part = b.subarray(i * size, Math.min(b.length, (i + 1) * size))
++            const part = spanOf(b, i * size, Math.min(total, (i + 1) * size))
+             for (let t = 1; ; t++) {
+                 stop()
+                 try {
+@@ -146,7 +165,7 @@ export class SendTransfers {
+                     catch (e) { throw new TransferError(signal?.aborted ? 'ECANCELLED' : 'ENETWORK', `part ${n} did not reach the storage: ${e.message}`, 0) }
+                     if (!res.ok) throw new TransferError(codeFor(res.status), `part ${n} -> ${res.status}`, res.status)
+                     const etag = res.headers.get('etag'); if (!etag) throw new TransferError('EPROTOCOL', 'the storage gave no ETag; it must expose it to this page')
+-                    tags[i] = { part_number: n, etag }; sent += part.length; onBytes(sent, b.length); return
++                    tags[i] = { part_number: n, etag }; sent += part.length; onBytes(sent, total); return
+                 } catch (e) {
+                     if (signal?.aborted || t >= tries || ['EPROTOCOL', 'EAUTH', 'EFORBIDDEN'].includes(e.code)) throw e
+                     if (globalThis.navigator?.onLine === false) await new Promise(ok => { globalThis.addEventListener?.('online', ok, { once: true }); signal?.addEventListener('abort', ok, { once: true }) })
+@@ -173,7 +192,7 @@ export class SendTransfers {
+         storageAddress(url)
+         let res; try { res = await this._fetch(url, { method: 'GET' }) } catch (e) { throw new TransferError('ENETWORK', `the storage could not be reached: ${e.message}`, 0) }
+         if (!res.ok) throw new TransferError(codeFor(res.status), `the storage answered ${res.status}`, res.status)
+-        return new Uint8Array(await res.arrayBuffer())
++        return readInOne(res)
+     }
+ 
+     /** The payload, by the way that fits its size (info first): direct, or from the storage. */
+@@ -228,11 +247,12 @@ export class SendTransfers {
+      *   revocable                true makes a delete secret, kept by the caller, so the transfer can be deleted later
+      *   onProgress               (step) => {} with 'wrap' | 'encrypt' | 'create' | 'upload' | 'complete'
+      */
+-    async send({ bytes, filename = '', contentTypeHint = 'application/octet-stream', friendlyToken = null, maxDownloads = 0, expiresAt = 0, revocable = false, meta = {}, onProgress = () => {} } = {}) {
++    async send({ bytes, file = null, filename = '', contentTypeHint = 'application/octet-stream', friendlyToken = null, maxDownloads = 0, expiresAt = 0, revocable = false, meta = {}, onProgress = () => {}, onBytes = () => {}, signal = null } = {}) {
+         onProgress('wrap')
+-        const { payload, keyString } = await lockFile({ bytes, filename, friendlyToken, meta, onProgress })
+-        const stored = await this.store({ payload, fileSizeBytes: toBytes(bytes).length, contentTypeHint, friendlyToken, maxDownloads, expiresAt, revocable, onProgress })
+-        return { transferId: stored.transferId, keyString, friendlyToken: friendlyToken || null, encryptedBytes: payload.length, deleteSecret: stored.deleteSecret }
++        const size = file ? file.size : toBytes(bytes).length
++        const { payload, keyString } = await lockFile({ bytes, file, filename, friendlyToken, meta, onProgress, pieces: size > DIRECT_UPLOAD_LIMIT - 4096 })
++        const stored = await this.store({ payload, fileSizeBytes: size, contentTypeHint, friendlyToken, maxDownloads, expiresAt, revocable, onProgress, onBytes, signal })
++        return { transferId: stored.transferId, keyString, friendlyToken: friendlyToken || null, encryptedBytes: sizeOf(payload), deleteSecret: stored.deleteSecret }
+     }
+ 
+     /**
+@@ -251,8 +271,8 @@ export class SendTransfers {
+         const id = created.transfer_id
+         if (!id) throw new TransferError('EPROTOCOL', 'create returned no transfer_id')
+         onProgress('upload')
+-        if (toBytes(payload).length > DIRECT_UPLOAD_LIMIT) await this.uploadInParts(id, payload, { onBytes, signal })
+-        else await this.upload(id, payload)
++        if (sizeOf(payload) > DIRECT_UPLOAD_LIMIT) await this.uploadInParts(id, payload, { onBytes, signal })
++        else await this.upload(id, joinPieces(payload))
+         onProgress('complete')
+         await this.complete(id)
+         return { transferId: id, deleteSecret }
+diff --git a/releases/v0.1.5/tests/memory.test.mjs b/releases/v0.1.5/tests/memory.test.mjs
+new file mode 100644
+index 0000000..4eedb2c
+--- /dev/null
++++ b/releases/v0.1.5/tests/memory.test.mjs
+@@ -0,0 +1,71 @@
++/* memory.test.mjs (v0.1.5, Issues__Send #18): a large file is held fewer times in the page, and what goes over the wire is
++ * byte for byte what v0.1.3 sent. The same file, the same key and the same IV go through the old way (wrap, then
++ * encryptBytes) and the new one (wrapFile from a Blob, encryptPieces, the parts), and the bytes are compared; the stored
++ * payload then opens with the reader that v0.1.3 has (decryptBytes and unwrap, unchanged). Made-up bytes only. */
++import { test, after } from 'node:test'
++import assert from 'node:assert/strict'
++import crypto from 'node:crypto'
++import { startServer } from './server.mjs'
++import { SendTransfers, lockFile, openFile, readInOne } from '../send/send-transfers.js'
++import { encryptBytes, encryptPieces, joinPieces, spanOf, sizeOf, decryptBytes } from '../send/send-crypto.js'
++import { wrap, wrapFile, unwrap } from '../send/send-envelope.js'
++import { deriveKey } from '../send/send-friendly.js'
++
++const MB = 1024 * 1024, servers = []
++after(() => Promise.all(servers.map(s => s.close())))
++const made = n => crypto.randomBytes(n)
++
++/** getRandomValues made repeatable for one call of fn: the old and the new way then draw the same IV. */
++async function sameRandom(fn) {
++    const real = globalThis.crypto.getRandomValues.bind(globalThis.crypto)
++    let k = 0
++    globalThis.crypto.getRandomValues = a => { for (let i = 0; i < a.length; i++) a[i] = (k++ * 31 + 7) & 0xff; return a }
++    try { return await fn() } finally { globalThis.crypto.getRandomValues = real }
++}
++
++test('wrapFile from a Blob gives exactly wrap of its bytes, and refuses a file that is not its size', async () => {
++    for (const n of [0, 1, 65535, 65536, 3 * MB + 17]) {
++        const bytes = made(n), meta = { filename: 'made-up ä.bin' }
++        assert.ok(Buffer.from(await wrapFile(meta, new Blob([bytes]))).equals(Buffer.from(wrap(meta, bytes))), `size ${n}`)
++    }
++    const liar = { size: 10, stream: () => new Blob([made(5)]).stream() }
++    await assert.rejects(wrapFile({}, liar), e => e.code === 'EFILE')
++})
++
++test('encryptPieces laid end to end is encryptBytes, byte for byte, with the same key and IV; spanOf reads across the pieces', async () => {
++    const key = await deriveKey('madeup-words-1234'), plain = made(2 * MB + 3)
++    const old = await sameRandom(() => encryptBytes(key, plain)), pieces = await sameRandom(() => encryptPieces(key, plain))
++    assert.equal(pieces.length, 2); assert.equal(pieces[0].length, 12)
++    assert.ok(Buffer.from(joinPieces(pieces)).equals(Buffer.from(old))); assert.equal(sizeOf(pieces), old.length)
++    for (const [a, b] of [[0, 5], [0, 12], [5, 20], [12, 40], [0, old.length], [old.length - 9, old.length], [11, 13]])
++        assert.ok(Buffer.from(spanOf(pieces, a, b)).equals(Buffer.from(old.subarray(a, b))), `[${a}, ${b})`)
++    assert.ok(Buffer.from(await decryptBytes(key, joinPieces(pieces))).equals(plain))
++})
++
++test('a 23 MB file sent the new way (a Blob, in pieces, in parts) is stored byte for byte as the old way makes it, and opens with the v0.1.3 reader', async () => {
++    const s = await startServer({ partSize: 5 * MB }); servers.push(s)
++    const api = new SendTransfers({ endpoint: s.base, accessToken: s.token }), anon = new SendTransfers({ endpoint: s.base })
++    const bytes = made(23 * MB), token = 'madeup-words-4321', filename = 'made-up film.mp4'
++    const sent = await sameRandom(() => api.send({ file: new Blob([bytes]), filename, friendlyToken: token }))
++    const old = await sameRandom(async () => encryptBytes(await deriveKey(token), wrap({ filename }, bytes)))
++    assert.ok(s.stats.parts >= 5, 'in parts'); assert.equal(sent.encryptedBytes, old.length)
++    const stored = s.transfers.get(sent.transferId).payload
++    assert.ok(Buffer.from(stored).equals(Buffer.from(old)), 'what went over the wire is what v0.1.3 sends')
++    const { meta, bytes: back } = unwrap(await decryptBytes(await deriveKey(token), stored))          // the v0.1.3 reader: these two are unchanged
++    assert.equal(meta.filename, filename); assert.ok(Buffer.from(back).equals(bytes))
++    const got = await anon.receive({ friendlyToken: token }); assert.ok(Buffer.from(got.bytes).equals(bytes))
++})
++
++test('lockFile keeps its old answer by default (one Uint8Array), and gives pieces only when asked', async () => {
++    const a = await lockFile({ bytes: made(1000), filename: 'a.txt' }); assert.ok(a.payload instanceof Uint8Array)
++    const b = await lockFile({ file: new Blob([made(1000)]), filename: 'b.txt', pieces: true }); assert.ok(Array.isArray(b.payload))
++    assert.equal((await openFile(joinPieces(b.payload), b.keyString)).filename, 'b.txt')
++})
++
++test('readInOne: straight into one buffer of the length the storage said; a body shorter than that is an error, never a short file', async () => {
++    const bytes = made(3 * MB + 5)
++    assert.ok(Buffer.from(await readInOne(new Response(bytes, { headers: { 'content-length': String(bytes.length) } }))).equals(bytes))
++    assert.ok(Buffer.from(await readInOne(new Response(bytes))).equals(bytes), 'without a length, as before')
++    await assert.rejects(readInOne(new Response(bytes.subarray(0, 100), { headers: { 'content-length': '200' } })), e => e.code === 'ENETWORK')
++    await assert.rejects(readInOne(new Response(bytes.subarray(0, 300), { headers: { 'content-length': '200' } })), e => e.code === 'EPROTOCOL')
++})
+diff --git a/releases/v0.1.5/tests/server.mjs b/releases/v0.1.5/tests/server.mjs
+index ef76d48..85e39dd 100644
+--- a/releases/v0.1.5/tests/server.mjs
++++ b/releases/v0.1.5/tests/server.mjs
+@@ -60,7 +60,7 @@ export async function startServer(opts = {}) {
+         const m = req.method.toUpperCase()
+         const done = (status, obj, extra = {}) => {
+             log.push(`${m} ${u.pathname} -> ${status}`)
+-            if (Buffer.isBuffer(obj)) { res.writeHead(status, { 'content-type': 'application/octet-stream', ...CORS, ...extra }); res.end(obj) }
++            if (Buffer.isBuffer(obj)) { res.writeHead(status, { 'content-type': 'application/octet-stream', 'content-length': obj.length, ...CORS, ...extra }); res.end(obj) }
+             else { res.writeHead(status, { 'content-type': 'application/json', ...CORS, ...extra }); res.end(JSON.stringify(obj)) }
+         }
+         try {
+diff --git a/www/llms-full.txt b/www/llms-full.txt
+index b7de63c..9fd95a2 100644
+--- a/www/llms-full.txt
++++ b/www/llms-full.txt
+@@ -1228,7 +1228,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 49 | 406,238 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 50 | 415,813 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+diff --git a/www/releases/index.html b/www/releases/index.html
+index 60d646d..5b44e2f 100644
+--- a/www/releases/index.html
++++ b/www/releases/index.html
+@@ -38,7 +38,7 @@
+ <main id="main">
+ <h1 id="releases">Releases</h1>
+ <p>A release is a directory under <code>/vX.Y.Z/</code> on this host, served exactly as it is in the repository, with a <code>manifest.json</code> of every file's size and SHA-256. The current one is named in <a href="/releases.json"><code>/releases.json</code></a>. A change to the code is the next directory, never an edit of this one; <a href="/docs/versioning/">independent releases</a> is the rule and the reason.</p>
+-<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>49</td><td>406,238</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
++<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>50</td><td>415,813</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
+ <p>The website around the releases has versions of its own, one per change that lands on <code>dev</code>; <a href="/versions/">the version history</a> has a line for each.</p>
+ </main>
+ 
+diff --git a/www/releases/index.md b/www/releases/index.md
+index e4bb7c3..d5ad3d9 100644
+--- a/www/releases/index.md
++++ b/www/releases/index.md
+@@ -12,7 +12,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 49 | 406,238 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 50 | 415,813 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+-- 
+2.43.0
+

@@ -1,0 +1,226 @@
+From 19379638cdd58ce188d111242446cf8b510928ad Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 14:46:30 +0000
+Subject: [PATCH] v0.1.5: the storage refuses a credential header and the tests
+ prove it; storage addresses https only
+
+From cl-1.security.semgrep's reading of the parts patch:
+- tests/server.mjs: /store/ refuses, and logs as REFUSED, any request with
+  x-sgraph-access-token or Authorization (uploads and downloads).
+- tests/parts.test.mjs: the first test asserts no REFUSED line; a new test shows
+  the refusal for both headers; a new test for storage addresses.
+- send/send-transfers.js: storageAddress(url): https, or plain http on this
+  machine only (a local test server); checked for every part and the download
+  before a byte is sent.
+
+Agent: cl-1.send.dev@dinis
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC
+---
+ releases/v0.1.5/manifest.json          | 14 ++++++------
+ releases/v0.1.5/send/send-transfers.js | 13 ++++++++++-
+ releases/v0.1.5/tests/parts.test.mjs   | 30 ++++++++++++++++++++++++--
+ releases/v0.1.5/tests/server.mjs       |  3 ++-
+ www/llms-full.txt                      |  2 +-
+ www/releases/index.html                |  2 +-
+ www/releases/index.md                  |  2 +-
+ 7 files changed, 52 insertions(+), 14 deletions(-)
+
+diff --git a/releases/v0.1.5/manifest.json b/releases/v0.1.5/manifest.json
+index 31a8971..c53d33d 100644
+--- a/releases/v0.1.5/manifest.json
++++ b/releases/v0.1.5/manifest.json
+@@ -2,7 +2,7 @@
+   "release": "v0.1.5",
+   "date": "2026-12-23",
+   "files": 49,
+-  "bytes": 402940,
++  "bytes": 406238,
+   "note": "A complete, independent copy of the code. Never edited after publishing: a change is the next release.",
+   "entries": {
+     "README.md": {
+@@ -46,8 +46,8 @@
+       "sha256": "4d7096f2015a1dff8b804c0bb3544cacd155c4e6c4cc6570c93e0966f3f8cc3a"
+     },
+     "send/send-transfers.js": {
+-      "bytes": 17159,
+-      "sha256": "1d2c9b0762dfa6adc83f935baa28cd95a65b6912bb681688f146bd601beabfd9"
++      "bytes": 17927,
++      "sha256": "e53e1c36a870c281c2698e12bf8c6d45dac6edba2ab15d518c637042c43786a8"
+     },
+     "send/send-vault-expose.js": {
+       "bytes": 619,
+@@ -98,8 +98,8 @@
+       "sha256": "019dda29972b0645da7f0716e8bfde2cae190bb24635462822234ac0f68f6ebd"
+     },
+     "tests/parts.test.mjs": {
+-      "bytes": 4318,
+-      "sha256": "0a57513b813c3100829227e43e3c6b855de073ed4f944a87cd7050743ede3cbf"
++      "bytes": 6572,
++      "sha256": "33f4197ad786584c95ba2ee7c4159feecaf5c3a2d78d37f0e5618988e669d09a"
+     },
+     "tests/person.test.mjs": {
+       "bytes": 19965,
+@@ -126,8 +126,8 @@
+       "sha256": "19fd486a4abb81bb9538c866ea3c5620bf064992e8d4d3589f77e38c2faa018d"
+     },
+     "tests/server.mjs": {
+-      "bytes": 19454,
+-      "sha256": "a4d2d725fcf7fd44b3cc6a3dbf55dc45d4d100853ffce47870c50f4b9c53d5bb"
++      "bytes": 19730,
++      "sha256": "c882f0cb081f2c194e61a06a232cbecc64d686b87c798228ec909e957480a9d0"
+     },
+     "tests/transfers.test.mjs": {
+       "bytes": 5979,
+diff --git a/releases/v0.1.5/send/send-transfers.js b/releases/v0.1.5/send/send-transfers.js
+index f514d26..2293f75 100644
+--- a/releases/v0.1.5/send/send-transfers.js
++++ b/releases/v0.1.5/send/send-transfers.js
+@@ -56,6 +56,15 @@ export async function openFile(payload, key) {
+     return { filename: meta.filename || '', meta, bytes, enveloped }
+ }
+ 
++/** An address for the storage, as the server gives it: https only, except a plain http address on this machine (a local test server).
++ *  So a wrong server cannot send the page's bytes to a plain address. Returns the URL, or throws EPROTOCOL. */
++export function storageAddress(url) {
++    let u; try { u = new URL(url) } catch { throw new TransferError('EPROTOCOL', 'the server gave an address for the storage that is not one') }
++    const local = u.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)
++    if (u.protocol !== 'https:' && !local) throw new TransferError('EPROTOCOL', `the storage address has to be https, and this one is ${u.protocol}`)
++    return u.href
++}
++
+ export class SendTransfers {
+ 
+     constructor({ endpoint, accessToken = '', fetch: f } = {}) {
+@@ -127,7 +136,8 @@ export class SendTransfers {
+         const tags = new Array(urls.length), stop = () => { if (signal?.aborted) throw new TransferError('ECANCELLED', 'stopped') }
+         let next = 0, sent = 0
+         const one = async i => {
+-            const { part_number: n, upload_url: url } = urls[i], part = b.subarray(i * size, Math.min(b.length, (i + 1) * size))
++            const { part_number: n, upload_url: url } = urls[i]; storageAddress(url)
++            const part = b.subarray(i * size, Math.min(b.length, (i + 1) * size))
+             for (let t = 1; ; t++) {
+                 stop()
+                 try {
+@@ -160,6 +170,7 @@ export class SendTransfers {
+     async downloadInOne(transferId) {
+         const { download_url: url } = await (await this._call('GET', `/api/presigned/download-url/${encodeURIComponent(transferId)}`)).json()
+         if (!url) throw new TransferError('EPROTOCOL', 'the server gave no address for the download')
++        storageAddress(url)
+         let res; try { res = await this._fetch(url, { method: 'GET' }) } catch (e) { throw new TransferError('ENETWORK', `the storage could not be reached: ${e.message}`, 0) }
+         if (!res.ok) throw new TransferError(codeFor(res.status), `the storage answered ${res.status}`, res.status)
+         return new Uint8Array(await res.arrayBuffer())
+diff --git a/releases/v0.1.5/tests/parts.test.mjs b/releases/v0.1.5/tests/parts.test.mjs
+index 7e66be8..f68c140 100644
+--- a/releases/v0.1.5/tests/parts.test.mjs
++++ b/releases/v0.1.5/tests/parts.test.mjs
+@@ -4,7 +4,7 @@ import { test, after } from 'node:test'
+ import assert from 'node:assert/strict'
+ import crypto from 'node:crypto'
+ import { startServer } from './server.mjs'
+-import { SendTransfers, DIRECT_UPLOAD_LIMIT } from '../send/send-transfers.js'
++import { SendTransfers, DIRECT_UPLOAD_LIMIT, storageAddress } from '../send/send-transfers.js'
+ 
+ const MB = 1024 * 1024, servers = []
+ const serve = async opts => { const s = await startServer({ partSize: 5 * MB, ...opts }); servers.push(s); return { s, api: new SendTransfers({ endpoint: s.base, accessToken: s.token }), anon: new SendTransfers({ endpoint: s.base }) } }
+@@ -14,7 +14,8 @@ const made = n => crypto.randomBytes(n)
+ test('a file of 23 MB: five parts, in order, each with its ETag; the access token never reaches the storage; it comes back byte for byte', async () => {
+     const { s, api, anon } = await serve(), bytes = made(23 * MB)
+     const sent = await api.send({ bytes, filename: 'made-up film.mp4', onProgress: () => {}, revocable: false })
+-    assert.equal(s.stats.parts, 5); assert.ok(s.log.filter(l => /^PUT \/store\//.test(l)).length === 5)
++    assert.equal(s.stats.parts, 5); assert.ok(s.log.filter(l => /^PUT \/store\/.* -> 200$/.test(l)).length === 5)
++    assert.ok(!s.log.some(l => l.startsWith('REFUSED')), 'no request to the storage carried a credential header')
+     assert.ok(!s.log.some(l => l.includes('/api/transfers/upload/')), 'no direct upload')
+     const got = await anon.receive({ transferId: sent.transferId, keyString: sent.keyString })
+     assert.equal(got.filename, 'made-up film.mp4'); assert.ok(Buffer.from(got.bytes).equals(bytes))
+@@ -53,3 +54,28 @@ test('a server without parts answers as one with no S3: the error says so, and n
+     assert.equal((await api.capabilities()).multipart, false)
+     await assert.rejects(api.uploadInParts(created.transfer_id, made(6 * MB)), e => e.status === 400)
+ })
++
++test('the storage refuses any request that carries the access token or an Authorization header, and logs it: so the first test proves the token never got there', async () => {
++    const { s, api } = await serve(), created = await api.create({ fileSizeBytes: 6 * MB })
++    const { part_urls: [{ upload_url: url }] } = await (await api._call('POST', '/api/presigned/initiate', { auth: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ transfer_id: created.transfer_id, num_parts: 1, file_size_bytes: 6 * MB }) })).json()
++    for (const h of [{ 'x-sgraph-access-token': s.token }, { authorization: 'Bearer made-up' }]) {
++        const r = await fetch(url, { method: 'PUT', headers: h, body: made(1000) })
++        assert.equal(r.status, 400)
++    }
++    assert.equal(s.log.filter(l => l.startsWith('REFUSED PUT /store/')).length, 2); assert.equal(s.stats.parts, 0)
++})
++
++test('storage addresses: https, or plain http on this machine only; anything else is refused before a byte is sent', async () => {
++    assert.equal(storageAddress('https://bucket.example/part?x=1'), 'https://bucket.example/part?x=1')
++    assert.ok(storageAddress('http://127.0.0.1:9/store/a'))
++    for (const bad of ['http://bucket.example/part', 'ftp://bucket.example/p', 'not an address', 'javascript:alert(1)'])
++        assert.throws(() => storageAddress(bad), e => e.code === 'EPROTOCOL', bad)
++    const sent = []
++    const api = new SendTransfers({ endpoint: 'https://api.example', accessToken: 'made-up', fetch: async (url, o) => {
++        sent.push(o.method + ' ' + url)
++        if (url.endsWith('/api/presigned/initiate')) return new Response(JSON.stringify({ upload_id: 'u', part_size: 5 * MB, part_urls: [{ part_number: 1, upload_url: 'http://bucket.example/p1' }, { part_number: 2, upload_url: 'http://bucket.example/p2' }] }), { status: 200 })
++        return new Response('{}', { status: 200 })
++    } })
++    await assert.rejects(api.uploadInParts('made-up-id', made(6 * MB), { pause: 1 }), e => e.code === 'EPROTOCOL')
++    assert.ok(!sent.some(l => l.startsWith('PUT ')), 'no part went to a plain address')
++})
+diff --git a/releases/v0.1.5/tests/server.mjs b/releases/v0.1.5/tests/server.mjs
+index b549116..ef76d48 100644
+--- a/releases/v0.1.5/tests/server.mjs
++++ b/releases/v0.1.5/tests/server.mjs
+@@ -121,13 +121,14 @@ export async function startServer(opts = {}) {
+         }
+ 
+         async function storage(tid, upload, n) {
++            // The storage never sees our access token, nor any other credential header: a request carrying one is refused, and logged, so the tests can prove it
++            if (req.headers['x-sgraph-access-token'] || req.headers['authorization']) { log.push(`REFUSED ${m} ${u.pathname} (a credential header reached the storage)`); await body(req); return done(400, { detail: 'the access token must never reach the storage' }) }
+             if (upload === 'object' && m === 'GET') {
+                 const t = transfers.get(tid); if (!t || t.meta.status !== 'ready') return done(404, { detail: 'NoSuchKey' })
+                 t.meta.download_count++; stats.downloads++
+                 return done(200, t.payload)
+             }
+             const up = uploads.get(upload); if (m !== 'PUT' || !up || up.tid !== tid) { await body(req); return done(404, { detail: 'NoSuchUpload' }) }
+-            if (req.headers['x-sgraph-access-token']) { await body(req); return done(400, { detail: 'the access token must never reach the storage' }) }
+             const k = Number(n), tries = (up.tries.get(k) || 0) + 1; up.tries.set(k, tries)
+             const p = await body(req), fail = opts.failPart ? opts.failPart(k, tries) : 0
+             if (fail) return done(fail, { detail: 'made-up failure' })
+diff --git a/www/llms-full.txt b/www/llms-full.txt
+index 5c52d1f..b7de63c 100644
+--- a/www/llms-full.txt
++++ b/www/llms-full.txt
+@@ -1228,7 +1228,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 49 | 402,940 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 49 | 406,238 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+diff --git a/www/releases/index.html b/www/releases/index.html
+index ed6bd20..60d646d 100644
+--- a/www/releases/index.html
++++ b/www/releases/index.html
+@@ -38,7 +38,7 @@
+ <main id="main">
+ <h1 id="releases">Releases</h1>
+ <p>A release is a directory under <code>/vX.Y.Z/</code> on this host, served exactly as it is in the repository, with a <code>manifest.json</code> of every file's size and SHA-256. The current one is named in <a href="/releases.json"><code>/releases.json</code></a>. A change to the code is the next directory, never an edit of this one; <a href="/docs/versioning/">independent releases</a> is the rule and the reason.</p>
+-<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>49</td><td>402,940</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
++<table><thead><tr><th>Release</th><th>Date</th><th>Files</th><th>Bytes</th><th>Manifest</th><th>README</th></tr></thead><tbody><tr><td><strong>v0.1.5</strong></td><td>2026-12-23</td><td>49</td><td>406,238</td><td><a href="/v0.1.5/manifest.json">manifest.json</a></td><td><a href="/v0.1.5/README.md">README</a></td></tr><tr><td><strong>v0.1.3</strong></td><td>2026-12-22</td><td>48</td><td>387,666</td><td><a href="/v0.1.3/manifest.json">manifest.json</a></td><td><a href="/v0.1.3/README.md">README</a></td></tr><tr><td><strong>v0.1.2</strong></td><td>2026-12-22</td><td>45</td><td>333,860</td><td><a href="/v0.1.2/manifest.json">manifest.json</a></td><td><a href="/v0.1.2/README.md">README</a></td></tr><tr><td><strong>v0.1.1</strong></td><td>2026-10-20</td><td>36</td><td>276,069</td><td><a href="/v0.1.1/manifest.json">manifest.json</a></td><td><a href="/v0.1.1/README.md">README</a></td></tr><tr><td><strong>v0.1.0</strong></td><td>2026-10-20</td><td>36</td><td>274,733</td><td><a href="/v0.1.0/manifest.json">manifest.json</a></td><td><a href="/v0.1.0/README.md">README</a></td></tr></tbody></table>
+ <p>The website around the releases has versions of its own, one per change that lands on <code>dev</code>; <a href="/versions/">the version history</a> has a line for each.</p>
+ </main>
+ 
+diff --git a/www/releases/index.md b/www/releases/index.md
+index a164b46..e4bb7c3 100644
+--- a/www/releases/index.md
++++ b/www/releases/index.md
+@@ -12,7 +12,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is
+ 
+ | Release | Date | Files | Bytes | Manifest | README |
+ |---|---|---|---|---|---|
+-| **v0.1.5** | 2026-12-23 | 49 | 402,940 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
++| **v0.1.5** | 2026-12-23 | 49 | 406,238 | [manifest.json](/v0.1.5/manifest.json) | [README](/v0.1.5/README.md) |
+ | **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+ | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
+ | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
+-- 
+2.43.0
+
