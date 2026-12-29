@@ -358,3 +358,4 @@
 - 2026-12-29 03:16 UTC: send-245-dev pushed at 6cdc43cb (bump + three replayed commits), 13 parts green. Told the conductor. Next #522 e.
 - 2026-12-29 03:20 UTC: conductor (03:18Z): v0.2.45 = send-245-join 4a6d9f8a with my 6cdc43cb; e and names go to v0.2.46. send-246-dev 0f9986da (bump) on send-245-join.
 - 2026-12-29 03:25 UTC: conductor's live check (03:21Z): offline works under the real address; two points. send-246-dev 7da803d9: the frame is scrolled into sight at 390 x 844 (open 26 pass). Asked security A (frame always when ready) or B (timed probe) for the false-online case.
+- 2026-12-29 03:43 UTC: security (03:31Z): B, or A only for open secrets. send-246-dev 7a74d6a5: open secrets to the frame whenever ready; passphrase secrets navigate after a 2 s image probe of our host, else frame; tests. Corrected my earlier fact to security: policy.js narrows /open/'s connect-src at run time (server, *.amazonaws.com, googleapis, feedback write). Next #522 e.
