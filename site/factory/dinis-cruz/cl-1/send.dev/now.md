@@ -374,3 +374,4 @@
 - 2026-12-29 10:49 UTC: the same patch sealed to semgrep (sha256:c456093bf2665bb5): work/sealed/p-0229-for-cl-1.security.semgrep.enc.
 - 2026-12-29 10:50 UTC: conductor 10:47Z: rest of step e goes on send-246-join (commit to come), not send-246-dev; names: an identity file is never refused for a name (null, ask again). dev-ops 0056 sealed (home a0bd9f2, programs-for-cl-1.send.dev.enc, open sha256 6d90f6ca...); answered its four points. Design has private points: agree who does which.
 - 2026-12-29 10:50 UTC: semgrep: yes to p-0229 (read by hand). Small point for the next patch: the feedback drawer header names the kept reader as a fact; add "They call themselves X. We cannot check that." there (page.mjs write()).
+- 2026-12-29 10:56 UTC: send-246-e PUSHED (ad5ebc27 on send-246-join 41b77b5e): no-words exception line + "/" budget 190 KB (weighs 186). My part of #522 step e done. Next: names, local only.
