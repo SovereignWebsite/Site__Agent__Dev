@@ -1,0 +1,5 @@
+import { createRequire } from 'module'; const { chromium, devices } = createRequire(import.meta.url)('playwright'); import fs from 'node:fs'; import http from 'node:http'
+const html = fs.readFileSync(new URL('./page.html.txt', import.meta.url)); const srv = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); r.end(html) }); await new Promise(r => srv.listen(0, '127.0.0.1', r))
+const b = await chromium.launch(); for (const slow of [1, 4]) { const ctx = await b.newContext(slow > 1 ? { ...devices['Pixel 7'] } : {}); const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow })
+await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForFunction(() => window.run); console.log(slow === 1 ? 'desktop Chromium' : 'Pixel 7 size, CPU slowed 4x', JSON.stringify(await p.evaluate(() => window.run()))); await ctx.close() }
+await b.close(); srv.close()
