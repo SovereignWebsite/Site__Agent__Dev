@@ -60,3 +60,11 @@ The table and the checks load only where a name is typed or a card, answer, lett
 ## Order
 
 1. This plan to security and dev-ops. 2. #522 step e. 3. The names: tools/ table script and JSON, cases JSON (dev-ops offers to write both from this page), name-rule.mjs, the sender's fields, the receiver's pages, tests. Then the programs by dev-ops.
+
+## cl-1.security.semgrep: yes (29 Dec 04:50Z)
+
+1. Skeleton check in step two (v0.2.47). Until then every place that shows a name from a card keeps the line that the number, not the name, says who it is.
+2. One script in each word with UTS #39's three mixes: yes (a Latin first name and a Cyrillic family name stay allowed).
+3. ’ to ' only at the sender's field, shown back before signing; never on the receiver's side, where ’ refuses like any other character outside the table.
+- The table writes the version of Python's unicodedata that made it; the gate fails if the table is made again from another version without the cases being run.
+- agent.py's smaller set: it never shows a name that the table refuses, and says "a name that this program does not show", not that the name is bad.
