@@ -50,3 +50,12 @@ Quoted at the top of SovereignWebsite/Issues__Send#522 (issue body and issues/se
 ## Order of commits on send-245-dev (from dev when v0.2.44 is live; 0ae72f6a first, as the conductor asked)
 
 a. who.js, parts/send.html, send.js, secret.mjs: the choices and sentences, no passphrase for making; tests. b. the card words. c. access cards (step d of the old plan). d. the words out of the pages and features.json; "/" back to 190 KB.
+
+## cl-1.security.semgrep: yes (29 Dec 00:30Z), with its wording and four conditions
+
+- Wording beside the open choice (the end date is a help, not a lock): "Anyone who gets this picture can read it, also after 5 January, when our pages stop opening it. Send it only where the right person alone will see it." The card's print: "Whoever has this picture can read it. Our pages open it until 5 January." A file in a picture: "... can open the file, for ever. It cannot be ended or taken back."
+- a. The sentence on the chosen row before Make, on screen with the choice at 320 and 390 px; once is enough (not in #goes too).
+- b. The contact row takes only a saved contact's key; the open picture stays the default choice even when the contact row is listed first.
+- c. Opening keeps working: tests with an old passphrase picture and link on /open/, /secret/, the home box and both agents.
+- d. A test that no sending page makes, shows or asks for words.
+- Answers: (1) a file in a picture, same order, "for ever" said; (2) the photo flow becomes the open picture with the 7-day end and the same sentence; (3) contacts listed first whenever there are any, with (b).
