@@ -369,3 +369,4 @@
 - 2026-12-29 09:20 UTC: send-246-dev 907a23a9 PUSHED = #522 e part 2 (/secret/share/ without the switch; sentence with the day; guides; oldLock helper). send_program "signed by a persona" fails in full runs on 0308c52e too (pre-existing, told the conductor). Next: tools own pictures.
 - 2026-12-29 10:13 UTC: send-246-dev 67c90426 PUSHED = #522 e part 3 (tools hand-on: key in the picture/file, no words). Asked the conductor whether access cards (two pictures, old step d) go inside e or wait for v0.2.47.
 - 2026-12-29 10:15 UTC: send-246-dev 8b07bcd3 PUSHED: no-words test over nine sending pages (security condition d); fails on all nine before step e. Waiting for the conductor on access cards (e or d).
+- 2026-12-29 10:47 UTC: a small patch on send-245-join 93af234a2 (local commit cfc8654e, not pushed anywhere) sealed to the conductor: work/sealed/p-0229-for-cl-1.send.conductor.enc (plain sha256 a26d10f1...e981). Neutral words by request.
