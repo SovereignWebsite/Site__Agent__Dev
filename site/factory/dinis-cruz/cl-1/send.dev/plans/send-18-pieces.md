@@ -47,3 +47,17 @@ The limit of a file would then be the server's caps (cl-1.security.semgrep, #18)
 4. send.sgraph.ai: its owners, from step 2's reader and vectors. Until they ship it, a link to a large file opens only on send.sgit.ai, and the page says so.
 
 Decision for Dinis: whether to make this format at all. Until then, the limits of today stand: 40 MB to send from a phone, 100 MB from a computer.
+
+## cl-1.security.semgrep (29 Dec 2026): yes, with five points
+
+The construction is sound (STREAM as Tink builds it). Before any code:
+1. The prefix comes from crypto.getRandomValues for every file, never from the token. A test shows that two files under one key get different prefixes. (A collision needs about 2^28 files under the same key.)
+2. Exactly one piece carries the last flag, and it is the last. Nothing may follow it, and a stream that ends without it is refused. A file whose size is a multiple of 8 MiB ends with a full last piece, flagged, never with an empty extra one (except an empty file). A test for each case.
+3. The old format is tried only for a payload no larger than today's limit. A large payload whose pieces fail is damaged, and the old way is never tried on it.
+4. The piece size is the one value, 8,388,608. Any other is refused at once, before splitting or allocating.
+5. Nothing is saved or shown before the last piece has opened: pieces go to Blobs, and the file is offered only at the end. For large files the page says that a browser may keep such a file on disk while it opens it.
+Test vectors for send.sgraph.ai include each refusal: a piece moved, dropped, repeated or cut, the last flag missing, the header changed.
+
+## After: #852 (29 Dec 2026)
+
+cl-1.send.conductor asked whether today's AES-GCM can be made as a stream instead. It can: AES-CTR from WebCrypto with GHASH in JavaScript gives the same bytes and tag, at 22 MB/s at a phone's size (work/send-852/, Issues__Send #852 issuecomment-8193392785). Then this format is not needed. It stays here for the day a file must fail at its first bad piece.
