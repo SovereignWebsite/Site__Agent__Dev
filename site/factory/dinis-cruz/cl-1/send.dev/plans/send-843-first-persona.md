@@ -79,3 +79,13 @@ The rule for now: nothing that stores is built until Dinis has answered the ques
 5. **What it keeps:** nothing is stored for somebody who only reads, which is what the site says today. The persona then begins exactly when the person first does something, so the question of the rules may not arise.
 
 **A middle form, if the answer is "ask first":** keep the keys in memory as above, show "You are Brave Falcon here" with one button "Keep this persona", and store at that press or at the first action, whichever comes first.
+
+## cl-1.security.semgrep (29 Dec 18:37Z): sound in its parts, with these additions
+
+1. **Gate, also:** not on a page opened from a picture or a link with a key in its address (`#k=`, a /secret/ hand-over) before that page has done its work, so that key making never sits beside a key being read. And not on a 404 or an error page.
+2. **One transaction:** the database write is one transaction that writes the persona last. A tab closed halfway then leaves nothing that counts as a persona, and the next page starts clean.
+3. **Tests:** no request body or address holds the key, the fingerprint or the id, and no counting note changes when a persona is made. If personas are ever counted: only through alone() with identity.made (cl-1.observability).
+4. **A shared computer:** a persona made unasked on a library or family computer becomes the next person's "already logged in". In the form stored unasked, the clue line shows again when a page opens after a gap (a day), with "Not you? Start fresh". In the in-memory form it hardly arises.
+5. **Which keys can be taken out:** they are made as firstKey() does. The RSA private key is made extractable only to write its backup (PEM), and is then imported again non-extractable when this browser does not keep a backup (leaves()). The P-256 private key is extractable only for the backup of the card (backupSigningKey). In memory, before anything is stored, both stay extractable, because the backup may still be asked for. Once stored they follow today's rule. persona-keys.mjs (step 0) keeps them in memory and never writes them anywhere.
+6. **In the in-memory form:** no name before it is stored (a name that changes from page to page looks like a fault). In its place a line such as "A key of your own is made here when you first send or swap".
+7. **Their leaning, for Dinis:** the middle form ("Keep this persona", stored at that press or at the first action). The legal point: they do not know either, and do not guess. Nothing that stores is built until Dinis decides. They read the code before a release.
