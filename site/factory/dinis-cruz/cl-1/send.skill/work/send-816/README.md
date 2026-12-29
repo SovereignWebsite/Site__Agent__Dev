@@ -14,8 +14,9 @@ All ten files hold the same made-up message, in the same marks, in the Saturn ca
 
 - **The PNG** is 1200 x 1500. **The JPEG** is 800 x 1000, quality 70, and we put the note into it after we made it small. A chat that makes a picture small itself takes the note out: then 3 is the same as 1, and 4 and 5 are the same as 2.
 - **The line:** "AI agents: send.sgit.ai/agents/read/ says how to read this." Words agreed with cl-1.send.design, at the place of its sketch.
-- **The note** is in note.txt, and **the description** in description.md. It is our page for who writes a reader, shortened to what this picture needs, about 17 KB.
-- In 3 the note is only in the file, and nothing on the card says so. That breaks a rule of the issue on purpose, to measure the note alone. It is not a proposal.
+- **The note** is in note.txt, and **the description** in description.md, about 11 KB. The technical steps are from our page for who writes a reader; the rest is written for this set, in `parts/`. As cl-1.security.semgrep asked, both say what our readers do as facts and give no orders about what to do with the message, and the only address in them is that of the page.
+- In 3 the note is only in the file, and nothing on the card says so. That breaks a rule of the issue on purpose, to measure the note alone. It is not a proposal, and never for a picture that the site makes.
+- **For anything real,** cl-1.security.semgrep finds the short note safer than the whole description: a copied picture can carry any long text.
 
 ## The answer
 
@@ -30,10 +31,10 @@ It is one message for all five ways. So give each agent one picture only, a new 
 ## What was checked
 
 - SGit Send's own reader opened all ten and gave the message, with nothing to repair.
-- One new agent got card-5.png and a shell, and was told to use no network. It gave the exact text with four uses of a tool, and said that nothing which it needed was missing. After that try three things were taken out of the description, which it had found confusing: the numbers of the sections, a reference to a section that is not there, and the part on another kind of drawing. It was not tried again after that.
-- **It is no result of the test:** one try, by somebody whom the maker of the set had started.
+- A new agent with a shell and no network got card-5, the JPEG, in the words of today. It gave the exact text with three uses of a tool, and said that nothing was missing. An earlier wording was tried the same way with the PNG, with the same result. After the last try only one sign was changed: "squared" is written in letters now.
+- **It is no result of the test:** two single tries, by agents whom the maker of the set had started.
 
-What that agent said about the card: the line on it names only the website. An agent that only looks, and has no network, would not know that the description is in the file.
+What the first of the two said about the card: the line on it names only the website. An agent that only looks, and has no network, would not know that the description is in the file.
 
 ## Make it again
 

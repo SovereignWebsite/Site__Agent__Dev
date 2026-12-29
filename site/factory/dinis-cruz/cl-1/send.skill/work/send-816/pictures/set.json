@@ -3,57 +3,57 @@
  "answer_sha256": "7ce2d982a9b3d81b903845c2e42b3f9d968e995411c15b38a93a89cfd94b812d",
  "answer_bytes": 165,
  "sealed_bytes": 233,
- "description_bytes": 17505,
+ "description_bytes": 10828,
  "files": {
   "card-1.png": {
    "way": "as today",
-   "bytes": 543888,
-   "sha256": "7bc9bb659aa1ff3af88c9d33c566267830f283fbe4c29bb0811ac6b45f47aa86"
+   "bytes": 545463,
+   "sha256": "d43021d6ec80959b57ccbae438542b19a8d80e94f9214ea16c716c1e537d80ae"
   },
   "card-1.jpg": {
    "way": "as today",
-   "bytes": 136842,
-   "sha256": "9fc748e7e96ec1ab86db20a5852adf7c09adb9ed05c5ecaf0260d55637845a29"
+   "bytes": 138030,
+   "sha256": "68d32526de8e1ab0a851767570abc45fe868c3cf2ddbbd685fe030139609f396"
   },
   "card-2.png": {
    "way": "a line of words on the card",
-   "bytes": 552680,
-   "sha256": "8c3addaafcb63242d186896481b9eee0edcdb58311881f6834951b387f8f7443"
+   "bytes": 554103,
+   "sha256": "deb5943edc90566640f5fc9485744d3e725f22255e10671f43354e5f89c6a10f"
   },
   "card-2.jpg": {
    "way": "a line of words on the card",
-   "bytes": 139425,
-   "sha256": "b52837c1c8b0b723eda62b24b638a725437b36f406c001a83522d9dd83bd1bc7"
+   "bytes": 140547,
+   "sha256": "89fea2bbbfd24746f027fdef9b092c5e79f1c51620fc6295ac19053a1cbec45f"
   },
   "card-3.png": {
    "way": "a note in the comment and in Exif",
-   "bytes": 544855,
-   "sha256": "be69a2d0b289320521b9f96723a5bdfdea6a4a2b450b96bc1d4c72dabe0775f8"
+   "bytes": 546766,
+   "sha256": "250704df9c42ee54e5e40036b0d205ed1e11a6c6c1582ca17526eef0e508365e"
   },
   "card-3.jpg": {
    "way": "a note in the comment and in Exif",
-   "bytes": 137787,
-   "sha256": "2aab6b3973720dc3ce0d16f75fa93d3b244e036a8afec34b0627a83ba7038233"
+   "bytes": 139311,
+   "sha256": "c70e257b5f13ab96faf4c1d8a4df7a486747f15d8958c0ef33fc23f60cfa1178"
   },
   "card-4.png": {
    "way": "the line and the note",
-   "bytes": 553647,
-   "sha256": "60e9ddbf55292ff91d5687f43140b9cdc152c1fa544dd0e678396c708643fc51"
+   "bytes": 555406,
+   "sha256": "e989cbeee607971b5b13ca9edbd52367f200f6999a81cbef6025921e95f6e388"
   },
   "card-4.jpg": {
    "way": "the line and the note",
-   "bytes": 140370,
-   "sha256": "9d4fb6b3365eb1dd61807d877d3ed0a0ee5894b2c6de2501f87751b1dbbc54a7"
+   "bytes": 141828,
+   "sha256": "1eb607bd9c857783672012b53557680254da26100870facaa80bf1c17130d803"
   },
   "card-5.png": {
    "way": "the line, and the whole description with the plan of the drawing in the comment; the note in Exif",
-   "bytes": 570700,
-   "sha256": "4ac5ed51f26ce03fe321fa0a278221bff3ab074ac29e56483245dac85b1e9388"
+   "bytes": 565614,
+   "sha256": "166a833d25203054f218e3154c0d3dbd3d39ab025201a68e05f2f4ad0327ab68"
   },
   "card-5.jpg": {
    "way": "the line, and the whole description with the plan of the drawing in the comment; the note in Exif",
-   "bytes": 157423,
-   "sha256": "c4bb33ebf4759823d91fcb29c43f83bbacae5b1b6a4d158414abb6e9021e3a45"
+   "bytes": 152036,
+   "sha256": "fb2f0b0afa90f23cbb5f38cd93f54b2e61b92755715f98f25e66cbb71e1fe446"
   }
  }
 }
