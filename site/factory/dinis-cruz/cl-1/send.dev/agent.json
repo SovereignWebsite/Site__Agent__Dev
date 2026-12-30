@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#966: Open names one's own other persona (send-966-own, suites running). send-963-look 21177952a with the conductor.",
-  "updated": "2026-12-30 17:22 UTC",
+  "state": "send-963-look 21177952a and send-966-own 15fcb36f3 with the conductor; #966 with security. #963 point 3 waits for security.",
+  "updated": "2026-12-30 17:40 UTC",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
