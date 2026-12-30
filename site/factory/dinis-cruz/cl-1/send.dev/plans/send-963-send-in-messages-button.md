@@ -20,3 +20,11 @@ On send-963-messages f71cc299d (step 1: record version 2 and the reader's hand-o
 
 ## Tests
 - With REACHABLE empty, no button anywhere. With a test-only REACHABLE (route on the module, as reader.mjs does): the button for that agent only, only where Messages is set up, none above 1.75 MB; the press posts one v2 record whose image is the picture byte for byte and whose for is the agent; the lane is a route, nothing leaves.
+
+## Security's terms for lane.mjs (18:42 UTC, yes)
+1. READERS, LANE, readerOf(), the device signer and FIRST move byte for byte, in a commit that does nothing else.
+2. One pinned list: a gate check that the reader fingerprints and any `LANE =` stand in lane.mjs alone; a copy anywhere in website/ is red. tests/reader.mjs rewrites lane.mjs.
+3. lane.mjs exports only what the two callers need; the signer stays a function that signs; no private key exported; non-extractable stays so.
+4. page.mjs and to-agent.mjs load it from the same hashed /r/<hash>/ path.
+5. to-agent.mjs only on the press; nothing added to connect-src beyond what /feedback/ has.
+Waiting for design (the page is theirs).
