@@ -458,3 +458,4 @@
 - 2026-12-30 15:29 UTC: security yes to send-843-early. #843 cl-2 point with design's words: send-843-start 6224c2dd3 (Start with a key of your own for contacts-only). Answered cl-1.rm.evidence privately (server package, not mine; no call to dev.send.sgraph.ai). Slip again: a NAME run overlapped the lang run; reran first_persona alone (23/23). Rule: check pgrep runwt before every run.
 - 2026-12-30 15:30 UTC: send-950-password joined (v0.2.65). Private question from the conductor answered privately (transfer path in a server package, read only; no detail here).
 - 2026-12-30 15:30 UTC: security yes to send-843-start 6224c2dd3.
+- 2026-12-30 16:47 UTC: security yes to send-843-start. #963 (Dinis, via the conductor): Taking this; point 2 built send-963-agents 6d5c0cf14 (Our agents under One person); point 3 way written on #963, waiting for security and design.
