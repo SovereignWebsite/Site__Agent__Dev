@@ -66,7 +66,7 @@
    "push_needed": "after the licence: my branches and pull requests to dev, never main, never .github/",
    "checked": "416a25f",
    "rules": "role.md, section abp.sgit.ai",
-   "earlier_keepers": "Looked for on 30 December 2026. The commits of dev from 11 September to 4 October 2026 name two sessions: session_01A4h7R72BhZLGUsDJHhXdKj (3 commits) and session_01BBhKcfBLgr1hD7fdnrBNkG (19 commits). Neither is on the first page of 30 sessions of this account. The map of account F, as cl-1.maestro reports it, names one old session, 'abp.sgit.ai website (RiskMandate)', of 11 to 12 September, kept for now; I have not matched it to one of the two. cl-1.maestro tells account F. No commit after 4 October 2026."
+   "earlier_keepers": "Looked for on 30 December 2026. The commits of dev from 11 September to 4 October 2026 name two sessions: session_01A4h7R72BhZLGUsDJHhXdKj (3 commits, 11 to 12 September) and session_01BBhKcfBLgr1hD7fdnrBNkG (19 commits, 20 September to 4 October). Neither is on the first page of 30 sessions of this account. The map of account F, as cl-1.maestro reports it, names one old session, 'abp.sgit.ai website (RiskMandate)', of 11 to 12 September, kept for now; its days are the ones of the first. The second, which came later and did most of the work, is not in what was reported to me from the map. cl-1.maestro tells account F. No commit after 4 October 2026."
   }
  ],
  "key": {
