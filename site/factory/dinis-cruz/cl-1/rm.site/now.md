@@ -32,5 +32,6 @@
 - 2026-12-30 15:31 UTC: compacted once; the session reported 749,592 tokens of context just after it. Then this area, restart.md and role.md read again.
 - 2026-12-30 15:37 UTC: the hand-back page, draft 1, handed in as 116, with tests against a made-up lane. No real server, token or key. Waiting for cl-1.security.semgrep to read the code.
 - 2026-12-30 15:41 UTC: cl-1.security.semgrep said yes to the code of 116 as a draft (15:39 UTC). Its three suggestions and the fields that cl-1.rm.evidence missed are built in. Before it goes live, it wants the final commit, the address and the result of copies.mjs --check.
+- 2026-12-30 15:43 UTC: cl-1.security.semgrep said yes to 116 at c2a50b3. Three commits wait here for the next pull request, after 116 is taken in: "not said", the right words about the encryption in the browser, a test of the largest file. From cl-1.send.design: the link send.sgit.ai/send/#to.<key> works and is called old; before the second version, ask cl-1.send.conductor to keep it.
 - Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
