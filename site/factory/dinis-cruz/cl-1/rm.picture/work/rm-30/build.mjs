@@ -15,7 +15,7 @@ const lib = f => import(pathToFileURL(path.resolve(skill, 'src', f)))
 const { writeMessage, readMessage } = await lib('message.mjs'), { compose, findMessage } = await lib('carrier.mjs'), { drawFront } = await lib('front.mjs'), { toPng, toPixels } = await lib('image.mjs')
 const sha = b => createHash('sha256').update(b).digest('hex'), stop = m => { throw new Error(m) }, same2 = (a, b) => a.width === b.width && Buffer.from(a.data).equals(Buffer.from(b.data)), same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // The behaviour policy, its evidence, the words that it uses, and how to read it. Not the other files of the vault.
-export const INSIDE = /^(README|AGENT-BEHAVIOUR-POLICY|MANDATE|GRANT|DELTA|LICENCE-TO-OPERATE|AGENTS|LICENCE)\.md$|^vault\.json$|^data\/(grant|mandate|delta|validity)\.json$|^data\/vocabulary\//
+export const INSIDE = /^(README|AGENT-BEHAVIOUR-POLICY|MANDATE|GRANT|DELTA|LICENCE-TO-OPERATE|AGENTS|SKILL|LICENCE)\.md$|^vault\.json$|^data\/(grant|mandate|delta|validity)\.json$|^data\/vocabulary\//
 
 /** A ZIP with fixed dates. Its places count from its own start, so its SHA-256 does not depend on the picture in front of it. */
 function zip(files) {
@@ -38,13 +38,19 @@ function delta(grant, mandate) {
     return { excess, aligned: has.filter(c => want.includes(c)), unbounded_excess: excess.filter(c => !wall.has(c)), shortfall: want.filter(c => !has.includes(c)) }
 }
 function source(v) {
-    const d = path.join(site, 'site/vaults', v.slug), read = n => readFileSync(path.join(d, n)), J = n => JSON.parse(read(n)), names = namesIn(readFileSync(path.join(d, 'dist', `${v.slug}.zip`))).filter(n => INSIDE.test(n)).sort(), files = names.map(name => ({ name, data: read(name) }))
+    const d = path.join(site, 'site/vaults', v.slug), read = n => readFileSync(path.join(d, n)), J = n => JSON.parse(read(n)), all = namesIn(readFileSync(path.join(d, 'dist', `${v.slug}.zip`))), names = all.filter(n => INSIDE.test(n)).sort(), files = [...names.map(name => ({ name, data: read(name) })), { name: 'WHERE-THE-REST-IS.txt', data: Buffer.from(rest(v, all.filter(n => !INSIDE.test(n)).sort())) }]
     const grant = J('data/grant.json'), mandate = J('data/mandate.json'), said = J('data/delta.json'), d2 = delta(grant, mandate)
     for (const k of Object.keys(d2)) if (!same(d2[k], said[k])) stop(`${v.slug}: ${k} in delta.json is not what the grant and the mandate give`)
     return { files, d: d2, n: grant.grant.length, zip: zip(files), at: J('vault.json').as_at }
 }
 /** The names in the ZIP that the site makes: they say which files belong to a vault. */
 function namesIn(b) { const e = b.length - 22, names = []; let p = b.readUInt32LE(e + 16); for (let i = b.readUInt16LE(e + 10); i--;) { const n = b.readUInt16LE(p + 28); names.push(b.toString('utf8', p + 46, p + 46 + n)); p += 46 + n + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32) } return names }
+const rest = (v, left) => `This is a part of the record of a behaviour policy. The whole record, with its history, is at
+https://riskmandate.ai/abp-vault-${v.slug}.html
+
+The files here are copies, and the page is the source. A file here can name one of these, which are only there:
+${left.map(n => '- ' + n).join('\n')}
+`
 const words = (v, s) => ({ title: `TRIAL. ${v.app}`.slice(0, 60), class: 'public', version: 'trial', for: ['Nobody yet: a test of the program'], from: 'RiskMandate, a trial', note: `It can do ${s.n}. Asked for: ${s.d.aligned.length}. Not asked for: ${s.d.excess.length}. No boundary: ${s.d.unbounded_excess.length}.`, date: s.at, file: sha(s.zip) })
 const picture = async (msg, z) => { const m = await readMessage(msg); return Buffer.concat([toPng(compose(await drawFront(m), msg)), z]) }
 

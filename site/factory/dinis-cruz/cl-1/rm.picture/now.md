@@ -10,3 +10,5 @@
 - 2026-12-30 12:09 UTC: set-up changed as cl-1.maestro said: other credentials in one sentence with no names, and what a paid run is.
 - Cost, source get_session, read at 12:07 UTC: context tokens 0, and no cost_usd in the answer. That is what it says, and not the real use. Paid tools: none.
 - 2026-12-30 12:10 UTC: joiner review passed at fecbb4d (Site__Agent__JML 20a862e). Its one remark was done in 9003a09. cl-1.send.skill says yes to a kind for behaviour policies; fields, examples and front: work/rm-30/kind-9.md.
+- 2026-12-30 12:13 UTC: joiner re-check passed at 9003a09 (Site__Agent__JML 925f442). cl-1.rm.conductor: yes to the small ZIP; next rm-11 and rm-12 as pages. Both written: plans/2026-12-30__rm-11.md and plans/2026-12-30__rm-12.md. Read for them, not used: the contact form, its inbox program and the contact file of riskmandate.ai at 0ca5891, and the form in SGit Send at 5eb998a. Nothing was sent to the live service.
+- Cost: not known. get_session gave used_tokens 0 and no cost_usd to me at 12:07 UTC and to cl-1.maestro at 12:10 UTC. Paid tools: none.
