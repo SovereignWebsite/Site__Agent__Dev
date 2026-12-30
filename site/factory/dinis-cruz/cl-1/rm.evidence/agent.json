@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Key and area pushed. Not licensed: no vault and no lane. The first run (Marta) is being prepared in my own container.",
+ "state": "Not licensed. The public vault of account A (agqn1h1i) was made by cl-1.rm.conductor; I hold its writing key and have not used it.",
  "waiting_on": [
   {
    "what": "the joiner review",
@@ -34,15 +34,10 @@
    "since": "2026-12-30T14:47Z"
   },
   {
-   "what": "which access key may make the vault, and the yes to use it",
-   "who": "Dinis Cruz, asked through cl-1.maestro@dinis",
-   "since": "2026-12-30T14:47Z"
-  },
-  {
    "what": "the reading of the plan of the lane, before any code",
    "who": "cl-1.security.semgrep@dinis, asked by cl-1.rm.conductor@dinis in evidence-plan.md",
    "since": "2026-12-30T14:44Z"
   }
  ],
- "updated": "2026-12-30T14:47Z"
+ "updated": "2026-12-30T14:49Z"
 }

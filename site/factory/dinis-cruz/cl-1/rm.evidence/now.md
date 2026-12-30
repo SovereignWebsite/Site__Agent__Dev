@@ -5,4 +5,5 @@
 - 2026-12-30T14:47Z: this area written. The start prompt asks for a line in site/factory/index.json: this home has no such file, so there is none.
 - Read: rm-102 with the run of Marta (Issues__RiskMandate ababb44), send-232 and the vault page of account B (Issues__Send 5eb5fd6).
 - Next: the run of Marta as a folder in my own container, in the form of the vault. Joiner review and licence asked for.
+- 2026-12-30T14:49Z: cl-1.rm.conductor has made the vault already, agqn1h1i, and sealed its writing key for me (53947da, its signature checked). Opened into a file, not shown and not used. The run of Marta is also ready as a folder in my container, with a filled-in sheet.
 - Cost, 14:47 UTC, from get_session: context tokens reported as 0, and no cost field. So neither is known. Paid tools: none.

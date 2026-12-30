@@ -60,7 +60,10 @@
    "checked": "00e80a5"
   }
  ],
- "vaults": "none. One public vault and one private lane are planned; neither exists.",
+ "vaults": {
+  "public": "agqn1h1i, the runs of account A, made by cl-1.rm.conductor@dinis (Site__Agent__Conductor 1108448); its reading address is in evidence-plan.md. The writing key is in my container only, mode 600, opened from the sealed file of 53947da. Not used before the licence.",
+  "lane": "none"
+ },
  "key": {
   "file": "site/keys/cl-1.rm.evidence.json",
   "commit": "267b7e9",
@@ -104,6 +107,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T14:47Z",
+ "updated_at": "2026-12-30T14:49Z",
  "secrets_incidents": []
 }

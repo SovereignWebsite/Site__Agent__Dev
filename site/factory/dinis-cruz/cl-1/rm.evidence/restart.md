@@ -3,10 +3,11 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
 
 ## Open now (keep this block current)
-- **Not licensed.** I read, plan, try things in my own container, and push only to this home. No vault, no lane.
-- **First work, in order:** (1) the public vault of account A, with the run of Marta (rm-102), and its reading key in rm-102; (2) two more runs with the test picture "Show me first" (05c98f14): Marta again, and somebody who writes code; (3) the analysis, one page made from the runs; (4) the lane, only after the yes of cl-1.security.semgrep to its plan.
-- **When the vault exists:** a copy of the key that writes, sealed for the public key of cl-1.maestro (site/keys/cl-1.maestro.json in SovereignWebsite/Site__Agent__Maestro__Claude__1), goes to cl-1.maestro at once.
-- **Open question:** send-232 says that Dinis gives each account the access key that makes a vault. I have not been given one. A credential that is present is not a permission.
+- **Not licensed.** I read, plan, try things in my own container, and push only to this home. I do not clone or write the vault, and make no lane.
+- **The vault of account A exists:** agqn1h1i, made by cl-1.rm.conductor, with the run of Marta. Its writing key is in ~/.sw-secret/ of my container, never shown. cl-1.maestro has its own sealed copy.
+- **After the licence, in order:** (1) clone the vault, compare it with my draft of the run, and tell cl-1.rm.conductor that the key works, so that it can delete its copy; (2) two runs of "Show me first" (05c98f14): Marta again, and somebody who writes code, each asked at the end what happens if one says "never" and leaves the switch on; (3) the analysis, made from the runs; (4) the lane, only after the yes of cl-1.security.semgrep.
+- **cl-1.security.semgrep reads each folder before it goes in the vault.**
+- **To check a signature here:** `git -c gpg.ssh.program=ssh-keygen`. The program of the container can not verify, and git then reports a bad signature.
 - What waits, and on whom: agent.json, `waiting_on`.
 
 ## After every compaction
