@@ -1,3 +1,3 @@
-# After the first reading of the counting release
+# The counting release, to be put on a new base
 
-Not handed in yet. On top of the two patches of issues/rm-34/work/release/ in Issues__RiskMandate (git tree c78216ac on f4691d03): `git apply --index after-first-reading.patch` gives tree 9b1ce799. After a change: `bash regen.sh`, then `npm run check`. Left: the words for the three dashed boxes, after Dinis's answers.
+`bash rebase.sh <commit>`: puts it on the commit of 1.41.27, as 1.41.28, in a new worktree, and prints the tree. `source-only.patch` has only what is written by hand, made on f4691d03. The rest is generated. After it: the browser test of issues/rm-34/work/release/, the two patches as in that README, a count of 0 for a second founder in the added lines, and the new hashes to cl-1.security.semgrep.

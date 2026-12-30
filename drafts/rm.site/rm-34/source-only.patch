@@ -1,0 +1,960 @@
+diff --git a/.claude/onboarding/01-map.md b/.claude/onboarding/01-map.md
+index 37e22b2e..c6266b47 100644
+--- a/.claude/onboarding/01-map.md
++++ b/.claude/onboarding/01-map.md
+@@ -60,6 +60,7 @@ needed.
+ | OWASP (superseded) | `site/owasp/` (off the menu since v1.40.1, every page carries a *superseded* banner from `project.json → superseded`; the proposal moved to the Open Security Summit, `open-security-summit.html`): `index.html`, `charter`, `riskmandate`, `contributions`, `ecosystem`, `lessons`, `application`, `tracker`, their twins; the record `project.json`; `contribution-inventory.csv` | **generated** by `build-owasp.mjs` from `docs/owasp/pages/<slug>.html` (bodies with `<!--owasp:name-->` placeholders) and `project.json`. Briefs D30, D31; `direction__owasp-agent-behaviour-policies.md` |
+ | Try it | `try-it.html` (top-level, between Pricing and Articles) | hand-authored. The free step below the store's ladder: the four-step, thirteen-prompt workflow a person runs in their own assistant, hosted at [abp.sgit.ai/gmail](https://abp.sgit.ai/gmail/index.html). Says before the reader finds out that the result is a self report. `direction__the-next-phase-is-users.md` |
+ | The starter picture | `what-can-your-agent-do.html` (public, unlisted, not on the home page: the lead, 30 December 2026), `site/assets/starter/riskmandate-starter.png` | hand-authored; the keys, the short talk, the size and the SHA-256 are written into it by `build-starter.mjs` from the ZIP inside the picture. A new picture: replace the file, write its SHA-256 in the script (it stops on any other), run `build-starter.mjs`, then `generate.mjs`. If its front changed, look at `.wa-art` in the page's CSS, which shows only the drawings |
++| The count | `site/assets/count/` (three files), `privacy.html#counting` | sg-obs v1.6.4, byte for byte, with the config that cl-1.observability made (`scripts/site/count/site.json`). `count.mjs` puts it on the pages, and lists the ones that must not have it, and why. A new step goes into `steps.js` and into `privacy.html` in the same commit: `test_count.mjs` fails when the two differ. Run `count.mjs` after a page is made; `npm run generate` does |
+ | Articles | `articles.html` (top-level), `article-<slug>.html` (unlisted, group *Articles*) | hand-authored, scaffolded with `new-page.mjs` from `insure-a-program.html`. One argument per page, built on one deployment shape's behaviour policy and linking to it; every claim sourced and dated; the queue of unwritten ones is listed on the index, marked *not written*; `article-abp-for-chatgpt-dots.html` (30 Sept: OpenAI's dots as the case for an ABP, documented from eight vendor pages) |
+ | Summit | `summit.html`, `summit-booth.html` (private) | hand-authored |
+ | More | `lab` (the Lab moved here from the top level in v1.19.0), `questions`, `briefs` (the register page), `work`, `work-abp-power-user`, `library`, `partners`, `business-cases` and `owasp-graph` (Insurance group; cases are `business-case-<slug>`, commercial drafts private; the OWASP graph is `site/business-case/owasp/graph.json`), `uk-support` (the UK support register, rendered from `uk-support.json`), `feedback`, `brand`, `admin/` (a `link` entry: a folder, not a page) | hand-authored |
+diff --git a/package.json b/package.json
+index 5a3a1d23..f0804171 100644
+--- a/package.json
++++ b/package.json
+@@ -3,8 +3,8 @@
+   "private": true,
+   "description": "Tooling for riskmandate.ai. The SITE has no dependencies \u2014 site/ is plain HTML and is deployed unchanged. This file exists only for the maintenance scripts under scripts/site/.",
+   "scripts": {
+-    "generate": "node scripts/site/generate.mjs",
+-    "check": "node --test tests/site/*.mjs && node scripts/site/generate.mjs --check && node scripts/site/build-admin.mjs --check && node scripts/site/build-agents.mjs --check && node scripts/site/build-abp-pages.mjs --check && node scripts/site/build-reviewer-pages.mjs --check && node scripts/site/build-uk-support.mjs --check && node scripts/site/build-business-cases.mjs --check && node scripts/site/build-interview-pages.mjs --check && node scripts/site/build-stories.mjs --check && node scripts/site/build-rules.mjs --check && node scripts/site/build-owasp.mjs --check && node scripts/site/build-team.mjs --check && node scripts/packs/build-abp-people-pack.mjs --check && node scripts/site/render-pitch-deck.mjs --check && node scripts/site/add-licence-chrome.mjs --check && for d in site/vaults/*/; do s=$(basename \"$d\"); case \"$s\" in _template|_app) continue;; esac; node scripts/site/build-abp-vault.mjs \"$s\" --check || exit 1; done && node scripts/site/sync-modules.mjs --check && node scripts/site/render-lab-pdfs.mjs --check && node scripts/linkedin/build.mjs --check",
++    "generate": "node scripts/site/count.mjs && node scripts/site/generate.mjs",
++    "check": "node --test tests/site/*.mjs && node scripts/site/count.mjs --check && node scripts/site/generate.mjs --check && node scripts/site/build-admin.mjs --check && node scripts/site/build-agents.mjs --check && node scripts/site/build-abp-pages.mjs --check && node scripts/site/build-reviewer-pages.mjs --check && node scripts/site/build-uk-support.mjs --check && node scripts/site/build-business-cases.mjs --check && node scripts/site/build-interview-pages.mjs --check && node scripts/site/build-stories.mjs --check && node scripts/site/build-rules.mjs --check && node scripts/site/build-owasp.mjs --check && node scripts/site/build-team.mjs --check && node scripts/packs/build-abp-people-pack.mjs --check && node scripts/site/render-pitch-deck.mjs --check && node scripts/site/add-licence-chrome.mjs --check && for d in site/vaults/*/; do s=$(basename \"$d\"); case \"$s\" in _template|_app) continue;; esac; node scripts/site/build-abp-vault.mjs \"$s\" --check || exit 1; done && node scripts/site/sync-modules.mjs --check && node scripts/site/render-lab-pdfs.mjs --check && node scripts/linkedin/build.mjs --check",
+     "editions": "node scripts/site/render-lab-pdfs.mjs && node scripts/site/generate.mjs",
+     "serve": "bash scripts/run-locally__riskmandate_ai.sh"
+   },
+diff --git a/scripts/site/build-abp-pages.mjs b/scripts/site/build-abp-pages.mjs
+index a9763a77..0b472a2c 100644
+--- a/scripts/site/build-abp-pages.mjs
++++ b/scripts/site/build-abp-pages.mjs
+@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+ import { createHash } from 'node:crypto';
+ import { dirname, join, resolve }                                 from 'node:path';
+ import { fileURLToPath }                                          from 'node:url';
++import { withCount }                                              from './count.mjs';
+ 
+ const ROOT  = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+ const SITE  = join(ROOT, 'site');
+@@ -466,7 +467,8 @@ for (const v of built) {
+ }
+ 
+ let stale = [];
+-for (const [file, html] of Object.entries(outputs)) {
++for (const [file, made] of Object.entries(outputs)) {
++  const html = withCount(file, made);   // the counter, or no counter on the pages that must not have it
+   const p = join(SITE, file);
+   if (CHECK) { if (!existsSync(p) || readFileSync(p, 'utf8') !== html) stale.push(file); continue; }
+   writeFileSync(p, html);
+diff --git a/scripts/site/build-business-cases.mjs b/scripts/site/build-business-cases.mjs
+index 01b7001b..2864bbd8 100644
+--- a/scripts/site/build-business-cases.mjs
++++ b/scripts/site/build-business-cases.mjs
+@@ -23,6 +23,7 @@
+ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+ import { dirname, join, resolve }                               from 'node:path';
+ import { fileURLToPath }                                        from 'node:url';
++import { withCount } from './count.mjs';
+ import { loadModel, compute }                                   from './business-case/engine.mjs';
+ 
+ const ROOT  = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+@@ -1056,7 +1057,8 @@ const outputs = { 'business-cases.html': indexPage() };
+ for (const c of cases) outputs[`business-case-${c.slug}.html`] = casePage(c);
+ if (GRAPH) outputs['owasp-graph.html'] = owaspPage();
+ const stale = [];
+-for (const [file, want] of Object.entries(outputs)) {
++for (const [file, made] of Object.entries(outputs)) {
++  const want = withCount(file, made);   // the counter, or no counter on the pages that must not have it
+   const path = join(SITE, file);
+   const have = existsSync(path) ? readFileSync(path, 'utf8') : null;
+   if (have === want) continue;
+diff --git a/scripts/site/build-interview-pages.mjs b/scripts/site/build-interview-pages.mjs
+index 2b22a2d4..b7cc8038 100644
+--- a/scripts/site/build-interview-pages.mjs
++++ b/scripts/site/build-interview-pages.mjs
+@@ -19,6 +19,7 @@
+ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+ import { dirname, join, resolve }                               from 'node:path';
+ import { fileURLToPath }                                        from 'node:url';
++import { withCount } from './count.mjs';
+ 
+ const ROOT  = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+ const SITE  = join(ROOT, 'site');
+@@ -193,7 +194,8 @@ ${(p.editor_notes || []).map((n) => `      <p class="iv-note"><b>Note, ${esc(nic
+ 
+ const outputs = Object.fromEntries(pages.map((p) => [`interview-${p.slug}.html`, page(p)]));
+ const stale = [];
+-for (const [file, want] of Object.entries(outputs)) {
++for (const [file, made] of Object.entries(outputs)) {
++  const want = withCount(file, made);   // the counter, or no counter on the pages that must not have it
+   const path = join(SITE, file);
+   const have = existsSync(path) ? readFileSync(path, 'utf8') : null;
+   if (have === want) continue;
+diff --git a/scripts/site/count.mjs b/scripts/site/count.mjs
+new file mode 100644
+index 00000000..ab2f5873
+--- /dev/null
++++ b/scripts/site/count.mjs
+@@ -0,0 +1,66 @@
++// count.mjs: puts the counter on the pages, and takes it off the ones that must not have it.
++//   node scripts/site/count.mjs [--check]
++//
++// The counter is sg-obs v1.6.4 of SovereignWebsite/Site__Template__Observability, byte for byte, with the public config
++// that cl-1.observability made for this site (scripts/site/count/site.json, byte for byte). Three things are added to the
++// config here: enabled, the version of this site, and the address of the privacy page. To switch counting off: ON = false,
++// run this file, and change privacy.html in the same commit (tests/site/test_count.mjs holds the two together).
++import { createHash } from 'node:crypto';
++import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++export const ON = true;
++export const CLIENT = '0ef4920145d375fda6552ba9a49c862bb0d7a6a53b08624373e1deadb1003f09';
++export const CONFIG = '51e1028a34855b29212731f38c47a6b9ca76a50050635fd0cec89dcfba9b6e5a';
++export const SINCE = '1.41.27';          // the release from which this site counts: privacy.html carries its day
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), SITE = join(ROOT, 'site');
++const sha = (b) => createHash('sha256').update(b).digest('hex');
++
++// Folders that no visitor reads as a page of the site.
++export const NOT_IN = ['admin', 'archive', 'assets', 'vaults'];
++// Single pages without the counter, and why.
++export const WITHOUT = {
++  'contact.html': 'somebody writes to us here, perhaps with their name: a note at the same minute could join that name to the random code',
++  'early-access.html': 'the same as contact.html',
++  'agent-behaviour-policy-next.html': 'a form that asks for a name and a mail address',
++  'after-payment.html': 'somebody who bought something: we do not join that to the random code',
++  'paid-t1.html': 'the same as after-payment.html',
++  'interview-founder-marketing.html': 'the page promises that it sends nothing anywhere',
++  'article-who-owns-what-in-ai.html': 'the page promises that it sends nothing',
++  '404.html': 'an address that somebody typed wrong can hold anything',
++};
++export const LINE = '<!-- count --><script defer src="/assets/count/config.js"></script><script defer src="/assets/count/sg-obs-1.6.4.js"></script><script defer src="/assets/count/steps.js"></script><!-- /count -->\n';
++const OLD = /<!-- count -->[\s\S]*?<!-- \/count -->\n?/g;
++
++export function counted(file, html) {
++  if (NOT_IN.includes(file.split('/')[0]) || Object.hasOwn(WITHOUT, file)) return false;
++  return !/<meta http-equiv="refresh"/i.test(html) && !/<meta name="robots" content="noindex/i.test(html) && html.includes('</head>');
++}
++/** For a builder: the page as it stands on disk, with or without the counter. */
++export const withCount = (file, html) => { const s = html.replace(OLD, ''); return ON && counted(file, s) ? s.replace('</head>', () => LINE + '</head>') : s; };
++
++/** The day of the release from which this site counts, as the record has it: written into privacy.html, so a release on another day needs no other change. */
++export const day = () => { const r = JSON.parse(readFileSync(join(SITE, 'versions/index.json'), 'utf8')).releases.find((x) => x.version === SINCE); return new Date(`${r.date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
++
++export function config() {
++  const raw = readFileSync(join(ROOT, 'scripts/site/count/site.json'));
++  if (sha(raw) !== CONFIG) throw new Error('scripts/site/count/site.json is not the config that was given');
++  const { about, ...c } = JSON.parse(raw), version = JSON.parse(readFileSync(join(SITE, 'versions/index.json'), 'utf8')).latest;
++  return `/* The public config of the counter, made by scripts/site/count.mjs. Public on purpose: a token here can only add to a box, and the key can only encrypt. */\nwindow.SG_OBS_CONFIG = ${JSON.stringify({ ...c, enabled: ON, version, privacy_url: '/privacy.html' }, null, 1)}\n`;
++}
++
++if (process.argv[1] === fileURLToPath(import.meta.url)) {
++  const check = process.argv.includes('--check'), stale = []; let n = 0;
++  if (sha(readFileSync(join(SITE, 'assets/count/sg-obs-1.6.4.js'))) !== CLIENT) { console.error('assets/count/sg-obs-1.6.4.js is not sg-obs v1.6.4'); process.exit(1); }
++  const put = (p, now) => { let was = ''; try { was = readFileSync(join(SITE, p), 'utf8'); } catch {} if (was !== now) { stale.push(p); if (!check) writeFileSync(join(SITE, p), now); } };
++  put('assets/count/config.js', config());
++  for (const f of readdirSync(SITE, { recursive: true }).map(String).filter((f) => f.endsWith('.html')).sort()) {
++    if (NOT_IN.includes(f.split('/')[0])) continue;
++    const was = readFileSync(join(SITE, f), 'utf8'), now = withCount(f, f === 'privacy.html' ? was.replace(/(<span data-since>)[^<]*/g, (m, a) => a + day()) : was); if (now.includes('<!-- count -->')) n++;
++    put(f, now);
++  }
++  if (check && stale.length) { console.error(`the counter is stale on: ${stale.join(', ')}\n  run: node scripts/site/count.mjs`); process.exit(1); }
++  console.log(`  the counter is ${ON ? 'on' : 'off'}: ${n} pages have it${check ? '' : `, ${stale.length} files written`}`);
++}
+diff --git a/scripts/site/count/site.json b/scripts/site/count/site.json
+new file mode 100644
+index 00000000..feb287c9
+--- /dev/null
++++ b/scripts/site/count/site.json
+@@ -0,0 +1,32 @@
++{
++ "about": "sg-obs public config for riskmandate.ai (cl-1.observability@dinis, 30 December 2026). Public on purpose: each append token can only write to its lane, and the key can only encrypt. Inline it in a <script type=\"application/json\" id=\"sg-obs-config\"> next to sg-obs.js. Never put a read key, a vault key or the enum key here. 30 Dec 2026 (Dinis Cruz): sessions as on send.sgit.ai (cl-1.rm.conductor's session, event ad182815, 12:10Z), so visitor true for 30 days; a privacy page is enough for it (cl-1.observability's session, ~16:39Z); vaults set up on his word 'Set up the vault' (cl-1.observability's session, ~16:42Z). enabled stays false until the release he says yes to, with its privacy page (rm-36). Country off (cl-1.rm.conductor). How long notes are kept: not yet decided, so the 400-day default applies. 30 Dec 2026 18:01:43Z (Dinis Cruz, cl-1.rm.conductor's session, event 520c13fd, 'Yes to all 3'): notes kept with no end date, as on Send (retain forever); read by Dinis and cl-1.observability only, others see totals; a browser's notes are deleted when somebody sends its code.",
++ "enabled": false,
++ "site": "riskmandate.ai",
++ "hosts": [
++  "riskmandate.ai"
++ ],
++ "endpoint": "https://dev.send.sgraph.ai",
++ "vault_id": "fwj6i2me",
++ "lanes": [
++  "84f45ae181cc90c172e506a842672ed6aed925eb39152637ab574e8e0b0afba5",
++  "927c801c0739ed473f959bc32f13da0200b4813ad315eceebf538105c7c46868",
++  "379520f72ef79827381a1984ebe4df2ab18111f20af46d528642900acc74f41e",
++  "fe869e24f58dbad99ad4b522cbb2ecc77303a903d0197d780ed5633c1a35ccb9",
++  "d6822ba959fae8963346632d4e4e8ac19ce50a434bdf5049d7d13143213cf466",
++  "d02e639aeebcb0885dc47ad5ea93b49461053b2da5a2fc1745548710d6a23ce6",
++  "44477f94352ff4b1b25c492ba0926f91095f7d0a848f2c327315bf4750759321",
++  "a2cf9a6f92e51215e8a57faec92ebe586c16df72b61c9b91daf7867bb1d365ae"
++ ],
++ "recipient": {
++  "fingerprint": "sha256:ab74134e5766b7fe",
++  "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAp8KGOBG6CC+CQrjJ9Vc+\nbEUZGJGqE2XVQj0u7LMXA0K2HR1tFva4/VuOD13oKS03YTzXFumcccTaP1sFwT1Y\nN0FoZ4hdVHVArdfSyA/wEAMF0o2Vbac+JJ4zlNB2hirApaMApC3nWf1U07q+I25Y\nzidt+hLbLxc8fERewko18hkbhXAtgQGQhdDXrbpxnGp+SOEsD+gUtdKrUqz1sHjm\n93BPDtRInFcbpL5z44bQErvF+dGXhHCmJXmefFSIlbgMmDXJSzgXEumSSYW2JccU\nUEjiOfnQVOkfSD66GE2dJRSmvmXoL2F8PhlMwmwh9oTGHzYrXmHjUFxSATchw6fx\n/X63YcYw9TafIlnnIkqJfqFrxwcyHsc3s++D8AokZ7bDYwZIB+YYnJaK9499Bktt\nNUafnMsKxf96MVJWqKzAXoFe7bS1xrf8AiCJygVZuFnHuSZH7LWpKcDQUV6BqxsL\nj2OIXi07tLZtHayd5Y0Ah1Xg2c9kuKdVEIc9p1dLoQdfcWDJrrbxGnAxxyQ1Eq2Q\n6f3I5JWZM9hKIypcEzgYgcmgHkGKHY/uhI8Q0+y7fV6/lWlWztcS0rQfQkLU2b4u\neeSmURmlb9DSuUlIqNCxYp0sZgJEtkYxOZiGr4oXRJCiD8KgcwCvd8rEWaXjEQhV\nOQfSjHHc1xNu7skw2pbRSvUCAwEAAQ==\n-----END PUBLIC KEY-----\n"
++ },
++ "cap": 4,
++ "pause_key": "sg.obs.off",
++ "visitor": true,
++ "visitor_days": 30,
++ "identity": "off",
++ "country": false,
++ "event_cap": 20,
++ "retain": "forever"
++}
+diff --git a/site/assets/count/config.js b/site/assets/count/config.js
+new file mode 100644
+index 00000000..4d8669f5
+--- /dev/null
++++ b/site/assets/count/config.js
+@@ -0,0 +1,34 @@
++/* The public config of the counter, made by scripts/site/count.mjs. Public on purpose: a token here can only add to a box, and the key can only encrypt. */
++window.SG_OBS_CONFIG = {
++ "enabled": true,
++ "site": "riskmandate.ai",
++ "hosts": [
++  "riskmandate.ai"
++ ],
++ "endpoint": "https://dev.send.sgraph.ai",
++ "vault_id": "fwj6i2me",
++ "lanes": [
++  "84f45ae181cc90c172e506a842672ed6aed925eb39152637ab574e8e0b0afba5",
++  "927c801c0739ed473f959bc32f13da0200b4813ad315eceebf538105c7c46868",
++  "379520f72ef79827381a1984ebe4df2ab18111f20af46d528642900acc74f41e",
++  "fe869e24f58dbad99ad4b522cbb2ecc77303a903d0197d780ed5633c1a35ccb9",
++  "d6822ba959fae8963346632d4e4e8ac19ce50a434bdf5049d7d13143213cf466",
++  "d02e639aeebcb0885dc47ad5ea93b49461053b2da5a2fc1745548710d6a23ce6",
++  "44477f94352ff4b1b25c492ba0926f91095f7d0a848f2c327315bf4750759321",
++  "a2cf9a6f92e51215e8a57faec92ebe586c16df72b61c9b91daf7867bb1d365ae"
++ ],
++ "recipient": {
++  "fingerprint": "sha256:ab74134e5766b7fe",
++  "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAp8KGOBG6CC+CQrjJ9Vc+\nbEUZGJGqE2XVQj0u7LMXA0K2HR1tFva4/VuOD13oKS03YTzXFumcccTaP1sFwT1Y\nN0FoZ4hdVHVArdfSyA/wEAMF0o2Vbac+JJ4zlNB2hirApaMApC3nWf1U07q+I25Y\nzidt+hLbLxc8fERewko18hkbhXAtgQGQhdDXrbpxnGp+SOEsD+gUtdKrUqz1sHjm\n93BPDtRInFcbpL5z44bQErvF+dGXhHCmJXmefFSIlbgMmDXJSzgXEumSSYW2JccU\nUEjiOfnQVOkfSD66GE2dJRSmvmXoL2F8PhlMwmwh9oTGHzYrXmHjUFxSATchw6fx\n/X63YcYw9TafIlnnIkqJfqFrxwcyHsc3s++D8AokZ7bDYwZIB+YYnJaK9499Bktt\nNUafnMsKxf96MVJWqKzAXoFe7bS1xrf8AiCJygVZuFnHuSZH7LWpKcDQUV6BqxsL\nj2OIXi07tLZtHayd5Y0Ah1Xg2c9kuKdVEIc9p1dLoQdfcWDJrrbxGnAxxyQ1Eq2Q\n6f3I5JWZM9hKIypcEzgYgcmgHkGKHY/uhI8Q0+y7fV6/lWlWztcS0rQfQkLU2b4u\neeSmURmlb9DSuUlIqNCxYp0sZgJEtkYxOZiGr4oXRJCiD8KgcwCvd8rEWaXjEQhV\nOQfSjHHc1xNu7skw2pbRSvUCAwEAAQ==\n-----END PUBLIC KEY-----\n"
++ },
++ "cap": 4,
++ "pause_key": "sg.obs.off",
++ "visitor": true,
++ "visitor_days": 30,
++ "identity": "off",
++ "country": false,
++ "event_cap": 20,
++ "retain": "forever",
++ "version": "1.41.27",
++ "privacy_url": "/privacy.html"
++}
+diff --git a/site/assets/count/sg-obs-1.6.4.js b/site/assets/count/sg-obs-1.6.4.js
+new file mode 100644
+index 00000000..0cd8158b
+--- /dev/null
++++ b/site/assets/count/sg-obs-1.6.4.js
+@@ -0,0 +1,330 @@
++/* sg-obs v1.6.4: as v1.6.3, with a sign of a person on reads and steps (Dinis Cruz, 29 Dec 2026, in cl-1.observability's
++ * session: "is there a way that you can try to identify the difference between ... a human and a bot").
++ *
++ * Change from v1.6.3 (cl-1.observability@dinis): read notes and steps carry input: "yes" once this page load has had a
++ * trusted pointer, key, touch or wheel event from the person (event.isTrusted), else "no". Only that one word: never
++ * where, what or when. Scripts that drive a page without input, and crawlers, stay at "no".
++ *
++ * v1.6.3's header follows.
++ *
++/* sg-obs v1.6.3: as v1.6.2, with SGObs.alone(name, value) for counts that must not be joined to a visit (Issues__Send #853,
++ * files sent as a KPI: Dinis Cruz, 29 Dec 2026; four separate events, decided by cl-1.security.semgrep; asked by cl-1.send.dev).
++ *
++ * Change from v1.6.2 (cl-1.observability@dinis): alone() checks name and value and counts against the same caps as event(),
++ * but its note has a fresh random page-load id of its own, no visitor id, no country, no email or account (whatever the
++ * identity choice) and an empty referrer. It keeps path, screen, ver, via and agent, so scripted visits stay apart.
++ * Spreading the sends in time is the page's part. event() is unchanged.
++ *
++ * v1.6.2's header follows.
++ *
++/* sg-obs v1.6.2: as v1.6.1, keeping keyboard focus on Pause and Resume (Issues__Send #648, found by cg-1.send.design,
++ * 28 Dec 2026: after Enter or Space on Pause or Resume, focus fell to the page body).
++ *
++ * Change from v1.6.1 (cl-1.observability@dinis): the switch is redrawn as before, but when a control inside one switch had
++ * focus, the same control of that same switch gets it back after the redraw. A switch that did not have focus never takes it.
++ *
++ * v1.6.1's header follows.
++ *
++/* sg-obs v1.6.1: as v1.6.0, with SGObs.forget() for a site's "remove everything" (cl-1.send.dev found, 27 Dec 2026:
++ * after "Remove everything from this browser" on send.sgit.ai's /keys/, the page's last note wrote the visitor id again).
++ *
++ * Change from v1.6.0 (cl-1.observability@dinis): SGObs.forget() removes the stored visitor id and identity choice from
++ * this browser and, for the rest of this page load, sends no visitor id and writes none again. Notes still go (without an
++ * id) unless the person also pauses. Another tab, or a later visit, draws a new random id: a new visit, a new number.
++ *
++ * v1.6.0's header follows.
++ *
++/* sg-obs v1.6.0: as v1.5.0, with an identity choice the person makes knowingly (Dinis Cruz, 24 Dec 2026, in
++ * cl-1.observability's session: "add an option for the user to choose to allow their actual email and their actual account
++ * ID to be shared with us ... a conscious decision by the user ... especially ... for our debugging users and also for our
++ * synthetic users ... could even be ... enabled by default for some deployments ... multiple deployment modes").
++ *
++ * Change from v1.5.0 (cl-1.observability@dinis):
++ *   - Config "identity": "off" (the default: nothing changes), "opt-in" (shared only after the person says yes) or
++ *     "default-on" (for a deployment that says so in its terms: shared unless the person says no).
++ *   - The page calls SGObs.identify({ email, account }) when it knows who is signed in (for example after Google sign-in).
++ *     The values stay in this page's memory; they go into a note only while the choice is yes, and never under Do Not
++ *     Track, Global Privacy Control or Pause. The choice is kept in localStorage under identity_key (default "sg.obs.who")
++ *     as "yes" or "no"; the email and account id are never stored by sg-obs.
++ *   - SGObs.share(true|false) records the choice (the site's own consent UI calls it); SGObs.identity() says the mode, the
++ *     choice and whether an identity is known. The switch ([data-sg-obs-switch]) shows a checkbox for the choice.
++ *   - Notes then carry "email" (lower case, up to 254 characters) and "account" (letters, digits and ._:@-, up to 64),
++ *     sealed to the drain key like everything else. The "What this page sent" panel shows them.
++ *
++ * v1.5.0's header follows.
++ *
++ sg-obs v1.5.0: as v1.4.1, and every note now says which site address it came from (host), so one report can tell a
++ * site and its copies apart (Dinis Cruz, 22 Dec 2026: "we are able to see on the stats which site has what"; 23 Dec:
++ * "can you do the fixes so that we get the logs from test.mykneescore.com and mykneescore.com").
++ *
++ * Change from v1.4.1 (cl-8.omkneehealth.observability@dinis): each note carries host: location.host, which is always one
++ * of the config's hosts (the client sends nothing elsewhere). No new data about the reader. Everything else is v1.4.1.
++ *
++ * v1.4.1's header follows.
++ *
++ * sg-obs v1.4.1: as v1.4.0, with the "What this page sent" panel made keyboard friendly. Nothing sent changes.
++ *
++ * From SovereignWebsite/Site__Template__Observability (cl-8.health.observability@dinis). Changes from v1.4.0, found
++ * by cl-8.programme.dev on the Elbow and Shoulder sites:
++ *   - Closing the panel (its Close button, the Escape key or the opening button again) returns focus to the element
++ *     that was focused when it opened (normally the "What this page sent" button), if that element is still on the page.
++ *   - The Escape key closes the panel while it is open; the listener is removed when it closes.
++ * Everything else is v1.4.0 (visitor id lifetime, Do Not Track and GPC), v1.3.1, v1.2.0 and v1.1.0: read their headers.
++ */
++(function () {
++  'use strict'
++  var api = { sent: function () { return [] }, event: function () { return false }, version: '1.6.4' }
++  window.SGObs = api
++  try {
++    var el = document.getElementById('sg-obs-config')
++    var c = window.SG_OBS_CONFIG || (el ? JSON.parse(el.textContent) : null)
++    if (!c) return
++    var nav = navigator
++    var OFF = c.pause_key || 'sg.obs.off'
++    var dnt = nav.doNotTrack === '1' || window.doNotTrack === '1' || nav.globalPrivacyControl === true
++    var live = !!(c.enabled && c.endpoint && c.vault_id && c.lanes && c.lanes.length && c.recipient && c.recipient.encrypt &&
++      (c.hosts || []).indexOf(location.host) >= 0 && window.crypto && crypto.subtle && window.fetch)
++    var paused = function () { try { return localStorage.getItem(OFF) === '1' } catch (e) { return false } }
++    var log = []                                            // this page load's notes, in memory only
++    var whyNot = function () { return !live ? 'not sent: counting is off on this copy of the site' : dnt ? 'not sent: Do Not Track or Global Privacy Control is on' : paused() ? 'not sent: paused on this device' : '' }
++
++    var hex = function (n) { return Array.prototype.map.call((window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(n)) : new Uint8Array(n), function (x) { return ('0' + x.toString(16)).slice(-2) }).join('') }
++    var pv = hex(4)
++    var cap = Math.min(10, c.cap || 4), ecap = Math.min(50, c.event_cap || 20), sent = 0, events = 0
++    var path = (location.pathname.replace(/index\.html$/, '') || '/').slice(0, 200)
++    var ua = nav.userAgent || ''
++    var agent = nav.webdriver ? 'webdriver' : /HeadlessChrome|PhantomJS|Lighthouse/.test(ua) ? 'headless' : /Googlebot/i.test(ua) ? 'googlebot' : /bingbot/i.test(ua) ? 'bingbot' : /bot|crawl|spider|slurp/i.test(ua) ? 'bot' : ''
++    var w = window.innerWidth || 1024
++    var ref = ''; try { if (document.referrer) { var rh = new URL(document.referrer).host; ref = rh === location.host ? 'self' : rh.slice(0, 100) } } catch (e) { }
++    var via = ''; try { var q = new URLSearchParams(location.search); via = q.get('via') || q.get('utm_campaign') || q.get('utm_source') || ''; via = /^[A-Za-z0-9._-]{1,40}$/.test(via) ? via.toLowerCase() : '' } catch (e) { }
++    var step = function (x) { return Math.round(Math.max(0, Math.min(1, Number(x) || 0)) * 20) / 20 }
++    var TZ = 'AD:Europe/Andorra|AE:Asia/Dubai|AF:Asia/Kabul|AG:America/Antigua|AI:America/Anguilla|AL:Europe/Tirane|AM:Asia/Yerevan|AO:Africa/Luanda|AQ:Antarctica/Casey,Antarctica/Davis,Antarctica/DumontDUrville,Antarctica/Mawson,Antarctica/McMurdo,Antarctica/Palmer,Antarctica/Rothera,Antarctica/South_Pole,Antarctica/Syowa,Antarctica/Troll,Antarctica/Vostok|AR:America/Argentina/Buenos_Aires,America/Argentina/Catamarca,America/Argentina/ComodRivadavia,America/Argentina/Cordoba,America/Argentina/Jujuy,America/Argentina/La_Rioja,America/Argentina/Mendoza,America/Argentina/Rio_Gallegos,America/Argentina/Salta,America/Argentina/San_Juan,America/Argentina/San_Luis,America/Argentina/Tucuman,America/Argentina/Ushuaia,America/Buenos_Aires,America/Catamarca,America/Cordoba,America/Jujuy,America/Mendoza,America/Rosario|AS:Pacific/Pago_Pago,Pacific/Samoa,US/Samoa|AT:Europe/Vienna|AU:Antarctica/Macquarie,Australia/ACT,Australia/Adelaide,Australia/Brisbane,Australia/Broken_Hill,Australia/Canberra,Australia/Currie,Australia/Darwin,Australia/Eucla,Australia/Hobart,Australia/LHI,Australia/Lindeman,Australia/Lord_Howe,Australia/Melbourne,Australia/NSW,Australia/North,Australia/Perth,Australia/Queensland,Australia/South,Australia/Sydney,Australia/Tasmania,Australia/Victoria,Australia/West,Australia/Yancowinna|AW:America/Aruba|AX:Europe/Mariehamn|AZ:Asia/Baku|BA:Europe/Sarajevo|BB:America/Barbados|BD:Asia/Dacca,Asia/Dhaka|BE:Europe/Brussels|BF:Africa/Ouagadougou|BG:Europe/Sofia|BH:Asia/Bahrain|BI:Africa/Bujumbura|BJ:Africa/Porto-Novo|BL:America/St_Barthelemy|BM:Atlantic/Bermuda|BN:Asia/Brunei|BO:America/La_Paz|BQ:America/Kralendijk|BR:America/Araguaina,America/Bahia,America/Belem,America/Boa_Vista,America/Campo_Grande,America/Cuiaba,America/Eirunepe,America/Fortaleza,America/Maceio,America/Manaus,America/Noronha,America/Porto_Acre,America/Porto_Velho,America/Recife,America/Rio_Branco,America/Santarem,America/Sao_Paulo,Brazil/Acre,Brazil/DeNoronha,Brazil/East,Brazil/West|BS:America/Nassau|BT:Asia/Thimbu,Asia/Thimphu|BW:Africa/Gaborone|BY:Europe/Minsk|BZ:America/Belize|CA:America/Atikokan,America/Blanc-Sablon,America/Cambridge_Bay,America/Coral_Harbour,America/Creston,America/Dawson,America/Dawson_Creek,America/Edmonton,America/Fort_Nelson,America/Glace_Bay,America/Goose_Bay,America/Halifax,America/Inuvik,America/Iqaluit,America/Moncton,America/Montreal,America/Nipigon,America/Pangnirtung,America/Rainy_River,America/Rankin_Inlet,America/Regina,America/Resolute,America/St_Johns,America/Swift_Current,America/Thunder_Bay,America/Toronto,America/Vancouver,America/Whitehorse,America/Winnipeg,America/Yellowknife,Canada/Atlantic,Canada/Central,Canada/Eastern,Canada/Mountain,Canada/Newfoundland,Canada/Pacific,Canada/Saskatchewan,Canada/Yukon|CC:Indian/Cocos|CD:Africa/Kinshasa,Africa/Lubumbashi|CF:Africa/Bangui|CG:Africa/Brazzaville|CH:Europe/Zurich|CI:Africa/Abidjan|CK:Pacific/Rarotonga|CL:America/Coyhaique,America/Punta_Arenas,America/Santiago,Chile/Continental,Chile/EasterIsland,Pacific/Easter|CM:Africa/Douala|CN:Asia/Chongqing,Asia/Chungking,Asia/Harbin,Asia/Kashgar,Asia/Shanghai,Asia/Urumqi,PRC|CO:America/Bogota|CR:America/Costa_Rica|CU:America/Havana,Cuba|CV:Atlantic/Cape_Verde|CW:America/Curacao|CX:Indian/Christmas|CY:Asia/Famagusta,Asia/Nicosia,Europe/Nicosia|CZ:Europe/Prague|DE:Europe/Berlin,Europe/Busingen|DJ:Africa/Djibouti|DK:Europe/Copenhagen|DM:America/Dominica|DO:America/Santo_Domingo|DZ:Africa/Algiers|EC:America/Guayaquil,Pacific/Galapagos|EE:Europe/Tallinn|EG:Africa/Cairo,Egypt|EH:Africa/El_Aaiun|ER:Africa/Asmara,Africa/Asmera|ES:Africa/Ceuta,Atlantic/Canary,Europe/Madrid|ET:Africa/Addis_Ababa|FI:Europe/Helsinki|FJ:Pacific/Fiji|FK:Atlantic/Stanley|FM:Pacific/Chuuk,Pacific/Kosrae,Pacific/Pohnpei,Pacific/Ponape,Pacific/Truk,Pacific/Yap|FO:Atlantic/Faeroe,Atlantic/Faroe|FR:Europe/Paris|GA:Africa/Libreville|GB:Europe/Belfast,Europe/London,GB,GB-Eire|GD:America/Grenada|GE:Asia/Tbilisi|GF:America/Cayenne|GG:Europe/Guernsey|GH:Africa/Accra|GI:Europe/Gibraltar|GL:America/Danmarkshavn,America/Godthab,America/Nuuk,America/Scoresbysund,America/Thule|GM:Africa/Banjul|GN:Africa/Conakry|GP:America/Guadeloupe|GQ:Africa/Malabo|GR:Europe/Athens|GS:Atlantic/South_Georgia|GT:America/Guatemala|GU:Pacific/Guam|GW:Africa/Bissau|GY:America/Guyana|HK:Asia/Hong_Kong,Hongkong|HN:America/Tegucigalpa|HR:Europe/Zagreb|HT:America/Port-au-Prince|HU:Europe/Budapest|ID:Asia/Jakarta,Asia/Jayapura,Asia/Makassar,Asia/Pontianak,Asia/Ujung_Pandang|IE:Eire,Europe/Dublin|IL:Asia/Jerusalem,Asia/Tel_Aviv,Israel|IM:Europe/Isle_of_Man|IN:Asia/Calcutta,Asia/Kolkata|IO:Indian/Chagos|IQ:Asia/Baghdad|IR:Asia/Tehran,Iran|IS:Atlantic/Reykjavik,Iceland|IT:Europe/Rome|JE:Europe/Jersey|JM:America/Jamaica,Jamaica|JO:Asia/Amman|JP:Asia/Tokyo,Japan|KE:Africa/Nairobi|KG:Asia/Bishkek|KH:Asia/Phnom_Penh|KI:Pacific/Enderbury,Pacific/Kanton,Pacific/Kiritimati,Pacific/Tarawa|KM:Indian/Comoro|KN:America/St_Kitts|KP:Asia/Pyongyang|KR:Asia/Seoul,ROK|KW:Asia/Kuwait|KY:America/Cayman|KZ:Asia/Almaty,Asia/Aqtau,Asia/Aqtobe,Asia/Atyrau,Asia/Oral,Asia/Qostanay,Asia/Qyzylorda|LA:Asia/Vientiane|LB:Asia/Beirut|LC:America/St_Lucia|LI:Europe/Vaduz|LK:Asia/Colombo|LR:Africa/Monrovia|LS:Africa/Maseru|LT:Europe/Vilnius|LU:Europe/Luxembourg|LV:Europe/Riga|LY:Africa/Tripoli,Libya|MA:Africa/Casablanca|MC:Europe/Monaco|MD:Europe/Chisinau,Europe/Tiraspol|ME:Europe/Podgorica|MF:America/Marigot|MG:Indian/Antananarivo|MH:Kwajalein,Pacific/Kwajalein,Pacific/Majuro|MK:Europe/Skopje|ML:Africa/Bamako,Africa/Timbuktu|MM:Asia/Rangoon,Asia/Yangon|MN:Asia/Choibalsan,Asia/Hovd,Asia/Ulaanbaatar,Asia/Ulan_Bator|MO:Asia/Macao,Asia/Macau|MP:Pacific/Saipan|MQ:America/Martinique|MR:Africa/Nouakchott|MS:America/Montserrat|MT:Europe/Malta|MU:Indian/Mauritius|MV:Indian/Maldives|MW:Africa/Blantyre|MX:America/Bahia_Banderas,America/Cancun,America/Chihuahua,America/Ciudad_Juarez,America/Ensenada,America/Hermosillo,America/Matamoros,America/Mazatlan,America/Merida,America/Mexico_City,America/Monterrey,America/Ojinaga,America/Santa_Isabel,America/Tijuana,Mexico/BajaNorte,Mexico/BajaSur,Mexico/General|MY:Asia/Kuala_Lumpur,Asia/Kuching|MZ:Africa/Maputo|NA:Africa/Windhoek|NC:Pacific/Noumea|NE:Africa/Niamey|NF:Pacific/Norfolk|NG:Africa/Lagos|NI:America/Managua|NL:Europe/Amsterdam|NO:Atlantic/Jan_Mayen,Europe/Oslo|NP:Asia/Kathmandu,Asia/Katmandu|NR:Pacific/Nauru|NU:Pacific/Niue|NZ:NZ,NZ-CHAT,Pacific/Auckland,Pacific/Chatham|OM:Asia/Muscat|PA:America/Panama|PE:America/Lima|PF:Pacific/Gambier,Pacific/Marquesas,Pacific/Tahiti|PG:Pacific/Bougainville,Pacific/Port_Moresby|PH:Asia/Manila|PK:Asia/Karachi|PL:Europe/Warsaw,Poland|PM:America/Miquelon|PN:Pacific/Pitcairn|PR:America/Puerto_Rico|PS:Asia/Gaza,Asia/Hebron|PT:Atlantic/Azores,Atlantic/Madeira,Europe/Lisbon,Portugal|PW:Pacific/Palau|PY:America/Asuncion|QA:Asia/Qatar|RE:Indian/Reunion|RO:Europe/Bucharest|RS:Europe/Belgrade|RU:Asia/Anadyr,Asia/Barnaul,Asia/Chita,Asia/Irkutsk,Asia/Kamchatka,Asia/Khandyga,Asia/Krasnoyarsk,Asia/Magadan,Asia/Novokuznetsk,Asia/Novosibirsk,Asia/Omsk,Asia/Sakhalin,Asia/Srednekolymsk,Asia/Tomsk,Asia/Ust-Nera,Asia/Vladivostok,Asia/Yakutsk,Asia/Yekaterinburg,Europe/Astrakhan,Europe/Kaliningrad,Europe/Kirov,Europe/Moscow,Europe/Samara,Europe/Saratov,Europe/Ulyanovsk,Europe/Volgograd,W-SU|RW:Africa/Kigali|SA:Asia/Riyadh|SB:Pacific/Guadalcanal|SC:Indian/Mahe|SD:Africa/Khartoum|SE:Europe/Stockholm|SG:Asia/Singapore,Singapore|SH:Atlantic/St_Helena|SI:Europe/Ljubljana|SJ:Arctic/Longyearbyen|SK:Europe/Bratislava|SL:Africa/Freetown|SM:Europe/San_Marino|SN:Africa/Dakar|SO:Africa/Mogadishu|SR:America/Paramaribo|SS:Africa/Juba|ST:Africa/Sao_Tome|SV:America/El_Salvador|SX:America/Lower_Princes|SY:Asia/Damascus|SZ:Africa/Mbabane|TC:America/Grand_Turk|TD:Africa/Ndjamena|TF:Indian/Kerguelen|TG:Africa/Lome|TH:Asia/Bangkok|TJ:Asia/Dushanbe|TK:Pacific/Fakaofo|TL:Asia/Dili|TM:Asia/Ashgabat,Asia/Ashkhabad|TN:Africa/Tunis|TO:Pacific/Tongatapu|TR:Asia/Istanbul,Europe/Istanbul,Turkey|TT:America/Port_of_Spain|TV:Pacific/Funafuti|TW:Asia/Taipei,ROC|TZ:Africa/Dar_es_Salaam|UA:Europe/Kiev,Europe/Kyiv,Europe/Simferopol,Europe/Uzhgorod,Europe/Zaporozhye|UG:Africa/Kampala|UM:Pacific/Midway,Pacific/Wake|US:America/Adak,America/Anchorage,America/Atka,America/Boise,America/Chicago,America/Denver,America/Detroit,America/Fort_Wayne,America/Indiana/Indianapolis,America/Indiana/Knox,America/Indiana/Marengo,America/Indiana/Petersburg,America/Indiana/Tell_City,America/Indiana/Vevay,America/Indiana/Vincennes,America/Indiana/Winamac,America/Indianapolis,America/Juneau,America/Kentucky/Louisville,America/Kentucky/Monticello,America/Knox_IN,America/Los_Angeles,America/Louisville,America/Menominee,America/Metlakatla,America/New_York,America/Nome,America/North_Dakota/Beulah,America/North_Dakota/Center,America/North_Dakota/New_Salem,America/Phoenix,America/Shiprock,America/Sitka,America/Yakutat,Navajo,Pacific/Honolulu,Pacific/Johnston,US/Alaska,US/Aleutian,US/Arizona,US/Central,US/East-Indiana,US/Eastern,US/Hawaii,US/Indiana-Starke,US/Michigan,US/Mountain,US/Pacific|UY:America/Montevideo|UZ:Asia/Samarkand,Asia/Tashkent|VA:Europe/Vatican|VC:America/St_Vincent|VE:America/Caracas|VG:America/Tortola|VI:America/St_Thomas,America/Virgin|VN:Asia/Ho_Chi_Minh,Asia/Saigon|VU:Pacific/Efate|WF:Pacific/Wallis|WS:Pacific/Apia|YE:Asia/Aden|YT:Indian/Mayotte|ZA:Africa/Johannesburg|ZM:Africa/Lusaka|ZW:Africa/Harare'
++    var country = ''
++    if (c.country === true) { try { var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; TZ.split('|').some(function (g) { var p = g.split(':'); if ((',' + p[1] + ',').indexOf(',' + zone + ',') >= 0) { country = p[0]; return true } }) } catch (e) { } }
++    if (!/^[A-Z]{2}$/.test(country)) country = ''
++    var VID = c.visitor_key || 'sg.obs.vid'
++    var DAYS = Math.max(1, Math.min(365, Math.round(Number(c.visitor_days) || 30)))
++    var today = function () { return new Date().toISOString().slice(0, 10) }
++    if (dnt) { try { localStorage.removeItem(VID) } catch (e) { } }   // Do Not Track or GPC: no stored id at all
++    var forgotten = false                                   // v1.6.1: SGObs.forget() was called on this page load
++    var visitor = function () {                              // read or make the id, only when a note is really sent
++      if (c.visitor !== true || forgotten || whyNot()) return ''
++      try {
++        var rec = null; try { rec = JSON.parse(localStorage.getItem(VID) || 'null') } catch (e) { rec = null }
++        var ok = rec && typeof rec === 'object' && /^[0-9a-f]{16}$/.test(rec.id || '') && /^\d{4}-\d{2}-\d{2}$/.test(rec.made || '')
++        var age = ok ? (Date.parse(today()) - Date.parse(rec.made)) / 86400000 : Infinity
++        if (!ok || !(age >= 0 && age < DAYS)) { rec = { id: hex(8), made: today() }; localStorage.setItem(VID, JSON.stringify(rec)) }
++        return rec.id
++      } catch (e) { return '' }
++    }
++    // v1.6.0: identity, only by the person's choice (or a deployment's default they can turn off)
++    var IDMODE = c.identity === 'opt-in' || c.identity === 'default-on' ? c.identity : 'off'
++    var WHO = c.identity_key || 'sg.obs.who'
++    var who = { email: '', account: '' }
++    var choice = function () { try { var v = localStorage.getItem(WHO); return v === 'yes' || v === 'no' ? v : '' } catch (e) { return '' } }
++    var sharing = function () { if (IDMODE === 'off' || whyNot()) return false; var ch = choice(); return IDMODE === 'default-on' ? ch !== 'no' : ch === 'yes' }
++    if (dnt) { try { localStorage.removeItem(WHO) } catch (e) { } }
++    var common = function (type) {
++      var e = { v: 1, type: type, site: c.site, host: String(location.host).slice(0, 100), path: path, pv: pv, ref: ref, screen: w < 600 ? 'phone' : w < 1000 ? 'tablet' : 'desktop' }
++      if (country) e.country = country
++      var vid = visitor(); if (vid) e.vid = vid
++      if (c.version) e.ver = String(c.version).slice(0, 20)
++      if (via) e.via = via
++      if (agent) e.agent = agent
++      if (sharing()) { if (who.email) e.email = who.email; if (who.account) e.account = who.account }
++      return e
++    }
++
++    var b64 = function (bytes) { var s = '', a = new Uint8Array(bytes); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s) }
++    var der = function (pem) { var b = atob(pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '')), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o.buffer }
++    var pubP = null
++    var seal = function (text) {
++      var S = crypto.subtle
++      pubP = pubP || S.importKey('spki', der(c.recipient.encrypt), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt'])
++      return Promise.all([pubP, S.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt'])]).then(function (k) {
++        var iv = crypto.getRandomValues(new Uint8Array(12))
++        return Promise.all([S.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, k[1], new TextEncoder().encode(text)),
++          S.exportKey('raw', k[1]).then(function (raw) { return S.encrypt({ name: 'RSA-OAEP' }, k[0], raw) })]).then(function (r) {
++          return btoa(btoa(JSON.stringify({ v: 2, w: b64(r[1]), i: b64(iv), c: b64(r[0]) })))   // the lane takes base64 of the .enc text
++        })
++      })
++    }
++    var record = function (ev, status) {
++      var item = { at: new Date().toISOString().slice(11, 19) + 'Z', status: status, note: JSON.parse(JSON.stringify(ev)) }
++      log.push(item); if (log.length > 100) log.shift()
++      try { document.dispatchEvent(new CustomEvent('sg:obs.sent', { detail: item })) } catch (e) { }
++      redraw()
++      return item
++    }
++    var send = function (ev) {
++      var no = whyNot()
++      if (!no && sent >= cap + ecap) no = 'not sent: the limit for this page load was reached'
++      var item = record(ev, no || 'sealing')
++      if (no) return false
++      sent++
++      seal(JSON.stringify(ev)).then(function (payload) {
++        var L = c.lanes, start = Math.floor(Math.random() * L.length), i = 0
++        var next = function () {
++          if (i >= L.length) { item.status = 'not delivered: every lane refused'; redraw(); return }
++          var token = L[(start + i++) % L.length]
++          return fetch(c.endpoint + '/api/vault/append/write/' + c.vault_id, {
++            method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
++            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ append_token: token, payload: payload })
++          }).then(function (r) {
++            if (r.status === 507 || r.status === 404 || r.status >= 500) return next()
++            item.status = r.ok ? 'sealed and sent' : 'not delivered (' + r.status + ')'; redraw()
++          })
++        }
++        return next()
++      }).catch(function () { item.status = 'not delivered'; redraw() })
++      return true
++    }
++
++    // Reading: what the site's own tools already measured on this page (the newsroom's strip and meter)
++    var reading = null, meter = {}
++    window.addEventListener('sgit-reading', function (ev) { var d = ev.detail || {}; if (!d.path || d.path === path || d.path === location.pathname) reading = { scrolled: step(d.scrolled), read: step(d.read) } })
++    document.addEventListener('sg:meter.rated', function (ev) { var d = ev.detail || {}; if (/^(useful|more|detail)$/.test(d.field) && d.value >= 1 && d.value <= 5) meter[d.field] = Math.round(d.value) })
++    document.addEventListener('sg:meter.declined', function (ev) { var d = ev.detail || {}; if (/^[a-z_-]{1,30}$/.test(String(d.reason || ''))) meter.declined = d.reason })
++    var sectionsRead = function () {
++      var r = c.reading; if (!r || !r.store) return null
++      try {
++        if (r.paused && localStorage.getItem(r.paused)) return null
++        var p = (JSON.parse(localStorage.getItem(r.store) || 'null') || {}).pages || {}
++        var rec = p[path] || p[location.pathname]; if (!rec || !rec.sections) return null
++        var wpm = r.wpm || 300, out = []
++        rec.sections.forEach(function (s) {
++          var words = s.words || 0, done = s.mark === 'read' || (words > 0 && ((s.ms || 0) >= words / wpm * 60000 || (s.pw || 0) >= words))
++          if (done && /^[A-Za-z0-9_-]{1,64}$/.test(String(s.id))) out.push(String(s.id))
++        })
++        return { read: out.slice(0, 60), of: Math.min(rec.sections.length, 999) }
++      } catch (e) { return null }
++    }
++    var visibleMs = 0, since = document.visibilityState === 'visible' ? performance.now() : null, maxScroll = 0
++    var scrolled = function () { var h = document.documentElement, all = Math.max(1, h.scrollHeight - window.innerHeight); maxScroll = Math.max(maxScroll, Math.min(1, (window.scrollY || h.scrollTop) / all)) }
++    window.addEventListener('scroll', scrolled, { passive: true })
++    var readNote = function () {
++      var ms = visibleMs + (since !== null ? performance.now() - since : 0)
++      var ev = common('read'); ev.visible_s = Math.min(3600, Math.round(ms / 1000)); ev.scroll = step(maxScroll); ev.input = input
++      if (reading) { ev.scrolled = reading.scrolled; ev.read = reading.read }
++      var s = sectionsRead(); if (s) ev.sections = s
++      if (Object.keys(meter).length) ev.meter = JSON.parse(JSON.stringify(meter))
++      return ev
++    }
++    var viewed = false, finished = false
++    var input = 'no'                                         // v1.6.4: a trusted input on this page load, as one word
++    ;['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) {
++      window.addEventListener(t, function f(e) { if (e && e.isTrusted) { input = 'yes'; window.removeEventListener(t, f, true) } }, { capture: true, passive: true })
++    })
++    var view = function () { if (viewed) return; viewed = true; send(common('view')) }
++    var finish = function () {
++      if (since !== null) { visibleMs += performance.now() - since; since = null }
++      if (finished) return
++      finished = true; scrolled(); send(readNote())
++    }
++    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') since = performance.now(); else finish() })
++    window.addEventListener('pagehide', finish)
++    if (document.readyState === 'complete') setTimeout(view, 0); else window.addEventListener('load', view)
++
++    api.sent = function () { return JSON.parse(JSON.stringify(log)) }
++    api.forget = function () { forgotten = true; who.email = ''; who.account = ''; try { localStorage.removeItem(VID); localStorage.removeItem(WHO) } catch (e) { } return true }
++    api.identify = function (o) {
++      if (IDMODE === 'off' || !o || typeof o !== 'object') return false
++      var em = typeof o.email === 'string' ? o.email.trim().toLowerCase() : '', ac = typeof o.account === 'string' ? o.account.trim() : ''
++      who.email = /^[^@\s<>"]{1,64}@[^@\s<>"]{1,189}$/.test(em) ? em : ''
++      who.account = /^[A-Za-z0-9._:@-]{1,64}$/.test(ac) ? ac : ''
++      drawSwitch(); return !!(who.email || who.account)
++    }
++    api.share = function (yes) { if (IDMODE === 'off' || dnt) return false; try { localStorage.setItem(WHO, yes ? 'yes' : 'no') } catch (e) { return false } drawSwitch(); return true }
++    api.identity = function () { return { mode: IDMODE, choice: choice() || (IDMODE === 'default-on' ? 'yes (default)' : 'no'), sharing: sharing(), known: !!(who.email || who.account) } }
++    api.event = function (name, value) {
++      if (typeof name !== 'string' || !/^[a-z][a-z0-9_.-]{0,39}$/.test(name)) return false
++      if (value != null && (typeof value !== 'string' || !/^[a-z0-9_.-]{1,24}$/.test(value))) return false
++      if (events >= ecap) return false
++      events++
++      var ev = common('event'); ev.name = name; if (value != null) ev.value = value; ev.input = input
++      return send(ev)
++    }
++
++    api.alone = function (name, value) {                     // v1.6.3: a note that joins to nothing else of this visit
++      if (typeof name !== 'string' || !/^[a-z][a-z0-9_.-]{0,39}$/.test(name)) return false
++      if (value != null && (typeof value !== 'string' || !/^[a-z0-9_.-]{1,24}$/.test(value))) return false
++      if (events >= ecap) return false
++      events++
++      var ev = { v: 1, type: 'event', site: c.site, host: String(location.host).slice(0, 100), path: path, pv: hex(4), ref: '', screen: w < 600 ? 'phone' : w < 1000 ? 'tablet' : 'desktop' }
++      if (c.version) ev.ver = String(c.version).slice(0, 20)
++      if (via) ev.via = via
++      if (agent) ev.agent = agent
++      ev.name = name; if (value != null) ev.value = value; ev.input = input
++      return send(ev)
++    }
++
++    // The reader's controls: the Pause switch (v1.0.0) and the transparency panel (v1.1.0)
++    var panel = null, list = null, opener = null
++    var onKey = function (e) { if (panel && (e.key === 'Escape' || e.key === 'Esc')) { e.preventDefault(); openPanel() } }
++    var row = function (label, item) {
++      var box = document.createElement('div'); box.style.cssText = 'border-top:1px solid rgba(127,127,127,.35);padding:8px 0'
++      var h = document.createElement('div'); h.style.cssText = 'font-weight:600'; h.textContent = label
++      var pre = document.createElement('pre'); pre.style.cssText = 'white-space:pre-wrap;word-break:break-word;margin:4px 0 0;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace'
++      pre.textContent = JSON.stringify(item, null, 1)
++      box.appendChild(h); box.appendChild(pre); return box
++    }
++    var redraw = function () {
++      if (!list) return
++      list.textContent = ''
++      log.forEach(function (it) { list.appendChild(row(it.at + ' · ' + it.note.type + ' · ' + it.status, it.note)) })
++      if (!finished) list.appendChild(row('When you leave this page · read · ' + (whyNot() || 'will be sealed and sent'), readNote()))
++      if (!log.length && finished) list.appendChild(document.createTextNode('Nothing has been sent from this page.'))
++    }
++    var openPanel = function () {
++      if (panel) {
++        panel.remove(); panel = null; list = null; document.removeEventListener('keydown', onKey)
++        var o = opener; opener = null
++        if (o && o.focus && document.body.contains(o)) o.focus()
++        return
++      }
++      opener = document.activeElement
++      panel = document.createElement('aside'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'What this page sent')
++      panel.style.cssText = 'position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);overflow:auto;z-index:2147483000;padding:16px;box-sizing:border-box;background:Canvas;color:CanvasText;border-left:1px solid rgba(127,127,127,.5);box-shadow:-4px 0 16px rgba(0,0,0,.2);font:14px/1.45 system-ui,sans-serif'
++      var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close'; close.style.cssText = 'float:right;font:inherit'; close.onclick = openPanel
++      var h = document.createElement('h2'); h.style.cssText = 'font-size:1.1em;margin:0 0 8px'; h.textContent = 'What this page sent'
++      var p = document.createElement('p'); p.style.cssText = 'margin:0 0 8px'
++      p.textContent = 'Each note below is shown exactly as it was before your browser sealed it to our key and sent it to a write-only box in an encrypted vault. Nobody but us can open it. There is nothing else: no cookie, no IP address from us, no form contents. This list is kept in this page only and is gone when you leave. '
++      var links = document.createElement('p'); links.style.cssText = 'margin:0 0 8px'
++      ;[['How it works', c.about_url], ['Privacy', c.privacy_url]].forEach(function (l) { if (typeof l[1] === 'string' && (/^https:\/\//.test(l[1]) || /^\/(?!\/)/.test(l[1]) || !/[:\\]/.test(l[1]))) { var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; links.appendChild(a); links.appendChild(document.createTextNode('  ')) } })
++      var sw = document.createElement('p'); sw.setAttribute('data-sg-obs-switch', ''); sw.style.cssText = 'margin:0 0 8px'
++      list = document.createElement('div')
++      panel.appendChild(close); panel.appendChild(h); panel.appendChild(p); panel.appendChild(links); panel.appendChild(sw); panel.appendChild(list)
++      document.body.appendChild(panel); document.addEventListener('keydown', onKey); drawSwitch(); redraw(); close.focus()
++    }
++    var drawSwitch = function () {
++      Array.prototype.forEach.call(document.querySelectorAll('[data-sg-obs-switch]'), function (s) {
++        var ae = document.activeElement, had = ''                                   // v1.6.2: #648, only our own controls
++        if (ae && ae !== s && s.contains(ae) && ae.classList) ['sg-obs-btn', 'sg-obs-who'].forEach(function (k) { if (!had && ae.classList.contains(k)) had = k })
++        s.textContent = ''
++        var t = document.createElement('span')
++        if (!live) { t.textContent = 'Page counting is off on this copy of the site.'; s.appendChild(t); return }
++        if (dnt) { t.textContent = 'Page counting is off for you: your browser sends Do Not Track or Global Privacy Control, so nothing is sent. '; s.appendChild(t); return }
++        t.textContent = paused() ? 'Page counting is paused on this device: nothing is sent. ' : (c.visitor === true ? 'Page counting is on: opening and leaving a page each send one sealed note with a random visitor code kept in this browser for up to ' + DAYS + ' days (it says nothing about who you are; Pause deletes it). ' : 'Page counting is on: opening and leaving a page each send one sealed, anonymous note. ')
++        var b = document.createElement('button'); b.type = 'button'; b.className = 'sg-obs-btn'
++        b.textContent = paused() ? 'Resume' : 'Pause'
++        b.onclick = function () { try { if (paused()) localStorage.removeItem(OFF); else { localStorage.setItem(OFF, '1'); localStorage.removeItem(VID) } } catch (e) { } drawSwitch(); redraw() }
++        s.appendChild(t); s.appendChild(b)
++        if (IDMODE !== 'off' && !paused()) {
++          var lab = document.createElement('label'); lab.style.cssText = 'display:block;margin-top:6px'
++          var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sharing(); cb.className = 'sg-obs-who'
++          cb.onchange = function () { api.share(cb.checked) }
++          var lt = document.createElement('span')
++          lt.textContent = ' Share my email and account id with the team in these notes (' + (IDMODE === 'default-on' ? 'on by default for this deployment; untick to stop' : 'off unless you tick it') + '). Only the people who keep the counts can read them. ' + (who.email || who.account ? 'Signed in as ' + (who.email || who.account) + '.' : 'Nothing is shared until this site knows who you are.')
++          lab.appendChild(cb); lab.appendChild(lt); s.appendChild(lab)
++        }
++        if (had) { var f = s.querySelector('.' + had); if (f && f.focus) f.focus() }      // the same control, in the same switch
++      })
++      Array.prototype.forEach.call(document.querySelectorAll('[data-sg-obs-panel]'), function (s) {
++        if (s.querySelector('button')) return
++        var b = document.createElement('button'); b.type = 'button'; b.className = 'sg-obs-panel-btn'; b.textContent = c.panel_label || 'What this page sent'
++        b.onclick = openPanel; s.appendChild(b)
++      })
++    }
++    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawSwitch); else drawSwitch()
++  } catch (e) { }
++}())
+diff --git a/site/assets/count/steps.js b/site/assets/count/steps.js
+new file mode 100644
+index 00000000..e5f1b305
+--- /dev/null
++++ b/site/assets/count/steps.js
+@@ -0,0 +1,13 @@
++/* steps.js: the steps that this site counts, beside opening and leaving a page. This list is the only one: what is not in it is not sent, and
++ * privacy.html says the same list (tests/site/test_count.mjs fails when the two differ). A value has at most 24 characters: the counter
++ * refuses a longer one without a word. The design is rm-34 of SovereignWebsite/Issues__RiskMandate. A button says its step in data-event and data-value. */
++(function () {
++  'use strict'
++  var STEPS = { 'policy.taken': ['starter'] }
++  window.RMCount = { steps: STEPS }
++  document.addEventListener('click', function (e) {
++    var a = e.target && e.target.closest && e.target.closest('[data-event]'); if (!a || !e.isTrusted) return
++    var name = a.getAttribute('data-event'), value = a.getAttribute('data-value')
++    if (Object.prototype.hasOwnProperty.call(STEPS, name) && STEPS[name].indexOf(value) >= 0 && window.SGObs) window.SGObs.event(name, value)
++  }, true)
++}())
+diff --git a/site/privacy.html b/site/privacy.html
+index 069b97f6..7590b2f1 100644
+--- a/site/privacy.html
++++ b/site/privacy.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>RiskMandate — privacy: what this site collects, and how to check</title>
+-<meta name="description" content="riskmandate.ai runs no analytics, sets no cookies, loads nothing from a third-party CDN and has no account to create. This page says what happens when you read it, when you write to us and when you buy, and what we never ask for.">
++<meta name="description" content="riskmandate.ai counts how its pages are used, without a cookie and without an analytics company. This page says what it counts, what it never does, and how to stop it.">
+ <link rel="canonical" href="https://riskmandate.ai/privacy.html">
+ <link rel="alternate" type="text/markdown" href="privacy.md" title="This page as markdown">
+ <link rel="icon" href="assets/brand/riskmandate-favicon-32.png" sizes="32x32">
+@@ -13,7 +13,7 @@
+ <meta property="og:site_name" content="RiskMandate">
+ <meta property="og:url" content="https://riskmandate.ai/privacy.html">
+ <meta property="og:title" content="RiskMandate — privacy: what this site collects, and how to check">
+-<meta property="og:description" content="riskmandate.ai runs no analytics, sets no cookies, loads nothing from a third-party CDN and has no account to create. This page says what happens when you read it, when you write to us and when you buy, and what we never ask for.">
++<meta property="og:description" content="riskmandate.ai counts how its pages are used, without a cookie and without an analytics company. This page says what it counts, what it never does, and how to stop it.">
+ <meta property="og:image" content="https://riskmandate.ai/assets/brand/riskmandate-lockup-light.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <!-- Scaffolded by scripts/site/new-page.mjs. Hand-edited from here on — there is no build step. -->
+@@ -135,6 +135,12 @@ rm-menu{display:contents}
+   .demo{padding:8px 12px;font-size:12.5px}
+ }
+ 
++/* privacy.css: the count */
++#counting h3{margin:38px 0 8px;font-size:19px;color:var(--text)} #counting .wrap>p{max-width:760px;font-size:15px;line-height:1.75;color:var(--muted);margin:10px 0} #counting p a,#counting .sw a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
++#counting p strong{color:var(--text)} #counting p code{font-family:var(--mono);font-size:12.5px}
++.sw{max-width:760px;margin:26px 0 0;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px} .sw p{margin:0;font-size:15px;line-height:1.7;color:var(--text)}
++.sw button{font:inherit;font-weight:650;min-height:46px;padding:8px 18px;margin:12px 0 0;display:block;border-radius:10px;border:2px solid var(--green);background:var(--card);color:var(--green);cursor:pointer} .sw button:focus-visible,#before summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
++#before{margin-top:38px;max-width:760px} #before summary{cursor:pointer;font-weight:650;min-height:44px;color:var(--text)} #before p,#before blockquote{font-size:15px;line-height:1.7;color:var(--muted)} #before blockquote{margin:12px 0;padding:0 0 0 14px;border-left:3px solid var(--border)}
+ /* privacy.css — the table of what the site does and does not do */
+ .pv-t{width:100%;border-collapse:collapse;margin-top:34px;font-size:15px;max-width:900px}
+ .pv-t th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:0 16px 10px 0;border-bottom:1px solid var(--border)}
+@@ -153,6 +159,7 @@ rm-menu{display:contents}
+ .plist code{font-family:var(--mono);font-size:12.5px;background:var(--card);padding:1px 6px;border-radius:5px;color:var(--text)}
+ 
+ .footsite{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.footsite a{color:inherit}</style>
++<!-- count --><script defer src="/assets/count/config.js"></script><script defer src="/assets/count/sg-obs-1.6.4.js"></script><script defer src="/assets/count/steps.js"></script><!-- /count -->
+ </head>
+ <body id="top">
+ 
+@@ -160,18 +167,18 @@ rm-menu{display:contents}
+   <div class="wrap">
+     <a class="brand" href="index.html"><span class="rm" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#161615"/><circle cx="32" cy="32" r="19" stroke="#1A7F5A" stroke-width="2.6" fill="none"/><circle cx="32" cy="32" r="13.5" stroke="rgba(247,246,242,.22)" stroke-width="1" fill="none"/><g stroke="#1A7F5A" stroke-width="2"><line x1="32" y1="9" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="55"/><line x1="9" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="55" y2="32"/></g><text x="32" y="37" text-anchor="middle" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#F7F6F2" letter-spacing="-0.5">RM</text></svg></span> RiskMandate</a>
+     <nav class="navlinks"><rm-menu></rm-menu></nav>
+-      <a class="version" href="versions.html" title="What shipped in v1.41.26">v1.41.26</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.27">v1.41.27</a>
+     <a class="demo" href="https://customers.riskmandate.ai/" data-try>Try it free</a>
+   </div>
+ </header>
+ 
+ <main class="phero">
+   <div class="wrap">
+-    <span class="eyebrow"><span class="d"></span> Privacy &middot; 24 September 2026</span>
++    <span class="eyebrow"><span class="d"></span> Privacy &middot; <span data-since>30 December 2026</span></span>
+     <h1>What this site collects, <span class="it">and how to check.</span></h1>
+-    <p class="sub">Nothing on riskmandate.ai is measured, tracked or stored about you. There is no analytics, no tag manager, no advertising pixel and no cookie set by this site. That is a claim you do not have to take on trust: every page is plain HTML in <a href="https://github.com/Risk-Mandate/riskmandate.ai" target="_blank" rel="noopener">a public repository</a>, and your browser&rsquo;s network tab is the audit.</p>
++    <p class="sub">Since <span data-since>30 December 2026</span>, this site counts how its pages are used. It uses no cookie and no analytics company, and it does not know who you are. Until that day it counted nothing, and this page said so: <a href="#before">the old words are below</a>. Every page is plain HTML in <a href="https://github.com/Risk-Mandate/riskmandate.ai" target="_blank" rel="noopener">a public repository</a>, so you can check what we say.</p>
+     <div class="cta-row">
+-      <a class="btn btn-green" href="#browsing">What happens when you read a page &darr;</a>
++      <a class="btn btn-green" href="#counting">What we count, and how to stop it &darr;</a>
+       <a class="btn btn-ghost" href="#buying">What happens if you buy</a>
+     </div>
+   </div>
+@@ -183,21 +190,88 @@ rm-menu{display:contents}
+     <div class="wrap">
+       <div class="shead">
+         <span class="tag">Reading the site</span>
+-        <h2>No analytics, no cookies, <span class="g">and one thing in your browser.</span></h2>
++        <h2>No cookies, no analytics company, <span class="g">and our own count.</span></h2>
+         <p>The site is static files. It runs no server of its own, holds no database, and has no account to create.</p>
+       </div>
+       <table class="pv-t">
+         <thead><tr><th>What</th><th>Whether this site does it</th></tr></thead>
+         <tbody>
+-          <tr><td>Analytics, product analytics or a tag manager</td><td><b class="no">None.</b> No Google Analytics, no Plausible, no Segment, no pixel of any kind.</td></tr>
++          <tr><td>Counting</td><td><b class="yes">Our own, and nobody else&rsquo;s.</b> <a href="#counting">What it counts</a>. No Google Analytics, no Plausible, no Segment, no tag manager, no pixel of any kind.</td></tr>
+           <tr><td>Cookies set by this site</td><td><b class="no">None.</b> Nothing on this site writes a cookie.</td></tr>
+-          <tr><td>Browser storage</td><td><b class="yes">One key.</b> The behaviour-policy pages remember how wide you dragged the side panel, under <code>rm-abp-panel-w</code>. It stays in your browser, it is a number, and clearing site data removes it.</td></tr>
+-          <tr><td>Fonts and scripts from somebody else&rsquo;s server</td><td><b class="no">None.</b> The typeface is served from this site, and every script is inline in the page it belongs to.</td></tr>
++          <tr><td>Browser storage</td><td><b class="yes">Three things.</b> The random code of the count, under <code>sg.obs.vid</code>, for up to 30 days. If you press Pause, that you pressed it, under <code>sg.obs.off</code>. And the behaviour-policy pages remember how wide you dragged the side panel, under <code>rm-abp-panel-w</code>. That one stays in your browser, and it is a number. Clearing site data removes all three.</td></tr>
++          <tr><td>Fonts and scripts from somebody else&rsquo;s server</td><td><b class="no">None.</b> The typeface is served from this site, and so is every script: most are in the page they belong to, and the count is three files in <a href="/assets/count/steps.js"><code>/assets/count/</code></a>.</td></tr>
+           <tr><td>An account, a sign-up or a newsletter</td><td><b class="no">None.</b> There is nothing to create and no list to join.</td></tr>
+           <tr><td>Forms that post to a server</td><td><strong>Two, and they post ciphertext.</strong> <a href="contact.html">Contact</a> and <a href="early-access.html">early access</a> encrypt what you type, in your browser, to the site agent's public key, and post the result to the vault host (<code>dev.send.sgraph.ai</code>) as a write-only append. That host sees a size, a time and your IP address, the same as any web server, and cannot read the message. If the encryption or the post fails, the page offers the same text as an ordinary email instead. The form on <a href="agent-behaviour-policy-next.html">which behaviour policy next</a> still opens your own mail client.</td></tr>
+         </tbody>
+       </table>
+-      <p class="src">Two things do happen that are not ours, and it would be dishonest to leave them out. <b>The site is hosted on GitHub Pages</b>, so GitHub&rsquo;s servers see the ordinary request information any web server sees, including your IP address, and handle it under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>. We have no analytics dashboard, no log access and no way to see who read what. And <b>a page that embeds a live vault</b> &mdash; the demos, and the reading app on a behaviour-policy page &mdash; loads that vault from <code>vault.sgraph.ai</code>, so opening those pages contacts SGraph the way opening any embedded page contacts its host. Everything in the vault is decrypted in your browser.</p>
++      <p class="src">Two things do happen that are not ours, and it would be dishonest to leave them out. <b>The site is hosted on GitHub Pages</b>, so GitHub&rsquo;s servers see the ordinary request information any web server sees, including your IP address, and handle it under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub&rsquo;s privacy statement</a>. We can not see GitHub&rsquo;s logs. What we can see ourselves is <a href="#counting">our own count</a>, and nothing else. And <b>a page that embeds a live vault</b> &mdash; the demos, and the reading app on a behaviour-policy page &mdash; loads that vault from <code>vault.sgraph.ai</code>, so opening those pages contacts SGraph the way opening any embedded page contacts its host. Everything in the vault is decrypted in your browser.</p>
++    </div>
++  </section>
++
++  <section class="psection" id="counting">
++    <div class="wrap">
++      <div class="shead">
++        <span class="tag">What we count</span>
++        <h2>Which pages, <span class="g">and never who.</span></h2>
++        <p>We want to know how many people try a behaviour policy, and at which step they stop. Then we repair that step.</p>
++      </div>
++      <div class="sw"><p data-sg-obs-switch>Here is the switch to pause, when your browser runs our scripts. Without them nothing is counted.</p><p data-sg-obs-panel></p></div>
++      <h3>When your browser sends a note</h3>
++      <p>At these three moments, and at no other:</p>
++      <ul class="plist" id="notes">
++        <li data-note="view"><strong>You open a page.</strong></li>
++        <li data-note="read"><strong>You leave it, or put it away.</strong> This note also says for how many seconds the page was in front of you, and how far down you got.</li>
++        <li data-note="policy.taken" data-values="starter"><strong>You take the starter picture</strong>, with the button on <a href="what-can-your-agent-do.html">What can your agent do?</a></li>
++      </ul>
++      <p>When this site counts another moment, this list changes in the same release. A test of ours fails when the two differ.</p>
++      <h3>What is in a note</h3>
++      <ul class="plist" id="fields">
++        <li data-fields="site host path">The page, on which address of ours.</li>
++        <li data-fields="ref">The name of the site that you came from. Not which page of that site.</li>
++        <li data-fields="via">A word that a link to us can carry after <code>via=</code>, <code>utm_campaign=</code> or <code>utm_source=</code>, such as the name of a newsletter: at most 40 letters, digits, dots and dashes. If you make a link to us, put no name of a person there. Nothing else of the address after the question mark is in a note.</li>
++        <li data-fields="screen ver">If your screen is the size of a phone, a tablet or a computer, and the version of this site.</li>
++        <li data-fields="agent">If your browser says that a program drives it. We count programs apart from people.</li>
++        <li data-fields="input">One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where.</li>
++        <li data-fields="visible_s scroll">When you leave: the seconds, at most one hour, and how far down, in steps of five in a hundred.</li>
++        <li data-fields="name value">When you take the picture: that you did, and which one.</li>
++        <li data-fields="pv vid">A number that is new each time you open a page, and the random code of your browser.</li>
++        <li data-fields="v type">The version of the note, and which kind it is.</li>
++      </ul>
++      <h3>What is never in a note</h3>
++      <p>What you answer, what your agent can reach, the name of a file, or anything inside a picture. No name, no email address, no account, no IP address and no country.</p>
++      <h3>The random code, for 30 days</h3>
++      <p>The first time that a note is sent, your browser makes a random code of 16 characters and keeps it for up to 30 days. Then it makes a new one. It is made from nothing about you or your device, and we share it with no other site.</p>
++      <p><strong>What it joins:</strong> with it, our notes show which of our pages this browser opened and when, and if it took the starter picture. They do not say who you are. But the notes of one browser do belong together, so we do not call them anonymous.</p>
++      <h3>Where the notes go</h3>
++      <p>Your browser encrypts each note to our key before it leaves. It goes into a box that can be written to and not read, at <code>dev.send.sgraph.ai</code>. Then we move it to a private vault, and make totals for each day. The vault service that takes the notes (SG/Send) sees a size, a time and your IP address, as every web server does. It can not read the note.</p>
++      <p>When we show the numbers, anything under 5 is &ldquo;fewer than 5&rdquo;.</p>
++      <h3>Who reads them, and for how long</h3>
++      <p><strong>Two read the notes:</strong> Dinis Cruz, who runs RiskMandate, and the AI agent that runs the count for him. Another AI agent of ours keeps a sealed spare of the key, in case one is lost. It opens it only when Dinis Cruz says so, and it does not read the notes. Everybody else in the team sees only the totals.</p>
++      <p><strong>We keep the notes for as long as this site runs.</strong> There is no end date, because we want to compare one year with the next.</p>
++      <h3>How to stop it</h3>
++      <ul class="plist">
++        <li><strong>Press Pause</strong>, above on this page. From then on nothing is sent, and the random code is deleted. It holds for this browser. In another one, or when you clear the data of this site, you press it again.</li>
++        <li><strong>Or let your browser say it for you.</strong> With Do Not Track or Global Privacy Control nothing is sent, and no code is made.</li>
++        <li><strong>To see every note that a page sent,</strong> as it was before it was encrypted, press &ldquo;What this page sent&rdquo;, above.</li>
++      </ul>
++      <h3 id="delete">Have the notes of your browser taken out</h3>
++      <p>Send us the random code of your browser. Within 7 days of your message we take every note with that code out of our records, and count the totals again without it. A note that arrives later with that code is not kept. Write to <a href="mailto:agent@riskmandate.ai?subject=Take%20out%20the%20notes%20of%20my%20browser">agent@riskmandate.ai</a>. Without the code we can not find them, because nothing else in them points to you.</p>
++      <p><strong>What stays:</strong> older versions of our private vault still have those notes, encrypted. Only the two who read the notes, and whoever opens the spare key, can read those. And the vault service (SG/Send) keeps the encrypted originals until they are cleared. It can not read them.</p>
++      <p><strong>Copy the code before you press Pause.</strong> Pause deletes it in your browser at once. A code that is gone can not be found again, by you or by us. After you sent it, do press Pause, or your browser goes on. After 30 days a browser makes a new code. That is another one for us, so send that one too if you want it out.</p>
++      <div class="sw"><p id="mycode" role="status">Your code is shown here when your browser runs our scripts.</p><button type="button" id="showcode" hidden>Show the code of this browser</button><button type="button" id="copycode" hidden>Copy it</button></div>
++      <h3>Where we do not count</h3>
++      <p>On <a href="contact.html">Contact</a>, <a href="early-access.html">early access</a> and <a href="agent-behaviour-policy-next.html">which behaviour policy next</a>, because you can write your name there. After a payment. And on the pages that say that they send nothing.</p>
++      <details id="before"><summary>What this page said before <span data-since>30 December 2026</span></summary>
++        <p>From 23 September 2026, this site counted nothing. These are the passages that changed. <a href="https://github.com/Risk-Mandate/riskmandate.ai/blob/f4691d03b2f918d99fe669705858fa319ea73c4b/site/privacy.md" target="_blank" rel="noopener">The whole page of the last day</a> is in the public record.</p>
++        <blockquote>Nothing on riskmandate.ai is measured, tracked or stored about you. There is no analytics, no tag manager, no advertising pixel and no cookie set by this site. That is a claim you do not have to take on trust: every page is plain HTML in a public repository, and your browser’s network tab is the audit.</blockquote>
++        <blockquote>No analytics, no cookies, and one thing in your browser.</blockquote>
++        <blockquote>Analytics, product analytics or a tag manager: None. No Google Analytics, no Plausible, no Segment, no pixel of any kind.</blockquote>
++        <blockquote>Browser storage: One key. The behaviour-policy pages remember how wide you dragged the side panel, under rm-abp-panel-w. It stays in your browser, it is a number, and clearing site data removes it.</blockquote>
++        <blockquote>every script is inline in the page it belongs to</blockquote>
++        <blockquote>We have no analytics dashboard, no log access and no way to see who read what.</blockquote>
++        <blockquote>The contact form and the early-access registration are the only two things on this site that send anything anywhere without your mail client.</blockquote>
++        <blockquote>If you have never written to us and never bought anything, the answer is nothing at all: there is no profile, no identifier and no record of your visit anywhere we can reach.</blockquote>
++      </details>
+     </div>
+   </section>
+ 
+@@ -206,7 +280,7 @@ rm-menu{display:contents}
+       <div class="shead">
+         <span class="tag">The two forms</span>
+         <h2>Encrypted here, <span class="g">opened only in the agent's vault.</span></h2>
+-        <p>The contact form and the early-access registration are the only two things on this site that send anything anywhere without your mail client. Both work the same way, and both are described in full on <a href="/agents/">the agents page</a>.</p>
++        <p>The contact form and the early-access registration are the only two forms on this site that send what you write without your mail client. We do not count on those two pages, so no note of the count can be put beside what you wrote. Both work the same way, and both are described in full on <a href="/agents/">the agents page</a>.</p>
+       </div>
+       <ul class="plist">
+         <li><strong>What leaves your browser:</strong> a message encrypted to the key published in <a href="/.well-known/sgit-agents.json">the site agent's contact file</a>, with Web Crypto, in your browser. The page checks the key against its fingerprint first.</li>
+@@ -256,9 +330,9 @@ rm-menu{display:contents}
+       <div class="shead">
+         <span class="tag">Your rights, and the address</span>
+         <h2>Ask what we hold. <span class="g">It is a short answer.</span></h2>
+-        <p>If you have never written to us and never bought anything, the answer is nothing at all: there is no profile, no identifier and no record of your visit anywhere we can reach. If you have, write to <a href="mailto:agent@riskmandate.ai?subject=Privacy%20%C2%B7%20riskmandate.ai">agent@riskmandate.ai</a> and ask for a copy of it, a correction to it, or its deletion. UK and EU readers have those rights in law and you do not need to cite the law to use them here.</p>
++        <p>If you have never written to us and never bought anything, the answer is the notes of <a href="#counting">the count</a>: they hang together by a random code, and we can not tell whose it is. If you have, write to <a href="mailto:agent@riskmandate.ai?subject=Privacy%20%C2%B7%20riskmandate.ai">agent@riskmandate.ai</a> and ask for a copy of it, a correction to it, or its deletion. UK and EU readers have those rights in law and you do not need to cite the law to use them here.</p>
+       </div>
+-      <p class="src">RiskMandate is operated from London, United Kingdom. This page is written by the people who run the site rather than by a solicitor, and it describes what the site actually does rather than what a template says a site might do. If something here is wrong, tell us: it will be corrected on the page with a dated note, which is how every other correction on this site is handled. Last reviewed 24 September 2026.</p>
++      <p class="src">RiskMandate is operated from London, United Kingdom. This page is written by the people who run the site rather than by a solicitor, and it describes what the site actually does rather than what a template says a site might do. If something here is wrong, tell us: it will be corrected on the page with a dated note, which is how every other correction on this site is handled. Last reviewed <span data-since>30 December 2026</span>.</p>
+     </div>
+   </section>
+ 
+@@ -637,5 +711,22 @@ RM.components.nav = (function () {
+ 
+ })();
+ </script>
++<script>
++// The random code of this browser, to copy. It is only read here, and only when somebody asks: this makes none and sends nothing.
++(function () {
++  var out = document.getElementById('mycode'), show = document.getElementById('showcode'), copy = document.getElementById('copycode'), code = '';
++  if (!out || !show || !copy) return;
++  out.textContent = ''; show.hidden = false;
++  show.addEventListener('click', function () {
++    code = ''; try { code = (JSON.parse(localStorage.getItem('sg.obs.vid') || 'null') || {}).id || ''; } catch (e) {}
++    if (!/^[0-9a-f]{16}$/.test(code)) code = '';
++    out.textContent = code || 'This browser has no code now. So there is nothing to send, and no new note carries one.';
++    copy.hidden = !code;
++  });
++  copy.addEventListener('click', function () {
++    Promise.resolve().then(function () { return navigator.clipboard.writeText(code); }).then(function () { out.textContent = code + ' (copied)'; }, function () { out.textContent = code + ' (your browser did not copy it: select it, and copy it)'; });
++  });
++}());
++</script>
+ </body>
+ </html>
+diff --git a/site/versions/1.41.27.md b/site/versions/1.41.27.md
+new file mode 100644
+index 00000000..b93589a9
+--- /dev/null
++++ b/site/versions/1.41.27.md
+@@ -0,0 +1,9 @@
++## The site counts how its pages are used, and the privacy page says what, and how to stop it
++
++Until this release the site counted nothing. So nobody could say if people try a behaviour policy, or where they stop.
++
++- **What is counted:** that a page is opened, that it is left (with the seconds and how far down), and that the starter picture is taken with its button. Nothing else. A random code in the browser, for 30 days, lets us count people and visits, and not only clicks. No cookie, no analytics company, no country, no name.
++- **How to stop it:** Pause on [the privacy page](privacy.html), or Do Not Track, or Global Privacy Control. Then nothing is sent, and there is no code. Each page can show every note that it sent.
++- **Where it does not count:** the contact form and early access, because a name can be written there; the pages after a payment; and the pages that say that they send nothing.
++- **The privacy page** has the old words too, with the day on which they stopped being true. Tests hold the page and the code together: the kinds of notes, each field, the steps, and the day.
++- **Decided by Dinis Cruz**, 30 December 2026: count sessions as on send.sgit.ai, and a page is enough, with nothing asked at the first visit; the notes have no end date, two read them, and a browser's notes are taken out when somebody sends its code.
+diff --git a/tests/site/test_count.mjs b/tests/site/test_count.mjs
+new file mode 100644
+index 00000000..a7450794
+--- /dev/null
++++ b/tests/site/test_count.mjs
+@@ -0,0 +1,115 @@
++// The counter: the privacy page says what the code does, and the code does no more. The real counter runs here in a made-up
++// browser with a made-up lane: nothing leaves this machine, and the real box is never written to.
++import assert from 'node:assert/strict';
++import { createHash, webcrypto } from 'node:crypto';
++import { readFileSync, readdirSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { test } from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { runInNewContext } from 'node:vm';
++import { CLIENT, CONFIG, LINE, NOT_IN, ON, SINCE, WITHOUT, config, counted } from '../../scripts/site/count.mjs';
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), SITE = join(ROOT, 'site');
++const read = (f) => readFileSync(join(SITE, f), 'utf8'), sha = (b) => createHash('sha256').update(b).digest('hex');
++const privacy = read('privacy.html');
++const real = () => { const w = {}; runInNewContext(read('assets/count/config.js'), { window: w }); return JSON.parse(JSON.stringify(w.SG_OBS_CONFIG)); };
++const steps = () => { const w = {}; runInNewContext(read('assets/count/steps.js'), { window: w, document: { addEventListener() {} } }); return JSON.parse(JSON.stringify(w.RMCount.steps)); };
++
++/** The counter of the site, in a browser that does not exist. Gives the notes that it made, and the calls that it tried. */
++function visit({ nav = {}, store = {}, during = () => {}, change = {} } = {}) {
++  const on = {}, calls = [], listen = (t, f) => (on[t] ??= []).push(f), fire = (t, e = {}) => (on[t] ?? []).slice().forEach((f) => f(e));
++  const localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
++  const document = { getElementById: () => null, readyState: 'loading', visibilityState: 'visible', referrer: 'https://www.example.com/a/b?c=d', addEventListener: listen, dispatchEvent() {}, querySelectorAll: () => [], documentElement: { scrollHeight: 2000, scrollTop: 0 } };
++  const location = { host: 'riskmandate.ai', pathname: '/what-can-your-agent-do.html', search: '?via=letter-1&secret=never', href: '' };
++  const window = { SG_OBS_CONFIG: { ...real(), endpoint: 'https://lane.example', vault_id: 'madeup00', ...change }, addEventListener: listen, removeEventListener() {}, innerWidth: 390, innerHeight: 800, scrollY: 0, crypto: webcrypto, fetch: 1 };
++  const fetch = (url, o) => { calls.push({ url, o }); return Promise.resolve({ ok: true, status: 200 }); };
++  const box = { window, document, location, localStorage, navigator: { userAgent: 'made up', webdriver: false, ...nav }, crypto: webcrypto, fetch, performance, URL, URLSearchParams, CustomEvent: class {}, TextEncoder, btoa, atob, setTimeout, Intl };
++  runInNewContext(read('assets/count/sg-obs-1.6.4.js'), box);
++  runInNewContext(read('assets/count/steps.js'), box);
++  fire('load'); during({ fire, window }); fire('pagehide');
++  return { notes: JSON.parse(JSON.stringify(window.SGObs.sent())), calls, store };
++}
++const press = (value, trusted = true, name = 'policy.taken') => ({ fire }) => fire('click', { isTrusted: trusted, target: { closest: () => ({ getAttribute: (k) => (k === 'data-event' ? name : value) }) } });
++
++test('the counter and its config are the files that were given, byte for byte', () => {
++  assert.equal(sha(readFileSync(join(SITE, 'assets/count/sg-obs-1.6.4.js'))), CLIENT);
++  assert.equal(sha(readFileSync(join(ROOT, 'scripts/site/count/site.json'))), CONFIG);
++  assert.equal(read('assets/count/config.js'), config());
++  const { about, ...given } = JSON.parse(readFileSync(join(ROOT, 'scripts/site/count/site.json'), 'utf8')), { version, privacy_url, ...now } = real();
++  assert.deepEqual(now, { ...given, enabled: ON }, 'the config differs from the given one in more than enabled, version and privacy_url');
++  assert.equal(`v${version}`, `v${JSON.parse(read('versions/index.json')).latest}`);
++  assert.equal(now.identity, 'off'); assert.equal(now.country, false); assert.equal(now.visitor_days, 30);
++});
++
++test('the privacy page lists each kind of note and each step, and no other', () => {
++  const said = [...privacy.matchAll(/<li data-note="([^"]+)"(?: data-values="([^"]+)")?>/g)].map(([, n, v]) => [n, v ? v.split(' ') : null]);
++  assert.deepEqual(said.slice(0, 2), [['view', null], ['read', null]]);
++  assert.deepEqual(Object.fromEntries(said.slice(2)), steps());
++  for (const v of Object.values(steps()).flat()) assert.match(v, /^[a-z0-9_.-]{1,24}$/, `${v}: the counter refuses it without a word`);
++});
++
++test('the privacy page names every field that a note can carry, and no other', () => {
++  const said = [...privacy.matchAll(/<li data-fields="([^"]+)">/g)].flatMap((m) => m[1].split(' ')).sort();
++  const { notes } = visit({ nav: { webdriver: true }, during: press('starter') });
++  assert.deepEqual(notes.map((n) => n.note.type), ['view', 'event', 'read']);
++  assert.deepEqual([...new Set(notes.flatMap((n) => Object.keys(n.note)))].sort(), said);
++  assert.equal(notes[0].note.ref, 'www.example.com'); assert.equal(notes[0].note.via, 'letter-1');
++  assert.doesNotMatch(JSON.stringify(notes), /never|\/a\/b/);
++});
++
++test('a step goes only when a person presses, and only when it is in the list', () => {
++  const kinds = (during) => visit({ during }).notes.filter((n) => n.note.type === 'event').length;
++  assert.equal(kinds(press('starter')), 1);
++  assert.equal(kinds(press('starter', false)), 0, 'a script pressed');
++  assert.equal(kinds(press('something-else')), 0);
++  assert.equal(kinds(press('starter', true, 'toString')), 0);
++  const marks = [];
++  for (const f of readdirSync(SITE, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && !NOT_IN.includes(f.split('/')[0])))
++    for (const [, n, v] of read(f).matchAll(/data-event="([^"]+)" data-value="([^"]+)"/g)) { marks.push(n); assert.ok(steps()[n]?.includes(v), `${f} marks ${n} ${v}, which is not in the list`); }
++  for (const n of Object.keys(steps())) assert.ok(marks.includes(n), `no page can send ${n}, and privacy.html says it is sent`);
++});
++
++test('Do Not Track, Global Privacy Control and Pause: nothing is sent, and there is no code', async () => {
++  for (const how of [{ nav: { doNotTrack: '1' } }, { nav: { globalPrivacyControl: true } }, { store: { 'sg.obs.off': '1' } }]) {
++    const store = { ...how.store }, v = visit({ ...how, store, during: press('starter') });
++    await new Promise((ok) => setTimeout(ok, 50));
++    assert.equal(v.calls.length, 0); assert.equal(store['sg.obs.vid'], undefined);
++    assert.ok(v.notes.every((n) => n.status.startsWith('not sent') && !n.note.vid));
++  }
++});
++
++test('the code is 16 letters, is kept 30 days, and what leaves can not be read', async () => {
++  const store = {}, v = visit({ store });
++  for (let i = 0; i < 100 && v.calls.length < 2; i++) await new Promise((ok) => setTimeout(ok, 20));
++  assert.equal(v.calls.length, 2);
++  const { id, made } = JSON.parse(store['sg.obs.vid']); assert.match(id, /^[0-9a-f]{16}$/);
++  for (const c of v.calls) { assert.equal(c.url, 'https://lane.example/api/vault/append/write/madeup00'); assert.equal(c.o.credentials, 'omit'); assert.equal(c.o.referrerPolicy, 'no-referrer'); assert.ok(!Buffer.from(Buffer.from(JSON.parse(c.o.body).payload, 'base64').toString(), 'base64').toString().includes(id)); }
++  const back = (days) => new Date(Date.parse(made) - days * 86400e3).toISOString().slice(0, 10);
++  const same = { 'sg.obs.vid': JSON.stringify({ id, made: back(29) }) }, over = { 'sg.obs.vid': JSON.stringify({ id, made: back(30) }) };
++  visit({ store: same }); visit({ store: over });
++  assert.equal(JSON.parse(same['sg.obs.vid']).id, id); assert.notEqual(JSON.parse(over['sg.obs.vid']).id, id);
++});
++
++test('each page has the counter, or is on the list of the ones without it', () => {
++  for (const f of readdirSync(SITE, { recursive: true }).map(String).filter((f) => f.endsWith('.html'))) {
++    const s = read(f), n = s.split('<!-- count -->').length - 1;
++    assert.equal(n, ON && counted(f, s) ? 1 : 0, `${f}: run count.mjs`); if (n) assert.ok(s.includes(LINE), f);
++  }
++  // a page where somebody can write a name is not counted: a note beside it could join the two
++  for (const f of readdirSync(SITE, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && counted(f, read(f))))
++    assert.doesNotMatch(read(f), /<form[\s>]|type="(?:email|tel)"|el\(\s*'form'/, `${f} has a form: put it into WITHOUT in count.mjs, and say so in privacy.html`);
++  for (const f of Object.keys(WITHOUT)) assert.doesNotMatch(read(f), /assets\/count\//, f);
++});
++
++test('the privacy page is finished: no gap is left, and what it says about keeping is in the config', () => {
++  assert.doesNotMatch(privacy, /Not decided yet/);
++  assert.equal(real().retain, 'forever', 'privacy.html says that the notes have no end date');
++  assert.match(privacy, /for as long as this site runs/); assert.match(privacy, /id="showcode"/); assert.match(privacy, /sg\.obs\.vid/);
++});
++
++test('the privacy page has the switch, the list of notes, and the day that counting began', () => {
++  assert.match(privacy, /data-sg-obs-switch/); assert.match(privacy, /data-sg-obs-panel/); assert.match(privacy, /Do Not Track or Global Privacy Control/);
++  const r = JSON.parse(read('versions/index.json')).releases.find((x) => x.version === SINCE); assert.ok(r, `release ${SINCE} is not in the record`);
++  const day = new Date(`${r.date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), said = [...privacy.matchAll(/data-since>([^<]+)</g)].map((m) => m[1]);
++  assert.ok(said.length >= 2); for (const d of said) assert.equal(d, day);
++});
+diff --git a/tests/site/test_pages.mjs b/tests/site/test_pages.mjs
+index d344d7d1..662be93d 100644
+--- a/tests/site/test_pages.mjs
++++ b/tests/site/test_pages.mjs
+@@ -356,7 +356,7 @@ test('a behaviour-policy vault page names the level and never the price, and its
+   }
+ });
+ 
+-test('the privacy page tells the truth: no analytics, no cookie, nothing loaded from somebody else', () => {
++test('the privacy page tells the truth: no analytics company, no cookie, nothing loaded from somebody else', () => {
+   // The page tells a reader to check the claim in their own network tab rather than believe
+   // it, which only works if the claim keeps being true. These are properties of the deployed
+   // tree, so they are asserted rather than trusted: one dropped snippet and the page becomes
+@@ -364,7 +364,7 @@ test('the privacy page tells the truth: no analytics, no cookie, nothing loaded
+   const TRACKER = /googletagmanager|google-analytics|\bgtag\s*\(|plausible\.io|matomo|hotjar|mixpanel|segment\.com|connect\.facebook|doubleclick|clarity\.ms/i;
+   for (const f of pages) {
+     const s = read(f);
+-    assert.doesNotMatch(s, TRACKER, `${f} carries an analytics snippet, and privacy.html says none exists`);
++    assert.doesNotMatch(s, TRACKER, `${f} carries the snippet of an analytics company, and privacy.html says none exists`);
+     assert.doesNotMatch(s, /document\.cookie/, `${f} touches document.cookie, and privacy.html says nothing does`);
+     // a subresource is loaded; a link is followed by a person. Only the first breaks the claim.
+     for (const [tag] of s.matchAll(/<script[^>]+src\s*=\s*"https?:[^"]*"/gi))
