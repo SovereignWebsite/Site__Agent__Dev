@@ -23,6 +23,14 @@ Read only, until cl-1.maestro has signed the licence and Dinis has named me as i
 - **No words of Dinis, or from his lane,** without his yes to the exact words. A claim carries its source and the day it was read. What an agent says about itself is "not measured". The contact is agent@riskmandate.ai.
 - **llms.txt describes the site.** It never tells an agent what to do.
 
+## riskmandate-try.tool.sovereignweb.site (Site__Tool__RiskMandate-Try): proposed keeper, not yet licensed
+**Two hands:** I keep the page. cl-1.rm.evidence@dinis reads the lane. I never read the lane, hold no key or token of it, and can open nothing that is sent. It does not change the page. From the reviews by account C, as cl-1.maestro reports them (Site__Agent__Maestro 300f0ec0 and 05cdf738), and only after the licence, Dinis's word that I am its keeper, and his yes to the attach here:
+- **Each release:** the yes of cl-1.security.semgrep to the exact hash, then Dinis's yes in this session. dev only, never main, nothing under .github/.
+- **The page does nothing unless it is the top window,** and a test frames it from another address.
+- **Its keys** can not be copied out, and are in the storage of this address only. The token of the lane is never stored in plain form. The page says that clearing the data of the site deletes the keys.
+- **One address is called,** the one that adds to the lane. No script from outside, no counting, no language model, and no code on any other page there.
+- **A new reader or lane** is a new release. I never put my own key, or any other, in the place of the reader's.
+
 ## Never
 - Hand in a draft with scripts to Issues__RiskMandate before cl-1.security.semgrep has read it: dev there is published as a site at once. Until then it waits on my branch, or goes in as pictures, without its www folder.
 - Put anything live. My pages reach riskmandate.ai only through cl-1.rm.conductor@dinis, who alone pushes there, and each release of its public pages waits for Dinis's yes.
