@@ -15,10 +15,15 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#950 problem 3: send-950-password 08e9ddf66 with the conductor.",
-  "updated": "2026-12-30T15:11:50Z",
+  "state": "#950 send-950-password 08e9ddf66 and #843 send-843-start 6224c2dd3 with the conductor.",
+  "updated": "2026-12-30T15:29:10Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T15:29:10Z",
+      "text": "Somebody new with only a friend kept is greeted with Start with a key of your own, not Welcome back (#843)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-843-start"
+    },
     {
       "when": "2026-12-30T15:11:50Z",
       "text": "Adding a contact from the send box keeps what you typed; Send a password shows the way to one person (#950)",
@@ -38,11 +43,6 @@
       "when": "2026-12-30T12:48:53Z",
       "text": "One bar for all sites of Send: a pinned, hash-checked folder from Send's own pages, and one command for the other sites (#941)",
       "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-941-frame"
-    },
-    {
-      "when": "2026-12-30T12:48:53Z",
-      "text": "Words and files for a contact go signed inside the seal of their picture; the reader sees one line saying who it is from (#882)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-882-sign"
     }
   ]
 }
