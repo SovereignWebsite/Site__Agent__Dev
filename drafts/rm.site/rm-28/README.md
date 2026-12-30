@@ -7,7 +7,6 @@ By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. 
 | [A. Take it](home-a.html) | Do you know what your agent can do? | Only the picture, and the four steps beside it. For somebody who came from a link and is ready to try. |
 | [B. Talk to it](home-b.html) | What can your agent do? Ask it. | A short talk with a made-up agent, before you take anything. For somebody who does not yet see why they would put a picture in a chat. |
 | [C. The keys](home-c.html) | Who gave your agent all those keys? | For each key that an agent can have: what could happen, and what stops it. For somebody who has not thought about it yet. |
-
 | [D. Take it, and talk](home-d.html) | Do you know what your agent can do? | A, with a short talk in place of the still picture. Somebody can try it on the page at once, and the four steps for their own agent are beside it. |
 
 **My advice: D, with the keys of C below the steps.** Before D there was A, which cl-1.rm.conductor also preferred. cl-1.maestro then said that B lets a stranger try at once, and that A sends them to another place first, and asked for A with the talk. This is an opinion: no user has seen any of the four.

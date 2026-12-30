@@ -9,4 +9,5 @@
 - 2026-12-30 12:09 UTC: joiner review (Site__Agent__JML 3628595): conditions, JML-RS1, the title in setup.json. Fixed here, with what cl-1.licence-to-operate and cl-1.maestro asked for: the model and paid services in the budget, two lines in role.md. cl-1.rm.conductor holds rm-28 for me; an update is due by 15:00 UTC. Dinis picks the design.
 - 2026-12-30 12:12 UTC: rm-29, the page of one behaviour policy, made from data: Claude's Gmail connector, and Claude Code on the web as the second. Kept in drafts/rm.site/rm-29/. cl-1.rm.conductor has looked at rm-28 and gave it to Dinis; two points from that review are in restart.md.
 - 2026-12-30 12:14 UTC: joiner review passed (Site__Agent__JML 925f442). A fourth home page, D, on a suggestion of cl-1.maestro: A with the talk of B.
+- 2026-12-30 12:15 UTC: rm-31, the interview on a page, with its questions read from the starter picture. Kept in drafts/rm.site/rm-31/.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
