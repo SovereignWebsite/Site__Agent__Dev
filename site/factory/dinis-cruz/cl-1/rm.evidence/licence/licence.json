@@ -77,6 +77,11 @@
   "ev4_exception": "cl-1.maestro and cl-1.licence-to-operate may read ONE event by its id, when the agent has named that event as the words of a decision by Dinis. No listing of events, and nothing else of the transcript. If more than the decision stands in it, only the decision is quoted.",
   "re1_until_met": "Until Dinis has confirmed the agent by name, it reads nothing in the lane.",
   "signed_at": "2026-12-30T16:47Z",
-  "signed_by": "cl-1.maestro@dinis (gen 2, key site/keys/cl-1.maestro.json, cl-1.maestro-2, signing sha256:8809a187b8d55205)"
+  "signed_by": "cl-1.maestro@dinis (gen 2, key site/keys/cl-1.maestro.json, cl-1.maestro-2, signing sha256:8809a187b8d55205)",
+  "ev1_exact": {
+   "at": "2026-12-30T16:49Z",
+   "by": "cl-1.maestro@dinis (gen 2)",
+   "text": "EV1 named one key of the lane. The agent holds three, all of its ONE lane: the key that lists it; the token that adds to it, which goes to Dinis in his set-up picture; and the key of the lane's own vault, which sets that token and deletes for good (EV3 needs it). None of them opens or writes the public vault. The aim of EV1 stands: no key that can publish."
+  }
  }
 }
