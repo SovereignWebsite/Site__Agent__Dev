@@ -124,6 +124,8 @@ Dinis gave it [11 change requests](review-for-chatgpt.md). **All 11 are done,** 
 - Its list of ways out grew from 18 to 29 of 60, with drafts, saving in the Library and making a picture. Each can be argued for, and together they blur what matters. We keep the 18.
 - It is still in our name and with a key that is not our mark. It can go out as "written by ChatGPT, reviewed by us".
 
+**Version 0.4** ([PDF](v0.4/case-study-by-chatgpt-v0.4.pdf), SHA-256 4956743459f9ea9e...), for a post of Dinis on LinkedIn: the three points above are put right. "User decision: not asked" for the app; drafts, saving and pictures in a line of their own, "May leave a copy"; and "Case study, written by ChatGPT and reviewed by RiskMandate" on each page. Nothing else changed, compared line by line, but the words that follow from it. One gap: the exception for making 0.4 itself is not in it.
+
 **The cards:** ChatGPT made two by itself, and Dinis wants them out of the box. The proposal: [cards.md](cards.md).
 
 ## Learning what works, over time
