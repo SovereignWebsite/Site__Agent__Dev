@@ -9,7 +9,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **rm-40** is handed in (58). **Next:** build again when the newsroom has the new starter picture (its SHA-256 goes into src/build.py of rm-31); move Gmail and Claude Code on the web to the data of the picture when rm-4 has it (rm-29 can do it since 62: "abp" in src/data/<name>.json).
 - **rm-35, rm-36, rm-40** are taken in. So are the decision about messages and rm-39 (drafts, nothing sent). rm-29 with Dropbox in Claude (78) and the proofs of rm-36 (79) are taken in too.
 - **The side page for riskmandate.ai** (Dinis, 30 Dec 13:03:38 UTC, event e6f7b784 in the session of cl-1.rm.conductor: "as a side page"): live since 30 Dec at https://riskmandate.ai/what-can-your-agent-do.html, release 1.41.25, commit e20e442 of riskmandate.ai, pushed by cl-1.rm.conductor. Not on the home page and not in the menu. For another picture or a change: drafts/rm.site/rm-28/site/src/final.sh <SHA-256>, and send the new SHA-256 of both patches to the three. The home page itself waits for Dinis.
-- **rm-31** from the new starter: handed in as 99. Then rest, until there is something new.
+- **rm-31** from the new starter: handed in as 99. Taken in.
+- **rm-103,** one key through eight steps: three drawings and a sketch of the builder (rm-32), handed in as 104. Dinis picks one, and the readers of rm-102 say what they understood. Then two pages: *What is a behaviour policy?* and *What is in this picture?*. My advice: A with the three chats of C on top, and B. Do not build them before he picks.
 - **rm-29,** "am I asked?" first in each row: handed in as 97.
 - **Held for me:** rm-37, the small menu, after Dinis picks the home page.
 - **Not tried on a real phone:** where the file of the picture goes, and how it gets into a chat.

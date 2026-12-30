@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "the side page is live; waiting for the choice of the home page",
+ "state": "rm-103 is handed in; waiting for the choice of a drawing",
  "waiting_on": [
   {
    "what": "the behaviour policy and security reviews of another account",
@@ -32,8 +32,13 @@
    "what": "a try of the live page on a real phone, and when it goes on the home page",
    "who": "Dinis Cruz",
    "since": "2026-12-30T13:29Z"
+  },
+  {
+   "what": "which drawing of rm-103 to build on",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T14:41Z"
   }
  ],
- "updated": "2026-12-30T13:29Z",
+ "updated": "2026-12-30T14:41Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }

@@ -1,0 +1,17 @@
+.hero{padding-block:32px 8px}
+/* the thread: one gold line from the first place to the last */
+.thread{position:relative;padding-bottom:8px}
+.thread>li,.thread li.in{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 16px;position:relative;padding-top:44px}
+.thread li::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:4px;background:var(--gold)}
+.thread li.first::before{top:62px}.thread li.last::before{bottom:auto;height:62px}
+.n{position:relative;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--card);font-weight:800;display:grid;place-items:center}
+.thread h2{padding-top:3px}.thread h2+*{margin-top:14px}.thread .t{max-width:56ch;margin-top:8px}.thread .art+.t{margin-top:12px}
+.q{font-size:19px}
+.rest{position:relative}
+.ctl{position:sticky;top:0;z-index:5;margin-top:16px;margin-left:-20px;margin-right:-20px;padding:8px 20px;background:var(--card);border-block:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.ctl .seg{flex-wrap:nowrap;gap:6px}.ctl .seg button{min-height:44px;padding:6px 13px;font-size:15px}
+.sl{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px}@media(max-width:480px){.sl{font-size:0;gap:0}.ctl{column-gap:6px}.ctl .seg{gap:5px}.ctl .seg button{padding-inline:11px}.ctl .sw{gap:7px}}@media(max-width:379px){.ctl .seg{gap:4px}.ctl .seg button{padding-inline:8px;font-size:14px}.ctl .sw{font-size:0;gap:0}}
+.end{padding-block:44px 0;display:grid;gap:14px;justify-items:start}.end p{max-width:56ch}
+@media(min-width:900px){.thread>li,.thread li.in{grid-template-columns:44px minmax(0,5fr) minmax(0,7fr);gap:0 28px;padding-top:56px}.thread li>.b{display:contents}.thread li .tx{grid-column:2}.thread li .ar{grid-column:3}
+ .n{width:44px;height:44px;font-size:19px}.thread li::before{left:20px}.thread h2+*{margin-top:10px}.ctl{margin-inline:0;border-inline:1px solid var(--border);border-radius:0 0 12px 12px}}
+@media(max-width:899px){.tx+.ar{margin-top:14px}}

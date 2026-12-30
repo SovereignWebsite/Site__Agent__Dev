@@ -1,0 +1,20 @@
+.hero{padding-block:14px 0}.hero h1{font-size:clamp(27px,4vw,44px)}.hero .lead{font-size:16px;line-height:1.35;margin-top:5px}
+/* One screen. The line does not move. What is around it is lifted off, one layer at a time. */
+.stage{position:relative;margin-top:4px;max-width:620px}
+.pile{position:relative;height:392px}
+.edge{position:absolute;left:0;right:0;height:40px;border:1px solid var(--border);border-radius:14px 14px 0 0;background:var(--card)}
+.sheet{position:absolute;left:0;right:0;top:36px;bottom:0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:0 14px 34px rgba(13,13,12,.10);display:grid;grid-template-rows:156px auto minmax(0,1fr)}
+.sheet .up{padding:13px 18px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px}
+.sheet .mid{padding:0 18px;font-size:21px;line-height:1.5;height:32px;display:flex;align-items:center}.sheet .dn{padding:10px 18px 10px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.4}
+.sheet h2{font-size:21px;margin-bottom:auto}.sheet .c{font-size:16px;color:var(--muted)}
+.s-key{background:var(--card)}.s-lic .up{background:linear-gradient(var(--green) 0 44px,transparent 44px)}.s-lic h2{color:var(--card);font-size:16px;letter-spacing:.03em;margin-top:-2px}
+.s-file{background:var(--ink);color:var(--fg);border-color:var(--ink)}.s-file pre{font:15px/1.5 var(--mono);white-space:pre-wrap}.s-file .c{color:var(--fg)}.s-file .k{background:var(--keyDark);color:var(--fg);font-family:var(--mono);font-size:17px}
+.s-chat{background:var(--bg2)}.s-chat .bub{padding:8px 13px;border-radius:15px;font-size:15.5px;line-height:1.35;max-width:90%}.s-chat .me{align-self:flex-end;background:var(--text);color:var(--card);border-bottom-right-radius:4px}.s-chat .it{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}.s-chat .c{color:var(--text)}
+.kv{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:8px}.keyart svg{display:block;width:40px;height:76px;fill:none;stroke:var(--gold);stroke-width:2.6}
+.off{position:absolute;inset:0;pointer-events:none;animation:lift .5s ease-in forwards}@keyframes lift{to{transform:translateY(-46%) rotate(-3deg);opacity:0}}
+.drop{animation:drop .4s ease-out}@keyframes drop{from{transform:translateY(-46%) rotate(-3deg);opacity:0}}
+.nx{display:flex;gap:10px;margin-top:10px;align-items:stretch;max-width:620px}.nx .go{flex:1;text-align:center}
+.dots{display:flex;gap:6px;margin-top:8px;max-width:620px}.dots button{flex:1;min-height:44px;padding:0;border:0;background:none;font:650 15px/1 var(--sans);color:var(--muted);border-top:5px solid var(--border);cursor:pointer}.dots button[aria-current]{color:var(--text);border-color:var(--gold)}.dots button.done{border-color:var(--gold)}
+@media(min-width:900px){.lay{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:0 48px}.lay .side{padding-top:36px}}
+.side{display:grid;gap:12px;align-content:start;padding-top:22px}.side .g{font-size:20px;font-weight:700}
+@media(max-width:360px){.pile{height:440px}.sheet{grid-template-rows:176px auto minmax(0,1fr)}.sheet .mid{font-size:19px}}
