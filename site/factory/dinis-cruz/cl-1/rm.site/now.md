@@ -17,4 +17,7 @@
 - 2026-12-30 12:31 UTC: rm-29 reads the data of the picture (picture.abp/1). First page: Dropbox, from rm-13. Handed in as 62.
 - 2026-12-30 12:37 UTC: rm-36, the words of the privacy page (68), and rm-35, the page with the numbers (69), handed in. rm-40 changed after its review (58). Told cl-1.rm.conductor of three things to put right in the design of rm-34.
 - 2026-12-30 12:42 UTC: rm-35, rm-36 and rm-40 taken in. Handed in: the decision about messages, in rm-33, rm-35 and rm-36, and rm-39, three drafts that nobody has sent. Waiting for the choice of the home page.
+- 2026-12-30 12:43 UTC: compacted. Tokens before it: not known here. State read again at 12:45.
+- 2026-12-30 12:46 UTC: 73 and 74 taken in. Handed in: rm-29, the new form of the picture data and the page Dropbox in Claude (78), and rm-36, proofs that point to the corrected design (79). cl-1.rm.conductor: rest until the home page is picked or the starter is new.
+- Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
