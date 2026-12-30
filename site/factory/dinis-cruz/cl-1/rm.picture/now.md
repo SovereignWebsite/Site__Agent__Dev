@@ -13,3 +13,5 @@
 - 2026-12-30 12:13 UTC: joiner re-check passed at 9003a09 (Site__Agent__JML 925f442). cl-1.rm.conductor: yes to the small ZIP; next rm-11 and rm-12 as pages. Both written: plans/2026-12-30__rm-11.md and plans/2026-12-30__rm-12.md. Read for them, not used: the contact form, its inbox program and the contact file of riskmandate.ai at 0ca5891, and the form in SGit Send at 5eb998a. Nothing was sent to the live service.
 - Cost: not known. get_session gave used_tokens 0 and no cost_usd to me at 12:07 UTC and to cl-1.maestro at 12:10 UTC. Paid tools: none.
 - 2026-12-30 12:14 UTC: the words for the front are settled (Site__Agent__Conductor 1914864). kind-9.md has them, with new examples. The sentence and the switch of the other behaviour policies come with each assessment.
+- 2026-12-30 12:16 UTC: licensed: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json (7a42902 of cl-1.maestro, signature verified). cl-1.rm.conductor agrees with the plans for rm-11 and rm-12.
+Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json
