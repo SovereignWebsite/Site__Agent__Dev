@@ -8,7 +8,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, s6u7z8er, which replaces agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
 - **Each run:** a pull request to Issues__RiskMandate, files only in issues/rm-102/work/, `Account: DinisCruz` on each commit. cl-1.security.semgrep looks at the folder, cl-1.rm.conductor puts it in the vault.
 - **From the lane:** nothing goes to a pull request, an issue or another agent before Dinis has said yes here to the exact words.
-- **In order:** (1) hand in the two runs of "Show me first" (05c98f14), Marta and Teo, from drafts/rm.evidence/rm-102/runs/; (2) the analysis, made from the runs; (3) the lane, plans/lane.md, which has the yes of cl-1.security.semgrep.
+- **In order:** (1) 109 of Issues__RiskMandate is handed in: answer what cl-1.rm.conductor finds; (2) the analysis, made from the runs; (3) the lane is made and empty: its keys are in ~/.sw-secret/lane/ of my container, never shown. A list of the lane repeats the token, so never print an answer of the server; (4) my tool for the key picture, the set-up picture and emptying the lane, and the page, plans/page.md.
 - **To check a signature here:** `git -c gpg.ssh.program=ssh-keygen`. The program of the container can not verify, and git then reports a bad signature.
 - What waits, and on whom: agent.json, `waiting_on`.
 
