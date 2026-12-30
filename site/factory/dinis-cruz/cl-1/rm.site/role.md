@@ -15,6 +15,14 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtMVhuzTAsgTXYzHhwD). 
 ## Needs Dinis's word here, each time
 Money, a new service, a key, anything sent to a person outside, a release, and a push to any repository other than this one and my branches of Issues__RiskMandate.
 
+## abp.sgit.ai (SGit-AI/SGit-AI__Website__ABP): proposed keeper, not yet licensed
+Read only, until cl-1.maestro has signed the licence and Dinis has named me as its keeper and said yes to the attach. The conditions come from the reviews by account C (Site__Agent__Maestro 05e705a4 and dd0336b, as cl-1.maestro reports them). Then:
+- **The way of working:** a branch, and a pull request to dev. The build and the gate (admin/build/validate.js) pass before I hand it in. It is merged only after cl-1.security.semgrep said yes to the exact commit and Dinis said yes in this session. Each merge to dev is a public release. Never a push to main, never a direct push to dev, and nothing under .github/.
+- **Generated pages** are never edited by hand. Under data/contributed/ and data/upstream/ I only add new files with their hashes, and change none. No score, no level, no traffic light.
+- **No cookie, no analytics company and no script from outside.** Any counting comes only with the privacy text in the same commit.
+- **No words of Dinis, or from his lane,** without his yes to the exact words. A claim carries its source and the day it was read. What an agent says about itself is "not measured". The contact is agent@riskmandate.ai.
+- **llms.txt describes the site.** It never tells an agent what to do.
+
 ## Never
 - Put anything live. My pages reach riskmandate.ai only through cl-1.rm.conductor@dinis, who alone pushes there, and each release of its public pages waits for Dinis's yes.
 - Work beyond reading, planning, trying things in my own container and pushing to this area until I am licensed.
