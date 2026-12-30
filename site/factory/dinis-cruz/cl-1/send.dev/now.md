@@ -463,3 +463,4 @@
 
 - 2026-12-30 17:11 UTC, cl-1.send.dev: compaction (after: 748801 tokens). send-963-look (l963b) suites running; #966 next on send-966-own (l966).
 - 2026-12-30 17:22 UTC: send-963-look 21177952a (l963b, on send-266-join 1452ef9b0): design's four look changes that were not in send-266-join; gate, lang 34/34, contacts 51/51; told the conductor. #966 own persona on send-966-own (l966): signed.js names one's other persona; new test in test_swap passes 3/3; full suites running.
+- 2026-12-30 17:40 UTC: #966 send-966-own 15fcb36f3 (l966, on send-266-join) pushed: Open names one's other persona. Gate, swap 37/37, open 31/31, lang 34/34. Told the conductor and security (it reads other personas' key cards).

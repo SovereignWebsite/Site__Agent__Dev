@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- 2026-12-30 17:22 UTC: send-963-look 21177952a (l963b) with the conductor. #966 send-966-own (l966, from send-266-join): Open names one's own other persona; suites running, then push and tell the conductor and security (it reads other personas' key cards in this browser).
+- 2026-12-30 17:40 UTC: send-963-look 21177952a (l963b) and #966 send-966-own 15fcb36f3 (l966) with the conductor; #966 also with security. #963 point 3: no code before security answers.
 - 2026-12-30 16:47 UTC: #963: send-963-agents 6d5c0cf14 (l963) with the conductor; merge send-266-join (six agents) when named, moving their PT names into send-agents.json. Point 3 'Send it in Messages': way on #963, no code before security and design answer.
 - 2026-12-30 15:29 UTC: send-843-start 6224c2dd3 (l843e) and send-950-password 08e9ddf66 (l950) with the conductor. Before every test run: pgrep -f runwt must be empty.
 - 2026-12-30 15:11 UTC: #843 follow-ups in v0.2.65. #950 problem 3 send-950-password 08e9ddf66 (l950) with the conductor.
