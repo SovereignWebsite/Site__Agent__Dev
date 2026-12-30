@@ -1,0 +1,4 @@
+const W='/home/user/sgit-ai/sgit-ai__website__send/website/';const E=await import(W+'assets/feedback/envelope.mjs'),C=await import(W+'static/api/v0.1.3/send/send-crypto.js'),send={crypto:C}
+const r=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:4096,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']),s=await E.makeSigner()
+const go=async n=>{const bytes=new Uint8Array(n);for(let i=0;i<n;i+=65536)crypto.getRandomValues(bytes.subarray(i,Math.min(n,i+65536)));try{const p=await E.seal({send,record:E.record({on:'/try/',version:'x',w:1,h:1,text:'x'.repeat(300),image:{type:'image/png',bytes}}),signer:s,to:{encryptKey:r.publicKey}});return p.length}catch(e){return e.code||e.message}}
+for(const n of [1e6,1.8e6,1.85e6,1.86e6,2e6,3e6])console.log(n,await go(n))
