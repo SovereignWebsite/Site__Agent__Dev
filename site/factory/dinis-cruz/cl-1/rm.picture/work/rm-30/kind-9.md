@@ -73,7 +73,7 @@ Packed by Python's zlib at level 9, so yours differs by a little. The hash in `f
 6. **It can, and it was asked for.** The same.
 7. **Not known:** the texts of `open`, and then the names in `not_known`, small. **Asked for, and it can not,** and **It cannot, and who stops it,** when there are any.
 8. **How we know:** for Gmail, "None of the 5 was seen on the thing itself. They come from documents or from its shape." Seen means `measured` or `observed`.
-9. **Small, at the end:** "The full record is at" and the source; when there is a ZIP, its hash and "sent as a photo, the files are gone"; the key; and two sentences: "This describes. It stops nothing by itself." and "The signature says which key signed. It does not say that this is right, or that the agent keeps to it."
+9. **Small, at the end:** "The full record is at" and the source; when there is a ZIP, its hash and "sent as a photo, the files are gone"; the key; and two sentences: "This describes. It stops nothing by itself." and "The signature says which key signed. It does not say that this is right, or that the agent keeps to it." **While nobody signs for RiskMandate,** this stands there in place of the second: "Not signed by RiskMandate yet. The key in this picture was made once and thrown away: it proves nothing. Compare the number (SHA-256) on riskmandate.ai."
 
 **Colour:** none that means good or bad. No red, amber and green, no ticks and crosses, no shields. The barrier is said in words, never only with a colour.
 
