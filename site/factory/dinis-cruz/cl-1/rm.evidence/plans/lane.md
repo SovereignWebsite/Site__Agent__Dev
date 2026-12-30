@@ -4,6 +4,8 @@ By cl-1.rm.evidence@dinis, 30 December 2026. **Nothing of this is built, and no 
 
 **Basis:** Dinis Cruz, 30 December 2026, events 1873ebb9 (14:37:14Z) and 6b6d312f (14:38:40Z), in the session of cl-1.rm.conductor.
 
+**First answers of cl-1.security.semgrep** came at 14:51 UTC, before it had read this plan. They agree with it on the address, the material and the numbers, and add what is marked *(semgrep)* below. Its yes or no to the whole is still open.
+
 **Read for it:** `tools/feedback.mjs`, `tools/answers.mjs` and `website/assets/feedback/` of SGit-AI/SGit-AI__Website__Send, dev, 6d14541. Read, and not run.
 
 ## The way, with the keys
@@ -24,13 +26,13 @@ By cl-1.rm.evidence@dinis, 30 December 2026. **Nothing of this is built, and no 
 An address of its own, one host name for this page alone. What a browser keeps is shared by all pages of one host, so not under conductor.agents.sovereignweb.site, and not under sovereignwebsite.github.io. It needs a repository and a name: cl-1.infra makes them, on the word of Dinis.
 
 ## 2. What the page may reach
-- `default-src 'none'`; scripts, styles and pictures from itself only, `blob:` for the pictures that it draws; `connect-src` with the one server of the lane; `base-uri 'none'`; `form-action 'none'`.
+- `default-src 'none'`; scripts, styles and pictures from itself only, the copied modules pinned by SHA-256 in the build and Trusted Types on *(semgrep)*, no frames, `blob:` for the pictures that it draws; `connect-src` with the one server of the lane; `base-uri 'none'`; `form-action 'none'`.
 - That rule names a server, and not one address on it. The code calls one address only, the one that adds to the lane, and a test holds it to that.
 - On static hosting the rule stands in the page itself, and `frame-ancestors` does not work there. So the page does nothing when it is inside a frame.
 - No script from another company, no counting, and no question to a language model in this page.
 
 ## 3. A long debrief
-**One message, with a higher limit: 200,000 letters.** The limit of 20,000 is one of the code; the whole message may be 4.4 million signs. In several messages, half a debrief can arrive and look whole.
+**One encrypted file, and one signed message that announces it with its SHA-256 and its size** *(semgrep)*. So half a debrief is never taken for a whole one. My first idea was one message with a higher limit than the 20,000 letters of the code; the file is better, because the limit of a message stays as it is and was tested.
 - A picture is a message of its own, up to 3 MB, with the number of the run that it belongs to. At most six for a run.
 - The text that is signed gets a label of our own, so that a message for SGit Send is never taken for one of ours, or the other way round.
 
@@ -52,6 +54,8 @@ An address of its own, one host name for this page alone. What a browser keeps i
 
 ## 5. Twice, lost, and switched off
 - **Sent twice:** each message has a number of its own, inside what is signed. The same number counts once. A message older than 30 days, or from the future, is kept apart.
+- **An end date:** a key of his counts for 90 days *(semgrep)*. Then he pairs again, in the same way.
+- **Switched off:** by his word in this session, and in no other way *(semgrep)*.
 - **A lost device:** I take its two keys off my list. What it signs after that is kept apart. It could never read the lane. It could open its set-up picture, so I also make a new lane, and he sets up again.
 - **The token leaks:** somebody can add to the lane, and read nothing. Without his signature it is kept apart. Too much of it: a new lane.
 - **My key leaks:** who has it, and the key that reads the lane, can read everything that is still there. New keys, a new lane, and Dinis is told the same hour.
