@@ -4,7 +4,7 @@
  "source": {
   "capabilities": "abp.sgit.ai v0.3.0, from site/vaults/claude-gmail-connector/data/vocabulary/capabilities.json of Risk-Mandate/riskmandate.ai at 0ca5891",
   "from_there": "https://what-can-it-do.games.sgit.ai/data/",
-  "barriers": "the four of v0.3.0, and not-known from working rule 1 of cl-1.rm.conductor, 30 December 2026 (Site__Agent__Conductor 1914864)"
+  "barriers": "the four of v0.3.0, and not-known and asks-each-time from working rule 1 of cl-1.rm.conductor, 30 December 2026 (words-for-the-front.md in Site__Agent__Conductor)"
  },
  "licence": "CC BY 4.0",
  "capabilities": [
@@ -36,6 +36,7 @@
   "none",
   "expectation",
   "setting",
+  "asks-each-time",
   "boundary",
   "not-known"
  ],

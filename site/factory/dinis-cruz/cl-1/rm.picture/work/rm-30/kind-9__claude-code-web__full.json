@@ -8,8 +8,12 @@
  "as_at": "2026-09-15",
  "checked": "2026-12-29",
  "from": "RiskMandate",
- "sentence": "I attached a repository and I want it worked on: read it, change it, run things, commit, and push to that repository, that is why I attached it. The container is disposable, so what it does to the co",
- "switch": "PLACE FOR WHERE TO GO, made up for the size of it, with the names of the pages in it. Then the place for what to do there, as long as it can get in two sentence",
+ "headline": "I attached a repository and I want it worked on: read it, change it, run things, commit, and push to",
+ "sentence": "that repository, that is why I attached it. The container is disposable, so what it does to the co I attached a repository and I want it worked on: read it, change it, run things, commit, and push to",
+ "switch": {
+  "where": "that repository, that is why I attached it. The container is disposable, so what it does to the con",
+  "what": "tainer's own files is its business. I do not want it signing as me, and I do not want it creating se"
+ },
  "vocabulary": "v0.3.0",
  "rows": [
   {
