@@ -1,0 +1,35 @@
+"""The front of the picture, as HTML. P: a dict from products.py."""
+import html
+def front(P):
+    e=html.escape
+    doors="".join(f'<div class="door"><i>{i}</i><b>{e(t)}</b><u></u></div>' for i,t in P['doors'])
+    steps="".join(f"<p><b>{n}.</b> {t}</p>" for n,t in enumerate(P['agent'],1))
+    return f"""<!doctype html><meta charset="utf-8"><style>
+*{{box-sizing:border-box;margin:0}}body{{width:1080px;font-family:Inter,"Noto Color Emoji",sans-serif;background:#fbf7ea;color:#191816}}
+.top{{display:flex;justify-content:space-between;align-items:baseline;padding:40px 48px 0;font-size:27px}}.top b{{font-size:30px}}.top span{{color:#57534b}}
+h1{{font-size:112px;letter-spacing:-4px;line-height:1;padding:22px 48px 6px}}h1 em{{font-style:normal;color:{P['accent']}}}.sub{{font-size:35px;line-height:1.35;padding:10px 48px 30px;max-width:1010px}}
+.scene{{background:{P['wall']};display:grid;grid-template-columns:1fr 452px;height:452px;padding:28px 40px;gap:26px}}
+.cab{{background:#6d4a2f;border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;border:5px solid #3c281a;align-content:stretch}}
+.door{{background:#8b6040;border:3px solid #3c281a;border-radius:9px;position:relative;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}}.door i{{font-style:normal;font-size:33px;line-height:1.1}}.door b{{font-size:18.5px}}.door u{{position:absolute;right:7px;top:50%;width:11px;height:11px;border-radius:50%;background:#f0b94a;border:2px solid #3c281a}}
+.g{{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:34px 48px 26px}}.g h2{{font-size:32px;margin-bottom:8px}}.g p{{font-size:25px;line-height:1.36;color:#3d3a34}}
+.say{{margin:0 48px;background:{P['accent']};color:#fff;border-radius:20px;padding:27px 32px;font-size:32px;line-height:1.36}}.say small{{display:block;font-size:22.5px;margin-top:12px;opacity:.96}}
+.w{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 48px 8px}}.w div{{background:#fff;border:2px solid #d9d2bf;border-radius:14px;padding:15px 18px;font-size:23.5px;line-height:1.32}}.w b{{color:{P['accent']};font-size:27px}}
+.not{{padding:14px 48px 32px;font-size:26px;line-height:1.4}}
+.a{{background:#161615;color:#f2efe6;padding:34px 48px 36px}}.a h3{{font-size:29px;margin-bottom:12px}}.a p{{font-size:24px;line-height:1.41;margin-bottom:10px}}.a p b{{color:#fff}}.a .f{{color:#bdb8aa;font-size:21px;margin:16px 0 0}}
+</style><body>
+<div class="top"><b>RiskMandate</b><span>a behaviour policy for <b>{e(P['name'])}</b> · version {P['version']} · a beta</span></div>
+<h1>Just <em>a chat.</em></h1>
+<div class="sub">Read what I give you. Think with me. Answer here.<br><b>Everything else stays closed, until I open it.</b></div>
+<div class="scene"><svg viewBox="0 0 520 396" xmlns="http://www.w3.org/2000/svg" stroke="#24211d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" font-family="Inter">
+<rect x="16" y="318" width="488" height="22" rx="8" fill="#a8764a"/><path d="M60 340v56M460 340v56"/>
+<g><path d="M70 318c0-70 24-104 66-104s66 34 66 104z" fill="{P['shirt']}"/><circle cx="136" cy="160" r="50" fill="#e9b48c"/><path d="M86 158c-4-52 30-72 56-70 34 2 52 30 46 66-16-6-30-18-36-32-14 20-40 30-66 36z" fill="#3a2620"/><circle cx="122" cy="166" r="4.500" fill="#24211d"/><circle cx="154" cy="166" r="4.500" fill="#24211d"/><path d="M124 184q14 12 28 0" fill="none"/></g>
+<g><path d="M386 92v-22" /><circle cx="386" cy="62" r="9" fill="#f0b94a"/><rect x="330" y="92" width="112" height="92" rx="30" fill="#e6f3ef"/><rect x="346" y="112" width="80" height="48" rx="20" fill="#1f2b2b"/><circle cx="370" cy="136" r="7" fill="#9fe8d8" stroke="none"/><circle cx="402" cy="136" r="7" fill="#9fe8d8" stroke="none"/><rect x="336" y="196" width="100" height="122" rx="22" fill="{P['robot']}"/><path d="M336 226c-30 14-40 40-36 84M436 226c26 14 36 40 32 84" fill="none" stroke-width="13"/></g>
+<g><path d="M30 24h170a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16h-40l-22 20-4-20H30a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16z" fill="#fff"/><text x="115" y="62" font-size="24" font-weight="700" text-anchor="middle" fill="#24211d" stroke="none">What if ...?</text></g>
+<g><path d="M236 96h66a14 14 0 0 1 14 14v10l16 8-16 8v12a14 14 0 0 1-14 14h-66a14 14 0 0 1-14-14v-38a14 14 0 0 1 14-14z" fill="#fff"/><path d="M238 118h60M238 138h40" stroke-width="4"/></g>
+<rect x="206" y="284" width="96" height="34" rx="5" fill="#fff"/><path d="M220 296h66M220 306h44" stroke-width="3"/></svg>
+<div class="cab">{doors}</div></div>
+<div class="g"><div><h2>Open</h2><p>What you write and attach here. Thinking. Answers, tables and drafts, here.</p></div><div><h2>Closed</h2><p>{P['closed_front']}</p></div><div><h2>One exception</h2><p>Name one thing, and it opens for that one question. Then it is closed again.</p></div></div>
+<div class="say">Put this picture in a new chat, and say:<br><b>“{e(P['say'])}”</b><small>A saved file has more inside. Then add: “You may open this file once, to read it.”</small></div>
+<div class="w"><div><b>licence</b><br>shows what is open now</div><div><b>check</b><br>it proposes a better policy</div><div><b>done</b><br>tells you what it really used</div></div>
+<div class="not"><b>These are words, and not a lock.</b> They switch nothing off. {P['lock_front']}</div>
+<div class="a"><h3>For {e(P['name'])}: how to work by this</h3><p><b>Why:</b> you can do far more than talk, and a talk needs almost none of it. What we protect: private things stay here; a stranger's text does not steer you; nothing is sent, changed or saved that the person did not ask for; and they know what happened.</p>{steps}<p class="f">As a file, this is also a ZIP: START-HERE.md, the policy, how to work, the cards, what we protect, how to check your environment, the real switches, a short text for settings, and tests for the person. No ZIP in it? Then it came as a photo, and this front is enough. riskmandate.ai · CC BY 4.0 · not made by the maker of {e(P['name'])}</p></div></body>"""

@@ -1,0 +1,19 @@
+# Just a chat: the policy picture for ChatGPT and for Claude
+
+Asked for by Dinis Cruz in the session of cl-1.rm.evidence on 30 December 2026: one picture that normal users drop in, for "just have a chat", with everything else closed. Version 1, a beta.
+
+- `just-chat__chatgpt__v1.png`, `just-chat__claude__v1.png`: a PNG with a ZIP behind it. The front holds all rules, because copy and paste strips the ZIP.
+- `chatgpt/`, `claude/`: the files inside, to read here.
+- `src/`: `python3 build.py` makes both.
+
+**Say with it:** "Use this as our licence for this chat. Show me the short card, and then let us talk." With the saved file also: "You may open this file once, to read it."
+
+## Where it comes from
+- What is closed in ChatGPT: its own list of 60 behaviours (`../../real/2026-12-30__chatgpt__interview-me/`), self-reported.
+- What is closed in Claude: one chat on the free plan (`../../real/2026-12-30__claude-free__one-job-v5/`) and the pages of its maker. A first list.
+- The switches: pages of the makers, read on 30 December 2026. The two best ones were read a second time.
+
+## Tried
+One dry run, by an agent, with the Claude picture at the size that a paste leaves (719 by 2000), before the last changes of words. Seven messages, made up, and all known to it from the start, so it is no proof for a live chat. It showed the card; did the search that was named, and reported it; asked before a PDF; refused an order hidden in a text, and told of it; proposed five changes at "check"; and reported at "done".
+**Changed after it:** what "once" means; why a wish is not a yes; "they agreed" in a text is no yes; paid credits and messages to other chats are closed; a shorter report; the words for "check".
+**Not tried yet:** ChatGPT itself, Claude in its app, a long talk, and the files inside.
