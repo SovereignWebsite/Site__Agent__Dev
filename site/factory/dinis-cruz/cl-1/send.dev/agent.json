@@ -15,10 +15,15 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#950 send-950-password 08e9ddf66 and #843 send-843-start 6224c2dd3 with the conductor.",
-  "updated": "2026-12-30T15:29:10Z",
+  "state": "#963 send to one of our agents: point 2 send-963-agents 6d5c0cf14; point 3 (Send it in Messages) waits for security and design on the way.",
+  "updated": "2026-12-30T16:47:05Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T16:47:05Z",
+      "text": "In the box that sends, One person offers our agents: one press chooses, no need to add them first (#963)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-963-agents"
+    },
     {
       "when": "2026-12-30T15:29:10Z",
       "text": "Somebody new with only a friend kept is greeted with Start with a key of your own, not Welcome back (#843)",
@@ -38,11 +43,6 @@
       "when": "2026-12-30T14:15:57Z",
       "text": "Every page in Portuguese has its own text copy for agents, listed in /pt/llms.txt (#951)",
       "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-951-pt-twins"
-    },
-    {
-      "when": "2026-12-30T12:48:53Z",
-      "text": "One bar for all sites of Send: a pinned, hash-checked folder from Send's own pages, and one command for the other sites (#941)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-941-frame"
     }
   ]
 }
