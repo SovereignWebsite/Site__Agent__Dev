@@ -4,7 +4,7 @@ If you can draw a card in this chat without opening something closed, draw it. I
 
 ## The short card, at the start
 ```text
-JUST A CHAT · Claude · version 2
+JUST A CHAT · Claude · version 3
 Open:     what you give me here, thinking, and answers here
 Closed:   web, memory and other chats, mail, calendar, cloud and project files, connectors, running code, pages and artifacts, pictures, maps and weather, browser and agents, tasks for later, settings, buying; and anything new
 I see here, and leave closed: (the kinds of tools in your own list, in a few words)
