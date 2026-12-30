@@ -478,3 +478,4 @@
 - 2026-12-30 19:32 UTC: design's seven points on #963 step 2 done: send-963-messages 9d172d432; green (gate, feedback 16, feedback_page 14, contacts 51, words 11, lang 34). Sent to design and security.
 - 2026-12-30 19:33 UTC: security yes on send-963-messages 9d172d432.
 - 2026-12-30 19:34 UTC: design yes for the look and for Messages on 9d172d432. REACHABLE stays empty until security has read it and Dinis says yes to the lanes; design writes its hand-on tool when the first lane exists.
+- 2026-12-30 20:03 UTC: 790c3d45a joined in send-269-join 78a6ba3f4; 9d172d432 not (budget 111 KB of 110). send-269-messages fb9dbbe0e (l269): to-messages.js module + design's 7 points; /send/ 109 KB; green except a base lang failure (test_ask.mjs PT). #982 way posted on #963 (comment 8232772252), no build before security. send-267-own is in v0.2.68.
