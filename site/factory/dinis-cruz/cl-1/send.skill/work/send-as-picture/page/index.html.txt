@@ -9,21 +9,24 @@
 <meta name="description" content="Pictures that carry signed information, which a person and a program can both read. An early draft.">
 <meta property="og:title" content="Send as a picture: read what is signed in one">
 <meta property="og:description" content="Pictures that carry signed information, which a person and a program can both read. An early draft.">
-<meta property="og:url" content="https://sgit-ai.github.io/SGit-AI__Skill__Send-as-Picture/">
+<meta property="og:url" content="https://send-as-picture.skill.send.sgit.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Send as a picture">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://sgit-ai.github.io/SGit-AI__Skill__Send-as-Picture/card.jpg">
+<meta property="og:image" content="https://send-as-picture.skill.send.sgit.ai/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A label: confidential, Budget 2027, version 1.7, for Ana and Rui">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Send as a picture: read what is signed in one">
 <meta name="twitter:description" content="Pictures that carry signed information, which a person and a program can both read. An early draft.">
-<meta name="twitter:image" content="https://sgit-ai.github.io/SGit-AI__Skill__Send-as-Picture/card.jpg">
+<meta name="twitter:image" content="https://send-as-picture.skill.send.sgit.ai/card.jpg">
+<link rel="canonical" href="https://send-as-picture.skill.send.sgit.ai/">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
+<header><a class="home" href="https://send.sgit.ai/">SGit Send</a>
+<nav aria-label="SGit Send"><a href="https://send.sgit.ai/send/">Send</a> <a href="https://send.sgit.ai/open/">Open</a> <a href="https://send.sgit.ai/use-cases/">Ideas</a> <a href="https://send.sgit.ai/skills/" aria-current="true">Skills</a> <a href="https://send.sgit.ai/learn/">How it works</a> <a href="https://send.sgit.ai/use/pricing/">Prices</a></nav></header>
 <main>
 <h1>Send as a picture</h1>
 <p>A picture that says something to a person, with the same words inside it, signed, for a program. Here is one:</p>
@@ -52,6 +55,7 @@
 </ul>
 <p>The code, the skill for agents and the format are <a href="https://github.com/SGit-AI/SGit-AI__Skill__Send-as-Picture">on GitHub</a>. To send a secret or a file, there is <a href="https://send.sgit.ai/">SGit Send</a>.</p>
 </main>
+<footer><p>This site is part of <a href="https://send.sgit.ai/">SGit Send</a>, and in beta. <a href="https://send.sgit.ai/about/participant/">Who publishes this</a>. The code is Apache 2.0, and the texts and pictures are CC BY 4.0. No cookies, and nothing is counted. GitHub serves the page, and sees that you visit it.</p></footer>
 <script type="module" src="page.js"></script>
 </body>
 </html>

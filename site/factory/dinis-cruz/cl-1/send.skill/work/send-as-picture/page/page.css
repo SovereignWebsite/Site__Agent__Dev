@@ -2,6 +2,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 main { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header, footer { max-width: 50rem; margin: 0 auto; padding: 1rem 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; border-bottom: 1px solid var(--line); }
+header a { display: inline-block; padding: .5rem 0; margin-right: .75rem; }
+.home { font-weight: 700; }
+[aria-current] { font-weight: 700; }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 1rem; padding-bottom: 3rem; }
 h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; }
 h2 { font-size: 1.5rem; margin: 2.5rem 0 .5rem; }
 h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
