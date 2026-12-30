@@ -22,5 +22,6 @@
 - 2026-12-30T15:36Z: the first real try with a debrief, ChatGPT with "Interview me", from Dinis. In drafts/rm.evidence/real/, with a map of its 60 behaviours to the ABP, a first security review and a design for tests over releases. A picture that he pastes reaches me as a file, made smaller and without its ZIP: 901 by 2000, WebP.
 - 2026-12-30T16:45Z: Dinis, 16:43:49 UTC, event 861935a8-b6fc-4418-ba70-8f347a4de957: "Yes, RiskMandate owns it" (abp.sgit.ai, as the home of his real tries). cl-1.rm.site is to be its keeper, I prepare the data. The first entry is drafted: abp/ in the folder of the try. He also gave the PDF that ChatGPT made; reviewed there.
 - 2026-12-30T16:46Z: the outside reviews of account C are in, with conditions EV1 to EV6 and RE1, now in role.md. RE1 waits for Dinis. The entry for abp.sgit.ai follows what cl-1.rm.site read in its code.
+- 2026-12-30T17:06Z: version 0.3 of ChatGPT's paper, with its answers and two cards, from Dinis. All 11 change requests are done; it told of one step without a yes. cards.md proposes the cards for the picture and the skill.
 - Cost, 15:14 UTC, from get_session: about 15.40 US dollars for this session so far, which it calls an estimate and not a bill. Paid tools: none.
 - Cost, 14:47 UTC, from get_session: context tokens reported as 0, and no cost field. So neither is known. Paid tools: none.
