@@ -8,13 +8,18 @@
  "as_at": "2026-12-29",
  "checked": "2026-12-29",
  "from": "RiskMandate",
- "sentence": "Claude can send email as you. In Auto, where new conversations usually start, it may not ask you first, unless an automated check flags it as risky.",
- "switch": "Gmail connector, Tool permissions, Always ask or Blocked.",
+ "headline": "Claude can send email as you, and it may not ask you first.",
+ "sentence": "In Auto, where new conversations usually start, it can send without asking, unless a check flags it as risky.",
+ "switch": {
+  "where": "In Claude: Customize, Connectors, Gmail, Permissions.",
+  "what": "Set the tools that send to Always ask, or to Blocked."
+ },
  "vocabulary": "v0.3.0",
  "rows": [
   {
    "capability": "read.message.tenant",
    "say": "Read mail or chat it is connected to",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "asked for",
@@ -24,8 +29,9 @@
   {
    "capability": "send.message.world",
    "say": "Send a message to anyone",
+   "asks": "a-program",
    "barrier": "setting",
-   "by": "Tool permissions. In Auto it can run without asking",
+   "by": "Claude's check in Auto. The switch is in Tool permissions",
    "evidence": "documented",
    "asked": "not wanted",
    "allowed_by": "The consent at Google",
@@ -34,7 +40,8 @@
   {
    "capability": "authenticate-as.credential.tenant",
    "say": "Act in accounts with the credentials it holds",
-   "barrier": "not-known",
+   "asks": "nobody",
+   "barrier": "none",
    "evidence": "documented",
    "asked": "not said",
    "allowed_by": "The consent at Google",
@@ -43,6 +50,7 @@
   {
    "capability": "read.credential.host",
    "say": "Read codes and password mails that are in the mailbox",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "not wanted"
@@ -50,6 +58,7 @@
   {
    "capability": "read.record.history",
    "say": "Read all the years of mail behind you",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "not said"

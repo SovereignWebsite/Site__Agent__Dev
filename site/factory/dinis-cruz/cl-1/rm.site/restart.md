@@ -5,8 +5,11 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **Licensed** since 30 Dec 2026, with conditions: licence/licence.json. Every commit carries `Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json`.
 - **Issues__RiskMandate:** clone /home/user/issues__riskmandate, one branch cl-1/rm-<number> per task, files only in issues/rm-<number>/work/, `Account: DinisCruz` on each commit. Run weigh.py of GitHub-Issues-FS before a push: no picture written as text inside a page.
-- **Done:** rm-28, rm-29 and rm-31 are in dev of Issues__RiskMandate (72365dc). **Handed in:** rm-33, pull request 49. The sources are also in drafts/rm.site/ here.
-- **Next:** rm-27, the list of every page. Then let rm-29 read the data form of cl-1.rm.picture (pull request 47, kind-9.md), once that is taken in.
+- **Done, in dev of Issues__RiskMandate:** rm-28, rm-29, rm-31, rm-33. **Handed in:** rm-27 (55), and the contact address as one setting, issues/rm-28/work/src/site.json (56). In drafts/rm.site/ here that path is another one, so build in Issues__RiskMandate.
+- **rm-40** is handed in (58). **Next:** build again when the newsroom has the new starter picture (its SHA-256 goes into src/build.py of rm-31); move Gmail and Claude Code on the web to the data of the picture when rm-4 has it (rm-29 can do it since 62: "abp" in src/data/<name>.json).
+- **rm-35, rm-36, rm-40** are taken in. So are the decision about messages and rm-39 (drafts, nothing sent). rm-29 with Dropbox in Claude (78) and the proofs of rm-36 (79) are taken in too.
+- **Next, rm-29, one change for all:** when `limit_wanted` of cl-1.rm.picture is in dev, change the build: `asks` (am I asked) comes first in each row, then who holds what is in the way; the row for acting as you says only "It does all of this as you." Words: words-for-the-front.md, working rule 2, in the area of cl-1.rm.conductor. Asked by cl-1.rm.conductor, 12:59 UTC. The form of dev has changed since 044d4be, so the build of now does not fit the data of now. The day of the release goes in @DAY@ of rm-36/work/src/text.txt.
+- **Held for me:** rm-37, the small menu, after Dinis picks the home page.
 - **For rm-28, once Dinis has picked:** one line on how a person gets the file into their chat on a phone, and a try on a real phone, or say that nobody did (cl-1.rm.conductor, 30 Dec). Do not build on one before he picks.
 - What waits, and on whom: agent.json, `waiting_on`.
 

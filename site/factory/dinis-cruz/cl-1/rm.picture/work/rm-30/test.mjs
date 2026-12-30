@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -37,9 +37,24 @@ test('the form of kind 9', async t => {
     await wrong('a name in two lists', d => d.not_known.push(d.rows[0].capability))
     await wrong('a name that does not exist', d => { d.not_known[0] = 'read.mind.world' })
     await wrong('a score', d => { d.score = 7 })
+    await wrong('a row that does not say who is asked', d => { delete d.rows[1].asks })
+    await wrong('a word for asks that is not in the list', d => { d.rows[1].asks = 'sometimes' })
+    await wrong('asking each time as a barrier, as it was for a moment', d => { d.rows[1].barrier = 'asks-each-time' })
+    await wrong('a boundary in a row, when it does not ask each time', d => { d.rows[1].barrier = 'boundary' })
+    await wrong('nothing in the way, and still a question', d => { d.rows[0].asks = 'until-you-say' })
+    await wrong('a switch of its own account that asks each time', d => { d.rows[1].asks = 'each-time' })
+    await wrong('a question each time, and not who holds it', d => { Object.assign(d.rows[1], { asks: 'each-time', barrier: 'boundary' }); delete d.rows[1].by })
+    await t.test('a boundary that holds the question may stand in a row', () => { const d = gmail(); Object.assign(d.rows[1], { asks: 'each-time', barrier: 'boundary' }); assert.deepEqual(problems(d), []) })
+    const issues = path.join(here, '../..'), data = readdirSync(issues).filter(n => /^rm-\d+$/.test(n)).flatMap(n => existsSync(path.join(issues, n, 'work')) ? readdirSync(path.join(issues, n, 'work'), { recursive: true }).filter(f => /^picture-data.*\.json$/.test(path.basename(f))).map(f => path.join(issues, n, 'work', f)) : [])
+    for (const f of data) await t.test('the data of ' + path.relative(issues, f), () => assert.deepEqual(problems(JSON.parse(readFileSync(f))), []))
+    await t.test('a wish for a limit may stand in a row', () => { const d = gmail(); d.rows[1].limit_wanted = 'only to people that you name'; assert.deepEqual(problems(d), []) })
+    await wrong('a wish that is too long', d => { d.rows[1].limit_wanted = 'x'.repeat(101) })
+    await wrong('a wish for a list of addresses, as a thing that it can not do', d => { d.rows.push({ ...d.rows[0], capability: 'send.endpoint.world' }); d.not_known = d.not_known.filter(c => !c.startsWith('send.endpoint')); d.missing = [{ capability: 'send.endpoint.allowed', say: 'Reach only these' }] })
+    await wrong('a headline that is too long', d => { d.headline = 'x'.repeat(101) })
     await wrong('a setting that is not named', d => { delete d.rows[1].by })
     await wrong('a word for the barrier that is not in the list', d => { d.rows[0].barrier = 'high' })
     await wrong('a long dash', d => { d.sentence = 'It can \u2014 and nobody asked.' })
     await wrong('an address that is not https', d => { d.source = 'http://riskmandate.ai/' })
+    await wrong('a switch that does not say where and what', d => { delete d.switch.where })
     await wrong('a later set of words', d => { d.words = 2 })
 })

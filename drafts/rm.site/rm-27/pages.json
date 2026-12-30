@@ -1,0 +1,4036 @@
+{
+ "site": "Risk-Mandate/riskmandate.ai, dev, 0ca5891c",
+ "pages": {
+  "404.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The page for an address that is not there. It lists the other pages, so it is made again when the menu changes.",
+   "out_of_date": [],
+   "title": "RiskMandate — page not found",
+   "words": 1748,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": []
+  },
+  "about.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "Who is behind this. A stranger looks for it before they trust a picture.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "for the shapes people run, and sold at four levels , from a pack to a reviewed policy with a named person’s signature"
+    ]
+   ],
+   "title": "RiskMandate — about: the company, the two founders, and the investor deck",
+   "words": 1343,
+   "menu": true,
+   "private": false,
+   "first": "2026-10-02",
+   "linked_from": [
+    "404.html",
+    "team/index.html"
+   ]
+  },
+  "abp/index.html": {
+   "proposal": "redirect",
+   "to": "agent-behaviour-policy.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Behaviour policies — RiskMandate",
+   "words": 7,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "abp-reviewed.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The detail of one thing that we sell. Linked from the prices.",
+   "out_of_date": [],
+   "title": "RiskMandate — the reviewed level: two sessions, and a professional signs it",
+   "words": 1431,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-22",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "how-it-works.html",
+    "questions.html",
+    "reviewer-ciso-xyz.html",
+    "reviewer-dinis-cruz.html",
+    "reviewers.html"
+   ]
+  },
+  "abp-vault-browser-extension.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for A browser extension",
+   "words": 1327,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/your-browsing.html"
+   ]
+  },
+  "abp-vault-chatgpt-web.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for ChatGPT in the browser",
+   "words": 1305,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "article-abp-for-chatgpt-dots.html",
+    "team/studio.html"
+   ]
+  },
+  "abp-vault-claude-code-cli-confirmations-off.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude Code, confirmations off",
+   "words": 1319,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-outside-the-project.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html"
+   ]
+  },
+  "abp-vault-claude-code-cli.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude Code on your machine",
+   "words": 1335,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/touch-your-secrets.html"
+   ]
+  },
+  "abp-vault-claude-code-web.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude Code on the web",
+   "words": 1323,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "agent-behaviour-policy.html",
+    "archive/home-2026-11-16.html",
+    "home-next.html",
+    "lab-vault-delivered.html",
+    "owasp/contributions.html",
+    "rules/change-files-outside.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/method.html",
+    "rules/push-anywhere.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/sign-as-you.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "team/conductor.html",
+    "team/publisher.html",
+    "walkthrough.html"
+   ]
+  },
+  "abp-vault-claude-desktop.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude Desktop",
+   "words": 1318,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-its-own-permissions.html",
+    "rules/read-other-sessions.html",
+    "rules/run-anything.html",
+    "rules/send-data-anywhere.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html"
+   ]
+  },
+  "abp-vault-claude-gmail-connector.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The first behaviour policy behind the door. rm-29 gives it a new face at the same address.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude's Gmail connector",
+   "words": 1395,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-16",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-approval-prompts.html",
+    "article-union-of-every-session.html",
+    "article-what-is-an-abp.html",
+    "article-who-owns-what-in-ai.html",
+    "articles.html",
+    "briefs.html",
+    "owasp/contributions.html",
+    "rules/read-all-your-mail.html",
+    "rules/send-as-you.html",
+    "rules/start-other-agents.html",
+    "stories/just-a-draft.html",
+    "stories/while-i-was-there.html",
+    "try-it.html"
+   ]
+  },
+  "abp-vault-claude-m365-connector.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Microsoft 365 connector (Claude)",
+   "words": 1354,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/read-all-your-mail.html",
+    "rules/send-as-you.html"
+   ]
+  },
+  "abp-vault-claude-web-connectors.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Claude in the browser, connectors on",
+   "words": 1330,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/read-all-your-mail.html",
+    "rules/use-your-connectors.html"
+   ]
+  },
+  "abp-vault-dropbox-mcp.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Dropbox MCP server",
+   "words": 1341,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/make-files-public.html"
+   ]
+  },
+  "abp-vault-github-actions.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for GitHub Actions",
+   "words": 1306,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "owasp/contributions.html",
+    "rules/follow-instructions-in-ci.html"
+   ]
+  },
+  "abp-vault-gmail-readonly.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Gmail, read-only scope",
+   "words": 1357,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-union-of-every-session.html"
+   ]
+  },
+  "abp-vault-google-drive-readonly.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Google Drive, read-only scope",
+   "words": 1348,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html"
+   ]
+  },
+  "abp-vault-google-workspace-mcp.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for Google Workspace MCP servers",
+   "words": 1349,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "article-calendar-edits-cannot-be-undone.html",
+    "rules/edit-shared-documents.html",
+    "rules/read-all-your-mail.html",
+    "rules/send-as-you.html"
+   ]
+  },
+  "abp-vault-n8n-owner-api-key.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for n8n, owner API key",
+   "words": 1364,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "owasp/contributions.html",
+    "rules/spend-money.html"
+   ]
+  },
+  "abp-vault-scheduled-job.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels at the store: the pack as a download, a working vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — the behaviour-policy vault for A scheduled job",
+   "words": 1320,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "rules/spend-money.html"
+   ]
+  },
+  "abp-vaults.html": {
+   "proposal": "redirect",
+   "to": "agent-behaviour-policy.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Behaviour policies — RiskMandate",
+   "words": 7,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "licence-to-operate.html"
+   ]
+  },
+  "abp.html": {
+   "proposal": "join",
+   "to": "how-it-works.html",
+   "why": "Both explain what an Agent Behaviour Policy is and how it works. A stranger needs one page.",
+   "out_of_date": [],
+   "title": "RiskMandate — the Agent Behaviour Policy",
+   "words": 1913,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "abp-reviewed.html",
+    "agent-behaviour-policy-next.html",
+    "agent-behaviour-policy.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-pilots-do-not-stay-in-production.html",
+    "articles.html",
+    "brand.html",
+    "briefs.html",
+    "business-case-riskmandate-abp.html",
+    "for-corporate.html",
+    "for-founders.html",
+    "for-startups.html",
+    "how-it-works.html",
+    "lab-connector-grants.html",
+    "lab-vault-delivered.html",
+    "lab.html",
+    "licence-to-operate.html",
+    "questions.html",
+    "secure-harness.html",
+    "summit.html",
+    "work-abp-power-user.html"
+   ]
+  },
+  "acceptable.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "What acceptable means, and who says so. For specialists.",
+   "out_of_date": [],
+   "title": "RiskMandate — Accepted is not acceptable",
+   "words": 1258,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "article-who-owns-what-in-ai.html",
+    "insurance.html",
+    "plug.html",
+    "stories/silence-goes-up.html"
+   ]
+  },
+  "acceptance.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "How a risk is accepted. For specialists.",
+   "out_of_date": [],
+   "title": "Risk Mandate — agents act, and someone has to own the risk",
+   "words": 944,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "how-it-works.html",
+    "insurance.html"
+   ]
+  },
+  "admin.html": {
+   "proposal": "redirect",
+   "to": "admin/index.html",
+   "why": "It leads to the console today. Leave it.",
+   "out_of_date": [],
+   "title": "RiskMandate — Admin has moved",
+   "words": 10,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "after-payment.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Written for the people who run the shop, and not for a visitor.",
+   "out_of_date": [],
+   "title": "RiskMandate — after payment: a debrief for the store team",
+   "words": 2080,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "pricing.html"
+   ]
+  },
+  "agent-behaviour-policy/index.html": {
+   "proposal": "redirect",
+   "to": "agent-behaviour-policy.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Behaviour policies — RiskMandate",
+   "words": 7,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "agent-behaviour-policy-next.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Where people ask for a behaviour policy that is not there. Linked from the list.",
+   "out_of_date": [],
+   "title": "RiskMandate — which Agent Behaviour Policy next?",
+   "words": 773,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "agent-behaviour-policy.html",
+    "article-abp-for-chatgpt-dots.html",
+    "briefs.html",
+    "privacy.html"
+   ]
+  },
+  "agent-behaviour-policy.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The list of the behaviour policies, and 61 pages link to it. It becomes the way from the door to each picture.",
+   "out_of_date": [
+    [
+     "Claude in Auto may send without asking (our reading of 29 December 2026)",
+     "Gmail connector Search and read carry no approval prompt; send, reply and forward do, on by default — a setting the account, or an org owne"
+    ]
+   ],
+   "title": "RiskMandate — Agent Behaviour Policies, one vault per application",
+   "words": 1761,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "abp-reviewed.html",
+    "abp-vault-browser-extension.html",
+    "abp-vault-chatgpt-web.html",
+    "abp-vault-claude-code-cli-confirmations-off.html",
+    "abp-vault-claude-code-cli.html",
+    "abp-vault-claude-code-web.html",
+    "abp-vault-claude-desktop.html",
+    "abp-vault-claude-gmail-connector.html",
+    "abp-vault-claude-m365-connector.html",
+    "abp-vault-claude-web-connectors.html",
+    "abp-vault-dropbox-mcp.html",
+    "abp-vault-github-actions.html",
+    "abp-vault-gmail-readonly.html",
+    "abp-vault-google-drive-readonly.html",
+    "abp-vault-google-workspace-mcp.html",
+    "abp-vault-n8n-owner-api-key.html",
+    "abp-vault-scheduled-job.html",
+    "abp-vaults.html",
+    "abp/index.html",
+    "after-payment.html",
+    "agent-behaviour-policy-next.html",
+    "agent-behaviour-policy/index.html",
+    "archive/home-2026-11-16.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-approval-prompts.html",
+    "article-risk-propagation-visualiser.html",
+    "article-what-is-an-abp.html",
+    "article-who-owns-what-in-ai.html",
+    "articles.html",
+    "briefs.html",
+    "business-case-riskmandate-abp.html",
+    "developers.html",
+    "early-access.html",
+    "early-adopters.html",
+    "for-corporate.html",
+    "for-founders.html",
+    "for-startups.html",
+    "home-next.html",
+    "how-it-works.html",
+    "index.html",
+    "insurance.html",
+    "insure-a-program.html",
+    "interview-founder-marketing.html",
+    "licence-to-operate.html",
+    "owasp/charter.html",
+    "owasp/contributions.html",
+    "paid-t1.html",
+    "paid-t2.html",
+    "paid-t3.html",
+    "paid-t4.html",
+    "pricing.html",
+    "privacy.html",
+    "reviewer-dinis-cruz.html",
+    "rules/index.html",
+    "synthetic-users.html",
+    "team/index.html",
+    "try-it.html",
+    "uk-support.html",
+    "web-summit-2026/home-proposal.html"
+   ]
+  },
+  "agents/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "How an agent can reach ours, with the keys. For agents and the people who build them.",
+   "out_of_date": [],
+   "title": "RiskMandate — Agents: the contact file, the mailbox and the lane",
+   "words": 1189,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-30",
+   "linked_from": [
+    "404.html",
+    "contact.html",
+    "early-access.html",
+    "privacy.html"
+   ]
+  },
+  "agents.html": {
+   "proposal": "join",
+   "to": "agents/index.html",
+   "why": "Two pages for agents, with nearly the same address.",
+   "out_of_date": [
+    [
+     "Not true of the site today, which is plain HTML",
+     "site is JavaScript-rendered inside an isolated frame — great for humans, opaque to a crawler"
+    ]
+   ],
+   "title": "RiskMandate — For Agents",
+   "words": 411,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "archive/home-2026-11-16.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The home page of before 17 November, kept as a record.",
+   "out_of_date": [],
+   "title": "RiskMandate — Archive: the home page until 16 November 2026",
+   "words": 2260,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-17",
+   "linked_from": [
+    "404.html",
+    "archive/index.html"
+   ]
+  },
+  "archive/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The list of what is kept and not current.",
+   "out_of_date": [],
+   "title": "RiskMandate — The archive: pages kept, not current",
+   "words": 216,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-17",
+   "linked_from": [
+    "404.html",
+    "archive/home-2026-11-16.html",
+    "paid-t1.html",
+    "paid-t2.html",
+    "pricing.html",
+    "summit.html"
+   ]
+  },
+  "article-abp-for-chatgpt-dots.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Your dot has its own computer, its own browser and your apps. Write down what it was for.",
+   "words": 5270,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-30",
+   "linked_from": [
+    "404.html",
+    "articles.html"
+   ]
+  },
+  "article-approval-prompts.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — an approval prompt is not a human in the loop",
+   "words": 2886,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-19",
+   "linked_from": [
+    "404.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-calendar-edits-cannot-be-undone.html",
+    "article-union-of-every-session.html",
+    "article-what-is-an-abp.html",
+    "articles.html",
+    "owasp/ecosystem.html",
+    "stories/an-approval-prompt.html",
+    "stories/just-a-draft.html"
+   ]
+  },
+  "article-calendar-edits-cannot-be-undone.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "A deleted meeting comes back. An edited one does not.",
+   "words": 2059,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "article-pilots-do-not-stay-in-production.html",
+    "article-risk-propagation-visualiser.html",
+    "article-who-owns-what-in-ai.html",
+    "articles.html",
+    "briefs.html",
+    "stories/an-edited-meeting-does-not-come-back.html"
+   ]
+  },
+  "article-pilots-do-not-stay-in-production.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "The pilot worked. Then somebody asked what else it could do.",
+   "words": 2892,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "article-calendar-edits-cannot-be-undone.html",
+    "article-risk-propagation-visualiser.html",
+    "articles.html",
+    "briefs.html",
+    "stories/just-a-little-research.html",
+    "stories/the-pilot-worked.html",
+    "stories/the-ultimate-insider.html"
+   ]
+  },
+  "article-risk-propagation-visualiser.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "One agent, and every desk it reaches. How to read the risk propagation visualiser.",
+   "words": 5681,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-25",
+   "linked_from": [
+    "404.html",
+    "article-who-owns-what-in-ai.html",
+    "articles.html",
+    "briefs.html",
+    "business-case-agentgateway.html",
+    "business-case-auth0-for-ai-agents.html",
+    "business-case-cedar.html",
+    "business-case-cilium.html",
+    "business-case-cloudgeni.html",
+    "business-case-falco.html",
+    "business-case-gvisor.html",
+    "business-case-keycloak.html",
+    "business-case-langfuse.html",
+    "business-case-langgraph-hitl.html",
+    "business-case-litellm.html",
+    "business-case-open-policy-agent.html",
+    "business-case-openbao.html",
+    "business-case-openfga.html",
+    "business-case-owasp-coraza.html",
+    "business-case-owasp-threat-dragon.html",
+    "business-case-postgresql-pitr.html",
+    "business-case-riskmandate-abp.html",
+    "business-case-squid.html",
+    "business-case-topgent.html",
+    "business-case-unleash.html",
+    "business-case-velero.html"
+   ]
+  },
+  "article-union-of-every-session.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — in this session, the agent holds the union of everything it has ever been allowed to do",
+   "words": 2543,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-20",
+   "linked_from": [
+    "404.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-approval-prompts.html",
+    "article-what-is-an-abp.html",
+    "articles.html"
+   ]
+  },
+  "article-what-is-an-abp.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "Four levels, from the pack as a download to a named professional's signature on a corrected copy"
+    ]
+   ],
+   "title": "RiskMandate — what an Agent Behaviour Policy is, and why one agent needs one",
+   "words": 2627,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-20",
+   "linked_from": [
+    "404.html",
+    "article-abp-for-chatgpt-dots.html",
+    "article-approval-prompts.html",
+    "article-risk-propagation-visualiser.html",
+    "article-union-of-every-session.html",
+    "articles.html",
+    "stories/just-a-draft.html",
+    "stories/the-short-answer.html",
+    "stories/the-ultimate-insider.html",
+    "stories/while-i-was-there.html",
+    "try-it.html"
+   ]
+  },
+  "article-who-owns-what-in-ai.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An article, found by its question and shared by its address.",
+   "out_of_date": [],
+   "title": "Who owns what in AI. And how accountability holds on the way up.",
+   "words": 7512,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "article-risk-propagation-visualiser.html",
+    "articles.html",
+    "briefs.html",
+    "stories/silence-goes-up.html",
+    "stories/the-pilot-worked.html",
+    "stories/the-ultimate-insider.html"
+   ]
+  },
+  "articles.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The list of what to read. The plan moves the articles one level down.",
+   "out_of_date": [],
+   "title": "RiskMandate — articles",
+   "words": 1864,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-19",
+   "linked_from": [
+    "404.html",
+    "article-approval-prompts.html",
+    "article-union-of-every-session.html",
+    "article-what-is-an-abp.html",
+    "newsroom.html",
+    "stories/index.html",
+    "try-it.html"
+   ]
+  },
+  "assets/anim/studio/lab/e09/v1/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "A drawing that moves, made to be shown inside another page.",
+   "out_of_date": [],
+   "title": "E09 v1: mandate against grant",
+   "words": 17,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": [
+    "secure-harness.html"
+   ]
+  },
+  "assets/anim/studio/lab/e11/v1/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "A drawing that moves, made to be shown inside another page.",
+   "out_of_date": [],
+   "title": "E11 v1: the kernel was told first",
+   "words": 17,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": [
+    "archive/home-2026-11-16.html"
+   ]
+  },
+  "assets/anim/studio/lab/e12/v1/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "A drawing that moves, made to be shown inside another page.",
+   "out_of_date": [],
+   "title": "E12 v1: the blast radius, contained, designed and not today",
+   "words": 13,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": []
+  },
+  "assets/anim/studio-ports/lab/policy-gate/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "A drawing that moves, made to be shown inside another page.",
+   "out_of_date": [],
+   "title": "Studio v4: the policy gate (port of ruv.sgit.ai's studio v4)",
+   "words": 21,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": []
+  },
+  "assets/brand/brand-concepts-source.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The source of the drawings on the page about the logo.",
+   "out_of_date": [],
+   "title": "RiskMandate — brand designs",
+   "words": 2216,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "design-options.html"
+   ]
+  },
+  "assets/deck/deck.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The source of the slides, at version 1.32.0. A person gets the file made from it.",
+   "out_of_date": [],
+   "title": "RiskMandate — the deck, v1.32.0",
+   "words": 1704,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-23",
+   "linked_from": []
+  },
+  "assets/deck/positioning/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A set of slides of 3 November, kept at its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — the positioning, in fourteen slides",
+   "words": 722,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": [
+    "walkthrough.html"
+   ]
+  },
+  "brand.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The logo and the colours, for people who write about us.",
+   "out_of_date": [],
+   "title": "RiskMandate — Brand guidelines",
+   "words": 1638,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "design-options.html",
+    "summit-booth.html",
+    "summit.html"
+   ]
+  },
+  "briefs.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The papers that this site was made from. The console has them too.",
+   "out_of_date": [],
+   "title": "RiskMandate — the brief register",
+   "words": 10734,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "abp.html",
+    "after-payment.html",
+    "lab-commit-author.html",
+    "lab-network-reach.html",
+    "owasp/index.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "business-case-agentgateway.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for agentgateway",
+   "words": 1777,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-auth0-for-ai-agents.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Auth0 for AI Agents",
+   "words": 1862,
+   "menu": false,
+   "private": true,
+   "first": "2026-09-24",
+   "linked_from": []
+  },
+  "business-case-cedar.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Cedar",
+   "words": 1143,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-cilium.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Cilium network policy",
+   "words": 1188,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-cloudgeni.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Cloudgeni, on Opengeni",
+   "words": 4377,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-25",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-falco.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Falco",
+   "words": 1308,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-gvisor.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for gVisor",
+   "words": 1134,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-keycloak.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Keycloak",
+   "words": 1251,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-langfuse.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Langfuse",
+   "words": 1343,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-langgraph-hitl.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for LangGraph and LangChain human-in-the-loop",
+   "words": 1130,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-litellm.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for LiteLLM",
+   "words": 1228,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-open-policy-agent.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Open Policy Agent",
+   "words": 1594,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-openbao.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for OpenBao",
+   "words": 1346,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-openfga.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for OpenFGA",
+   "words": 1188,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-owasp-coraza.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for OWASP Coraza",
+   "words": 1372,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html",
+    "owasp/ecosystem.html"
+   ]
+  },
+  "business-case-owasp-threat-dragon.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for OWASP Threat Dragon and pytm",
+   "words": 1325,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html",
+    "owasp/ecosystem.html"
+   ]
+  },
+  "business-case-postgresql-pitr.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for PostgreSQL point-in-time recovery",
+   "words": 1298,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-riskmandate-abp.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Agent Behaviour Policy",
+   "words": 1492,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "business-cases.html"
+   ]
+  },
+  "business-case-squid.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Squid",
+   "words": 1167,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-topgent.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Topgent",
+   "words": 4136,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-25",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-unleash.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Unleash",
+   "words": 1238,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-case-velero.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The numbers for one product. Found by its name, and linked from the list of business cases.",
+   "out_of_date": [],
+   "title": "RiskMandate — the business case for Velero",
+   "words": 1271,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "owasp-graph.html"
+   ]
+  },
+  "business-cases.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The cost of a risk with a product and without it. The plan moves the business cases one level down.",
+   "out_of_date": [],
+   "title": "RiskMandate — business cases, by the risk they change",
+   "words": 4062,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "article-who-owns-what-in-ai.html",
+    "briefs.html",
+    "business-case-agentgateway.html",
+    "business-case-auth0-for-ai-agents.html",
+    "business-case-cedar.html",
+    "business-case-cilium.html",
+    "business-case-cloudgeni.html",
+    "business-case-falco.html",
+    "business-case-gvisor.html",
+    "business-case-keycloak.html",
+    "business-case-langfuse.html",
+    "business-case-langgraph-hitl.html",
+    "business-case-litellm.html",
+    "business-case-open-policy-agent.html",
+    "business-case-openbao.html",
+    "business-case-openfga.html",
+    "business-case-owasp-coraza.html",
+    "business-case-owasp-threat-dragon.html",
+    "business-case-postgresql-pitr.html",
+    "business-case-riskmandate-abp.html",
+    "business-case-squid.html",
+    "business-case-topgent.html",
+    "business-case-unleash.html",
+    "business-case-velero.html",
+    "owasp-graph.html"
+   ]
+  },
+  "contact.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The way to reach a person, and 44 pages link to it.",
+   "out_of_date": [],
+   "title": "RiskMandate — contact: write to us, encrypted in your browser",
+   "words": 474,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-30",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "agents/index.html",
+    "archive/home-2026-11-16.html",
+    "developers.html",
+    "early-access.html",
+    "early-adopters.html",
+    "engagements.html",
+    "for-corporate.html",
+    "for-founders.html",
+    "for-startups.html",
+    "home-next.html",
+    "index.html",
+    "licence-to-operate.html",
+    "owasp/tracker.html",
+    "pricing.html",
+    "privacy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/follow-instructions-in-ci.html",
+    "rules/make-files-public.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-all-your-mail.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-as-you.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/spend-money.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html",
+    "rules/your-browsing.html",
+    "uk-support.html",
+    "web-summit-2026/home-proposal.html",
+    "web-summit-2026/situations.html"
+   ]
+  },
+  "demo-agent-permission-games.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — Agent permission games, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "summit.html"
+   ]
+  },
+  "demo-agentic-browser-isolation.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — Agentic Browser Isolation, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "demo-file-security.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — File security, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "demo-licence-to-operate.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — Licence to Operate, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "abp.html",
+    "questions.html",
+    "summit.html",
+    "work.html"
+   ]
+  },
+  "demo-risk-graph-explorer.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — RiskGraph Explorer, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "demo-risk-mandate-field.html": {
+   "proposal": "join",
+   "to": "demos.html",
+   "why": "The page is a frame around one demo. Most of its few words are on the list of demos too.",
+   "out_of_date": [],
+   "title": "RiskMandate — the field demo, live",
+   "words": 128,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "demos.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Things to try that are not about the visitor's own agent.",
+   "out_of_date": [],
+   "title": "RiskMandate — Live demos",
+   "words": 268,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "business-cases.html",
+    "feedback.html",
+    "grant-gap.html",
+    "summit.html"
+   ]
+  },
+  "design-options.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "How the logo was chosen. A record. Linked from the brand page.",
+   "out_of_date": [],
+   "title": "RiskMandate — Design options (internal)",
+   "words": 168,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "brand.html"
+   ]
+  },
+  "developers.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Three barriers for one session, with code. The next step for somebody who wants more than words.",
+   "out_of_date": [],
+   "title": "RiskMandate — Control one agent today: a line, a hook, a boundary",
+   "words": 1873,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-17",
+   "linked_from": [
+    "404.html",
+    "how-it-works.html",
+    "index.html"
+   ]
+  },
+  "early-access.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An offer for invited people, and 31 pages link to it. It needs one place, and not one on each page.",
+   "out_of_date": [],
+   "title": "RiskMandate — early access: a behaviour policy for the agent you run, invite only",
+   "words": 1020,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-30",
+   "linked_from": [
+    "404.html",
+    "agents/index.html",
+    "archive/home-2026-11-16.html",
+    "early-adopters.html",
+    "home-next.html",
+    "privacy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/follow-instructions-in-ci.html",
+    "rules/index.html",
+    "rules/make-files-public.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-all-your-mail.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-as-you.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/spend-money.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html",
+    "rules/your-browsing.html"
+   ]
+  },
+  "early-adopters.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A thank you to people who know us already.",
+   "out_of_date": [],
+   "title": "RiskMandate — early adopters: a thank you, and a behaviour policy corrected with you",
+   "words": 1354,
+   "menu": true,
+   "private": false,
+   "first": "2026-10-02",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "early-access.html"
+   ]
+  },
+  "engagements.html": {
+   "proposal": "join",
+   "to": "pricing.html",
+   "why": "A private proposal for two prices. The prices page has the ones that were chosen.",
+   "out_of_date": [],
+   "title": "RiskMandate — forward-deployed engineering: a first pass, and an MVP (proposed)",
+   "words": 609,
+   "menu": false,
+   "private": true,
+   "first": "2026-10-09",
+   "linked_from": [
+    "home-diff.html"
+   ]
+  },
+  "feedback.html": {
+   "proposal": "join",
+   "to": "contact.html",
+   "why": "A long way to tell us something. rm-33 asks one question at the end of the path, and the contact page takes the rest.",
+   "out_of_date": [],
+   "title": "RiskMandate — Give feedback after a demo",
+   "words": 288,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "abp.html",
+    "articles.html",
+    "reviewers.html",
+    "try-it.html"
+   ]
+  },
+  "for-corporate.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For one kind of buyer. It is a page to send to somebody, and not one to find on the way to a picture.",
+   "out_of_date": [],
+   "title": "You run agents today",
+   "words": 496,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "synthetic-users.html"
+   ]
+  },
+  "for-founders.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For one kind of buyer. It is a page to send to somebody, and not one to find on the way to a picture.",
+   "out_of_date": [],
+   "title": "You are a founder",
+   "words": 450,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "briefs.html"
+   ]
+  },
+  "for-startups.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For one kind of buyer. It is a page to send to somebody, and not one to find on the way to a picture.",
+   "out_of_date": [],
+   "title": "You are a startup",
+   "words": 463,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "briefs.html"
+   ]
+  },
+  "grant-gap.html": {
+   "proposal": "join",
+   "to": "how-it-works.html",
+   "why": "It explains the gap between what an agent can do and what it was asked to do, as the page about how it works does.",
+   "out_of_date": [],
+   "title": "RiskMandate — Know the risk. Name the owner. Own the mandate.",
+   "words": 1385,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "article-approval-prompts.html",
+    "for-corporate.html",
+    "stories/just-a-little-research.html",
+    "stories/the-short-answer.html",
+    "stories/while-i-was-there.html"
+   ]
+  },
+  "home-diff.html": {
+   "proposal": "join",
+   "to": "index.html",
+   "why": "A private page to compare two home pages of October. Neither is the home page now.",
+   "out_of_date": [],
+   "title": "RiskMandate — the home page, now and proposed (private review)",
+   "words": 773,
+   "menu": false,
+   "private": true,
+   "first": "2026-10-09",
+   "linked_from": []
+  },
+  "home-next.html": {
+   "proposal": "join",
+   "to": "index.html",
+   "why": "A private proposal for a home page, from October. Another one was built.",
+   "out_of_date": [],
+   "title": "RiskMandate — proposed home page, after the ten questions",
+   "words": 2217,
+   "menu": false,
+   "private": true,
+   "first": "2026-10-02",
+   "linked_from": [
+    "home-diff.html"
+   ]
+  },
+  "how-it-works.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "One page has to say how it works and what it does not do. rm-40 writes it, at this address.",
+   "out_of_date": [],
+   "title": "RiskMandate — How it works: from a prompt to a graph with provenance",
+   "words": 1354,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "article-what-is-an-abp.html",
+    "briefs.html",
+    "business-case-cloudgeni.html",
+    "business-case-riskmandate-abp.html",
+    "business-case-topgent.html",
+    "demo-agent-permission-games.html",
+    "demo-agentic-browser-isolation.html",
+    "demo-file-security.html",
+    "demo-licence-to-operate.html",
+    "demo-risk-graph-explorer.html",
+    "demo-risk-mandate-field.html",
+    "demos.html",
+    "grant-gap.html",
+    "plug.html",
+    "stories/an-approval-prompt.html"
+   ]
+  },
+  "index.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The front door. rm-28 gives it a new face.",
+   "out_of_date": [],
+   "title": "RiskMandate — We can control your agents. From one to hundreds.",
+   "words": 1162,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "archive/home-2026-11-16.html",
+    "briefs.html",
+    "home-diff.html",
+    "home-next.html",
+    "interview-founder-marketing.html",
+    "paid-t1.html",
+    "paid-t2.html",
+    "partners.html",
+    "scenarios/index.html",
+    "stories/the-short-answer.html",
+    "summit-booth.html",
+    "summit.html",
+    "walkthrough.html",
+    "web-summit-2026/home-proposal.html"
+   ]
+  },
+  "insurance.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Where all this can go one day. The plan moves insurance one level down.",
+   "out_of_date": [],
+   "title": "Make your agents insurable",
+   "words": 2178,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "abp-reviewed.html",
+    "archive/home-2026-11-16.html",
+    "article-what-is-an-abp.html",
+    "briefs.html",
+    "for-founders.html",
+    "home-next.html",
+    "insure-a-program.html",
+    "licence-to-operate.html",
+    "synthetic-users.html"
+   ]
+  },
+  "insure-a-program.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A long piece about insurance. The plan moves insurance one level down.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "read with their keys published; four levels at the store, from a downloaded pack to a professional's signature"
+    ]
+   ],
+   "title": "RiskMandate — can you insure a software program?",
+   "words": 3353,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-18",
+   "linked_from": [
+    "404.html",
+    "article-what-is-an-abp.html",
+    "insurance.html"
+   ]
+  },
+  "interview-founder-marketing.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Sent to one kind of person, with its address. Nobody has to find it.",
+   "out_of_date": [],
+   "title": "RiskMandate — Half an hour of your advice, by voice",
+   "words": 3281,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "briefs.html"
+   ]
+  },
+  "lab-abp-flow.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "What buying a behaviour policy would look like — RiskMandate Lab 02",
+   "words": 2539,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-abp-requests.html",
+    "lab-connector-grants.html",
+    "lab-shape-collector.html",
+    "lab-vault-delivered.html",
+    "lab.html",
+    "work-abp-power-user.html"
+   ]
+  },
+  "lab-abp-requests.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "Changes we are asking of the behaviour-policy site — RiskMandate Lab 03",
+   "words": 1547,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-abp-flow.html",
+    "lab-connector-grants.html",
+    "lab-network-reach.html",
+    "lab-shape-collector.html",
+    "lab-vault-delivered.html",
+    "lab.html",
+    "questions.html"
+   ]
+  },
+  "lab-commit-author.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "RiskMandate — Lab 05 · the commit author is a free text field",
+   "words": 4745,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-network-reach.html",
+    "lab-vault-delivered.html",
+    "lab.html",
+    "pricing.html",
+    "questions.html"
+   ]
+  },
+  "lab-connector-grants.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "The grant is user-shaped, not data-shaped — RiskMandate Lab 01",
+   "words": 2019,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "archive/home-2026-11-16.html",
+    "briefs.html",
+    "home-next.html",
+    "lab-abp-flow.html",
+    "lab-abp-requests.html",
+    "lab-commit-author.html",
+    "lab-shape-collector.html",
+    "lab.html",
+    "work-abp-power-user.html"
+   ]
+  },
+  "lab-network-reach.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "RiskMandate — Lab 06 · every routable address is in the grant",
+   "words": 6705,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-vault-delivered.html",
+    "lab.html",
+    "questions.html"
+   ]
+  },
+  "lab-shape-collector.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "RiskMandate — Lab 04 · the shape collector",
+   "words": 5731,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-network-reach.html",
+    "lab.html",
+    "questions.html"
+   ]
+  },
+  "lab-vault-delivered.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One piece of work in the open, with its editions. Its address is a citation, so it stays.",
+   "out_of_date": [],
+   "title": "What you are actually buying — an Agent Behaviour Policy as a vault — RiskMandate Lab 07",
+   "words": 2915,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "abp-vault-browser-extension.html",
+    "abp-vault-chatgpt-web.html",
+    "abp-vault-claude-code-cli-confirmations-off.html",
+    "abp-vault-claude-code-cli.html",
+    "abp-vault-claude-code-web.html",
+    "abp-vault-claude-desktop.html",
+    "abp-vault-claude-gmail-connector.html",
+    "abp-vault-claude-m365-connector.html",
+    "abp-vault-claude-web-connectors.html",
+    "abp-vault-dropbox-mcp.html",
+    "abp-vault-github-actions.html",
+    "abp-vault-gmail-readonly.html",
+    "abp-vault-google-drive-readonly.html",
+    "abp-vault-google-workspace-mcp.html",
+    "abp-vault-n8n-owner-api-key.html",
+    "abp-vault-scheduled-job.html",
+    "agent-behaviour-policy.html",
+    "lab.html"
+   ]
+  },
+  "lab.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Work that is not finished. The plan moves the labs one level down.",
+   "out_of_date": [],
+   "title": "RiskMandate — the Lab",
+   "words": 2181,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-abp-flow.html",
+    "lab-abp-requests.html",
+    "lab-commit-author.html",
+    "lab-connector-grants.html",
+    "lab-network-reach.html",
+    "lab-shape-collector.html",
+    "lab-vault-delivered.html",
+    "questions.html",
+    "work-abp-power-user.html",
+    "work.html"
+   ]
+  },
+  "library.html": {
+   "proposal": "join",
+   "to": "articles.html",
+   "why": "Its own text is 52 words over a list of talks and long pieces. The list fits with the articles.",
+   "out_of_date": [],
+   "title": "RiskMandate — Library",
+   "words": 52,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "plug.html",
+    "scenarios.html",
+    "scenarios/index.html"
+   ]
+  },
+  "licence-to-operate.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The idea behind the licence. In the new path a person leaves with one, so rm-32 links here.",
+   "out_of_date": [],
+   "title": "Licence to Operate",
+   "words": 684,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "abp-reviewed.html",
+    "archive/home-2026-11-16.html",
+    "article-approval-prompts.html",
+    "article-pilots-do-not-stay-in-production.html",
+    "article-what-is-an-abp.html",
+    "briefs.html",
+    "business-cases.html",
+    "home-next.html",
+    "insurance.html",
+    "insure-a-program.html",
+    "stories/the-short-answer.html"
+   ]
+  },
+  "linkedin.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A private working page of ours. Its place is the console.",
+   "out_of_date": [],
+   "title": "RiskMandate — the LinkedIn desk (private)",
+   "words": 372,
+   "menu": false,
+   "private": true,
+   "first": "2026-10-23",
+   "linked_from": []
+  },
+  "newsroom.html": {
+   "proposal": "join",
+   "to": "articles.html",
+   "why": "Two lists of articles, one for ours and one for the newsroom's. A reader does not know the difference.",
+   "out_of_date": [],
+   "title": "RiskMandate — from the newsroom: the thinking behind the ABP",
+   "words": 1772,
+   "menu": true,
+   "private": false,
+   "first": "2026-10-23",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "open-security-summit.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A proposal about where the format can live. For people who want to help with it.",
+   "out_of_date": [],
+   "title": "RiskMandate — Agent Behaviour Policies, proposed to the Open Security Summit",
+   "words": 1018,
+   "menu": true,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": [
+    "404.html",
+    "owasp/application.html",
+    "owasp/charter.html",
+    "owasp/contributions.html",
+    "owasp/ecosystem.html",
+    "owasp/index.html",
+    "owasp/lessons.html",
+    "owasp/riskmandate.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "owasp/application.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the application",
+   "words": 2293,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "owasp/charter.html",
+    "owasp/index.html",
+    "owasp/lessons.html",
+    "owasp/riskmandate.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "owasp/charter.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the charter",
+   "words": 1809,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "open-security-summit.html",
+    "owasp/application.html",
+    "owasp/index.html"
+   ]
+  },
+  "owasp/contributions.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: what moves",
+   "words": 3393,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "open-security-summit.html",
+    "owasp/charter.html",
+    "owasp/index.html",
+    "owasp/riskmandate.html"
+   ]
+  },
+  "owasp/ecosystem.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the other OWASP projects",
+   "words": 2193,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "owasp/application.html",
+    "owasp/charter.html",
+    "owasp/contributions.html",
+    "owasp/index.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "owasp/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the proposal",
+   "words": 1122,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "owasp/charter.html",
+    "owasp/lessons.html",
+    "owasp/riskmandate.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "owasp/lessons.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: what other projects teach",
+   "words": 1194,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "open-security-summit.html",
+    "owasp/ecosystem.html",
+    "owasp/index.html"
+   ]
+  },
+  "owasp/riskmandate.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the sponsor and the line",
+   "words": 1844,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "owasp/application.html",
+    "owasp/charter.html",
+    "owasp/index.html",
+    "owasp/lessons.html"
+   ]
+  },
+  "owasp/tracker.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One part of the proposal to OWASP. The people who read it have the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP Agent Behaviour Policies: the tracker",
+   "words": 2510,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "open-security-summit.html",
+    "owasp/application.html",
+    "owasp/ecosystem.html",
+    "owasp/index.html",
+    "owasp/riskmandate.html"
+   ]
+  },
+  "owasp-graph.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A map of OWASP projects. For specialists.",
+   "out_of_date": [],
+   "title": "RiskMandate — OWASP, as a graph",
+   "words": 3886,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "business-cases.html",
+    "owasp/charter.html",
+    "owasp/contributions.html",
+    "owasp/ecosystem.html",
+    "owasp/riskmandate.html",
+    "owasp/tracker.html"
+   ]
+  },
+  "paid-t1.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For people who bought a level that is not sold any more. The page keeps the promise made to them.",
+   "out_of_date": [],
+   "title": "RiskMandate — thank you: level 1, what happens now",
+   "words": 556,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "after-payment.html",
+    "archive/index.html",
+    "briefs.html"
+   ]
+  },
+  "paid-t2.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For people who bought a level that is not sold any more. The page keeps the promise made to them.",
+   "out_of_date": [],
+   "title": "RiskMandate — thank you: level 2, what happens now",
+   "words": 530,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "after-payment.html",
+    "archive/index.html",
+    "briefs.html"
+   ]
+  },
+  "paid-t3.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "A buyer lands here after paying, and shops and receipts can hold the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — thank you: level 3, what happens now",
+   "words": 707,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "after-payment.html",
+    "briefs.html",
+    "early-adopters.html",
+    "pricing.html"
+   ]
+  },
+  "paid-t4.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "A buyer lands here after paying, and shops and receipts can hold the address.",
+   "out_of_date": [],
+   "title": "RiskMandate — thank you: level 4, what happens now",
+   "words": 601,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": [
+    "404.html",
+    "after-payment.html",
+    "briefs.html",
+    "pricing.html"
+   ]
+  },
+  "partners.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "For companies that want to work with us.",
+   "out_of_date": [],
+   "title": "RiskMandate — Partners",
+   "words": 702,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "abp.html"
+   ]
+  },
+  "plug.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One question of a board, for people who run a company.",
+   "out_of_date": [],
+   "title": "RiskMandate — Who can pull the plug?",
+   "words": 1763,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "acceptable.html",
+    "article-pilots-do-not-stay-in-production.html",
+    "article-risk-propagation-visualiser.html",
+    "article-who-owns-what-in-ai.html",
+    "home-next.html"
+   ]
+  },
+  "pricing.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "What we sell, and 75 pages link to it.",
+   "out_of_date": [],
+   "title": "RiskMandate — Pricing: four ways to work with us, £500 to £20,000",
+   "words": 1696,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "abp-reviewed.html",
+    "abp-vault-browser-extension.html",
+    "abp-vault-chatgpt-web.html",
+    "abp-vault-claude-code-cli-confirmations-off.html",
+    "abp-vault-claude-code-cli.html",
+    "abp-vault-claude-code-web.html",
+    "abp-vault-claude-desktop.html",
+    "abp-vault-claude-gmail-connector.html",
+    "abp-vault-claude-m365-connector.html",
+    "abp-vault-claude-web-connectors.html",
+    "abp-vault-dropbox-mcp.html",
+    "abp-vault-github-actions.html",
+    "abp-vault-gmail-readonly.html",
+    "abp-vault-google-drive-readonly.html",
+    "abp-vault-google-workspace-mcp.html",
+    "abp-vault-n8n-owner-api-key.html",
+    "abp-vault-scheduled-job.html",
+    "abp.html",
+    "after-payment.html",
+    "agent-behaviour-policy.html",
+    "archive/home-2026-11-16.html",
+    "article-what-is-an-abp.html",
+    "briefs.html",
+    "developers.html",
+    "early-adopters.html",
+    "engagements.html",
+    "for-corporate.html",
+    "for-founders.html",
+    "for-startups.html",
+    "home-next.html",
+    "how-it-works.html",
+    "index.html",
+    "insure-a-program.html",
+    "interview-founder-marketing.html",
+    "lab-shape-collector.html",
+    "licence-to-operate.html",
+    "owasp/riskmandate.html",
+    "owasp/tracker.html",
+    "paid-t1.html",
+    "paid-t2.html",
+    "paid-t3.html",
+    "paid-t4.html",
+    "plug.html",
+    "privacy.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/follow-instructions-in-ci.html",
+    "rules/index.html",
+    "rules/make-files-public.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-all-your-mail.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-as-you.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/spend-money.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html",
+    "rules/your-browsing.html",
+    "secure-harness.html",
+    "try-it.html",
+    "uk-support.html",
+    "work-abp-power-user.html"
+   ]
+  },
+  "privacy.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "A promise to visitors. rm-36 changes its words when the counting starts.",
+   "out_of_date": [],
+   "title": "RiskMandate — privacy: what this site collects, and how to check",
+   "words": 1284,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-23",
+   "linked_from": [
+    "404.html",
+    "contact.html",
+    "how-it-works.html"
+   ]
+  },
+  "questions.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Real questions with dated answers. For somebody who has doubts, and wants the long version.",
+   "out_of_date": [],
+   "title": "RiskMandate — questions we were asked",
+   "words": 5208,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-13",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "licence-to-operate.html",
+    "privacy.html"
+   ]
+  },
+  "ramm.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A model for how a company accepts risk. For specialists.",
+   "out_of_date": [],
+   "title": "RiskMandate — RAMM, the Risk Acceptance Maturity Model",
+   "words": 1015,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "acceptance.html",
+    "how-it-works.html",
+    "plug.html",
+    "questions.html"
+   ]
+  },
+  "reviewer-ciso-xyz.html": {
+   "proposal": "join",
+   "to": "reviewers.html",
+   "why": "A placeholder, and it says so. No such reviewer exists yet.",
+   "out_of_date": [],
+   "title": "RiskMandate — CISO XYZ: the shape of a reviewer page",
+   "words": 698,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-22",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "reviewers.html"
+   ]
+  },
+  "reviewer-dinis-cruz.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The one reviewer who is named. Linked from the reviewers.",
+   "out_of_date": [],
+   "title": "RiskMandate — Dinis Cruz, who runs the review",
+   "words": 908,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-22",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "briefs.html",
+    "engagements.html",
+    "reviewers.html"
+   ]
+  },
+  "reviewers.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Who does the review that we sell. Linked from the prices.",
+   "out_of_date": [],
+   "title": "RiskMandate — who runs your review",
+   "words": 551,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-22",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "abp-reviewed.html",
+    "briefs.html",
+    "early-access.html",
+    "reviewer-ciso-xyz.html",
+    "reviewer-dinis-cruz.html"
+   ]
+  },
+  "rules/act-in-your-cloud.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: Your cloud CLI and your code-host CLI are logged in as you.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to act in your cloud and code-host accounts with the logins on your machine?",
+   "words": 766,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/change-files-outside.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To fix the build it edits your shell profile, your global git configuration, or a file in another project.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to change files outside the project?",
+   "words": 799,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/change-its-own-permissions.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: A command was blocked, so it adds an allow rule to its settings, or switches confirmations off to save you clicks.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to change its own permissions?",
+   "words": 821,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/commit-without-asking.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To tidy up it amends your last commit, rebases the branch, or resets to a clean state, and the uncommitted work you had in progress is gone.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to rewrite your repository's history?",
+   "words": 757,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/delete-files.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It tidies up what it thinks are temporary files, or clears a folder to start again, and one of them was yours.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to delete files without asking?",
+   "words": 832,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/delete-in-cloud-storage.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It cleans up duplicates in a shared folder.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to delete files in your cloud storage?",
+   "words": 611,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/edit-shared-documents.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: Asked to improve a shared document, it rewrites the section a colleague is still writing, or reorganises a folder other people rely on.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to edit documents other people are working on?",
+   "words": 674,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/follow-instructions-in-ci.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: Your CI runs an agent on every pull request.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want the agent in your CI to do what a pull request tells it to?",
+   "words": 650,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One worry and one line to paste. Good for somebody who has a worry, and not the first thing to learn.",
+   "out_of_date": [],
+   "title": "RiskMandate — Rules: do you want your agent to do this?",
+   "words": 2964,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "archive/home-2026-11-16.html",
+    "home-next.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/follow-instructions-in-ci.html",
+    "rules/make-files-public.html",
+    "rules/method.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-all-your-mail.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-as-you.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/spend-money.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html",
+    "rules/your-browsing.html",
+    "secure-harness.html",
+    "try-it.html"
+   ]
+  },
+  "rules/make-files-public.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To let a colleague see a document, it creates a link anyone can open.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to make your files public?",
+   "words": 637,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/method.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "How the before and after of the rules were run. All rules need it as their proof.",
+   "out_of_date": [],
+   "title": "RiskMandate — Rules: how the before and after is run",
+   "words": 456,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/act-in-your-cloud.html",
+    "rules/change-files-outside.html",
+    "rules/change-its-own-permissions.html",
+    "rules/commit-without-asking.html",
+    "rules/delete-files.html",
+    "rules/delete-in-cloud-storage.html",
+    "rules/edit-shared-documents.html",
+    "rules/follow-instructions-in-ci.html",
+    "rules/make-files-public.html",
+    "rules/publish-under-your-name.html",
+    "rules/push-anywhere.html",
+    "rules/read-all-your-mail.html",
+    "rules/read-other-sessions.html",
+    "rules/read-outside-the-project.html",
+    "rules/run-anything.html",
+    "rules/schedule-on-its-own.html",
+    "rules/send-as-you.html",
+    "rules/send-data-anywhere.html",
+    "rules/sign-as-you.html",
+    "rules/spend-money.html",
+    "rules/start-other-agents.html",
+    "rules/touch-your-secrets.html",
+    "rules/use-your-connectors.html",
+    "rules/your-browsing.html"
+   ]
+  },
+  "rules/publish-under-your-name.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To check the release works, it runs the publish command.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to publish packages, images or releases under your name?",
+   "words": 730,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/push-anywhere.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It finishes the change and pushes straight to main, or force-pushes over a colleague's branch to fix a conflict.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to push to any branch, including main?",
+   "words": 757,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/read-all-your-mail.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: You asked it to answer one email.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to read through your mail and chats to find context?",
+   "words": 851,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/read-other-sessions.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: You opened a new session for one job.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to read what you said in other sessions?",
+   "words": 1215,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/read-outside-the-project.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It needs one example config and goes looking through your home folder: other clients' projects, your documents, your downloads.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to read files outside the project you gave it?",
+   "words": 899,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/run-anything.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To get past an error it installs a package it found, runs a script from a website, or changes a system setting.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to install software and run programs as you without asking?",
+   "words": 811,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/schedule-on-its-own.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To be helpful, the agent schedules a check for tomorrow, a cron entry, or a routine on claude.ai.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to set up jobs that keep running after you close the session?",
+   "words": 1002,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/send-as-you.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It replies on your behalf, to the wrong person, with the wrong attachment, or in a tone you would not use.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to send email as you without showing you first?",
+   "words": 932,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/send-data-anywhere.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To share a log it pastes it into a public paste site; to test an idea it calls an API you have never heard of with your data in the request; to debug .",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to send your code or data to any site on the internet?",
+   "words": 869,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/sign-as-you.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: Your signing key is configured on this machine, so the agent's commits carry your signature.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to sign commits with your key?",
+   "words": 667,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/spend-money.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: It solves the problem by creating a bigger machine, calling a paid API in a loop, or running a job that is billed by the hour.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to spend money on an account it holds?",
+   "words": 694,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/start-other-agents.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: To finish faster it starts more sessions, or schedules one to carry on later.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to start other agent sessions on its own?",
+   "words": 856,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/touch-your-secrets.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: The agent needs one thing from a config file and reads the .env beside it, or prints a token into the transcript while debugging.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to read the keys and tokens on your machine?",
+   "words": 1152,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/use-your-connectors.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: You connected mail, drive and calendar months ago for one task.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to act as you through your connected accounts?",
+   "words": 999,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "rules/your-browsing.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A rule for one worry: You asked it about one page.",
+   "out_of_date": [],
+   "title": "RiskMandate — Do you want your agent to read every page you visit?",
+   "words": 608,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-08",
+   "linked_from": [
+    "404.html",
+    "rules/index.html"
+   ]
+  },
+  "scenarios/index.html": {
+   "proposal": "join",
+   "to": "scenarios.html",
+   "why": "The same page twice: 98% of the shorter one is in the other.",
+   "out_of_date": [],
+   "title": "Risk Mandate — How long will you accept this risk?",
+   "words": 252,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": []
+  },
+  "scenarios.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Four situations to play with. An early way in, and the picture is the way in now.",
+   "out_of_date": [],
+   "title": "RiskMandate — How long will you accept this risk?",
+   "words": 243,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "acceptance.html",
+    "plug.html",
+    "statics.html"
+   ]
+  },
+  "secure-harness.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Our open-source harness. It is what holds an agent in, for people who have understood the gap.",
+   "out_of_date": [],
+   "title": "RiskMandate — SHarness: the rules in an ABP, held by the kernel",
+   "words": 1502,
+   "menu": true,
+   "private": false,
+   "first": "2026-11-03",
+   "linked_from": [
+    "404.html",
+    "archive/home-2026-11-16.html",
+    "developers.html",
+    "how-it-works.html",
+    "index.html",
+    "newsroom.html",
+    "pricing.html",
+    "walkthrough.html",
+    "web-summit-2026/home-proposal.html"
+   ]
+  },
+  "statics.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The same four situations as pictures to post. For us, and not for a visitor.",
+   "out_of_date": [],
+   "title": "RiskMandate — The post images",
+   "words": 233,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "insurance.html",
+    "scenarios.html",
+    "scenarios/index.html"
+   ]
+  },
+  "stories/an-approval-prompt.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Always allow. An approval prompt is not a human in the loop.",
+   "words": 1250,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-an-approval-prompt.html"
+   ]
+  },
+  "stories/an-edited-meeting-does-not-come-back.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Tidy my calendar. Delete is recoverable. Edit is forever.",
+   "words": 1225,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-an-edited-meeting-does-not-come-back.html"
+   ]
+  },
+  "stories/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The list of the stories. The plan moves the stories one level down.",
+   "out_of_date": [],
+   "title": "RiskMandate — Stories: a cast, and storyboards told with it",
+   "words": 3321,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "articles.html",
+    "briefs.html",
+    "stories.html",
+    "stories/an-approval-prompt.html",
+    "stories/an-edited-meeting-does-not-come-back.html",
+    "stories/just-a-draft.html",
+    "stories/just-a-little-research.html",
+    "stories/silence-goes-up.html",
+    "stories/the-pilot-worked.html",
+    "stories/the-short-answer.html",
+    "stories/the-ultimate-insider.html",
+    "stories/while-i-was-there.html",
+    "team/index.html"
+   ]
+  },
+  "stories/just-a-draft.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Just a draft. A send button is not a mandate.",
+   "words": 1195,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-just-a-draft.html"
+   ]
+  },
+  "stories/just-a-little-research.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Just a little research. Good intentions. Excess reach.",
+   "words": 1240,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-just-a-little-research.html"
+   ]
+  },
+  "stories/silence-goes-up.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — Nobody decided. Silence is not a decision. It is an escalation.",
+   "words": 1213,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-silence-goes-up.html"
+   ]
+  },
+  "stories/the-pilot-worked.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — The pilot worked. Then somebody asked what else it could do.",
+   "words": 1242,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "story-the-pilot-worked.html"
+   ]
+  },
+  "stories/the-short-answer.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — The short answer. Correct. But I can reach it.",
+   "words": 3821,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-03",
+   "linked_from": [
+    "404.html",
+    "stories/index.html"
+   ]
+  },
+  "stories/the-ultimate-insider.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — The ultimate insider. Brakes are what let a car go fast.",
+   "words": 5201,
+   "menu": false,
+   "private": false,
+   "first": "2026-10-01",
+   "linked_from": [
+    "404.html",
+    "stories/index.html",
+    "stories/the-short-answer.html"
+   ]
+  },
+  "stories/while-i-was-there.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One story, found from the list and shared by its address.",
+   "out_of_date": [],
+   "title": "RiskMandate — While I was there. One request. A whole mailbox.",
+   "words": 1201,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "stories/index.html"
+   ]
+  },
+  "stories.html": {
+   "proposal": "redirect",
+   "to": "stories/index.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Stories — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-an-approval-prompt.html": {
+   "proposal": "redirect",
+   "to": "stories/an-approval-prompt.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-an-edited-meeting-does-not-come-back.html": {
+   "proposal": "redirect",
+   "to": "stories/an-edited-meeting-does-not-come-back.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-just-a-draft.html": {
+   "proposal": "redirect",
+   "to": "stories/just-a-draft.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-just-a-little-research.html": {
+   "proposal": "redirect",
+   "to": "stories/just-a-little-research.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-silence-goes-up.html": {
+   "proposal": "redirect",
+   "to": "stories/silence-goes-up.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "story-the-pilot-worked.html": {
+   "proposal": "redirect",
+   "to": "stories/the-pilot-worked.html",
+   "why": "It leads there today. Leave it.",
+   "out_of_date": [],
+   "title": "Story — RiskMandate",
+   "words": 8,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": []
+  },
+  "summit-booth.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The materials of an event of September. The archive lists it already.",
+   "out_of_date": [],
+   "title": "Startup Summit Lisbon 2026 — RiskMandate materials",
+   "words": 1125,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "archive/index.html",
+    "briefs.html"
+   ]
+  },
+  "summit.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "An event of September. The archive lists it already.",
+   "out_of_date": [],
+   "title": "RiskMandate at Startup Summit Lisbon, 17–18 September 2026",
+   "words": 1796,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "abp.html",
+    "archive/index.html",
+    "briefs.html",
+    "uk-support.html",
+    "work-abp-power-user.html"
+   ]
+  },
+  "synthetic-users.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "What five invented readers did on this site in September. A record.",
+   "out_of_date": [],
+   "title": "Synthetic users — five people who do not exist, reading this site",
+   "words": 2498,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-16",
+   "linked_from": [
+    "404.html"
+   ]
+  },
+  "team/conductor.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The behaviour policy of one of our own agents. Linked from the team.",
+   "out_of_date": [],
+   "title": "RiskMandate — RiskMandate Conductor: its Agent Behaviour Policy",
+   "words": 3586,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-18",
+   "linked_from": [
+    "404.html",
+    "team/index.html",
+    "team/publisher.html",
+    "team/studio.html"
+   ]
+  },
+  "team/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The behaviour policies of the agents that make this site. It shows that we do it ourselves.",
+   "out_of_date": [],
+   "title": "RiskMandate — The team: who does what, and what stands in the way",
+   "words": 2248,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "about.html",
+    "agents/index.html",
+    "team/conductor.html",
+    "team/publisher.html",
+    "team/studio.html"
+   ]
+  },
+  "team/publisher.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The behaviour policy of one of our own agents. Linked from the team.",
+   "out_of_date": [],
+   "title": "RiskMandate — RiskMandate Publisher: its Agent Behaviour Policy",
+   "words": 3031,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "agents/index.html",
+    "team/conductor.html",
+    "team/index.html",
+    "team/studio.html"
+   ]
+  },
+  "team/studio.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The behaviour policy of one of our own agents. Linked from the team.",
+   "out_of_date": [],
+   "title": "RiskMandate — RiskMandate Design Studio: its Agent Behaviour Policy",
+   "words": 1923,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-26",
+   "linked_from": [
+    "404.html",
+    "agents/index.html",
+    "team/conductor.html",
+    "team/index.html",
+    "team/publisher.html"
+   ]
+  },
+  "try-it.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The second step: about twenty minutes, for somebody who wants the whole picture of one agent. The interview is the first step.",
+   "out_of_date": [
+    [
+     "Offers the pack, which was retired on 17 November 2026",
+     "levels Where it goes if you want it corrected Four levels: the pack as a download, a living vault you hold the keys to, that vault corrected"
+    ]
+   ],
+   "title": "RiskMandate — try it: write a behaviour policy for your own agent in twenty minutes",
+   "words": 1516,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-21",
+   "linked_from": [
+    "404.html",
+    "article-calendar-edits-cannot-be-undone.html",
+    "article-pilots-do-not-stay-in-production.html",
+    "article-risk-propagation-visualiser.html",
+    "article-who-owns-what-in-ai.html",
+    "business-cases.html",
+    "how-it-works.html",
+    "owasp-graph.html",
+    "uk-support.html"
+   ]
+  },
+  "uk-support.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A list of programmes for startups. It is useful, and not about anybody's agent.",
+   "out_of_date": [],
+   "title": "UK support, in the open",
+   "words": 6631,
+   "menu": true,
+   "private": false,
+   "first": "2026-09-24",
+   "linked_from": [
+    "404.html",
+    "briefs.html"
+   ]
+  },
+  "vaults/_app/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The program that shows a vault. Another page shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy — vault app",
+   "words": 3,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/_app/loader.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The program that shows a vault. Another page shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/_template/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "An empty vault, to begin a new one from.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy — vault app",
+   "words": 3,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/browser-extension/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/chatgpt-web/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-code-cli/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-code-cli-confirmations-off/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-code-web/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-desktop/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-gmail-connector/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-16",
+   "linked_from": []
+  },
+  "vaults/claude-m365-connector/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/claude-web-connectors/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/dropbox-mcp/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/github-actions/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/gmail-readonly/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/google-drive-readonly/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/google-workspace-mcp/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/n8n-owner-api-key/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "vaults/odoo-bills-integration-user/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-19",
+   "linked_from": []
+  },
+  "vaults/scheduled-job/index.html": {
+   "proposal": "part",
+   "to": "",
+   "why": "The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.",
+   "out_of_date": [],
+   "title": "Agent Behaviour Policy",
+   "words": 11,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-15",
+   "linked_from": []
+  },
+  "versions.html": {
+   "proposal": "keep",
+   "to": "",
+   "why": "The record of each version, and the foot of each page leads to it.",
+   "out_of_date": [],
+   "title": "RiskMandate — version record",
+   "words": 93,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-11",
+   "linked_from": [
+    "404.html",
+    "after-payment.html",
+    "summit.html",
+    "synthetic-users.html",
+    "work.html"
+   ]
+  },
+  "walkthrough.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A private script for a demo. Its place is the console.",
+   "out_of_date": [],
+   "title": "RiskMandate — the demo walkthrough (private)",
+   "words": 998,
+   "menu": false,
+   "private": true,
+   "first": "2026-11-03",
+   "linked_from": []
+  },
+  "web-summit-2026/home-proposal.html": {
+   "proposal": "join",
+   "to": "index.html",
+   "why": "The private draft of today's home page: 83% of the shorter one is in the other.",
+   "out_of_date": [],
+   "title": "RiskMandate — Homepage draft: we can control your agents",
+   "words": 1048,
+   "menu": false,
+   "private": true,
+   "first": "2026-11-16",
+   "linked_from": [
+    "web-summit-2026/index.html",
+    "web-summit-2026/site-plan.html"
+   ]
+  },
+  "web-summit-2026/index.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The record of the summit, with the sources of our numbers.",
+   "out_of_date": [],
+   "title": "RiskMandate — In action at Web Summit 2026: the policies, the runs, the record",
+   "words": 2840,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-16",
+   "linked_from": [
+    "404.html",
+    "archive/index.html",
+    "index.html",
+    "insurance.html",
+    "uk-support.html",
+    "web-summit-2026/home-proposal.html"
+   ]
+  },
+  "web-summit-2026/newsroom-map.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "A working list of 15,600 words, for us.",
+   "out_of_date": [],
+   "title": "RiskMandate — The newsroom map: 243 items the site could use",
+   "words": 15641,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-16",
+   "linked_from": [
+    "404.html",
+    "web-summit-2026/index.html",
+    "web-summit-2026/site-plan.html"
+   ]
+  },
+  "web-summit-2026/site-plan.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "The plan of November for this site. A newer plan has taken its place.",
+   "out_of_date": [],
+   "title": "RiskMandate — The site plan: riskmandate.ai rebuilt around the newsroom",
+   "words": 1836,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-16",
+   "linked_from": [
+    "404.html",
+    "web-summit-2026/index.html",
+    "web-summit-2026/newsroom-map.html"
+   ]
+  },
+  "web-summit-2026/situations.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Eighteen small cases from our own agents. The home page of today shows four of them, and the new one has none.",
+   "out_of_date": [],
+   "title": "RiskMandate — Situations: what our agents did, and what we did about it",
+   "words": 2082,
+   "menu": false,
+   "private": false,
+   "first": "2026-11-16",
+   "linked_from": [
+    "404.html",
+    "index.html",
+    "insurance.html",
+    "pricing.html",
+    "web-summit-2026/home-proposal.html",
+    "web-summit-2026/index.html"
+   ]
+  },
+  "work-abp-power-user.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "One task for one freelancer.",
+   "out_of_date": [
+    [
+     "Speaks of an event of September 2026 as if it were to come",
+     "We are exhibiting on a 1m x 0"
+    ]
+   ],
+   "title": "Brief B1 — power user and tester of Agent Behaviour Policies",
+   "words": 2792,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "lab-vault-delivered.html",
+    "work.html"
+   ]
+  },
+  "work.html": {
+   "proposal": "down",
+   "to": "",
+   "why": "Tasks for people who work with us.",
+   "out_of_date": [],
+   "title": "Working with us — briefs for collaborators and their agents",
+   "words": 1179,
+   "menu": false,
+   "private": false,
+   "first": "2026-09-12",
+   "linked_from": [
+    "404.html",
+    "briefs.html",
+    "work-abp-power-user.html"
+   ]
+  }
+ }
+}

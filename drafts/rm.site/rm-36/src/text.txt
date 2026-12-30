@@ -1,0 +1,48 @@
+# kind | words | proof (D design of rm-34, C code of the counter, O its README, P the page of today, S the page of SGit Send)
+# "open" is not decided yet: it says what is proposed, and who decides. @DAY@ is the day of the release.
+h1 | What this site collects, and how to check |
+lead | Since @DAY@, this site counts how its pages are used. | D: It gives the date counting starts
+lead | It uses no cookie and no analytics company, and it does not know who you are. | D: There is no cookie and no outside company. ;; D: They do not say who the person is.
+lead | Until that day it counted nothing, and this page said so. The old words are below. | P: Nothing on riskmandate.ai is measured, tracked or stored about you.
+switch | |
+h2 | Why we count |
+p | We want to know how many people try a behaviour policy, and at which step they stop. Then we repair that step. | D: number of basically users that try the policies
+h2 | When a note is sent |
+p | Your browser sends a small note at these moments, and at no other: | C: var view = function ()
+ev | You open a page. | D: `view` (automatic) | a page opens
+ev | You leave it, or put it away. This note also says for how many seconds the page was in front of you, and how far down you got. | D: how many seconds the page was visible ;; C: ev.visible_s = Math.min(3600 ;; C: ev.scroll = step(maxScroll)
+ev | You take the picture of a behaviour policy. It says which one. | D: `policy.taken` | the picture of a policy is downloaded or copied | the policy's slug
+ev | You open a picture here. It says which one only when you press the button on that behaviour policy’s own page. For a file of yours it says “own file”, and nothing more. | D: `own-file` for a picture a person brings (nothing is read from inside a picture)
+ev | You finish the interview, change what you asked for, or make a licence. It says on which page you began, and never what you answered. | D: the slug of the page where it began, or `starter`; never one worked out from the answers ;; D: `mandate.changed` ;; D: `licence.made`
+ev | You send us something. It says if it was an answer, a correction or a message, and never the words. This note carries no random code. | D: `answer`, `correction` or `message` ;; D: `feedback.sent` goes with `SGObs.alone()`, without the code
+ev | You tell us where you used a picture. It says Claude, ChatGPT, another one, or not yet. | D: `claude`, `chatgpt`, `other` or `not-yet`
+p | @NAMES@ |
+h2 | What is in a note |
+li | The page, and the name of the site that you came from. Not which page of that site. | D: the note has the path, and the referrer folded to a site name
+li | A word that a link to us can carry, such as the name of a newsletter. | C: q.get('via') || q.get('utm_campaign') || q.get('utm_source')
+li | If your screen is the size of a phone, a tablet or a computer, and the version of this site. | C: w < 600 ? 'phone' : w < 1000 ? 'tablet' : 'desktop' ;; D: `ver`
+li | If your browser says that a program drives it. We count programs apart from people. | D: `agent` is set in the browser from `navigator.webdriver`
+li | One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where. | C: Only that one word: never ;; D: `input` (yes/no)
+li | A number that is new each time that you open a page, and the random code of your browser. The note that you sent us something has neither. | C: var pv = hex(4) ;; D: and the visitor code `vid` (except `feedback.sent`) ;; C: its note has a fresh random page-load id of its own, no visitor id
+h2 | What is never in a note |
+p | What you answer, what your agent can reach, the name of a file, or anything inside a picture. No name, no email address and no account. | D: what somebody answers, what their agent can reach, the name of a file, or anything inside a picture. No name, email or account either.
+h2 | The random code |
+p | The first time that a note is sent, your browser makes a random code of 16 characters and keeps it for up to 30 days. Then it makes a new one. | D: a random 16-character visitor code in localStorage, kept for 30 days ;; C: age < DAYS
+p | With it, our notes show which pages this browser opened, and which behaviour policies it took, opened, changed or licensed, and when, to the hour. | D: which pages it opened and which behaviour policies it took, opened, changed or licensed, and when, to the hour
+p | It is made from nothing about you or your device, and it says nothing about who you are. We share it with no other site. But the notes of one browser do belong together, so we do not call them anonymous. | C: rec = { id: hex(8), made: today() } ;; D: The code is random, and is not shared with any other site or with Send ;; O: notes are pseudonymous, not anonymous
+h2 | Where the notes go, and who can read them |
+p | Your browser encrypts each note to our key before it leaves. It goes into a box that can be written to and not read, at dev.send.sgraph.ai. Then we move it to a private vault, and make totals for each day. | D: it is sealed in the browser to the site's key, dropped into a write-only box, drained into a private vault and folded into daily totals ;; P: `dev.send.sgraph.ai`
+p | The company that runs the box sees a size, a time and your IP address, as every website does. It cannot read the note. Your IP address is not in it. | P: That host sees a size, a time and your IP address ;; O: Never: a cookie, an IP address
+p | When we show the numbers, anything under 5 is “fewer than 5”. | D: Any cell under 5 is shown as "fewer than 5".
+open | Who reads the notes and the totals. Proposed, as on SGit Send: “Dinis Cruz and the agents he names.” | S: read by Dinis Cruz and the agents he names
+open | How long we keep them. Proposed, as on SGit Send: “for as long as this site runs”. | D: Advice: the same as Send, `retain: "forever"`
+h2 | How to stop it |
+li | Press Pause, here on this page. From then on nothing is sent, and the random code is deleted. | D: From then on nothing is sent, and the visitor code is deleted.
+li | Or let your browser send Do Not Track or Global Privacy Control. Then nothing is sent, and no code is made. | D: nothing at all is sent, so those visits are in no number ;; D: nothing is sent at all and no code is made ;; C: 'not sent: Do Not Track or Global Privacy Control is on'
+li | Pause holds for this browser. In another browser, or when you clear the data of this site, you press it again. | C: localStorage.setItem(OFF, '1')
+li | To see every note that a page sent, as it was before it was encrypted, press “What this page sent”. | D: The panel shows every note exactly as it was before it was sealed. ;; C: 'What this page sent'
+open | What a person can ask us to delete. The code is in “What this page sent”, so somebody could send it to us, and we could take out its notes. Nobody has decided that we do this. | C: if (vid) e.vid = vid
+h2 | When you write to us |
+p | The question at the end of a page asks for no name and no address. So we cannot answer you, and we cannot find your words again to delete them. If you want either, use the contact page. | Q: We can not answer you, because we do not know who you are.
+p | Your words carry the day and not the time. The note that something was sent carries no random code. So nothing in the two says which pages you read. | D: the message of rm-33 carries no minute either ;; D: `feedback.sent` goes with `SGObs.alone()`, without the code ;; C: a note that joins to nothing else of this visit
+open | Who reads those words, and for how long we keep them. With Dinis (rm-33). | Q: who reads it, and how long we keep it

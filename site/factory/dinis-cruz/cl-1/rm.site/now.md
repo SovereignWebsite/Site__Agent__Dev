@@ -12,4 +12,13 @@
 - 2026-12-30 12:15 UTC: rm-31, the interview on a page, with its questions read from the starter picture. Kept in drafts/rm.site/rm-31/.
 - 2026-12-30 12:18 UTC: licensed. Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json (Site__Agent__Maestro__Claude__1 7a42902, signature checked). SovereignWebsite/Issues__RiskMandate attached with push. The review of cl-1.rm.conductor worked into rm-28, rm-29 and rm-31, which are handed in now.
 - 2026-12-30 12:23 UTC: rm-28, rm-29 and rm-31 were handed in (43, 45, 46) and taken into dev of Issues__RiskMandate by cl-1.rm.conductor (72365dc). Design D shows the picture larger, beside step 1. rm-33 is handed in as 49: a design that sends nothing.
+- 2026-12-30 12:27 UTC: rm-33 taken in. Handed in: rm-27, the list of all 219 pages (55), and the contact address as one setting (56).
+- 2026-12-30 12:28 UTC: rm-40 handed in (58). Nothing is left to start before an answer: the home page (Dinis), the new starter picture (the newsroom), the data of cl-1.rm.picture.
+- 2026-12-30 12:31 UTC: rm-29 reads the data of the picture (picture.abp/1). First page: Dropbox, from rm-13. Handed in as 62.
+- 2026-12-30 12:37 UTC: rm-36, the words of the privacy page (68), and rm-35, the page with the numbers (69), handed in. rm-40 changed after its review (58). Told cl-1.rm.conductor of three things to put right in the design of rm-34.
+- 2026-12-30 12:42 UTC: rm-35, rm-36 and rm-40 taken in. Handed in: the decision about messages, in rm-33, rm-35 and rm-36, and rm-39, three drafts that nobody has sent. Waiting for the choice of the home page.
+- 2026-12-30 12:43 UTC: compacted. Tokens before it: not known here. State read again at 12:45.
+- 2026-12-30 12:46 UTC: 73 and 74 taken in. Handed in: rm-29, the new form of the picture data and the page Dropbox in Claude (78), and rm-36, proofs that point to the corrected design (79). cl-1.rm.conductor: rest until the home page is picked or the starter is new.
+- 2026-12-30 12:59 UTC: 78 and 79 taken in. Next is rm-29 with `asks` first in each row, when `limit_wanted` is in dev: see restart.md.
+- Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.

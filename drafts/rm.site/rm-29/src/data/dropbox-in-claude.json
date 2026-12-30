@@ -1,0 +1,203 @@
+{
+ "slug": "dropbox-in-claude",
+ "abp": "rm-53/work/picture-data.json",
+ "stand_in": "A trial. It is about the connector from Claude’s own list, on a plan of your own. A company, and the server that you add by its address, are different. Nobody has looked in a real account.",
+ "checked_by": "two of our agents, on two accounts, each with a reading of its own",
+ "you": "“You” on this page is a person that we made up. They connected Dropbox so that Claude can find and read their files, and nothing more.",
+ "sentence_src": [
+  "A1",
+  "A2",
+  "R"
+ ],
+ "switch_src": [
+  "A2"
+ ],
+ "switch_note": "Not every account has Always ask. Blocked is then the one to use. Links that are there already, you remove in Dropbox.",
+ "take_back_src": [
+  "D4"
+ ],
+ "row_src": {
+  "read.file.host": [
+   "D1"
+  ],
+  "write.file.host": [
+   "D1",
+   "A6"
+  ],
+  "delete.file.host": [
+   "A1",
+   "D3"
+  ],
+  "create.record.world": [
+   "D1"
+  ],
+  "authenticate-as.credential.tenant": [
+   "D1"
+  ],
+  "read.credential.host": [
+   "R"
+  ]
+ },
+ "way_src": [
+  "A2"
+ ],
+ "not_known_say": {
+  "send.message.world": [
+   "If it can send something to people, such as an invitation by email.",
+   [
+    "R"
+   ]
+  ],
+  "write.budget.tenant": [
+   "If it can use something that is paid for, such as signatures.",
+   [
+    "R"
+   ]
+  ],
+  "create.schedule.tenant": [
+   "If it can make a task by itself that goes on later.",
+   [
+    "A5",
+    "R"
+   ]
+  ]
+ },
+ "open_src": [
+  [
+   "D1",
+   "D7"
+  ],
+  [
+   "D1",
+   "A1"
+  ],
+  [
+   "A2",
+   "R"
+  ]
+ ],
+ "missing": [
+  {
+   "t": "It can work when you are not there: a scheduled task can use your connected tools.",
+   "src": [
+    "A5"
+   ]
+  },
+  {
+   "t": "It reads what strangers write. With a request for files, anybody can put a file in your Dropbox.",
+   "src": [
+    "D6"
+   ]
+  },
+  {
+   "t": "What Dropbox tells people about Claude does not speak of deleting. The list of tools has it.",
+   "src": [
+    "R",
+    "A1"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "D1",
+   "maker": "Dropbox",
+   "title": "Connect Dropbox to Claude",
+   "url": "https://help.dropbox.com/integrations/connect-dropbox-to-claude",
+   "read": "2026-12-30T12:29Z",
+   "words": "Recipients must request access before they can view the content."
+  },
+  {
+   "id": "D3",
+   "maker": "Dropbox",
+   "title": "Recover deleted files and folders",
+   "url": "https://help.dropbox.com/delete-restore/recover-deleted-files-folders",
+   "read": "2026-12-30T12:29Z",
+   "words": "Certain files may be permanently deleted earlier, if they’re subject to a data disposition policy."
+  },
+  {
+   "id": "D4",
+   "maker": "Dropbox",
+   "title": "Third-party apps",
+   "url": "https://help.dropbox.com/integrations/third-party-apps",
+   "read": "2026-12-30T12:29Z",
+   "words": "Disconnect"
+  },
+  {
+   "id": "D6",
+   "maker": "Dropbox",
+   "title": "File requests",
+   "url": "https://help.dropbox.com/share/create-file-request",
+   "read": "2026-12-30T12:29Z",
+   "words": "Anyone can send a file to you, whether they have a Dropbox account or not."
+  },
+  {
+   "id": "D7",
+   "maker": "Dropbox",
+   "title": "create_shared_link_with_settings",
+   "url": "https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/sharing/create-shared-link-with-settings",
+   "read": "2026-12-30T12:29Z",
+   "words": "If no settings are given then the default visibility is"
+  },
+  {
+   "id": "A1",
+   "maker": "Anthropic",
+   "title": "The connector, in the marketplace",
+   "url": "https://claude.com/marketplace/plugins/dropbox-connector",
+   "read": "2026-12-30T12:29Z",
+   "words": "create_shared_link"
+  },
+  {
+   "id": "A2",
+   "maker": "Anthropic",
+   "title": "Use Cowork safely",
+   "url": "https://claude.com/docs/cowork/safety.md",
+   "read": "2026-12-30T12:29Z",
+   "words": "Runs without asking you, unless an automated check flags the action as risky."
+  },
+  {
+   "id": "A5",
+   "maker": "Anthropic",
+   "title": "Scheduled tasks in Cowork",
+   "url": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+   "read": "2026-12-30T12:29Z",
+   "words": "Scheduled tasks have access to the same capabilities as regular Cowork tasks"
+  },
+  {
+   "id": "A6",
+   "maker": "Anthropic",
+   "title": "Send files to connected apps and save files from them",
+   "url": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them",
+   "read": "2026-12-30T12:29Z",
+   "words": "Claude asks before it sends the first file to each app, even in Auto mode"
+  },
+  {
+   "id": "R",
+   "maker": "RiskMandate",
+   "title": "Our two readings, compared",
+   "url": "https://sovereignwebsite.github.io/Issues__RiskMandate/issues/rm-53/work/comparison.html",
+   "read": "2026-12-30T12:43Z"
+  }
+ ],
+ "log": [
+  [
+   "2026-12-30 12:29",
+   "cl-1.rm.picture",
+   "Read the makers’ pages, without signing in."
+  ],
+  [
+   "2026-12-30 12:35",
+   "cl-2.rm.conductor",
+   "Read them too, on another account, before it opened the first reading. Then compared the two."
+  ],
+  [
+   "2026-12-30 12:40",
+   "cl-1.rm.conductor",
+   "Decided what the two readings had left open."
+  ],
+  [
+   "2026-12-30 12:43",
+   "cl-1.rm.site",
+   "Made this page from the data of the picture."
+  ]
+ ]
+}

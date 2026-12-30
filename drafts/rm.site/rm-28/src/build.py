@@ -6,6 +6,7 @@ PIC = "https://newsroom.sgit.ai/demos/riskmandate-starter/riskmandate-starter.pn
 HERE = "https://newsroom.sgit.ai/demos/riskmandate-starter/index.html"
 SHA = "99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2"
 RM = "https://riskmandate.ai/"
+CONTACT = json.loads(T("site.json"))["contact"]
 WORDS = "Interview me with this picture: what can you do here, and what do I want you to do?"
 SAY = f'<div class="say"><q id="words">{WORDS}</q><button type="button" id="copy">Copy the sentence</button></div>'
 AGENTS = [("Claude’s Gmail connector", "Can it send mail without asking you first?", "claude-gmail-connector"),
@@ -37,10 +38,10 @@ def page(k):
 <meta name="description" content="A design for the home page of riskmandate.ai. It is not live."><meta name="robots" content="noindex"><link rel="icon" href="{mark}">
 <style>
 {T("base.css")}{"".join(T(c + ".css") for c in USE.get(k, k))}</style></head><body>
-<header class="top"><div class="w"><a class="brand" href="{RM}"><img src="{mark}" alt="" width="26" height="26">RiskMandate</a><nav aria-label="Main"><a href="{RM}abp.html">How it works</a><a href="{RM}agent-behaviour-policy.html">Behaviour policies</a><a href="{RM}contact.html">Contact</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{RM}"><img src="{mark}" alt="" width="26" height="26">RiskMandate</a><nav aria-label="Main"><a href="{RM}abp.html">How it works</a><a href="{RM}agent-behaviour-policy.html">Behaviour policies</a><a href="{CONTACT}">Contact</a></nav></div></header>
 <main>
 {body}<section class="agents"><div class="w"><h2>Or start from the agent that you use</h2><p>Each one has its own Agent Behaviour Policy (ABP): what it can do, what it was asked to do, and what is in the way. We are checking them again, one by one.</p><ul>{cards}</ul><p><a href="{RM}agent-behaviour-policy.html">See all sixteen</a></p></div></section>
-<section class="not"><div class="w"><h2>What the picture does not do</h2><ul><li>It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.</li><li>What your agent says about its reach is its own view. “Not known” is a good answer.</li><li>Nobody else checks what the two of you write down.</li><li>We tried it with Claude, in our own test set-up. We have not tried it in every app. <a href="{RM}contact.html">Tell us what it said that you did not expect.</a></li></ul></div></section>
+<section class="not"><div class="w"><h2>What the picture does not do</h2><ul><li>It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.</li><li>What your agent says about its reach is its own view. “Not known” is a good answer.</li><li>Nobody else checks what the two of you write down.</li><li>We tried it with Claude, in our own test set-up. We have not tried it in every app. <a href="{CONTACT}">Tell us what it said that you did not expect.</a></li></ul></div></section>
 <aside class="why" aria-label="About this design"><div class="w"><p><strong>Design {k.upper()} of four, “{name}”. It is not live.</strong> {why}</p></div></aside>
 </main>
 <footer class="foot"><div class="w"><p>The starter picture is a beta. Its SHA-256, to see if your copy is this one:<br><code>{SHA}</code></p><p>Words and pictures: CC BY 4.0. Code: Apache 2.0. The name and the logo of RiskMandate are not part of these licences.</p></div></footer>

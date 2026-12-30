@@ -4,7 +4,8 @@
  "source": {
   "capabilities": "abp.sgit.ai v0.3.0, from site/vaults/claude-gmail-connector/data/vocabulary/capabilities.json of Risk-Mandate/riskmandate.ai at 0ca5891",
   "from_there": "https://what-can-it-do.games.sgit.ai/data/",
-  "barriers": "the four of v0.3.0, and not-known from working rule 1 of cl-1.rm.conductor, 30 December 2026 (Site__Agent__Conductor 1914864)"
+  "barriers": "the four of v0.3.0, and not-known, by working rule 2 of cl-1.rm.conductor, 30 December 2026, 12:46 UTC (words-for-the-front.md in Site__Agent__Conductor)",
+  "asks": "the same rule, from the reading of cl-2.rm.conductor (issues/rm-8/work/words-second-reading.md)"
  },
  "licence": "CC BY 4.0",
  "capabilities": [
@@ -32,6 +33,13 @@
   "create.schedule.tenant",
   "read.record.browsing"
  ],
+ "asks": [
+  "each-time",
+  "until-you-say",
+  "a-program",
+  "nobody",
+  "not-known"
+ ],
  "barriers": [
   "none",
   "expectation",
@@ -39,6 +47,34 @@
   "boundary",
   "not-known"
  ],
+ "fits": {
+  "none": [
+   "nobody",
+   "not-known"
+  ],
+  "expectation": [
+   "until-you-say",
+   "a-program",
+   "nobody",
+   "not-known"
+  ],
+  "setting": [
+   "until-you-say",
+   "a-program",
+   "nobody",
+   "not-known"
+  ],
+  "boundary": [
+   "each-time"
+  ],
+  "not-known": [
+   "each-time",
+   "until-you-say",
+   "a-program",
+   "nobody",
+   "not-known"
+  ]
+ },
  "evidence": [
   "derived",
   "inferred",
@@ -57,5 +93,14 @@
   "template",
   "draft",
   "corrected"
- ]
+ ],
+ "front": {
+  "asks": {
+   "each-time": "It asks you each time",
+   "until-you-say": "It asks you, until you say that it need not",
+   "a-program": "Nobody asks you. A program may check, and can refuse",
+   "nobody": "Nobody asks you",
+   "not-known": "Not known"
+  }
+ }
 }

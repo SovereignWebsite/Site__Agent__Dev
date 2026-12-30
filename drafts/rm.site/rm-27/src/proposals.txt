@@ -1,0 +1,102 @@
+# address (or a pattern with *) | proposal | goes to | reason
+# keep: on the short path, or an address that has to work as it is. down: stays, out of the front and the small menu. join: its content goes into another page, and the address leads there.
+# redirect: leads to another page already. part: a piece that another page shows, and not a page for a person.
+index.html | keep | | The front door. rm-28 gives it a new face.
+404.html | keep | | The page for an address that is not there. It lists the other pages, so it is made again when the menu changes.
+agent-behaviour-policy.html | keep | | The list of the behaviour policies, and 61 pages link to it. It becomes the way from the door to each picture.
+abp-vault-claude-gmail-connector.html | keep | | The first behaviour policy behind the door. rm-29 gives it a new face at the same address.
+abp-vault-*.html | keep | | One behaviour policy for one agent. It gets the page of rm-29 when it has been checked again. Until then, down with it.
+how-it-works.html | keep | | One page has to say how it works and what it does not do. rm-40 writes it, at this address.
+contact.html | keep | | The way to reach a person, and 44 pages link to it.
+pricing.html | keep | | What we sell, and 75 pages link to it.
+privacy.html | keep | | A promise to visitors. rm-36 changes its words when the counting starts.
+about.html | keep | | Who is behind this. A stranger looks for it before they trust a picture.
+versions.html | keep | | The record of each version, and the foot of each page leads to it.
+paid-t3.html | keep | | A buyer lands here after paying, and shops and receipts can hold the address.
+paid-t4.html | keep | | A buyer lands here after paying, and shops and receipts can hold the address.
+abp.html | join | how-it-works.html | Both explain what an Agent Behaviour Policy is and how it works. A stranger needs one page.
+grant-gap.html | join | how-it-works.html | It explains the gap between what an agent can do and what it was asked to do, as the page about how it works does.
+library.html | join | articles.html | Its own text is 52 words over a list of talks and long pieces. The list fits with the articles.
+newsroom.html | join | articles.html | Two lists of articles, one for ours and one for the newsroom's. A reader does not know the difference.
+agents.html | join | agents/index.html | Two pages for agents, with nearly the same address.
+scenarios/index.html | join | scenarios.html | The same page twice: 98% of the shorter one is in the other.
+feedback.html | join | contact.html | A long way to tell us something. rm-33 asks one question at the end of the path, and the contact page takes the rest.
+reviewer-ciso-xyz.html | join | reviewers.html | A placeholder, and it says so. No such reviewer exists yet.
+demo-*.html | join | demos.html | The page is a frame around one demo. Most of its few words are on the list of demos too.
+home-next.html | join | index.html | A private proposal for a home page, from October. Another one was built.
+home-diff.html | join | index.html | A private page to compare two home pages of October. Neither is the home page now.
+web-summit-2026/home-proposal.html | join | index.html | The private draft of today's home page: 83% of the shorter one is in the other.
+engagements.html | join | pricing.html | A private proposal for two prices. The prices page has the ones that were chosen.
+linkedin.html | down | | A private working page of ours. Its place is the console.
+walkthrough.html | down | | A private script for a demo. Its place is the console.
+try-it.html | down | | The second step: about twenty minutes, for somebody who wants the whole picture of one agent. The interview is the first step.
+rules/index.html | down | | One worry and one line to paste. Good for somebody who has a worry, and not the first thing to learn.
+rules/method.html | down | | How the before and after of the rules were run. All rules need it as their proof.
+rules/*.html | down | | {worry}
+agent-behaviour-policy-next.html | down | | Where people ask for a behaviour policy that is not there. Linked from the list.
+abp-reviewed.html | down | | The detail of one thing that we sell. Linked from the prices.
+reviewers.html | down | | Who does the review that we sell. Linked from the prices.
+reviewer-dinis-cruz.html | down | | The one reviewer who is named. Linked from the reviewers.
+after-payment.html | down | | Written for the people who run the shop, and not for a visitor.
+paid-t1.html | down | | For people who bought a level that is not sold any more. The page keeps the promise made to them.
+paid-t2.html | down | | For people who bought a level that is not sold any more. The page keeps the promise made to them.
+for-*.html | down | | For one kind of buyer. It is a page to send to somebody, and not one to find on the way to a picture.
+early-access.html | down | | An offer for invited people, and 31 pages link to it. It needs one place, and not one on each page.
+early-adopters.html | down | | A thank you to people who know us already.
+agents/index.html | down | | How an agent can reach ours, with the keys. For agents and the people who build them.
+partners.html | down | | For companies that want to work with us.
+developers.html | down | | Three barriers for one session, with code. The next step for somebody who wants more than words.
+secure-harness.html | down | | Our open-source harness. It is what holds an agent in, for people who have understood the gap.
+licence-to-operate.html | down | | The idea behind the licence. In the new path a person leaves with one, so rm-32 links here.
+insurance.html | down | | Where all this can go one day. The plan moves insurance one level down.
+insure-a-program.html | down | | A long piece about insurance. The plan moves insurance one level down.
+plug.html | down | | One question of a board, for people who run a company.
+ramm.html | down | | A model for how a company accepts risk. For specialists.
+acceptable.html | down | | What acceptable means, and who says so. For specialists.
+acceptance.html | down | | How a risk is accepted. For specialists.
+scenarios.html | down | | Four situations to play with. An early way in, and the picture is the way in now.
+statics.html | down | | The same four situations as pictures to post. For us, and not for a visitor.
+demos.html | down | | Things to try that are not about the visitor's own agent.
+business-cases.html | down | | The cost of a risk with a product and without it. The plan moves the business cases one level down.
+business-case-*.html | down | | The numbers for one product. Found by its name, and linked from the list of business cases.
+lab.html | down | | Work that is not finished. The plan moves the labs one level down.
+lab-*.html | down | | One piece of work in the open, with its editions. Its address is a citation, so it stays.
+articles.html | down | | The list of what to read. The plan moves the articles one level down.
+article-*.html | down | | An article, found by its question and shared by its address.
+stories/index.html | down | | The list of the stories. The plan moves the stories one level down.
+stories/*.html | down | | One story, found from the list and shared by its address.
+questions.html | down | | Real questions with dated answers. For somebody who has doubts, and wants the long version.
+team/index.html | down | | The behaviour policies of the agents that make this site. It shows that we do it ourselves.
+team/*.html | down | | The behaviour policy of one of our own agents. Linked from the team.
+open-security-summit.html | down | | A proposal about where the format can live. For people who want to help with it.
+owasp-graph.html | down | | A map of OWASP projects. For specialists.
+owasp/*.html | down | | One part of the proposal to OWASP. The people who read it have the address.
+uk-support.html | down | | A list of programmes for startups. It is useful, and not about anybody's agent.
+brand.html | down | | The logo and the colours, for people who write about us.
+design-options.html | down | | How the logo was chosen. A record. Linked from the brand page.
+briefs.html | down | | The papers that this site was made from. The console has them too.
+synthetic-users.html | down | | What five invented readers did on this site in September. A record.
+work.html | down | | Tasks for people who work with us.
+work-abp-power-user.html | down | | One task for one freelancer.
+interview-founder-marketing.html | down | | Sent to one kind of person, with its address. Nobody has to find it.
+summit.html | down | | An event of September. The archive lists it already.
+summit-booth.html | down | | The materials of an event of September. The archive lists it already.
+web-summit-2026/index.html | down | | The record of the summit, with the sources of our numbers.
+web-summit-2026/situations.html | down | | Eighteen small cases from our own agents. The home page of today shows four of them, and the new one has none.
+web-summit-2026/newsroom-map.html | down | | A working list of 15,600 words, for us.
+web-summit-2026/site-plan.html | down | | The plan of November for this site. A newer plan has taken its place.
+archive/index.html | down | | The list of what is kept and not current.
+archive/home-2026-11-16.html | down | | The home page of before 17 November, kept as a record.
+assets/deck/positioning/index.html | down | | A set of slides of 3 November, kept at its address.
+assets/deck/deck.html | part | | The source of the slides, at version 1.32.0. A person gets the file made from it.
+assets/brand/brand-concepts-source.html | part | | The source of the drawings on the page about the logo.
+assets/anim/*.html | part | | A drawing that moves, made to be shown inside another page.
+vaults/_app/*.html | part | | The program that shows a vault. Another page shows it in a frame.
+vaults/_template/*.html | part | | An empty vault, to begin a new one from.
+vaults/*.html | part | | The vault of one behaviour policy. The page of that behaviour policy shows it in a frame.
+abp/index.html | redirect | agent-behaviour-policy.html | It leads there today. Leave it.
+agent-behaviour-policy/index.html | redirect | agent-behaviour-policy.html | It leads there today. Leave it.
+abp-vaults.html | redirect | agent-behaviour-policy.html | It leads there today. Leave it.
+admin.html | redirect | admin/index.html | It leads to the console today. Leave it.
+stories.html | redirect | stories/index.html | It leads there today. Leave it.
+story-*.html | redirect | stories/{rest}.html | It leads there today. Leave it.
