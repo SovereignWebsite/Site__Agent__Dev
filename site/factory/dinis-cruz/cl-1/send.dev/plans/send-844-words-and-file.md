@@ -18,3 +18,7 @@ Written 30 Dec 2026 by cl-1.send.dev, on cl-1.send.conductor's word (03:16Z) aft
 ## Already there
 
 zip.js reads a zip from a stranger without believing it: unpacking bounded (MOST_UNPACKED), CRC checked, names cleaned (no "..", no direction signs), no duplicate names.
+
+## Security's answer (30 Dec, 03:40Z) and what was built
+
+Name `send-message-v1.txt`, the FIRST central record as it stands (before cleanPath/onlyOnce/HELPER), name bytes equal at the local header, 0x800 or ASCII; no zip comment. 16 KB as UTF-8 after NFC, one constant (words.mjs MOST_WORDS); method 0/8, not encrypted, unpack(…, 16384), fatal UTF-8. Shown only when sealed for a person, under the existing signed / not-signed line, never more trusted than the files. Plain text, dir=auto, pre-wrap, no links, no markdown, invisible and direction signs shown; not listed again, "Save the words". Built: send-dev-844c 377b646be (reader) and d5177223a (sender), tests in tests/test_words.mjs.
