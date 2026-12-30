@@ -5,9 +5,9 @@ import json
 import base64, hashlib, html, pathlib, re, sys
 H = pathlib.Path(__file__).parent; T = lambda n: (H / n).read_text(); E = html.escape; I = H.parents[2]
 norm = lambda s: " ".join(html.unescape(s).replace("’", "'").split())
-src = {"D": (I / "rm-34/work/counting-design.md").read_text(), "Q": (I / "rm-33/work/question.html").read_text(), **{k: pathlib.Path(p).read_text() for k, p in zip("COPS", sys.argv[1:5])}}
+src = {"D": (I / "rm-34/work/counting-design.md").read_text(), "Q": (I / "rm-33/work/question.html").read_text(), "K": T("decided.txt"), **{k: pathlib.Path(p).read_text() for k, p in zip("COPS", sys.argv[1:5])}}
 if hashlib.sha256(src["C"].encode()).hexdigest()[:8] != "0ef49201": sys.exit("another version of the counter")
-N = {k: norm(v) for k, v in src.items()}; NAMES = {"D": "the design of rm-34", "C": "the code of the counter, v1.6.4", "O": "the README of the counter", "P": "the page of today", "S": "the page of SGit Send", "Q": "the question of rm-33"}
+N = {k: norm(v) for k, v in src.items()}; NAMES = {"D": "the design of rm-34", "C": "the code of the counter, v1.6.4", "O": "the README of the counter", "P": "the page of today", "S": "the page of SGit Send", "Q": "the question of rm-33", "K": "a decision of 30 December 2026, in decided.txt"}
 names = [v["slug"] for v in json.loads(pathlib.Path(sys.argv[5]).read_text())["vaults"] if v.get("vid")] + ["own-file", "starter"]  # the fixed list of the design
 out, proof, bad, lst = [], [], [], ""; day = '<span class="day">the day of the release</span>'
 for l in T("text.txt").splitlines():

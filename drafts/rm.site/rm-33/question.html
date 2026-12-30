@@ -55,11 +55,11 @@ main{padding-block:32px 64px}</style></head><body>
 <label for="q-text">One sentence is enough. Please leave out names and passwords.</label>
 <textarea id="q-text" name="text" rows="4" maxlength="2000" aria-describedby="q-what"></textarea>
 <p class="hp" aria-hidden="true"><label for="q-web">Website</label><input id="q-web" name="website" tabindex="-1" autocomplete="off"></p>
-<div class="next"><button class="go" id="q-send" type="submit" data-event="feedback.sent" data-value="answer">Encrypt and send</button><button class="b2" id="q-copy" type="button" hidden>Copy my words</button></div>
+<div class="next"><button class="go" id="q-send" type="submit" data-event="feedback.sent" data-value="answer" data-alone>Encrypt and send</button><button class="b2" id="q-copy" type="button" hidden>Copy my words</button></div>
 <p id="q-status" role="status"></p>
 </form>
 <div id="q-done" hidden tabindex="-1"><h3>Thank you. It is on its way, encrypted.</h3><p>We can not answer you, because we do not know who you are. If you want an answer, <a href="https://riskmandate.ai/contact.html">write to us with your address</a>.</p></div>
-<details id="q-what"><summary>What happens to it</summary><p>Your words are encrypted in this browser, to the key of the agent that runs this site. Then they go into a box where we can put things in, and only that agent can open them. We ask for no name and no address. The company that keeps the box sees a size, a time and your IP address, and not your words. With your words we get the name of the page and the minute.</p><p><strong>To decide before this goes live:</strong> who reads it, and how long we keep it.</p></details>
+<details id="q-what"><summary>What happens to it</summary><p>Your words are encrypted in this browser, to the key of the agent that runs this site. Then they go into a box where we can put things in, and only that agent can open them. We ask for no name and no address. The company that keeps the box sees a size, a time and your IP address, and not your words. With your words we get the name of the page and the day, and not the time.</p><p><strong>To decide before this goes live:</strong> who reads it, and how long we keep it.</p></details>
 </section>
 </main>
 <aside class="why" aria-label="About this design"><div class="w"><p><strong>A design. Nothing is sent.</strong> The words are encrypted in your browser to a key that is thrown away at once. <label><input type="checkbox" id="q-fail"> Show me what happens when it fails</label></p><p id="q-note"></p></div></aside>
@@ -88,10 +88,11 @@ main{padding-block:32px 64px}</style></head><body>
   root.SgEnvelope = { encrypt: encrypt, fingerprint: fingerprint };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script><script>// One question at the end. The words are encrypted by envelope.js, which is the file of the contact form, unchanged, and go the same way.
+// A message says the day and not the minute, and nothing in it is made from the time: so it can not be matched to a visit.
 // data-contact is the address of the contact file (/.well-known/sgit-agents.json). While it is empty this is a design: it encrypts to a key
 // that it makes and throws away, and sends nothing.  Apache 2.0.
 (()=>{const g=i=>document.getElementById(i),form=g("q-form"),text=g("q-text"),send=g("q-send"),copy=g("q-copy"),status=g("q-status"),say=t=>{status.textContent=t}
-const mail=words=>["From: web form <site@riskmandate.ai>","To: agent <agent@riskmandate.ai>","Subject: One question: "+form.dataset.about.replace(/[^a-z0-9-]/g,""),"Date: "+new Date().toUTCString(),"Message-ID: <rm-question-"+crypto.randomUUID()+"@riskmandate.ai>","X-EmailFS-Kind: notification","X-RM-Form: question","X-RM-Page: "+location.pathname,"Content-Type: text/plain; charset=utf-8","",words].join("\n").replace(/\r?\n/g,"\r\n")+"\r\n"
+const mail=words=>["From: web form <site@riskmandate.ai>","To: agent <agent@riskmandate.ai>","Subject: One question: "+form.dataset.about.replace(/[^a-z0-9-]/g,""),"Date: "+new Date(new Date().setUTCHours(0,0,0,0)).toUTCString(),"Message-ID: <rm-question-"+crypto.randomUUID()+"@riskmandate.ai>","X-EmailFS-Kind: notification","X-RM-Form: question","X-RM-Page: "+location.pathname,"Content-Type: text/plain; charset=utf-8","",words].join("\n").replace(/\r?\n/g,"\r\n")+"\r\n"
 const lane=async()=>{const r=await fetch(form.dataset.contact,{cache:"no-store"});if(!r.ok)throw Error("contact file "+r.status);const a=(await r.json()).identities?.agent,l=a?.inbox?.lanes.find(x=>x.name==="site");if(!l||a.inbox.status!=="open")throw Error("the box is not open")
  const f=await SgEnvelope.fingerprint(a.bundle.encrypt);if(f!==a.fingerprint||f!==a.inbox.encrypt_to)throw Error("the key does not match its fingerprint");return{key:a.bundle.encrypt,url:a.inbox.endpoint+"/api/vault/append/write/"+a.inbox.vault,token:l.append_token}}
 const pretend=async()=>{const k=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]),d=new Uint8Array(await crypto.subtle.exportKey("spki",k.publicKey));return{key:btoa(String.fromCharCode(...d))}}

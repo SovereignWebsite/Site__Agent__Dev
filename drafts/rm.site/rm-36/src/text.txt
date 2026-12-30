@@ -1,4 +1,5 @@
 # kind | words | proof (D design of rm-34, C code of the counter, O its README, P the page of today, S the page of SGit Send)
+# K is a decision, in decided.txt.
 # "open" is not decided yet: it says what is proposed, and who decides. @DAY@ is the day of the release.
 h1 | What this site collects, and how to check |
 lead | Since @DAY@, this site counts how its pages are used. | D: It gives the date counting starts
@@ -14,7 +15,7 @@ ev | You leave it, or put it away. This note also says for how many seconds the 
 ev | You take the picture of a behaviour policy. It says which one. | D: `policy.taken` | the picture of a policy is downloaded or copied | the policy's slug
 ev | You open a picture here. It says which one only when you press the button on that behaviour policy’s own page. For a file of yours it says “own file”, and nothing more. | D: `own-file` for a picture a person brings (nothing is read from inside a picture)
 ev | You finish the interview, change what you asked for, or make a licence. It says on which page you began, and never what you answered. | D: the slug of the page where it began, or `starter`; never one worked out from the answers ;; D: `mandate.changed` ;; D: `licence.made`
-ev | You send us something. It says if it was an answer, a correction or a message, and never the words. | D: `answer`, `correction` or `message`
+ev | You send us something. It says if it was an answer, a correction or a message, and never the words. This note carries no random code. | D: `answer`, `correction` or `message` ;; K: feedback.sent carries no random code
 ev | You tell us where you used a picture. It says Claude, ChatGPT, another one, or not yet. | D: `claude`, `chatgpt`, `other` or `not-yet`
 p | @NAMES@ |
 h2 | What is in a note |
@@ -23,7 +24,7 @@ li | A word that a link to us can carry, such as the name of a newsletter. | C: 
 li | If your screen is the size of a phone, a tablet or a computer, and the version of this site. | C: w < 600 ? 'phone' : w < 1000 ? 'tablet' : 'desktop' ;; D: `ver`
 li | If your browser says that a program drives it. We count programs apart from people. | D: `agent` is set in the browser from `navigator.webdriver`
 li | One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where. | C: Only that one word: never ;; D: `input` (yes/no)
-li | A number that is new each time that you open a page, and the random code of your browser. | C: var pv = hex(4) ;; D: `vid` (the visitor code)
+li | A number that is new each time that you open a page, and the random code of your browser. The note that you sent us something has neither. | C: var pv = hex(4) ;; D: `vid` (the visitor code) ;; C: its note has a fresh random page-load id of its own, no visitor id
 h2 | What is never in a note |
 p | What you answer, what your agent can reach, the name of a file, or anything inside a picture. No name, no email address and no account. | D: what somebody answers, what their agent can reach, the name of a file, or anything inside a picture. No name, email or account either.
 h2 | The random code |
@@ -44,5 +45,5 @@ li | To see every note that a page sent, as it was before it was encrypted, pres
 open | What a person can ask us to delete. The code is in “What this page sent”, so somebody could send it to us, and we could take out its notes. Nobody has decided that we do this. | C: if (vid) e.vid = vid
 h2 | When you write to us |
 p | The question at the end of a page asks for no name and no address. So we cannot answer you, and we cannot find your words again to delete them. If you want either, use the contact page. | Q: We can not answer you, because we do not know who you are.
+p | Your words carry the day and not the time. The note that something was sent carries no random code. So nothing in the two says which pages you read. | K: the message of rm-33 has no minute ;; K: feedback.sent carries no random code ;; C: a note that joins to nothing else of this visit
 open | Who reads those words, and for how long we keep them. With Dinis (rm-33). | Q: who reads it, and how long we keep it
-open | If the note about a sent message should carry the random code. The words have the page and the minute, and the note has the page and the hour. On a quiet day the two could be matched. Proposed: count it without the code, with SGObs.alone, and leave the minute out of the words. | C: a note that joins to nothing else of this visit ;; D: All steps are sent with `SGObs.event()`, so each carries the visitor code.
