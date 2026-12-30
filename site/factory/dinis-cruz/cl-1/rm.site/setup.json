@@ -1,0 +1,107 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.rm.site@dinis",
+ "session": "https://claude.ai/code/session_018yvwtMVhuzTAsgTXYzHhwD",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "started_at": "2026-12-30T12:01:05Z",
+ "basis": {
+  "words": "can you please start wiring up this team and start creating the piece of work and the agents required to start refactoring the main risk mandate website, taking into account the latest idea of using images as the carriers of the risk mandate agent behavior policies.",
+  "who": "Dinis Cruz",
+  "where": "cl-1.rm.conductor@dinis's session, session_018yvwtNgzqT6h4Mif8x8v1Z",
+  "when": "2026-12-30T11:50:02Z",
+  "event": "c35e02a5-bbc9-80c1-ac86-acb3e96bdf1f",
+  "seen": "read at source by this session with get_event, 30 Dec 2026"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/starts/2026-12-30__cl-1.rm.site-gen1.md (read at 505600d)",
+ "lane": "The pages of the new riskmandate.ai: the home page, the page of one behaviour policy, the interview, the question at the end, and the menu.",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "reports_to": [
+  "cl-1.rm.conductor@dinis (https://claude.ai/code/session_018yvwtNgzqT6h4Mif8x8v1Z)",
+  "cl-1.maestro@dinis"
+ ],
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/rm.site/",
+  "access": "push",
+  "push_works": "34a8ac9"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__RiskMandate",
+   "branch": "dev",
+   "role": "the task list; my branches cl-1/rm-<number> once licensed",
+   "access": "read (public clone); push is asked for after the licence",
+   "push_needed": true,
+   "checked": "0027fa6"
+  },
+  {
+   "repo": "Risk-Mandate/riskmandate.ai",
+   "branch": "dev",
+   "role": "the source of the site: read, never pushed to",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "0ca5891"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "my start prompt, the plan and the assessments",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "505600d"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-1.rm.site.json",
+  "commit": "34a8ac9",
+  "signing_fingerprint": "sha256:77b14889b7d45e00",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "title": "<health> <activity> 🌐 cl-1.rm.site@dinis (gen 1)",
+ "wake": {
+  "schedule": "none",
+  "how": "by message, or by Dinis"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md, from get_session at the moment of writing; not known where it gives none",
+  "present_paid_services": "Paid or metered services are present and are not used."
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k; told to compact and not to recycle",
+  "mode": "compact",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.maestro@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "asked for with the push of this file"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh",
+   "claude-code-remote tools (session, messages, add_repo)"
+  ],
+  "present_not_used": "Other credentials are present in the environment. They are not used; any use is an incident.",
+  "rule": "Name only what is used. Any use of another needs Dinis's yes in this session on the exact call (R16)."
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-30T12:04Z",
+ "secrets_incidents": []
+}

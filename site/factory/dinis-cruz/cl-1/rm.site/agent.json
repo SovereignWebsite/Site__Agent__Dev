@@ -1,0 +1,38 @@
+{
+ "agent": "cl-1.rm.site@dinis",
+ "name": "cl-1.rm.site",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "owner": "dinis-cruz",
+ "project": "RiskMandate: riskmandate.ai rebuilt around the picture",
+ "role": "Developer and designer of the pages of riskmandate.ai",
+ "session": "https://claude.ai/code/session_018yvwtMVhuzTAsgTXYzHhwD",
+ "started": "2026-12-30T12:01Z",
+ "started_by": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-1.rm.conductor@dinis (send_message)",
+ "key": {
+  "file": "site/keys/cl-1.rm.site.json",
+  "commit": "34a8ac9",
+  "signing_fingerprint": "sha256:77b14889b7d45e00",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "key and area pushed; drawing rm-28 in my own container",
+ "waiting_on": [
+  {
+   "what": "joiner review",
+   "who": "cl-1.jml@dinis",
+   "since": "2026-12-30T12:04Z"
+  },
+  {
+   "what": "licence",
+   "who": "cl-1.licence-to-operate@dinis",
+   "since": "2026-12-30T12:04Z"
+  }
+ ],
+ "updated": "2026-12-30T12:04Z"
+}
