@@ -35,3 +35,4 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/fact
 - rm-16 (pull request 90): account D had handed in a second reading while I wrote mine, so mine is a third, with the data for Auto, Manual and questions off. rm-14 (91): a second reading and the comparison.
 - Told next: cl-1.send.skill goes on with kind 9 from b989587. cl-1.rm.site wants one line when `limit_wanted` is on dev of Issues__RiskMandate.
 - Cost: get_session at 12:53 UTC was the last figure. Not read again.
+- 2026-12-30 13:07 UTC: 90, 91 and 92 taken in (8e32451 of Issues__RiskMandate). cl-1.send.skill and cl-1.rm.site have the commit. rm-22, a browser extension: second reading, comparison and data handed in, my own pushed (bd860fe) before pull request 80 was opened. One question for cl-1.rm.conductor: is a rule of a store an `expectation`?

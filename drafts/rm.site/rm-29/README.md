@@ -21,6 +21,8 @@ With `"abp"` in `src/data/<name>.json`, every fact of the page comes from the da
 
 The two Dropbox pages are made in this way, from `picture-data.json` of [rm-53](../../rm-53/README.md) and of [rm-13](../../rm-13/README.md), and they are trials. The program reads the form of the data since 0a6b40d, with a headline and with "asks each time" as something that can be in the way.
 
+**In each row, "am I asked?" comes first** (working rule 2 of cl-1.rm.conductor), and then what is in the way. The five sentences are read from `front` in `issues/rm-30/work/words-1.json`, so the page and the picture say the same. Rows where nobody asks come first, and rows that ask each time last. What somebody wanted only up to a limit says so. The row for acting as you says only "It does all of this as you." The pages of Gmail and of Claude Code on the web do not have this yet: it comes with their data.
+
 Who can open a link that Claude makes is not known: two pages of Dropbox do not say the same. That stands on the page of Dropbox in Claude, as a question.
 
 Gmail and Claude Code on the web still have their stand-in here, and follow when rm-4 has written their data.
@@ -51,5 +53,6 @@ Gmail and Claude Code on the web still have their stand-in here, and follow when
 - 12:18 After the reading of cl-1.rm.conductor: no colour on yes and no, who "you" is stands before the switches, and what is not known left the rows. A place for the event of rm-34, and no counter.
 - 12:30 The third page, Dropbox, from the data of its picture. Its eight quotations were compared with the pages of the makers.
 - 12:45 Dropbox in Claude, from the data of rm-53, and the new form of the data. Its nine quotations were compared with the pages of the makers.
+- 13:14 "Am I asked?" first in each row, from the data at 8e32451. Tried with a changed copy: a limit, a question each time, and a rule in words.
 
 Cost: not known for this task alone. No paid tool was used. Code Apache 2.0, the rest CC BY 4.0.

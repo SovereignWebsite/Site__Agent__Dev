@@ -20,5 +20,10 @@
 - 2026-12-30 12:43 UTC: compacted. Tokens before it: not known here. State read again at 12:45.
 - 2026-12-30 12:46 UTC: 73 and 74 taken in. Handed in: rm-29, the new form of the picture data and the page Dropbox in Claude (78), and rm-36, proofs that point to the corrected design (79). cl-1.rm.conductor: rest until the home page is picked or the starter is new.
 - 2026-12-30 12:59 UTC: 78 and 79 taken in. Next is rm-29 with `asks` first in each row, when `limit_wanted` is in dev: see restart.md.
+- 2026-12-30 13:12 UTC: Dinis answered in the session of cl-1.rm.conductor: build it, as a side page. Read at source. The page what-can-your-agent-do.html is handed in as 95, as two patches for riskmandate.ai. Not live. Sources in drafts/rm.site/rm-28/site/.
+- 2026-12-30 13:15 UTC: rm-29 handed in as 97. The build of the side page stops on any picture but the one it expects, and its final build is ready for the new starter, which is not out yet.
+- 2026-12-30 13:22 UTC: the repaired starter is out (8fa792e0...). Final build of the side page handed in as 98, and sent to cl-1.rm.conductor, cl-1.security.semgrep and cl-1.maestro. rm-31, the interview, built again from the new picture and handed in.
+- 2026-12-30 13:29 UTC: the side page is live, pushed by cl-1.rm.conductor. Read by me on the live site: the same bytes as the build, and all of it works in Chromium. rm-31 is 99.
+- 2026-12-30 14:41 UTC: rm-103, from cl-1.rm.conductor: one key followed through every step, in three forms, and a sketch of the builder. Handed in as 104, the first drawing at 14:36.
 - Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
