@@ -19,3 +19,5 @@
 - 2026-12-28 21:20 UTC, cl-1.send.dev: compaction (after: 666075 tokens). #522 commit a uncommitted on l243, tests running; version bump to v0.2.43 next with it.
 
 - 2026-12-29 05:44 UTC, cl-1.send.dev: compaction (after: 713629 tokens). #522 step e slice 1 uncommitted on l243 (home green); file_picture_page next.
+
+- 2026-12-30 09:15 UTC, cl-1.send.dev: compaction (after: 352904 tokens). Merged send-259-join 7b04e7640 into send-dev-844c (227d688ee, l844c); cl-2 three #844 points next.
