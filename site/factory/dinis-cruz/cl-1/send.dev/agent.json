@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#963 point 3 done on send-963-messages 790c3d45a (with security, design); send-267-own 59b6d44f5 for v0.2.67; #977 next when ready",
-  "updated": "2026-12-30 19:14 UTC",
+  "state": "#963 point 3 on send-963-messages 9d172d432 (security yes to 790c3d45a, design's points in); send-267-own for v0.2.67; #977 next",
+  "updated": "2026-12-30 19:32 UTC",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
