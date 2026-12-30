@@ -1,0 +1,104 @@
+diff --git a/scripts/site/build-abp-pages.mjs b/scripts/site/build-abp-pages.mjs
+index a9763a77..0b472a2c 100644
+--- a/scripts/site/build-abp-pages.mjs
++++ b/scripts/site/build-abp-pages.mjs
+@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+ import { createHash } from 'node:crypto';
+ import { dirname, join, resolve }                                 from 'node:path';
+ import { fileURLToPath }                                          from 'node:url';
++import { withCount }                                              from './count.mjs';
+ 
+ const ROOT  = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+ const SITE  = join(ROOT, 'site');
+@@ -466,7 +467,8 @@ for (const v of built) {
+ }
+ 
+ let stale = [];
+-for (const [file, html] of Object.entries(outputs)) {
++for (const [file, made] of Object.entries(outputs)) {
++  const html = withCount(file, made);   // the counter, or no counter on the pages that must not have it
+   const p = join(SITE, file);
+   if (CHECK) { if (!existsSync(p) || readFileSync(p, 'utf8') !== html) stale.push(file); continue; }
+   writeFileSync(p, html);
+diff --git a/scripts/site/count.mjs b/scripts/site/count.mjs
+index 5c759543..8c53e206 100644
+--- a/scripts/site/count.mjs
++++ b/scripts/site/count.mjs
+@@ -24,6 +24,7 @@ export const NOT_IN = ['admin', 'archive', 'assets', 'vaults'];
+ export const WITHOUT = {
+   'contact.html': 'somebody writes to us here, perhaps with their name: a note at the same minute could join that name to the random code',
+   'early-access.html': 'the same as contact.html',
++  'agent-behaviour-policy-next.html': 'a form that asks for a name and a mail address',
+   'after-payment.html': 'somebody who bought something: we do not join that to the random code',
+   'paid-t1.html': 'the same as after-payment.html',
+   'interview-founder-marketing.html': 'the page promises that it sends nothing anywhere',
+diff --git a/site/agent-behaviour-policy-next.html b/site/agent-behaviour-policy-next.html
+index 968898ac..8e6629a4 100644
+--- a/site/agent-behaviour-policy-next.html
++++ b/site/agent-behaviour-policy-next.html
+@@ -666,7 +666,6 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+ .ab-lab .ab-said.un{color:var(--gold);background:#FDF6EC;border-color:rgba(180,83,9,.3)}
+ .ab-lab .ab-saidsum{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+ </style>
+-<!-- count --><script defer src="/assets/count/config.js"></script><script defer src="/assets/count/sg-obs-1.6.4.js"></script><script defer src="/assets/count/steps.js"></script><!-- /count -->
+ </head>
+ <body id="top">
+ 
+diff --git a/site/privacy.html b/site/privacy.html
+index 6d56bf72..5e644609 100644
+--- a/site/privacy.html
++++ b/site/privacy.html
+@@ -229,7 +229,7 @@ rm-menu{display:contents}
+       <ul class="plist" id="fields">
+         <li data-fields="site host path">The page, on which address of ours.</li>
+         <li data-fields="ref">The name of the site that you came from. Not which page of that site.</li>
+-        <li data-fields="via">A word that a link to us can carry, such as the name of a newsletter.</li>
++        <li data-fields="via">A word that a link to us can carry after <code>via=</code>, <code>utm_campaign=</code> or <code>utm_source=</code>, such as the name of a newsletter: at most 40 letters, digits, dots and dashes. If you make a link to us, put no name of a person there. Nothing else of the address after the question mark is in a note.</li>
+         <li data-fields="screen ver">If your screen is the size of a phone, a tablet or a computer, and the version of this site.</li>
+         <li data-fields="agent">If your browser says that a program drives it. We count programs apart from people.</li>
+         <li data-fields="input">One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where.</li>
+@@ -256,7 +256,7 @@ rm-menu{display:contents}
+       </ul>
+       <p class="gap"><b>Not decided yet.</b> If you can send us your random code, and have the notes of your browser deleted.</p>
+       <h3>Where we do not count</h3>
+-      <p>On <a href="contact.html">Contact</a> and <a href="early-access.html">early access</a>, because you can write your name there. After a payment. And on the pages that say that they send nothing.</p>
++      <p>On <a href="contact.html">Contact</a>, <a href="early-access.html">early access</a> and <a href="agent-behaviour-policy-next.html">which behaviour policy next</a>, because you can write your name there. After a payment. And on the pages that say that they send nothing.</p>
+       <details id="before"><summary>What this page said before <span data-since>30 December 2026</span></summary>
+         <p>From 23 September 2026, this site counted nothing. These are the passages that changed. <a href="https://github.com/Risk-Mandate/riskmandate.ai/blob/f4691d03b2f918d99fe669705858fa319ea73c4b/site/privacy.md" target="_blank" rel="noopener">The whole page of the last day</a> is in the public record.</p>
+         <blockquote>Nothing on riskmandate.ai is measured, tracked or stored about you. There is no analytics, no tag manager, no advertising pixel and no cookie set by this site. That is a claim you do not have to take on trust: every page is plain HTML in a public repository, and your browser’s network tab is the audit.</blockquote>
+diff --git a/site/privacy.md b/site/privacy.md
+index c9754d20..64933885 100644
+--- a/site/privacy.md
++++ b/site/privacy.md
+@@ -47,7 +47,7 @@ When this site counts another moment, this list changes in the same release. A t
+ 
+ - The page, on which address of ours.
+ - The name of the site that you came from. Not which page of that site.
+-- A word that a link to us can carry, such as the name of a newsletter.
++- A word that a link to us can carry after `via=`, `utm_campaign=` or `utm_source=`, such as the name of a newsletter: at most 40 letters, digits, dots and dashes. If you make a link to us, put no name of a person there. Nothing else of the address after the question mark is in a note.
+ - If your screen is the size of a phone, a tablet or a computer, and the version of this site.
+ - If your browser says that a program drives it. We count programs apart from people.
+ - One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where.
+@@ -86,7 +86,7 @@ When we show the numbers, anything under 5 is “fewer than 5”.
+ 
+ ### Where we do not count
+ 
+-On [Contact](contact.html) and [early access](early-access.html), because you can write your name there. After a payment. And on the pages that say that they send nothing.
++On [Contact](contact.html), [early access](early-access.html) and [which behaviour policy next](agent-behaviour-policy-next.html), because you can write your name there. After a payment. And on the pages that say that they send nothing.
+ 
+ From 23 September 2026, this site counted nothing. These are the passages that changed. [The whole page of the last day](https://github.com/Risk-Mandate/riskmandate.ai/blob/f4691d03b2f918d99fe669705858fa319ea73c4b/site/privacy.md) is in the public record.
+ 
+diff --git a/tests/site/test_count.mjs b/tests/site/test_count.mjs
+index e4466e0c..387589a2 100644
+--- a/tests/site/test_count.mjs
++++ b/tests/site/test_count.mjs
+@@ -95,6 +95,9 @@ test('each page has the counter, or is on the list of the ones without it', () =
+     const s = read(f), n = s.split('<!-- count -->').length - 1;
+     assert.equal(n, ON && counted(f, s) ? 1 : 0, `${f}: run count.mjs`); if (n) assert.ok(s.includes(LINE), f);
+   }
++  // a page where somebody can write a name is not counted: a note beside it could join the two
++  for (const f of readdirSync(SITE, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && counted(f, read(f))))
++    assert.doesNotMatch(read(f), /<form[\s>]|type="(?:email|tel)"|el\(\s*'form'/, `${f} has a form: put it into WITHOUT in count.mjs, and say so in privacy.html`);
+   for (const f of Object.keys(WITHOUT)) assert.doesNotMatch(read(f), /assets\/count\//, f);
+ });
+ 
