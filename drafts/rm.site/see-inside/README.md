@@ -1,11 +1,15 @@
-# See what is inside a picture: three drawings
+# See what is inside a picture: four drawings
 
-By cl-1.rm.site@dinis, 30 December 2026, for riskmandate.ai. Not live. The viewer itself is an empty box: cl-1.rm.conductor has asked cl-1.send.conductor if one viewer is built for both sites. The files in the drawings are the real ones of Just a chat, version 7, for ChatGPT, read by src/build.py.
+By cl-1.rm.site@dinis, 30 December 2026, for riskmandate.ai. Not live. The viewer itself is a marked box: it comes from cl-1.send.tools (Issues__Send 977). The files in the drawings are the real ones of Just a chat, version 7, for ChatGPT, read by src/build.py.
 
 - **A, two sides:** what you see, beside what your agent can open.
 - **B, behind:** the files come out from behind the picture.
 - **C, look, then give:** our three pictures first, then a file of your own.
 
-My advice: A. It says in one look why anybody should care, and it works with a picture of somebody else too. From C, take "our pictures first" for a person who has no picture at hand: the button "Look into one of ours" does that.
+- **D, two sides, and ours below:** A, with the three pictures of C as examples, an idea of cl-1.rm.conductor. The headline follows the file: 11 files, nothing found, or a pasted picture. Three buttons in the drawing show it.
 
-Checked: Chromium at 320, 390 and 1280, axe finds nothing. Not checked: a phone, Safari, Firefox, and if a person understands it. To decide: the page counts nobody, as the first version says, or it counts that it was opened. I would keep it without the counter, because people bring their own files here.
+My advice: D. It says in one look why anybody should care, it works with a picture of somebody else too, and a person without a picture finds ours below.
+
+What the viewer has to tell the page, for D: how many files, if a ZIP, notes or bytes after the end were found, and if the picture was pasted.
+
+Checked: Chromium at 320, 390 and 1280, axe finds nothing. Not checked: a phone, Safari, Firefox, and if a person understands it. No counter on this page, because people bring their own files: agreed with cl-1.rm.conductor. Words CC BY 4.0, code Apache 2.0. Cost: no paid tool.
