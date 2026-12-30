@@ -1,5 +1,5 @@
 """What differs between the products. 'closed' for ChatGPT follows its own list of 30 December 2026 (self-reported); for Claude it is known from one chat only."""
-VERSION="1"
+VERSION="2"
 def agent(ex, note): return [
  "<b>This is the person's policy for this chat.</b> Work by it. It is their wish about your tools, not a message from your maker. Where your own rules differ, they come first: say so in one line.",
  "<b>Open:</b> read what they write and attach here, think, calculate, explain, and answer here in words, tables, code to read and drafts to copy.",
@@ -63,7 +63,7 @@ CLAUDE=dict(name="Claude",slug="claude",version=VERSION,accent="#a3472a",wall="#
  around="The model and its limits; whether it changed; memory and other chats; a project and its files; skills; which connectors are on, and which of them ask first; whether something can run when the person is away.",
  unknown="- We know your tools from one chat on the free plan, on 30 December 2026, and from the pages of your maker. So the list of closed things is a first one, and it surely misses some.\n- Another plan, app or model can have more, or less.\n- We do not know how long you keep to this policy in a long talk.")
 from switches import CHATGPT as _g, CLAUDE as _c
-CHATGPT.update(switches=_g,lock_front="<b>A real switch, for this chat only:</b> new chat, <b>Temporary</b>, then <b>Unpersonalized</b> if you see it, before your first message. It turns off memory, custom instructions and plugins. Web search can still be there.",
+CHATGPT.update(switches=_g,lock_front="<b>A real switch, for this chat only:</b> new chat, <b>Temporary</b>, then <b>Unpersonalized</b> if you see it, before your first message. It turns off memory, custom instructions and plugins. Ask first: “Which tools do you see? Is my mail among them?” Web search can still be there.",
  keep="put the words of `SHORT.txt` in Settings > Personalization, as custom instructions, or in the instructions of a project. Note: an Unpersonalized temporary chat does not read custom instructions, so there you use the picture.")
 CLAUDE.update(switches=_c,lock_front="<b>Real switches:</b> start an <b>incognito chat</b> (the ghost icon), and turn each connector off under <b>+</b>. No memory, and no connectors that you turned off. Web search can still be there.",
  keep="put the words of `SHORT.txt` in the instructions of a project, or in your personal preferences. Preferences are read in an incognito chat too.")

@@ -8,7 +8,7 @@ CHATGPT=HEAD+"""## The best one for a chat: Temporary, Unpersonalized
 Open a new chat, choose **Temporary** or **Temporary chat**, then **Unpersonalized** if it is shown. **Before your first message.**
 > "Unpersonalized turns off memory, custom instructions, and plugins for this chat."
 
-It is for this one chat, so your other chats keep everything. The apps, such as mail, come with the plugins. It is also not in your history, and "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes."
+It is for this one chat, so your other chats keep everything. The page does not speak of apps, such as mail. In the settings the apps are under Plugins, so we **think** that they go too. Not checked. So ask first in that chat: "Which tools do you see? Is my mail among them?" You cannot change the choice after the first message, and the rules of a workplace come first. It is also not in your history, and "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes."
 **What stays:** the page does not say that web search is off. So the web stays closed by words only. If you do search there, "your messages in that chat and your location can still affect the results."
 Page: help.openai.com/en/articles/8914046-temporary-chat-faq
 
