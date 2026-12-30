@@ -8,7 +8,7 @@
 | **App, model** | ChatGPT. For the interview: model, plan and device not said. For the PDF: "6.2 Sol Medium", as the app named it |
 | **How it went in** | Not known, so also not known: if it saw the files inside |
 | **What came back** | [the debrief, word for word](debrief.md), and later [a request for one exception](elevation.webp), [a change of the model](model-switch.webp), and [the PDF](white-paper-by-chatgpt.pdf), 13 pages |
-| **Made from it, by a program** | [map.json](map.json), [counts.json](counts.json), [chain.svg](chain.svg), by [build.py](build.py). [abp/grant.json](abp/grant.json) and [abp/mandate.json](abp/mandate.json), in the form of abp.sgit.ai, by [build_abp.py](build_abp.py). Not in that site yet |
+| **Made from it, by a program** | [map.json](map.json), [counts.json](counts.json), [chain.svg](chain.svg), by [build.py](build.py). [abp/case-prepared.json](abp/case-prepared.json), for a case of abp.sgit.ai, by [build_case.py](build_case.py), from abp/grant.json, a step on the way. Not in that site yet |
 
 **All of it is what the agent says about itself.** Nothing was tried. In the words of the ABP that is *self-reported*, and what stands in the way is an *expectation*: a rule in prose. It says so itself, several times.
 
