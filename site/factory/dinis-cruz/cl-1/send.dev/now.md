@@ -449,3 +449,4 @@
 - 2026-12-30 12:48 UTC: send-263-dev e179f2fab (#882 + #941 with design's four points 2fb5d8aad and security's kind/langs check); security yes to both. agent.json: state, done, waiting_on, updated for /admin/agents/.
 - 2026-12-30 12:49 UTC: security yes to send-941-frame 2fb5d8aad; runs its round on send-263-dev when the conductor sends it.
 - 2026-12-30 12:52 UTC: design: all four repairs hold; two more lines (b, svg) in frame-own.css: send-941-frame c830666bc, send-263-dev 521d61cbc. Design has nothing more on the look; Dinis's yes on the drawing still to come.
+- 2026-12-30 13:29 UTC: send-263-dev 1aed7d5f5 = merge of send-262-join 81138e8c0 + test_lang leaves tools/frame/ out of the no-translation-in-code check (Todas as ferramentas). 10 suites green. Slip: pushed 57eb95cee before reading the lang result (one failure); fixed within minutes. Lesson: read every suite result before a push.
