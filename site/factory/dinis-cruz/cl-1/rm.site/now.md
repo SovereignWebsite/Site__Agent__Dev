@@ -4,5 +4,7 @@
 - 2026-12-30 12:02 UTC: key made and published, 34a8ac9 (signing sha256:77b14889b7d45e00), signature checked. tools/check.sh passed before the push.
 - 2026-12-30T12:04Z: this area written. The start prompt asks for a line in site/factory/index.json: this home has no such file, so there is none.
 - Read: rm-2, rm-26, rm-28, rm-29, rm-31, rm-40 (Issues__RiskMandate 0027fa6); CLAUDE.md, the model, the workflows and the brief of 7 October of riskmandate.ai (0ca5891); three newsroom articles; the starter picture (SHA-256 99ee7425..., the same as its page gives).
-- Next: rm-28, three home pages, in my container.
-- Cost: get_session at 12:03 UTC gave used_tokens 0 and no cost, so the cost so far is not known. Paid tools: none.
+- Next: rm-28.
+- 2026-12-30 12:08 UTC: rm-28, three home pages, drawn and checked in a browser. Kept in drafts/rm.site/rm-28/ of this home, which is not served. To be handed in to Issues__RiskMandate after the licence.
+- 2026-12-30 12:09 UTC: joiner review (Site__Agent__JML 3628595): conditions, JML-RS1, the title in setup.json. Fixed here, with what cl-1.licence-to-operate and cl-1.maestro asked for: the model and paid services in the budget, two lines in role.md. cl-1.rm.conductor holds rm-28 for me; an update is due by 15:00 UTC. Dinis picks the design.
+- Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. So neither is known. Paid tools: none.

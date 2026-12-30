@@ -1,0 +1,19 @@
+.c{background:var(--ink);color:var(--fg)}
+.c .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:min(640px,calc(100svh - 52px))}
+.c .t{padding:56px 48px 48px max(20px,calc((100vw - 1160px)/2 + 20px));align-self:center}
+.c .t p{margin-top:18px;font-size:19px;max-width:34ch}.c .t .go{margin-top:28px}.c .t .or{font-size:16px;margin-top:8px}.c .or a{color:var(--fg)}
+.c .go:hover{background:var(--fg);color:var(--ink)}.c :focus-visible{outline-color:var(--fg)}
+.c picture{display:block;height:100%}.c picture img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.keys{padding-block:clamp(44px,5vw,76px)}.keys .w>p{color:var(--muted);margin-top:12px;max-width:60ch}
+.wall{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2.3fr);gap:10px;align-items:start;grid-template-rows:repeat(6,auto) 1fr}
+.wall>button{display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;padding:8px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;font:650 16px/1.25 var(--sans);color:var(--text);cursor:pointer}
+.wall>button svg{flex:none;width:20px;height:38px;fill:none;stroke:var(--gold);stroke-width:2.4}
+.wall>button:hover{border-color:var(--green)}.wall>button[aria-expanded=true]{background:var(--green);border-color:var(--green);color:var(--card)}.wall>button[aria-expanded=true] svg{stroke:var(--card)}
+#panel{grid-column:3;grid-row:1/span 7;background:var(--card);border-radius:12px;border:1.5px solid var(--green);padding:22px 26px;}
+#panel h3{font-size:22px}#panel dt{font-weight:700;font-size:18px;margin-top:18px}#panel dd{margin-top:3px;font-size:16px}#panel dd b{font-weight:650}
+.do{background:var(--greenBg);padding-block:clamp(44px,5vw,72px)}.do .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.do p{margin-top:12px;max-width:52ch}.do .go{margin-top:20px}
+@media(max-width:800px){.c .in,.do .w{grid-template-columns:minmax(0,1fr)}.c .in{min-height:0}.c .t{display:contents}
+.c h1{order:1;padding:18px 20px 14px;font-size:33px}.c picture{order:2;height:min(44svh,370px)}.c picture img{object-position:50% 78%}
+.c .t p.lead{display:none}.c .t .go{order:3;margin:16px 20px 0}.c .t .or{order:4;margin:4px 20px 18px}
+.wall{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#panel{grid-column:1;grid-row:auto;min-height:0;padding:18px}}

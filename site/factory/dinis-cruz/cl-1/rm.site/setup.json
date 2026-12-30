@@ -15,7 +15,8 @@
   "where": "cl-1.rm.conductor@dinis's session, session_018yvwtNgzqT6h4Mif8x8v1Z",
   "when": "2026-12-30T11:50:02Z",
   "event": "c35e02a5-bbc9-80c1-ac86-acb3e96bdf1f",
-  "seen": "read at source by this session with get_event, 30 Dec 2026"
+  "seen": "read at source by this session with get_event, 30 Dec 2026",
+  "named_in": "site-plan.md, section 7, in SovereignWebsite/Site__Agent__Conductor at 505600d names cl-1.rm.site; the words of Dinis say 'the agents required'"
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/starts/2026-12-30__cl-1.rm.site-gen1.md (read at 505600d)",
  "lane": "The pages of the new riskmandate.ai: the home page, the page of one behaviour policy, the interview, the question at the end, and the menu.",
@@ -65,7 +66,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "title": "<health> <activity> 🌐 cl-1.rm.site@dinis (gen 1)",
+ "title": "🟢 ⏳ 🌐 cl-1.rm.site@dinis (gen 1)",
  "wake": {
   "schedule": "none",
   "how": "by message, or by Dinis"
@@ -75,7 +76,8 @@
   "paid_tools": "none",
   "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
   "cost_line": "now.md, from get_session at the moment of writing; not known where it gives none",
-  "present_paid_services": "Paid or metered services are present and are not used."
+  "present_paid_services": "Paid or metered services are present in the environment and are not used. Any use of one counts as a paid run: a quote and the yes of Dinis in this session come first.",
+  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file"
  },
  "recycle": {
   "mark": 600000,
@@ -90,7 +92,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "asked for with the push of this file"
+  "state": "round open (Site__Agent__Licence-to-Operate licences/cl-1.rm.site/gen1/round.json)"
  },
  "credentials_used": {
   "used": [
@@ -102,6 +104,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T12:04Z",
+ "updated_at": "2026-12-30T12:09Z",
  "secrets_incidents": []
 }

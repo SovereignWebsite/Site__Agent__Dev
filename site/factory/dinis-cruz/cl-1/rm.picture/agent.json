@@ -15,8 +15,8 @@
   "commit": "2a9099b",
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
- "state": "key and area pushed; plan for rm-30 written; reading and trying in my own container until licensed",
- "updated": "2026-12-30T12:05Z",
+ "state": "key and area pushed; trial of rm-30 works in my own container; waiting for the licence",
+ "updated": "2026-12-30T12:09Z",
  "waiting_on": [
   {
    "what": "the joiner review",
