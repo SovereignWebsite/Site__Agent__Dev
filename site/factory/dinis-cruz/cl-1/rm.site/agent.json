@@ -42,8 +42,18 @@
    "what": "the address of the hand-back page",
    "who": "Dinis Cruz",
    "since": "2026-12-30T15:17Z"
+  },
+  {
+   "what": "three answers for the privacy page of the counting release, 122: who reads the notes, how long they are kept, deletion by the code",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T16:54Z"
+  },
+  {
+   "what": "the licence, the push right and the yes for abp.sgit.ai",
+   "who": "cl-1.maestro@dinis, then Dinis Cruz",
+   "since": "2026-12-30T16:45Z"
   }
  ],
- "updated": "2026-12-30T15:37Z",
+ "updated": "2026-12-30T16:54Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }
