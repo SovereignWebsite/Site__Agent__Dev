@@ -457,3 +457,4 @@
 - 2026-12-30 15:11 UTC: #843 follow-ups joined (v0.2.65). #950 problem 3: Taking this on #950; send-950-password 08e9ddf66 (new tab keeps the text; one-person link on Send a password).
 - 2026-12-30 15:29 UTC: security yes to send-843-early. #843 cl-2 point with design's words: send-843-start 6224c2dd3 (Start with a key of your own for contacts-only). Answered cl-1.rm.evidence privately (server package, not mine; no call to dev.send.sgraph.ai). Slip again: a NAME run overlapped the lang run; reran first_persona alone (23/23). Rule: check pgrep runwt before every run.
 - 2026-12-30 15:30 UTC: send-950-password joined (v0.2.65). Private question from the conductor answered privately (transfer path in a server package, read only; no detail here).
+- 2026-12-30 15:30 UTC: security yes to send-843-start 6224c2dd3.
