@@ -1,15 +1,16 @@
 """The front of the picture, as HTML: 1600 wide and about 2000 high, so that a paste shrinks it little. P: a dict from products.py."""
 import html,re
-def front(P):
+def front(P,F=16,R=620):
+    """F: size of the words for the agent, in px. R: width of their column."""
     e=html.escape
     doors="".join(f'<div class="door"><i>{i}</i><b>{e(t)}</b><u></u></div>' for i,t in P['doors'])
     steps="".join(f"<p><b>{n}.</b> {t}</p>" for n,t in enumerate(P['agent'],1))
     rows="".join(f"<tr><td>{i}</td><td><b>{e(a)}</b></td><td>{re.sub(r'[*](.+?)[*]',r'<b>\1</b>',e(b))}</td><td>{e(c)}</td></tr>" for i,a,b,c in P['example'])
     return f"""<!doctype html><meta charset="utf-8"><style>
-*{{box-sizing:border-box;margin:0}}body{{width:1600px;font-family:Inter,"Noto Color Emoji",sans-serif;background:#fbf7ea;color:#191816;display:grid;grid-template-columns:770px 830px}}
+*{{box-sizing:border-box;margin:0}}body{{width:1600px;font-family:Inter,"Noto Color Emoji",sans-serif;background:#fbf7ea;color:#191816;display:grid;grid-template-columns:{1600-R}px {R}px}}
 .l{{padding:34px 34px 30px 40px;display:flex;flex-direction:column;gap:20px}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;font-size:21px}}.top b{{font-size:24px}}.top span{{color:#57534b}}.top span b{{font-size:22px}}
-h1{{font-size:104px;letter-spacing:-4px;line-height:1}}h1 em{{font-style:normal;color:{P['accent']}}}.sub{{font-size:27.500px;line-height:1.35}}
+.hd{{display:flex;align-items:center;justify-content:space-between;gap:20px}}.for{{background:{P['accent']};color:#fff;border-radius:20px;padding:10px 26px 14px;font-size:62px;font-weight:800;letter-spacing:-1.500px;line-height:1.05}}.for small{{display:block;font-size:22px;font-weight:500;letter-spacing:0}}h1{{white-space:nowrap;font-size:104px;letter-spacing:-4px;line-height:1}}h1 em{{font-style:normal;color:{P['accent']}}}.sub{{font-size:27.500px;line-height:1.35}}
 .scene{{background:{P['wall']};display:grid;grid-template-columns:1fr 330px;height:326px;padding:20px 18px;gap:12px;border-radius:18px}}.scene svg{{width:100%;height:100%}}
 .right{{display:flex;flex-direction:column;gap:8px;min-height:0}}.tag{{background:#fff;border:3px solid #3c281a;border-radius:9px;text-align:center;font-size:19px;padding:4px}}
 .cab{{flex:1;min-height:0;background:#6d4a2f;border-radius:12px;padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;border:4px solid #3c281a}}
@@ -20,10 +21,10 @@ h2{{font-size:25px}}.card{{background:#fff;border:2.500px solid #24211d;border-r
 table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:5px 8px 5px 0;border-top:1.500px solid #d9d2bf;vertical-align:top}}th{{border:0;color:#57534b;font-weight:600;font-size:18px}}
 .w{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}.w div{{background:#fff;border:2px solid #d9d2bf;border-radius:12px;padding:10px 14px;font-size:19px;line-height:1.3}}.w b{{color:{P['accent']};font-size:23px}}
 .not{{font-size:20.500px;line-height:1.4}}
-.a{{background:#161615;color:#f2efe6;padding:36px 40px 30px 38px}}.a h3{{font-size:28px;margin-bottom:12px}}.a p{{font-size:21px;line-height:1.385;margin-bottom:9px}}.a p b{{color:#fff}}.a .f{{color:#bdb8aa;font-size:18.500px;margin:14px 0 0}}
+.a{{background:#161615;color:#f2efe6;padding:36px 32px 28px 32px}}.a h3{{font-size:{F+8}px;margin-bottom:12px}}.a p{{font-size:{F}px;line-height:1.4;margin-bottom:{F*.45:.0f}px}}.a p b{{color:#fff}}.a .f{{color:#bdb8aa;font-size:{F-1}px;margin:14px 0 0}}
 </style><body><div class="l">
-<div class="top"><b>RiskMandate</b><span>a behaviour policy for <b>{e(P['name'])}</b> · version {P['version']} · beta</span></div>
-<h1>Just <em>a chat.</em></h1>
+<div class="top"><b>RiskMandate</b><span>a behaviour policy · version {P['version']} · beta</span></div>
+<div class="hd"><h1>Just <em>a chat.</em></h1><div class="for"><small>for</small>{e(P["name"])}</div></div>
 <div class="sub">Read what I give you. Think with me. Answer here.<br><b>Please keep everything else closed, until I open it.</b></div>
 <div class="scene"><svg viewBox="0 0 520 396" xmlns="http://www.w3.org/2000/svg" stroke="#24211d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" font-family="Inter">
 <rect x="16" y="318" width="488" height="22" rx="8" fill="#a8764a"/><path d="M60 340v56M460 340v56"/>

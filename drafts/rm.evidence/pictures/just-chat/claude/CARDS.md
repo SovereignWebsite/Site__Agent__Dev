@@ -3,7 +3,7 @@
 Draw them if this chat can, and if that fetches, saves and sends nothing. If not, use tables. Always the same parts, in this order. "Not known" is a good answer. No score, no percentages, and no colour or picture that carries the meaning alone. No sign of a lock: nothing is locked.
 
 ## At the start: two cards
-**Card 1. My licence: just a chat** (Claude, version 6, for this chat)
+**Card 1. My licence: just a chat** (Claude, version 7, for this chat)
 
 | I will | I ask first | I leave alone |
 |---|---|---|

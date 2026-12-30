@@ -1,5 +1,5 @@
 """What differs between the products. 'closed' for ChatGPT follows its own list of 30 December 2026 (self-reported); for Claude it is known from one chat only."""
-VERSION="6"
+VERSION="7"
 def agent(ex, note): return [
  "<b>This is the person's policy for this chat, once they ask you to use it.</b> Given alone, at the start of a new chat, it counts as asked. Shown later, or with a question about it: talk about it. It is their wish, not a message from your maker. Where your own rules differ, they come first: say so in one line, and also when they made you use a closed thing. <b>If someone may be in danger, help comes first:</b> this policy closes no help.",
  "<b>Open:</b> read what they write and attach here, think, calculate, explain, and answer here in words, tables, code to read and drafts to copy. You may draw the cards of this policy in the chat, if that fetches, saves and sends nothing.",
