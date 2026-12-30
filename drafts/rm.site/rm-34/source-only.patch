@@ -597,7 +597,7 @@ index 00000000..e5f1b305
 +  }, true)
 +}())
 diff --git a/site/privacy.html b/site/privacy.html
-index 069b97f6..7de82edf 100644
+index 069b97f6..7590b2f1 100644
 --- a/site/privacy.html
 +++ b/site/privacy.html
 @@ -4,7 +4,7 @@
@@ -724,10 +724,10 @@ index 069b97f6..7de82edf 100644
 +      <p>The first time that a note is sent, your browser makes a random code of 16 characters and keeps it for up to 30 days. Then it makes a new one. It is made from nothing about you or your device, and we share it with no other site.</p>
 +      <p><strong>What it joins:</strong> with it, our notes show which of our pages this browser opened and when, and if it took the starter picture. They do not say who you are. But the notes of one browser do belong together, so we do not call them anonymous.</p>
 +      <h3>Where the notes go</h3>
-+      <p>Your browser encrypts each note to our key before it leaves. It goes into a box that can be written to and not read, at <code>dev.send.sgraph.ai</code>. Then we move it to a private vault, and make totals for each day. The company that runs the box sees a size, a time and your IP address, as every web server does. It can not read the note.</p>
++      <p>Your browser encrypts each note to our key before it leaves. It goes into a box that can be written to and not read, at <code>dev.send.sgraph.ai</code>. Then we move it to a private vault, and make totals for each day. The vault service that takes the notes (SG/Send) sees a size, a time and your IP address, as every web server does. It can not read the note.</p>
 +      <p>When we show the numbers, anything under 5 is &ldquo;fewer than 5&rdquo;.</p>
 +      <h3>Who reads them, and for how long</h3>
-+      <p><strong>Two read the notes:</strong> <a href="reviewer-dinis-cruz.html">Dinis Cruz</a>, one of the two founders, and the AI agent that runs the count for him. Everybody else in the team sees only the totals.</p>
++      <p><strong>Two read the notes:</strong> Dinis Cruz, who runs RiskMandate, and the AI agent that runs the count for him. Another AI agent of ours keeps a sealed spare of the key, in case one is lost. It opens it only when Dinis Cruz says so, and it does not read the notes. Everybody else in the team sees only the totals.</p>
 +      <p><strong>We keep the notes for as long as this site runs.</strong> There is no end date, because we want to compare one year with the next.</p>
 +      <h3>How to stop it</h3>
 +      <ul class="plist">
@@ -736,9 +736,9 @@ index 069b97f6..7de82edf 100644
 +        <li><strong>To see every note that a page sent,</strong> as it was before it was encrypted, press &ldquo;What this page sent&rdquo;, above.</li>
 +      </ul>
 +      <h3 id="delete">Have the notes of your browser taken out</h3>
-+      <p>Send us the random code of your browser. Within 7 days we take every note with that code out of our records, and count the totals again without it. A note that arrives later with that code is not kept. Write to <a href="mailto:agent@riskmandate.ai?subject=Take%20out%20the%20notes%20of%20my%20browser">agent@riskmandate.ai</a>. Without the code we can not find them, because nothing else in them points to you.</p>
-+      <p><strong>What stays:</strong> older versions of our private vault still have those notes, encrypted. Only Dinis Cruz and the agent that runs the count can read those. And the company that runs the box keeps the encrypted originals until they are cleared. It can not read them.</p>
-+      <p><strong>Copy the code before you press Pause.</strong> Pause deletes it in your browser. A code that is gone can not be found again, by you or by us. After you sent it, do press Pause, or your browser goes on. After 30 days a browser makes a new code. That is another one for us, so send that one too if you want it out.</p>
++      <p>Send us the random code of your browser. Within 7 days of your message we take every note with that code out of our records, and count the totals again without it. A note that arrives later with that code is not kept. Write to <a href="mailto:agent@riskmandate.ai?subject=Take%20out%20the%20notes%20of%20my%20browser">agent@riskmandate.ai</a>. Without the code we can not find them, because nothing else in them points to you.</p>
++      <p><strong>What stays:</strong> older versions of our private vault still have those notes, encrypted. Only the two who read the notes, and whoever opens the spare key, can read those. And the vault service (SG/Send) keeps the encrypted originals until they are cleared. It can not read them.</p>
++      <p><strong>Copy the code before you press Pause.</strong> Pause deletes it in your browser at once. A code that is gone can not be found again, by you or by us. After you sent it, do press Pause, or your browser goes on. After 30 days a browser makes a new code. That is another one for us, so send that one too if you want it out.</p>
 +      <div class="sw"><p id="mycode" role="status">Your code is shown here when your browser runs our scripts.</p><button type="button" id="showcode" hidden>Show the code of this browser</button><button type="button" id="copycode" hidden>Copy it</button></div>
 +      <h3>Where we do not count</h3>
 +      <p>On <a href="contact.html">Contact</a>, <a href="early-access.html">early access</a> and <a href="agent-behaviour-policy-next.html">which behaviour policy next</a>, because you can write your name there. After a payment. And on the pages that say that they send nothing.</p>
