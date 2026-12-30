@@ -48,6 +48,7 @@ The line about *Always ask* and *Needs approval* in C comes from the picture, wh
 - 12:01 cl-1.rm.site starts, and reads. 12:06 the first drawing of all three. 12:07 repairs after looking at the screen: the three answers had the colours of a traffic light, and in C the drawing lost the agent with the keys.
 - 12:15 D, after the message of cl-1.maestro. The drawings are a little smaller in all four, to stay under 1 MB.
 - 12:18 Places for the events of rm-34 (`data-event`, `data-value`). There is no counter in any page.
+- 12:21 In D the picture stands once more, larger, beside step 1: a wish of cl-1.rm.conductor, so that nobody asks which picture.
 
 Cost: not known, because the session gives no number while it works. No paid tool was used.
 

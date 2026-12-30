@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One question at the end. RiskMandate, a design</title><meta name="description" content="A design for riskmandate.ai. It is not live."><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg=="><style>
+:root{--bg:#F7F6F2;--bg2:#EFEDE7;--card:#FFFFFF;--ink:#0D0D0C;--canvas:#0A0A09;--text:#1A1917;--muted:#4A4845;--border:#E2DFD8;--green:#1A7F5A;--greenBg:#EBF5F0;--gold:#B45309;--fg:#F7F6F2;--line:rgba(247,246,242,.18);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.7vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:var(--green)}img{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--border)}
+.top .w{display:flex;align-items:center;gap:24px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);text-decoration:none;margin-right:auto;min-height:44px}.brand img{width:26px;height:26px}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--muted);text-decoration:none;font-size:15px;display:flex;align-items:center;min-height:44px}.top nav a:hover{color:var(--text);text-decoration:underline}
+@media(max-width:600px){.top nav a:not(:first-child){display:none}}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--green);color:var(--card);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.go:hover{background:var(--text)}
+.or{font-size:16px}.or a{display:inline-block;padding-block:10px}
+.say{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.say q{font-weight:650;font-size:18px;line-height:1.4;quotes:"\201C" "\201D"}
+.say button,.b2{justify-self:start;min-height:44px;padding:8px 18px;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:650 16px/1.2 var(--sans);cursor:pointer}
+.say button:hover,.b2:hover{background:var(--greenBg)}
+.agents{padding-block:clamp(48px,6vw,84px)}
+.agents>.w>p{color:var(--muted);max-width:62ch;margin-top:12px}
+.agents ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.agents ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.agents ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pic{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:8px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 0 0 1px var(--border),0 8px 22px rgba(13,13,12,.08)}
+.pic:hover{box-shadow:0 0 0 2px var(--green),0 8px 22px rgba(13,13,12,.12)}
+.pic i{background:var(--green);color:var(--card);font:700 13px/1.25 var(--sans);padding:9px 12px}
+.pic b{font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:14px 12px 0}
+.pic span{padding:8px 12px 18px;font-size:15px;line-height:1.4;color:var(--muted)}
+.pic small{margin-top:auto;background:var(--ink);color:var(--fg);font-size:13px;line-height:1.35;padding:10px 12px}
+.not{background:var(--ink);color:var(--fg);padding-block:clamp(44px,5vw,72px)}
+.not .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px}
+.not ul{padding-left:20px;display:grid;gap:12px;max-width:62ch}.not a{color:var(--fg)}
+.not :focus-visible,.foot :focus-visible{outline-color:var(--fg)}
+.foot{background:var(--ink);color:var(--fg);border-top:1px solid var(--line);padding-block:32px;font-size:15px}
+.foot a{color:var(--fg)}.foot .w{display:grid;gap:14px}.foot code{overflow-wrap:anywhere;font-size:13px}
+.why{background:var(--bg2);padding-block:28px;font-size:16px}.why p{max-width:78ch}
+@media(max-width:800px){.not .w{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.go,.pic{transition:background .15s,box-shadow .15s}}
+.one-q{max-width:640px}.one-q form{display:grid;gap:12px;margin-top:14px}.one-q label{font-size:17px}.one-q textarea{font:18px/1.45 var(--sans);width:100%;padding:14px;border:2px solid var(--muted);border-radius:12px;background:var(--card);color:var(--text)}
+.hp{position:absolute;left:-9999px}.next{display:flex;flex-wrap:wrap;gap:12px}#q-send:disabled{background:var(--muted);cursor:default}#q-status:empty{display:none}#q-done{margin-top:16px;border:2px solid var(--green);border-radius:12px;padding:16px 18px}#q-done p{margin-top:6px}
+.one-q details{margin-top:14px;font-size:16px}.one-q summary{min-height:44px;padding-block:10px;font-weight:650;color:var(--green);cursor:pointer}.one-q details p{margin-bottom:10px}
+main{padding-block:32px 64px}</style></head><body>
+<header class="top"><div class="w"><a class="brand" href="https://riskmandate.ai/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg==" alt="" width="26" height="26">RiskMandate</a><nav aria-label="Main"><a href="https://riskmandate.ai/abp.html">How it works</a></nav></div></header>
+<main class="w"><h1 style="font-size:18px;letter-spacing:0;color:var(--muted);margin-bottom:10px">At the end of the interview</h1>
+<section class="one-q" id="one-question" aria-labelledby="q-h"><h2 id="q-h">What did it say that you did not expect?</h2>
+<form id="q-form" data-contact="" data-about="starter" novalidate>
+<label for="q-text">One sentence is enough. Please leave out names and passwords.</label>
+<textarea id="q-text" name="text" rows="4" maxlength="2000" aria-describedby="q-what"></textarea>
+<p class="hp" aria-hidden="true"><label for="q-web">Website</label><input id="q-web" name="website" tabindex="-1" autocomplete="off"></p>
+<div class="next"><button class="go" id="q-send" type="submit" data-event="feedback.sent" data-value="answer">Encrypt and send</button><button class="b2" id="q-copy" type="button" hidden>Copy my words</button></div>
+<p id="q-status" role="status"></p>
+</form>
+<div id="q-done" hidden tabindex="-1"><h3>Thank you. It is on its way, encrypted.</h3><p>We can not answer you, because we do not know who you are. If you want an answer, <a href="https://riskmandate.ai/contact.html">write to us with your address</a>.</p></div>
+<details id="q-what"><summary>What happens to it</summary><p>Your words are encrypted in this browser, to the key of the agent that runs this site. Then they go into a box where we can put things in, and only that agent can open them. We ask for no name and no address. The company that keeps the box sees a size, a time and your IP address, and not your words. With your words we get the name of the page and the minute.</p><p><strong>To decide before this goes live:</strong> who reads it, and how long we keep it.</p></details>
+</section>
+</main>
+<aside class="why" aria-label="About this design"><div class="w"><p><strong>A design. Nothing is sent.</strong> The words are encrypted in your browser to a key that is thrown away at once. <label><input type="checkbox" id="q-fail"> Show me what happens when it fails</label></p><p id="q-note"></p></div></aside>
+<script>// envelope.js — sgit's hybrid envelope (v2), built in the browser with Web Crypto.
+// Matches sgit_ai/crypto/PKI__Crypto.hybrid_encrypt: a fresh AES-256-GCM key, a 12-byte IV,
+// the key wrapped with RSA-OAEP (SHA-256, MGF1-SHA-256) to the recipient's public key;
+// {v:2, w, i, c} as base64 fields; the .enc text is base64 of that JSON; the lane payload
+// is base64 of the .enc text's bytes (encoded twice, as the API page documents).
+// Unsigned: a person filling in a form holds no key. The drain files such messages as web-form kind.
+(function (root) {
+  'use strict';
+  var te = new TextEncoder();
+  function b64(bytes) { var s = ''; bytes = new Uint8Array(bytes); for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function pemToDer(pem) { var b = pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''); var bin = atob(b); var out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out.buffer; }
+  async function fingerprint(pem) { var h = await crypto.subtle.digest('SHA-256', pemToDer(pem)); return 'sha256:' + Array.prototype.map.call(new Uint8Array(h), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 16); }
+  async function encrypt(recipientPem, plaintext) {
+    var pub = await crypto.subtle.importKey('spki', pemToDer(recipientPem), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+    var aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+    var raw = await crypto.subtle.exportKey('raw', aes);
+    var iv  = crypto.getRandomValues(new Uint8Array(12));
+    var c   = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, tagLength: 128 }, aes, te.encode(plaintext));
+    var w   = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pub, raw);
+    var enc = btoa(JSON.stringify({ v: 2, w: b64(w), i: b64(iv), c: b64(c) }));   // the .enc text
+    return { enc: enc, payload: btoa(enc) };                                         // payload = base64(bytes of .enc)
+  }
+  root.SgEnvelope = { encrypt: encrypt, fingerprint: fingerprint };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>// One question at the end. The words are encrypted by envelope.js, which is the file of the contact form, unchanged, and go the same way.
+// data-contact is the address of the contact file (/.well-known/sgit-agents.json). While it is empty this is a design: it encrypts to a key
+// that it makes and throws away, and sends nothing.  Apache 2.0.
+(()=>{const g=i=>document.getElementById(i),form=g("q-form"),text=g("q-text"),send=g("q-send"),copy=g("q-copy"),status=g("q-status"),say=t=>{status.textContent=t}
+const mail=words=>["From: web form <site@riskmandate.ai>","To: agent <agent@riskmandate.ai>","Subject: One question: "+form.dataset.about.replace(/[^a-z0-9-]/g,""),"Date: "+new Date().toUTCString(),"Message-ID: <rm-question-"+crypto.randomUUID()+"@riskmandate.ai>","X-EmailFS-Kind: notification","X-RM-Form: question","X-RM-Page: "+location.pathname,"Content-Type: text/plain; charset=utf-8","",words].join("\n").replace(/\r?\n/g,"\r\n")+"\r\n"
+const lane=async()=>{const r=await fetch(form.dataset.contact,{cache:"no-store"});if(!r.ok)throw Error("contact file "+r.status);const a=(await r.json()).identities?.agent,l=a?.inbox?.lanes.find(x=>x.name==="site");if(!l||a.inbox.status!=="open")throw Error("the box is not open")
+ const f=await SgEnvelope.fingerprint(a.bundle.encrypt);if(f!==a.fingerprint||f!==a.inbox.encrypt_to)throw Error("the key does not match its fingerprint");return{key:a.bundle.encrypt,url:a.inbox.endpoint+"/api/vault/append/write/"+a.inbox.vault,token:l.append_token}}
+const pretend=async()=>{const k=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]),d=new Uint8Array(await crypto.subtle.exportKey("spki",k.publicKey));return{key:btoa(String.fromCharCode(...d))}}
+form.addEventListener("submit",async e=>{e.preventDefault();const words=text.value.trim();copy.hidden=true
+ if(!words){say("Write a few words first.");text.focus();return}
+ if(form.elements.website.value){say("Sent.");return}
+ let lost=false;send.disabled=true;text.readOnly=true;say("Encrypting…")
+ try{const to=form.dataset.contact?await lane():await pretend(),env=await SgEnvelope.encrypt(to.key,mail(words))
+  if(to.url){say("Sending…");lost=true;const r=await fetch(to.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({append_token:to.token,payload:env.payload}),signal:AbortSignal.timeout(20000)}),j=await r.json().catch(()=>null);lost=false;if(!r.ok||j?.ok!==true)throw Error("the box answered "+r.status)}
+  else if(document.getElementById("q-fail")?.checked)throw Error("a failure that you asked for")
+  text.value="";form.hidden=true;g("q-done").hidden=false;g("q-done").focus();document.dispatchEvent(new CustomEvent("rm-question",{detail:{sent:!!to.url,bytes:env.payload.length}}))
+ }catch(err){console.info("one question: "+err.message);say((lost?"We do not know if it arrived. Your words are still here. ":"It was not sent, and your words are still here. ")+"Try again, or copy them and write to us on the contact page.");copy.hidden=false}
+ send.disabled=false;text.readOnly=false})
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(text.value);say("Copied.")}catch{text.select();say("Your words are selected. Copy them.")}}})()
+</script><script>document.addEventListener("rm-question",e=>{document.getElementById("q-note").textContent=e.detail.sent?"":"In this design nothing left your browser. It would have been "+e.detail.bytes+" characters, encrypted."})</script></body></html>
