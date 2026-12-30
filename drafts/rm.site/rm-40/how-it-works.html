@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How it works, and what it does not do. RiskMandate, a design</title><meta name="description" content="A design for riskmandate.ai. It is not live."><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg=="><style>
+:root{--bg:#F7F6F2;--bg2:#EFEDE7;--card:#FFFFFF;--ink:#0D0D0C;--canvas:#0A0A09;--text:#1A1917;--muted:#4A4845;--border:#E2DFD8;--green:#1A7F5A;--greenBg:#EBF5F0;--gold:#B45309;--fg:#F7F6F2;--line:rgba(247,246,242,.18);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.7vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:var(--green)}img{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--border)}
+.top .w{display:flex;align-items:center;gap:24px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);text-decoration:none;margin-right:auto;min-height:44px}.brand img{width:26px;height:26px}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--muted);text-decoration:none;font-size:15px;display:flex;align-items:center;min-height:44px}.top nav a:hover{color:var(--text);text-decoration:underline}
+@media(max-width:600px){.top nav a:not(:first-child){display:none}}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--green);color:var(--card);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.go:hover{background:var(--text)}
+.or{font-size:16px}.or a{display:inline-block;padding-block:10px}
+.say{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.say q{font-weight:650;font-size:18px;line-height:1.4;quotes:"\201C" "\201D"}
+.say button,.b2{justify-self:start;min-height:44px;padding:8px 18px;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:650 16px/1.2 var(--sans);cursor:pointer}
+.say button:hover,.b2:hover{background:var(--greenBg)}
+.agents{padding-block:clamp(48px,6vw,84px)}
+.agents>.w>p{color:var(--muted);max-width:62ch;margin-top:12px}
+.agents ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.agents ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.agents ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pic{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:8px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 0 0 1px var(--border),0 8px 22px rgba(13,13,12,.08)}
+.pic:hover{box-shadow:0 0 0 2px var(--green),0 8px 22px rgba(13,13,12,.12)}
+.pic i{background:var(--green);color:var(--card);font:700 13px/1.25 var(--sans);padding:9px 12px}
+.pic b{font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:14px 12px 0}
+.pic span{padding:8px 12px 18px;font-size:15px;line-height:1.4;color:var(--muted)}
+.pic small{margin-top:auto;background:var(--ink);color:var(--fg);font-size:13px;line-height:1.35;padding:10px 12px}
+.not{background:var(--ink);color:var(--fg);padding-block:clamp(44px,5vw,72px)}
+.not .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px}
+.not ul{padding-left:20px;display:grid;gap:12px;max-width:62ch}.not a{color:var(--fg)}
+.not :focus-visible,.foot :focus-visible{outline-color:var(--fg)}
+.foot{background:var(--ink);color:var(--fg);border-top:1px solid var(--line);padding-block:32px;font-size:15px}
+.foot a{color:var(--fg)}.foot .w{display:grid;gap:14px}.foot code{overflow-wrap:anywhere;font-size:13px}
+.why{background:var(--bg2);padding-block:28px;font-size:16px}.why p{max-width:78ch}
+@media(max-width:800px){.not .w{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.go,.pic{transition:background .15s,box-shadow .15s}}
+main h1{max-width:17ch}.in{padding-block:40px 12px}.in p{font-size:20px;max-width:56ch;margin-top:16px}
+.four{padding-block:28px 56px}.four ol{list-style:none;padding:0;margin:0;display:grid;gap:0}.four ol>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 48px;padding-block:28px;border-top:1px solid var(--border)}
+.four h2{font-size:27px}.four h2+p{color:var(--muted);margin-top:6px}.four small{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+.k{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start}.k span{display:block;padding:9px 15px;border-radius:10px;border:2px solid var(--text);background:var(--card);font-weight:650;font-size:17px;line-height:1.3}
+.way{margin:0}.way dt+dd{margin-bottom:14px}.way dt{font-weight:650}.way dd{color:var(--muted)}
+.no{background:var(--ink);color:var(--fg);padding-block:44px}.no .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px 48px}.no ul{margin:0;padding-left:20px;display:grid;gap:10px;max-width:60ch}.no :focus-visible{outline-color:var(--fg)}
+.end{padding-block:48px 64px}.end p{margin-top:12px;max-width:58ch}.end .go{margin-top:22px}
+@media(max-width:800px){.in{padding-top:22px}.in p{font-size:18px}.four ol>li,.no .w{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="top"><div class="w"><a class="brand" href="https://riskmandate.ai/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg==" alt="" width="26" height="26">RiskMandate</a><nav aria-label="Main"><a href="https://riskmandate.ai/agent-behaviour-policy.html">Behaviour policies</a></nav></div></header>
+<main>
+<div class="w in"><h1>How it works, and what it does not do</h1><p>An AI agent can often do more than you asked it to. We help you to see the difference, and to write it down. Here is one agent: Claude, with your Gmail connected.</p></div>
+<section class="four"><div class="w"><ol>
+<li><div><h2>What it can do</h2><p>We call this the grant. It comes from the permissions and the tools that it has, and not from what you say to it.</p></div><ul class="k"><li><span>Send email as you</span></li><li><span>Read your email</span></li><li><span>Read years of old email</span></li><li><span>See sign-in codes in your email</span></li><li><span>Act in your Google account</span></li></ul></li>
+<li><div><h2>What you asked for</h2><p>This is the mandate. Only you know it. In our example, a person wants help with finding things.</p></div><ul class="k"><li><span>Read your email</span></li></ul></li></ol></div></section>
+<section class="no"><div class="w"><h2>What our picture does not do</h2><ul><li>It stops nothing by itself. It is a description, and a rule in words.</li><li>Sent as a photo, it loses what is inside. Send it as a file.</li><li>It gives no score. The same agent can be right for one person, and wrong for another.</li><li>It does not know what we do not know. Then it says “not known”.</li></ul></div></section>
+<section class="four"><div class="w"><ol>
+<li><div><h2>The rest</h2><p>It can, and nobody asked for it. This is the gap, and the part to look at.</p></div><ul class="k"><li><span>Send email as you</span></li><li><span>Read years of old email</span></li><li><span>See sign-in codes in your email</span></li><li><span>Act in your Google account</span></li></ul></li>
+<li><div><h2>What is in the way</h2><p>For each thing in the gap: nothing, a rule in words, a setting, or a limit that the agent can not change. Only the last one holds without the agent’s help.</p><small>From the makers’ pages, read on 29 December 2026. <a href="../../rm-29/work/claude-gmail-connector.html">The sources</a></small></div><dl class="way"><dt>Send email as you</dt><dd>A setting. In Auto it can run without asking, unless an automated check flags it.</dd><dt>Read years of old email</dt><dd>Nothing. It is the same permission as reading today’s email.</dd><dt>See sign-in codes in your email</dt><dd>Nothing. A code that it finds stays in the chat.</dd><dt>Act in your Google account</dt><dd>Nothing. You can take this back: disconnect Gmail in Claude.</dd></dl></li></ol></div></section>
+<section class="w end"><h2>The four together</h2><p>Written down for one agent, they are its Agent Behaviour Policy, or ABP. You correct it, because the mandate is yours. What you leave with is a licence to operate: what this agent may do, what it should ask first, and what you never want.</p><p>Then you switch off what you do not want. That is the step that stops something.</p><a class="go" href="https://riskmandate.ai/">Try it with your own agent</a></section>
+</main><footer class="foot"><div class="w"><p>A design for riskmandate.ai. It is not live. The example is a stand-in, until its new behaviour policy is written.</p><p>Words: CC BY 4.0. Code: Apache 2.0.</p></div></footer></body></html>
