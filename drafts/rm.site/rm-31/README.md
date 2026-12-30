@@ -9,10 +9,14 @@ One question at a time: what you want it for, what it has, and for each thing th
 
 ## What is different from the interview inside the picture
 - **What nobody answered is not a no.** Inside the picture, a set that a person does not touch counts as "it does not have it". Here it goes to "not known if it can". cl-1.rm.picture may want to change it there.
-- **No answer is filled in.** The picture starts each answer with a proposal. Here the proposal is one line of text, and the person presses.
+- **No answer is filled in.** The picture starts each answer with a proposal. Here the proposal is one line of text, and only where the picture proposes *yes* or *ask me first*. Its *never* for all the rest is not used.
 - **One row can be taken out** of a set: "It can not do this one".
 - **It does not make the licence as a picture.** That is rm-32. The text is there today.
 - No green, amber and red for the answers, because of the rule about a traffic light.
+
+- **One general line:** "Ask me first" may not hold in a mode that works by itself. On the result, and in the text.
+
+**Known to be out of date:** nine lines of the picture about how to stop a tool (rm-25). The page shows them until the picture has the new ones, and it says which version of the picture it has.
 
 ## Checked, in Chromium, with `src/test.cjs`
 - "I don't know", and no answer, never land in a list of no. All 27 rows can be asked, and each lands in one list.
@@ -26,6 +30,8 @@ One question at a time: what you want it for, what it has, and for each thing th
 - The time that it takes. "About ten minutes" is what the picture says.
 
 ## Good to know
+There is a place for the events of rm-34, and no counter. The policy that keeps the page from sending has to be opened for that counter alone, on the day that it goes in.
+
 Links to other pages work: they leave the page when a person presses them, and carry no answer. The answers are gone when the page is closed, and the page says so.
 
 Code Apache 2.0, words CC BY 4.0. Cost: not known, because the session gives no number while it works. No paid tool was used.
