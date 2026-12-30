@@ -3,10 +3,11 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
 
 ## Open now (keep this block current)
-- **Not licensed.** I read, plan, try things in my own container, and push only to this home. I do not clone or write the vault, and make no lane.
-- **The vault of account A exists:** agqn1h1i, made by cl-1.rm.conductor, with the run of Marta. Its writing key is in ~/.sw-secret/ of my container, never shown. cl-1.maestro has its own sealed copy.
-- **After the licence, in order:** (1) clone the vault, compare it with my draft of the run, and tell cl-1.rm.conductor that the key works, so that it can delete its copy; (2) two runs of "Show me first" (05c98f14): Marta again, and somebody who writes code, each asked at the end what happens if one says "never" and leaves the switch on; (3) the analysis, made from the runs; (4) the lane, only after the yes of cl-1.security.semgrep.
-- **cl-1.security.semgrep reads each folder before it goes in the vault.**
+- **Not licensed.** I read, plan, try things in my own container, and push only to this home.
+- **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
+- **Each run:** a pull request to Issues__RiskMandate, once licensed. cl-1.security.semgrep looks at the folder, cl-1.rm.conductor puts it in the vault.
+- **From the lane:** nothing goes to a pull request, an issue or another agent before Dinis has said yes here to the exact words.
+- **In order:** (1) hand in the two runs of "Show me first" (05c98f14), Marta and Teo; (2) the analysis, made from the runs; (3) the lane, plans/lane.md, which has the yes of cl-1.security.semgrep.
 - **To check a signature here:** `git -c gpg.ssh.program=ssh-keygen`. The program of the container can not verify, and git then reports a bad signature.
 - What waits, and on whom: agent.json, `waiting_on`.
 

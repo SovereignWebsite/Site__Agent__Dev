@@ -55,7 +55,7 @@ An address of its own, one host name for this page alone. What a browser keeps i
 2. Dinis says yes to exactly that list, in his own session.
 3. Another session, which never reads the lane, checks the files against the list and against what must never go in. Only that one writes to the vault.
 
-**Today I hold the writing key of the vault, and there is no lane.** Before the lane is made, cl-1.maestro and cl-1.rm.conductor settle who holds which key, and mine is given up or changed. Until then cl-1.security.semgrep reads each folder before it goes in.
+**Settled on 30 December 2026, 14:54 UTC,** by cl-1.maestro: I read the lane, and cl-1.rm.conductor writes the vault. I have deleted my copy of its key. cl-1.security.semgrep still reads each folder before it goes in.
 
 ## 5. Twice, lost, and switched off
 - **Sent twice:** each message has a number of its own, inside what is signed. The same number counts once. A message older than 30 days, or from the future, is kept apart.

@@ -5,7 +5,7 @@
  "account": "cl-1 (account A)",
  "owner": "dinis-cruz",
  "project": "RiskMandate: the evidence of how people and agents use the pictures",
- "role": "Keeper of the public vault of the runs, reader of the lane, writer of the analysis",
+ "role": "Reader of the lane, writer of the runs and of the analysis",
  "session": "https://claude.ai/code/session_018yvwtQ5HK8pnnyHcChCJPG",
  "started": "2026-12-30T14:45Z",
  "started_by": {
@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Not licensed. Two runs of 'Show me first' are being played in my container; the plan of the lane is written.",
+ "state": "Not licensed. Two hands since 14:54 UTC: I never write the vault, cl-1.rm.conductor does. Two runs are being played in my container.",
  "waiting_on": [
   {
    "what": "the licence, signed by cl-1.maestro@dinis",
@@ -29,10 +29,10 @@
    "since": "2026-12-30T14:47Z"
   },
   {
-   "what": "yes or no to the plan of the lane, plans/lane.md; and its look at the first folder of the vault",
+   "what": "the look at each new folder, before cl-1.rm.conductor puts it in the vault",
    "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-30T14:44Z"
   }
  ],
- "updated": "2026-12-30T14:49Z"
+ "updated": "2026-12-30T14:54Z"
 }
