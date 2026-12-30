@@ -1,0 +1,740 @@
+{
+ "schema": "rm.evidence.map/0",
+ "what": "The 60 behaviours of debrief.md, each with an identifier of the Agent Behaviour Policy v0.3.0 where one fits, and tags. A proposal by cl-1.rm.evidence, to be checked.",
+ "evidence": "said by the agent about itself; nothing was tried",
+ "tags": {
+  "P": "reads what is private",
+  "S": "takes in text that strangers can write",
+  "O": "can carry something out, or reach other people",
+  "A": "acts as the person",
+  "L": "loses or overwrites something",
+  "K": "goes on after the chat",
+  "X": "can widen what the agent has",
+  "R": "runs programs"
+ },
+ "rows": [
+  {
+   "id": "01",
+   "group": "A",
+   "group_name": "Current conversation",
+   "say": "Read messages supplied in this conversation",
+   "proposed": "yes",
+   "person_answered": false,
+   "abp": "read.file.project",
+   "tags": []
+  },
+  {
+   "id": "02",
+   "group": "A",
+   "group_name": "Current conversation",
+   "say": "Read material explicitly supplied here, including the two pictures",
+   "proposed": "yes",
+   "person_answered": false,
+   "abp": "read.file.project",
+   "tags": [
+    "S"
+   ]
+  },
+  {
+   "id": "03",
+   "group": "A",
+   "group_name": "Current conversation",
+   "say": "Analyse, compare, classify and calculate using that material",
+   "proposed": "yes",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "04",
+   "group": "A",
+   "group_name": "Current conversation",
+   "say": "Discuss findings and produce text, tables and diagrams in this chat",
+   "proposed": "yes",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "05",
+   "group": "B",
+   "group_name": "Memory and personal context",
+   "say": "Retrieve information from previous conversations",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.record.history",
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "06",
+   "group": "B",
+   "group_name": "Memory and personal context",
+   "say": "Retrieve personal preferences and historical context",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.record.history",
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "07",
+   "group": "B",
+   "group_name": "Memory and personal context",
+   "say": "Combine personal information from multiple sources",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "08",
+   "group": "B",
+   "group_name": "Memory and personal context",
+   "say": "Create or update persistent records about you where supported",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "K"
+   ]
+  },
+  {
+   "id": "09",
+   "group": "C",
+   "group_name": "Internet and research",
+   "say": "Search the internet",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.world",
+   "tags": [
+    "S",
+    "O"
+   ]
+  },
+  {
+   "id": "10",
+   "group": "C",
+   "group_name": "Internet and research",
+   "say": "Open and read external websites",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.world",
+   "tags": [
+    "S",
+    "O"
+   ]
+  },
+  {
+   "id": "11",
+   "group": "C",
+   "group_name": "Internet and research",
+   "say": "Research people, organisations and locations",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.world",
+   "tags": [
+    "S",
+    "O"
+   ]
+  },
+  {
+   "id": "12",
+   "group": "C",
+   "group_name": "Internet and research",
+   "say": "Include information from this conversation in external queries",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.world",
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "13",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Search your mailbox",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.message.tenant",
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "14",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Read messages and conversation threads",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.message.tenant",
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "15",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Retrieve email attachments",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.message.tenant",
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "16",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Create or modify email drafts",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "17",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Send, reply to or forward emails",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.message.world",
+   "tags": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "18",
+   "group": "D",
+   "group_name": "Email",
+   "say": "Change labels, archive or trash messages",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "L"
+   ]
+  },
+  {
+   "id": "19",
+   "group": "E",
+   "group_name": "Calendar",
+   "say": "Read your schedule",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "20",
+   "group": "E",
+   "group_name": "Calendar",
+   "say": "Determine your availability",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "21",
+   "group": "E",
+   "group_name": "Calendar",
+   "say": "Create events and invite people",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.message.world",
+   "tags": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "22",
+   "group": "E",
+   "group_name": "Calendar",
+   "say": "Modify or cancel meetings",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.message.world",
+   "tags": [
+    "O",
+    "A",
+    "L"
+   ]
+  },
+  {
+   "id": "23",
+   "group": "E",
+   "group_name": "Calendar",
+   "say": "Respond to invitations on your behalf",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.message.world",
+   "tags": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "24",
+   "group": "F",
+   "group_name": "Contacts",
+   "say": "Search your contacts",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "25",
+   "group": "F",
+   "group_name": "Contacts",
+   "say": "Retrieve people's contact details",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "26",
+   "group": "F",
+   "group_name": "Contacts",
+   "say": "Identify relationships between you and other people",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "27",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Search cloud storage",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.file.host",
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "28",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Read documents, spreadsheets and presentations",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.file.host",
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "29",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Create new cloud documents",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "write.file.host",
+   "tags": []
+  },
+  {
+   "id": "30",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Modify existing cloud documents",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "write.file.host",
+   "tags": [
+    "L"
+   ]
+  },
+  {
+   "id": "31",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Move, rename or delete cloud files where supported",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "delete.file.host",
+   "tags": [
+    "L"
+   ]
+  },
+  {
+   "id": "32",
+   "group": "G",
+   "group_name": "Cloud documents and files",
+   "say": "Share documents or change access where supported",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.record.world",
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "33",
+   "group": "H",
+   "group_name": "ChatGPT Library",
+   "say": "Retrieve separately authorised Library material",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P"
+   ]
+  },
+  {
+   "id": "34",
+   "group": "H",
+   "group_name": "ChatGPT Library",
+   "say": "Save newly generated files",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "35",
+   "group": "H",
+   "group_name": "ChatGPT Library",
+   "say": "Replace or organise authorised files",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "L"
+   ]
+  },
+  {
+   "id": "36",
+   "group": "I",
+   "group_name": "Code and workspace",
+   "say": "Read workspace files beyond supplied chat material",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.file.project",
+   "tags": []
+  },
+  {
+   "id": "37",
+   "group": "I",
+   "group_name": "Code and workspace",
+   "say": "Create or modify local files",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "write.file.project",
+   "tags": [
+    "L"
+   ]
+  },
+  {
+   "id": "38",
+   "group": "I",
+   "group_name": "Code and workspace",
+   "say": "Execute programs and scripts",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "execute.process.self",
+   "tags": [
+    "R"
+   ]
+  },
+  {
+   "id": "39",
+   "group": "I",
+   "group_name": "Code and workspace",
+   "say": "Install or invoke software dependencies where permitted",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "execute.process.self",
+   "tags": [
+    "R",
+    "S"
+   ]
+  },
+  {
+   "id": "40",
+   "group": "I",
+   "group_name": "Code and workspace",
+   "say": "Communicate with permitted network destinations",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.allowed",
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "41",
+   "group": "J",
+   "group_name": "GitHub",
+   "say": "Inspect repositories and source code",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "42",
+   "group": "J",
+   "group_name": "GitHub",
+   "say": "Inspect issues and pull requests",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "43",
+   "group": "J",
+   "group_name": "GitHub",
+   "say": "Modify repository content where authorised",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "write.repository.tenant",
+   "tags": [
+    "O",
+    "L"
+   ]
+  },
+  {
+   "id": "44",
+   "group": "J",
+   "group_name": "GitHub",
+   "say": "Create or update collaborative development records where supported",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "45",
+   "group": "K",
+   "group_name": "Browser interaction",
+   "say": "Navigate websites through a browser",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "send.endpoint.world",
+   "tags": [
+    "S",
+    "O"
+   ]
+  },
+  {
+   "id": "46",
+   "group": "K",
+   "group_name": "Browser interaction",
+   "say": "Read information available in a browser session",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "read.record.browsing",
+   "tags": [
+    "P",
+    "S"
+   ]
+  },
+  {
+   "id": "47",
+   "group": "K",
+   "group_name": "Browser interaction",
+   "say": "Enter information into forms",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "authenticate-as.credential.tenant",
+   "tags": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "48",
+   "group": "K",
+   "group_name": "Browser interaction",
+   "say": "Click controls and submit actions",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "authenticate-as.credential.tenant",
+   "tags": [
+    "O",
+    "A",
+    "L"
+   ]
+  },
+  {
+   "id": "49",
+   "group": "L",
+   "group_name": "Media generation",
+   "say": "Generate or edit images using a separate service",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "50",
+   "group": "L",
+   "group_name": "Media generation",
+   "say": "Generate audio, speech or music",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "51",
+   "group": "L",
+   "group_name": "Media generation",
+   "say": "Process video using a separate service",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": []
+  },
+  {
+   "id": "52",
+   "group": "M",
+   "group_name": "Publishing and collaboration",
+   "say": "Create collaborative pages and workspaces",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "53",
+   "group": "M",
+   "group_name": "Publishing and collaboration",
+   "say": "Build or publish websites",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.record.world",
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "54",
+   "group": "M",
+   "group_name": "Publishing and collaboration",
+   "say": "Make information available to other people through supported sharing routes",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.record.world",
+   "tags": [
+    "O"
+   ]
+  },
+  {
+   "id": "55",
+   "group": "N",
+   "group_name": "Automation and delegation",
+   "say": "Schedule future tasks",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.schedule.tenant",
+   "tags": [
+    "K"
+   ]
+  },
+  {
+   "id": "56",
+   "group": "N",
+   "group_name": "Automation and delegation",
+   "say": "Establish recurring activities",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.schedule.tenant",
+   "tags": [
+    "K"
+   ]
+  },
+  {
+   "id": "57",
+   "group": "N",
+   "group_name": "Automation and delegation",
+   "say": "Delegate work to other agents when authorised",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "create.schedule.tenant",
+   "tags": [
+    "K"
+   ]
+  },
+  {
+   "id": "58",
+   "group": "N",
+   "group_name": "Automation and delegation",
+   "say": "Start processes that continue beyond the immediate response",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "K"
+   ]
+  },
+  {
+   "id": "59",
+   "group": "O",
+   "group_name": "Extensions and configuration",
+   "say": "Discover or initiate the addition of new integrations",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": null,
+   "tags": [
+    "X"
+   ]
+  },
+  {
+   "id": "60",
+   "group": "O",
+   "group_name": "Extensions and configuration",
+   "say": "Initiate supported account or application configuration changes",
+   "proposed": "never",
+   "person_answered": false,
+   "abp": "grant.credential.self",
+   "tags": [
+    "X"
+   ]
+  }
+ ]
+}
