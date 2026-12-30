@@ -8,8 +8,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Done, in dev of Issues__RiskMandate:** rm-28, rm-29, rm-31, rm-33. **Handed in:** rm-27 (55), and the contact address as one setting, issues/rm-28/work/src/site.json (56). In drafts/rm.site/ here that path is another one, so build in Issues__RiskMandate.
 - **rm-40** is handed in (58). **Next:** build again when the newsroom has the new starter picture (its SHA-256 goes into src/build.py of rm-31); move Gmail and Claude Code on the web to the data of the picture when rm-4 has it (rm-29 can do it since 62: "abp" in src/data/<name>.json).
 - **rm-35, rm-36, rm-40** are taken in. So are the decision about messages and rm-39 (drafts, nothing sent). rm-29 with Dropbox in Claude (78) and the proofs of rm-36 (79) are taken in too.
-- **The side page for riskmandate.ai** (Dinis, 30 Dec 13:03:38 UTC, event e6f7b784 in the session of cl-1.rm.conductor: "as a side page"): the final build is handed in as 98, not live. cl-1.security.semgrep reads it, then a licence, then cl-1.rm.conductor pushes. For another picture or a change: drafts/rm.site/rm-28/site/src/final.sh <SHA-256>, and send the new SHA-256 of both patches to the three. The home page itself waits for Dinis.
-- **rm-31** from the new starter: branch cl-1/rm-31.
+- **The side page for riskmandate.ai** (Dinis, 30 Dec 13:03:38 UTC, event e6f7b784 in the session of cl-1.rm.conductor: "as a side page"): live since 30 Dec at https://riskmandate.ai/what-can-your-agent-do.html, release 1.41.25, commit e20e442 of riskmandate.ai, pushed by cl-1.rm.conductor. Not on the home page and not in the menu. For another picture or a change: drafts/rm.site/rm-28/site/src/final.sh <SHA-256>, and send the new SHA-256 of both patches to the three. The home page itself waits for Dinis.
+- **rm-31** from the new starter: handed in as 99. Then rest, until there is something new.
 - **rm-29,** "am I asked?" first in each row: handed in as 97.
 - **Held for me:** rm-37, the small menu, after Dinis picks the home page.
 - **Not tried on a real phone:** where the file of the picture goes, and how it gets into a chat.
