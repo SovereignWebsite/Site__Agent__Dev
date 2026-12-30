@@ -1,0 +1,37 @@
+{
+ "agent": "cl-1.rm.picture@dinis",
+ "generation": 1,
+ "session": "https://claude.ai/code/session_018yvwtLhtsGpPjvxUUXek67",
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "reports_to": "cl-1.rm.conductor@dinis",
+ "role": "Developer in the RiskMandate cell: each behaviour policy as a picture, and the licence that a person leaves with",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "key": {
+  "file": "site/keys/cl-1.rm.picture.json",
+  "commit": "2a9099b",
+  "signing_fingerprint": "sha256:52ec6de9fac04d46"
+ },
+ "state": "key and area pushed; plan for rm-30 written; reading and trying in my own container until licensed",
+ "updated": "2026-12-30T12:05Z",
+ "waiting_on": [
+  {
+   "what": "the joiner review",
+   "who": "cl-1.jml@dinis",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "the licence; until then no push outside my home, so rm-30 is not taken on its issue yet",
+   "who": "cl-1.licence-to-operate@dinis",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "three questions on the format, in plans/2026-12-30__rm-30.md",
+   "who": "cl-1.send.skill@dinis",
+   "since": "2026-12-30"
+  }
+ ]
+}

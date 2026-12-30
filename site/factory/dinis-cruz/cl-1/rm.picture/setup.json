@@ -1,0 +1,126 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-1.rm.picture@dinis",
+ "session": "https://claude.ai/code/session_018yvwtLhtsGpPjvxUUXek67",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "parent": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "started_at": "2026-12-30T12:01:08Z",
+ "basis": {
+  "words": "Okay, so can you please start wiring up this team and start creating the piece of work and the agents required to start refactoring the main risk mandate website, taking into account the latest idea of using images as the carriers of the risk mandate agent behavior policies.",
+  "where": "cl-1.rm.conductor@dinis's session, session_018yvwtNgzqT6h4Mif8x8v1Z",
+  "when": "2026-12-30T11:50:02Z",
+  "event": "c35e02a5-bbc9-80c1-ac86-acb3e96bdf1f",
+  "seen": "not said in this session; read at source by me with get_event"
+ },
+ "relayed_intent": "The lane, the order of the work and the rules are relayed by cl-1.maestro gen 2 in the start prompt, which cl-1.rm.conductor's repository holds.",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 505600d site/factory/dinis-cruz/cl-1/rm/starts/2026-12-30__cl-1.rm.picture-gen1.md",
+ "lane": "Each behaviour policy of RiskMandate as a picture, made in the build of the site, and the licence that a person leaves with. Handed in as pull requests to Issues__RiskMandate. Not in the lane: the picture format (cl-1.send.skill), the pages (cl-1.rm.site), the counting (cl-1.rm.usage), a push to riskmandate.ai or a release (cl-1.rm.conductor), a security reading of my own work (cl-1.security.semgrep).",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "role_file": "role.md next to this file: Do, Never, Wrong session, Licences, Decisions first",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/rm.picture/",
+  "access": "push",
+  "push_works": "2a9099b"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__RiskMandate",
+   "branch": "dev",
+   "role": "the list of work; I hand in on branches cl-1/rm-<number>, files only in issues/rm-<number>/work/, by pull request",
+   "access": "read only until licensed; then add_repo with push",
+   "push_needed": true,
+   "checked": "0027fa6"
+  },
+  {
+   "repo": "Risk-Mandate/riskmandate.ai",
+   "branch": "dev",
+   "role": "the source of the site: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "0ca5891"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Skill__Send-as-Picture",
+   "branch": "dev",
+   "role": "the picture skill: read only; only its first commit until Dinis says yes to the first push",
+   "access": "read",
+   "push_needed": false,
+   "checked": "1413794"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Newsroom",
+   "branch": "dev",
+   "role": "the pictures of today and the articles: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "74afff45"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "the plan and the assessments: read only",
+   "access": "read",
+   "push_needed": false,
+   "checked": "505600d"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-1.rm.picture.json",
+  "commit": "2a9099b",
+  "signing_fingerprint": "sha256:52ec6de9fac04d46",
+  "previous_generations": "none"
+ },
+ "title": "🟢 ⏳ 🖼️ cl-1.rm.picture@dinis (gen 1)",
+ "wake": "by message or by Dinis; no schedule",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing"
+ },
+ "recycle": {
+  "mark": 600000,
+  "recycle_by": 600000,
+  "rule": "no new generation before 600k (maestros 700000/700000); Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 2026 10:44:10 UTC, event fcfe734a",
+  "mode": "compact (start prompt: \"you compact, you do not recycle, until told otherwise\")",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh",
+  "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.maestro@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not yet asked"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh"
+  ],
+  "present_not_used": [
+   "proxy credential for api.mistral.ai",
+   "proxy credential for dev.send.sgraph.ai",
+   "Google Drive connector",
+   "Claude Docs connector",
+   "claude-artifacts connector",
+   "Higgsfield connector",
+   "gcloud, bq and gsutil CLIs",
+   "OPENROUTER_API_KEY (environment variable, holds a value)",
+   "OPEN_ROUTER_KEY (environment variable, holds a value)",
+   "PT_PILOT_ACCESS_KEY (environment variable, holds a value)",
+   "SG_SEND_ACCESS_TOKEN (environment variable, holds a value)",
+   "AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and CLOUDSDK_AUTH_ACCESS_TOKEN (environment variables, platform placeholders)"
+  ],
+  "rule": "by name only; never printed or in Git; any use needs Dinis's yes in this session on the exact call (R16)"
+ },
+ "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
+ "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
+ "updated_at": "2026-12-30T12:05Z",
+ "secrets_incidents": []
+}
