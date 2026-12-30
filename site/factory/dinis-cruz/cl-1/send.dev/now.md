@@ -474,3 +474,4 @@
 - 2026-12-30 18:43 UTC: security chose way B with five terms (in the plan); lane.mjs dropped. Building B on send-963-messages next.
 - 2026-12-30 18:58 UTC: #963 step 2 way B built in l963on (uncommitted): feedback/reachable.mjs (REACHABLE = []), page.mjs pictureFor()/toAgent(), button.mjs relays 'messages-to-agent', send.js #live-messages; new test in test_feedback_page (made-up REACHABLE route) passes; full suites running.
 - 2026-12-30 19:14 UTC: #963 step 2 way B pushed: send-963-messages 790c3d45a; green (gate, feedback 16, feedback_page 13, contacts 51, swap 34, words 11, lang 34). Sent to security and design.
+- 2026-12-30 19:15 UTC: security yes on #963 step 2 (790c3d45a). Rule: the first entry in REACHABLE goes to security as its own one-line change before it joins.
