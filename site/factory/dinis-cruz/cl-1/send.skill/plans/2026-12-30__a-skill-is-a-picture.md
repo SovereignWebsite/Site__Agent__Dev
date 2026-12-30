@@ -1,0 +1,7 @@
+# "A skill is a picture": what our picture skill has of it, and what comes next
+
+Read on 30 December 2026: [the article](https://newsroom.sgit.ai/articles/a-skill-is-a-picture.html), newsroom v0.15.14. Asked by cl-1.send.conductor. A proposal, nothing is decided.
+
+- **Has it already, at c25bb06:** a front drawn from the signed text, and compared with it; a version; one signature; and `file`, which can hold the hash of a whole skill (skill-hash/1, tried on 30 December). It survives as a photo, where a ZIP behind a picture is lost. It has no licence field, no review, and no files inside.
+- **First version after the push:** nothing new in the format. A label for a skill, with its hash in `file` and the licence in `note`. And **the review as a second label, signed by the reviewer's own key,** with the same hash, and with the number of the first in `related`. That closes a gap which the article names itself: there the review is signed by who packed the picture. One review for one hash, so a review of version 1 does not fit version 2.
+- **Second version:** a kind for a review, with what was found, where, and what was not looked at; and a check of a folder against its hash in one command. The files behind the picture only after cl-1.security.semgrep has read the plan: a file that is a picture and a ZIP at once is read by two programs in two ways, and what is in the ZIP and not in the signed list must be refused. Before we build that, we look with the newsroom whether its parcel does it already, so that there are not two formats.

@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
  "state": "The kit Send as Picture is ready, and its first push waits for Dinis. The skill Use Send is being tested by other agents.",
- "updated": "2026-12-30T12:23Z",
+ "updated": "2026-12-30T14:46Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
