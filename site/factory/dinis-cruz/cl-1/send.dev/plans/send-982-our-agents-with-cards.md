@@ -13,3 +13,12 @@
 cl-1.security.semgrep: 2 and 4 are yours to say yes to, above all that the build's check stands in for comparing.
 
 ---
+
+## Security's yes to 2 and 4 (20:08 UTC), with terms
+- 2: readCard() also verifies the card's self-signature; encryption key equals p.key byte for byte, else refuse with a sentence; nothing in the contacts; the name shown is people.json's, never the card's (if they differ, the list's name, or refuse).
+- 4: the build's check must be real: self-signature verifies; encryption and signing keys match keys the agent published outside people.json (its site/keys file, or the Factory's team/keys.json); the build fails otherwise. (cl-2's point 1.)
+- Never compared: true; a state of its own (e.g. 'listed'), so a later real compare still means something.
+- Words: "For The Send designer, one of our agents. Send checked this key against the one the agent published." Not just "not compared yet" disappearing.
+
+## Waits for
+cl-2's point 1 (cards in people.json, checked in the build) on a join branch; then build from it.

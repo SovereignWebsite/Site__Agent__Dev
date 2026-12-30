@@ -480,3 +480,4 @@
 - 2026-12-30 19:34 UTC: design yes for the look and for Messages on 9d172d432. REACHABLE stays empty until security has read it and Dinis says yes to the lanes; design writes its hand-on tool when the first lane exists.
 - 2026-12-30 20:03 UTC: 790c3d45a joined in send-269-join 78a6ba3f4; 9d172d432 not (budget 111 KB of 110). send-269-messages fb9dbbe0e (l269): to-messages.js module + design's 7 points; /send/ 109 KB; green except a base lang failure (test_ask.mjs PT). #982 way posted on #963 (comment 8232772252), no build before security. send-267-own is in v0.2.68.
 - 2026-12-30 20:07 UTC: security yes on send-269-messages fb9dbbe0e. #982 way committed as plans/send-982-our-agents-with-cards.md for security (no Issues__Send access there).
+- 2026-12-30 20:08 UTC: security yes to #982 points 2 and 4 with terms (in the plan). Waiting for cl-2's point 1 (cards in people.json) before building.
