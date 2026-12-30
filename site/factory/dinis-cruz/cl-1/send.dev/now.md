@@ -453,3 +453,4 @@
 - 2026-12-30 13:33 UTC: design yes on the look; their three small points in send-941-frame a11c9ddcf; send-263-dev ca66921c3 with the conductor.
 - 2026-12-30 13:34 UTC: design checked a11c9ddcf: clean in both languages; nothing more on #941 from design.
 - 2026-12-30 14:15 UTC: v0.2.63 joined (send-263-join f8e77740a); picture-file.js merge read: right. #951 done: send-951-pt-twins 97d7c8df9 (66 Portuguese text copies, /pt/llms.txt, 464 KB).
+- 2026-12-30 14:47 UTC: #951 joined (send-264-join a71ca184). #843 follow-ups: said Taking this on #843; send-843-early 020d21f8a (early mark is a time, one day; first-key page names who came in). With the conductor and security. Lesson: one run at a time (a contacts part ran while lang still ran; both green).

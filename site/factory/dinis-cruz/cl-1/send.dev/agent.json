@@ -15,10 +15,15 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#951 send-951-pt-twins 97d7c8df9 with the conductor for v0.2.64.",
-  "updated": "2026-12-30T14:15:57Z",
+  "state": "#843 follow-ups: send-843-early 020d21f8a with the conductor and security.",
+  "updated": "2026-12-30T14:47:23Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T14:47:23Z",
+      "text": "A friend kept before your first key goes into your persona only within a day, and the page says who came in (#843)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-843-early"
+    },
     {
       "when": "2026-12-30T14:15:57Z",
       "text": "Every page in Portuguese has its own text copy for agents, listed in /pt/llms.txt (#951)",
@@ -38,11 +43,6 @@
       "when": "2026-12-30T11:05:00Z",
       "text": "Words and files in one picture for one person, counted as one thing sent (#844, v0.2.61)",
       "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-dev-844c"
-    },
-    {
-      "when": "2026-12-30T10:20:00Z",
-      "text": "A new browser given a friend's card answers inside a persona, with one name; the friend goes in with the key (v0.2.60)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-259-answer"
     }
   ]
 }
