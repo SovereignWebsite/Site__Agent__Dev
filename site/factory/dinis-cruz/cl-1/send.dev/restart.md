@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- 2026-12-30 23:17 UTC: send-270-cards c75f33b9d (l270, on send-270-join 1a8a9c6f) with the conductor and security: what was missing of security's #982 terms. NEXT: #977 after Dinis says yes to the drawing (debrief 10, q2).
+- 2026-12-30 23:17 UTC: send-270-cards ea834cc2a (l270, on send-270-join 1a8a9c6f; security yes) with the conductor: what was missing of security's #982 terms. NEXT: #977 after Dinis says yes to the drawing (debrief 10, q2).
 - 2026-12-30 16:47 UTC: #963: send-963-agents 6d5c0cf14 (l963) with the conductor; merge send-266-join (six agents) when named, moving their PT names into send-agents.json. Point 3 'Send it in Messages': way on #963, no code before security and design answer.
 - 2026-12-30 15:29 UTC: send-843-start 6224c2dd3 (l843e) and send-950-password 08e9ddf66 (l950) with the conductor. Before every test run: pgrep -f runwt must be empty.
 - 2026-12-30 15:11 UTC: #843 follow-ups in v0.2.65. #950 problem 3 send-950-password 08e9ddf66 (l950) with the conductor.
