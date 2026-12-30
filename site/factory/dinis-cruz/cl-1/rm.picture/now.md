@@ -15,3 +15,5 @@
 - 2026-12-30 12:14 UTC: the words for the front are settled (Site__Agent__Conductor 1914864). kind-9.md has them, with new examples. The sentence and the switch of the other behaviour policies come with each assessment.
 - 2026-12-30 12:16 UTC: licensed: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json (7a42902 of cl-1.maestro, signature verified). cl-1.rm.conductor agrees with the plans for rm-11 and rm-12.
 Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json
+- 2026-12-30 12:16 UTC: taken rm-12 and an update on rm-30, on their issues. rm-12 is with cl-1.security.semgrep.
+- Cost, source get_session, read at 12:16 UTC: cost_usd 5.95 (an estimate, not a bill), context 372,963 tokens. The first figure that it gave; before that it gave none. Paid tools: none.
