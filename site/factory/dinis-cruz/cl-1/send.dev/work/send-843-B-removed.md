@@ -1,0 +1,6 @@
+Checks that went with #843 step B (c): a key made on a page starts a persona, so the words backup offered right after making a key outside a persona no longer exists.
+- test_cases makeKey: "None yet. You can save one only now", "Without a backup, clearing this browser loses the key" and "#backup-saved" right after making the key: that screen is gone. The ask page itself is still checked with an outside key brought back from its backup ("You saved one").
+- test_badges key holder: the words of a backup made in the page are not in storage: no such words are made in the page now; the badge is checked with the persona's file, and the backup half (wrong words refused, right words count) still runs with a backup made in the test.
+- test_lock 390 px picture "12-backup": the backup offer; now "12-file", the file offer.
+- test_cases guide names: #backup-offer, #backup-offer summary, #backup-words, #save-backup; now #file-offer, #file-offer summary, #save-persona-file (the guide for agents says so).
+Kept by bringing a key back from its backup (still outside a persona): test_lock (outside form, encrypted backup, restore), test_openlock, test_drawn, test_device, test_login #646 ("A public key"), test_cases ask page.
