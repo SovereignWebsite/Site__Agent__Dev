@@ -316,7 +316,7 @@ index 5cd1382f..08ff4662 100644
  - **on every check-in:** sgit status clean after the push; one commit that names the round _(record)_
 diff --git a/site/what-can-your-agent-do.html b/site/what-can-your-agent-do.html
 new file mode 100644
-index 00000000..04e3be05
+index 00000000..be87cbdf
 --- /dev/null
 +++ b/site/what-can-your-agent-do.html
 @@ -0,0 +1,918 @@
@@ -769,7 +769,7 @@ index 00000000..04e3be05
 +      <li>It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.</li>
 +      <li>What your agent says about its reach is its own view. “Not known” is a good answer.</li>
 +      <li>Nobody else checks what the two of you write down.</li>
-+      <li>We have tried it with Claude. We have not tried it in every app. <a href="mailto:agent@riskmandate.ai?subject=The%20starter%20picture">Tell us what it said that you did not expect.</a></li>
++      <li>We have tried an earlier version of it with Claude, in a test of our own. We have not tried it in the apps that people use. <a href="mailto:agent@riskmandate.ai?subject=The%20starter%20picture">Tell us what it said that you did not expect.</a></li>
 +    </ul>
 +    <div class="wa-file">
 +      <p>The starter picture is a beta. Its SHA-256, to see if your copy is this one: <!-- starter:file --><code>99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2</code> (PNG, 440 KB)<!-- /starter:file --></p>
@@ -1240,7 +1240,7 @@ index 00000000..04e3be05
 +</html>
 diff --git a/site/what-can-your-agent-do.md b/site/what-can-your-agent-do.md
 new file mode 100644
-index 00000000..38cfa35f
+index 00000000..fc5c17c8
 --- /dev/null
 +++ b/site/what-can-your-agent-do.md
 @@ -0,0 +1,274 @@
@@ -1513,7 +1513,7 @@ index 00000000..38cfa35f
 +- It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.
 +- What your agent says about its reach is its own view. “Not known” is a good answer.
 +- Nobody else checks what the two of you write down.
-+- We have tried it with Claude. We have not tried it in every app. [Tell us what it said that you did not expect.](mailto:agent@riskmandate.ai?subject=The%20starter%20picture)
++- We have tried an earlier version of it with Claude, in a test of our own. We have not tried it in the apps that people use. [Tell us what it said that you did not expect.](mailto:agent@riskmandate.ai?subject=The%20starter%20picture)
 +
 +The starter picture is a beta. Its SHA-256, to see if your copy is this one: `99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2` (PNG, 440 KB)
 +
