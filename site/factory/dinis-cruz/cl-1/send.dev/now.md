@@ -482,3 +482,4 @@
 - 2026-12-30 20:07 UTC: security yes on send-269-messages fb9dbbe0e. #982 way committed as plans/send-982-our-agents-with-cards.md for security (no Issues__Send access there).
 - 2026-12-30 20:08 UTC: security yes to #982 points 2 and 4 with terms (in the plan). Waiting for cl-2's point 1 (cards in people.json) before building.
 - 2026-12-30 20:10 UTC: v0.2.68 live. send-269-messages fb9dbbe0e joined (send-269-join bb3d78c2). #982: field 'card'; build when cl-2's cards are on a join. #977 after Dinis's yes to the drawing (debrief 10, question 2).
+- 2026-12-30 23:17 UTC: cl-2 built #991/#995 (send-270-join 1a8a9c6f). Compared with security's terms; missing parts on send-270-cards c75f33b9d (l270): byte-for-byte key check in ourAgent, 'signing' passed, Open words. Green. Sent to the conductor and security.
