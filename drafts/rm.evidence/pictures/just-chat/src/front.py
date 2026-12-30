@@ -1,10 +1,10 @@
 """The front of the picture, as HTML: 1600 wide and about 2000 high, so that a paste shrinks it little. P: a dict from products.py."""
-import html
+import html,re
 def front(P):
     e=html.escape
     doors="".join(f'<div class="door"><i>{i}</i><b>{e(t)}</b><u></u></div>' for i,t in P['doors'])
     steps="".join(f"<p><b>{n}.</b> {t}</p>" for n,t in enumerate(P['agent'],1))
-    rows="".join(f"<tr><td>{i}</td><td><b>{e(a)}</b></td><td>{e(b)}</td><td>{e(c)}</td></tr>" for i,a,b,c in P['example'])
+    rows="".join(f"<tr><td>{i}</td><td><b>{e(a)}</b></td><td>{re.sub(r'[*](.+?)[*]',r'<b>\1</b>',e(b))}</td><td>{e(c)}</td></tr>" for i,a,b,c in P['example'])
     return f"""<!doctype html><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0}}body{{width:1600px;font-family:Inter,"Noto Color Emoji",sans-serif;background:#fbf7ea;color:#191816;display:grid;grid-template-columns:770px 830px}}
 .l{{padding:34px 34px 30px 40px;display:flex;flex-direction:column;gap:20px}}
