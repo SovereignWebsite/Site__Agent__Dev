@@ -471,3 +471,4 @@
 - 2026-12-30 18:41 UTC: security yes on f71cc299d. Step 2 plan written: plans/send-963-send-in-messages-button.md; asked design and security about moving READERS/LANE/readerOf/signer from page.mjs into feedback/lane.mjs.
 - 2026-12-30 18:42 UTC: security yes to feedback/lane.mjs on five terms (in the plan). Waiting for design.
 - 2026-12-30 18:42 UTC: design: lane.mjs all right, but proposes way B (Messages frame sends, via messages-about). Put A and B to security; preferred B.
+- 2026-12-30 18:43 UTC: security chose way B with five terms (in the plan); lane.mjs dropped. Building B on send-963-messages next.
