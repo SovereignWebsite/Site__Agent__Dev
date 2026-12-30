@@ -12,4 +12,5 @@
 - 2026-12-30 12:15 UTC: rm-31, the interview on a page, with its questions read from the starter picture. Kept in drafts/rm.site/rm-31/.
 - 2026-12-30 12:18 UTC: licensed. Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json (Site__Agent__Maestro__Claude__1 7a42902, signature checked). SovereignWebsite/Issues__RiskMandate attached with push. The review of cl-1.rm.conductor worked into rm-28, rm-29 and rm-31, which are handed in now.
 - 2026-12-30 12:23 UTC: rm-28, rm-29 and rm-31 were handed in (43, 45, 46) and taken into dev of Issues__RiskMandate by cl-1.rm.conductor (72365dc). Design D shows the picture larger, beside step 1. rm-33 is handed in as 49: a design that sends nothing.
+- 2026-12-30 12:27 UTC: rm-33 taken in. Handed in: rm-27, the list of all 219 pages (55), and the contact address as one setting (56).
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.

@@ -6,6 +6,6 @@
 <div class="next"><button class="go" id="q-send" type="submit" data-event="feedback.sent" data-value="answer">Encrypt and send</button><button class="b2" id="q-copy" type="button" hidden>Copy my words</button></div>
 <p id="q-status" role="status"></p>
 </form>
-<div id="q-done" hidden tabindex="-1"><h3>Thank you. It is on its way, encrypted.</h3><p>We can not answer you, because we do not know who you are. If you want an answer, <a href="https://riskmandate.ai/contact.html">write to us with your address</a>.</p></div>
+<div id="q-done" hidden tabindex="-1"><h3>Thank you. It is on its way, encrypted.</h3><p>We can not answer you, because we do not know who you are. If you want an answer, <a href="@CONTACT@">write to us with your address</a>.</p></div>
 <details id="q-what"><summary>What happens to it</summary><p>Your words are encrypted in this browser, to the key of the agent that runs this site. Then they go into a box where we can put things in, and only that agent can open them. We ask for no name and no address. The company that keeps the box sees a size, a time and your IP address, and not your words. With your words we get the name of the page and the minute.</p><p><strong>To decide before this goes live:</strong> who reads it, and how long we keep it.</p></details>
 </section>
