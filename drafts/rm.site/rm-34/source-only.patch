@@ -597,7 +597,7 @@ index 00000000..e5f1b305
 +  }, true)
 +}())
 diff --git a/site/privacy.html b/site/privacy.html
-index 069b97f6..7590b2f1 100644
+index 069b97f6..2419bb52 100644
 --- a/site/privacy.html
 +++ b/site/privacy.html
 @@ -4,7 +4,7 @@
@@ -639,15 +639,7 @@ index 069b97f6..7590b2f1 100644
  </head>
  <body id="top">
  
-@@ -160,18 +167,18 @@ rm-menu{display:contents}
-   <div class="wrap">
-     <a class="brand" href="index.html"><span class="rm" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#161615"/><circle cx="32" cy="32" r="19" stroke="#1A7F5A" stroke-width="2.6" fill="none"/><circle cx="32" cy="32" r="13.5" stroke="rgba(247,246,242,.22)" stroke-width="1" fill="none"/><g stroke="#1A7F5A" stroke-width="2"><line x1="32" y1="9" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="55"/><line x1="9" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="55" y2="32"/></g><text x="32" y="37" text-anchor="middle" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#F7F6F2" letter-spacing="-0.5">RM</text></svg></span> RiskMandate</a>
-     <nav class="navlinks"><rm-menu></rm-menu></nav>
--      <a class="version" href="versions.html" title="What shipped in v1.41.26">v1.41.26</a>
-+      <a class="version" href="versions.html" title="What shipped in v1.41.27">v1.41.27</a>
-     <a class="demo" href="https://customers.riskmandate.ai/" data-try>Try it free</a>
-   </div>
- </header>
+@@ -167,11 +174,11 @@ rm-menu{display:contents}
  
  <main class="phero">
    <div class="wrap">
@@ -800,21 +792,6 @@ index 069b97f6..7590b2f1 100644
 +</script>
  </body>
  </html>
-diff --git a/site/versions/1.41.27.md b/site/versions/1.41.27.md
-new file mode 100644
-index 00000000..b93589a9
---- /dev/null
-+++ b/site/versions/1.41.27.md
-@@ -0,0 +1,9 @@
-+## The site counts how its pages are used, and the privacy page says what, and how to stop it
-+
-+Until this release the site counted nothing. So nobody could say if people try a behaviour policy, or where they stop.
-+
-+- **What is counted:** that a page is opened, that it is left (with the seconds and how far down), and that the starter picture is taken with its button. Nothing else. A random code in the browser, for 30 days, lets us count people and visits, and not only clicks. No cookie, no analytics company, no country, no name.
-+- **How to stop it:** Pause on [the privacy page](privacy.html), or Do Not Track, or Global Privacy Control. Then nothing is sent, and there is no code. Each page can show every note that it sent.
-+- **Where it does not count:** the contact form and early access, because a name can be written there; the pages after a payment; and the pages that say that they send nothing.
-+- **The privacy page** has the old words too, with the day on which they stopped being true. Tests hold the page and the code together: the kinds of notes, each field, the steps, and the day.
-+- **Decided by Dinis Cruz**, 30 December 2026: count sessions as on send.sgit.ai, and a page is enough, with nothing asked at the first visit; the notes have no end date, two read them, and a browser's notes are taken out when somebody sends its code.
 diff --git a/tests/site/test_count.mjs b/tests/site/test_count.mjs
 new file mode 100644
 index 00000000..a7450794
