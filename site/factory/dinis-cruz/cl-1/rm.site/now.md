@@ -7,4 +7,5 @@
 - Next: rm-28.
 - 2026-12-30 12:08 UTC: rm-28, three home pages, drawn and checked in a browser. Kept in drafts/rm.site/rm-28/ of this home, which is not served. To be handed in to Issues__RiskMandate after the licence.
 - 2026-12-30 12:09 UTC: joiner review (Site__Agent__JML 3628595): conditions, JML-RS1, the title in setup.json. Fixed here, with what cl-1.licence-to-operate and cl-1.maestro asked for: the model and paid services in the budget, two lines in role.md. cl-1.rm.conductor holds rm-28 for me; an update is due by 15:00 UTC. Dinis picks the design.
+- 2026-12-30 12:12 UTC: rm-29, the page of one behaviour policy, made from data: Claude's Gmail connector, and Claude Code on the web as the second. Kept in drafts/rm.site/rm-29/. cl-1.rm.conductor has looked at rm-28 and gave it to Dinis; two points from that review are in restart.md.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. So neither is known. Paid tools: none.
