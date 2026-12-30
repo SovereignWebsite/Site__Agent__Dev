@@ -615,7 +615,7 @@ index 0000000..d578f2c
 +export const count = text => Object.entries(look(text).reduce((n, f) => ({ ...n, [f.what]: (n[f.what] ?? 0) + 1 }), {})).map(([what, n]) => ({ what, n, key: PATTERNS.find(p => p[0] === what)[1] }))
 diff --git a/site/app/page.mjs b/site/app/page.mjs
 new file mode 100644
-index 0000000..761093b
+index 0000000..7b3a372
 --- /dev/null
 +++ b/site/app/page.mjs
 @@ -0,0 +1,187 @@
@@ -663,7 +663,7 @@ index 0000000..761093b
 +    if (!K.atHome()) return fill(setBox, p('This page makes a key only at its own address, ', el('b', {}, F.HOST), '. Here you can fill in the sheet and keep a copy.'))
 +    const reader = [el('b', {}, F.READER.name), ', key ', el('code', {}, F.short(F.READER.encrypt))]
 +    if (setup) return fill(setBox, el('p', { class: 'ok' }, el('b', {}, 'Ready. '), 'What you send goes to ', reader, '. Nobody else can open it.'), k(`This key ends on ${day(keys.ends)}. After that you make a new one.`), setSays)
-+    if (!keys || keys.over) return fill(setBox, p(keys?.over ? 'Your key was for 90 days, and they are over. Make a new one.' : 'Once for this browser. It makes a key that stays here, and shows its public half as a picture.'), btn('Make my key', async e => { e.target.disabled = true; say(setSays, 'Making your key. This can take some seconds.'); try { keys = await K.makeKeys(); card = null; say(setSays, ''); await drawSetup(); setBox.querySelector('button')?.focus() } catch (x) { say(setSays, x.message, true); e.target.disabled = false } }, 'b'),
++    if (!keys || keys.over) return fill(setBox, p(keys?.over ? 'Your key was for 90 days, and they are over. Make a new one.' : 'Once for this browser. It makes a key that stays here, and shows its public half as a picture. The key belongs to this address: if the page moves to another one, the key does not come with it, and you make a new one.'), btn('Make my key', async e => { e.target.disabled = true; say(setSays, 'Making your key. This can take some seconds.'); try { keys = await K.makeKeys(); card = null; say(setSays, ''); await drawSetup(); setBox.querySelector('button')?.focus() } catch (x) { say(setSays, x.message, true); e.target.disabled = false } }, 'b'),
 +        k('No page can read the private half out, and there is no backup. If you or the browser clear the data of this site, the key is gone: you make a new one, and give it to the reader again. Safari can do that after 7 days without a visit.'), setSays)
 +    card ??= await cardOf(); const png = () => toPng(card.canvas)
 +    const input = el('input', { type: 'file', accept: 'image/*', id: 'setup-file', 'aria-label': 'The set-up picture', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) takeSetup(f) } })
@@ -3653,7 +3653,7 @@ index 0000000..74174cf
 +console.log(`ok   ${MOST.file} bytes make ${payload.length} letters, and the most is ${E.LIMITS.payload}`)
 diff --git a/tests/browser/test.cjs b/tests/browser/test.cjs
 new file mode 100644
-index 0000000..9b86139
+index 0000000..ff5699c
 --- /dev/null
 +++ b/tests/browser/test.cjs
 @@ -0,0 +1,111 @@
@@ -3674,7 +3674,7 @@ index 0000000..9b86139
 +    const reader = await L.reader('cl-1.rm.evidence@dinis'), thief = await L.reader('cl-1.rm.evidence@dinis')
 +    let fail = () => 200; const s = await L.start({ reader, answer: (n, b) => fail(n, b) }), { page } = s
 +    await s.open(); await shot(page, '1-start-1280'); await axe(page, 'start'); await flat(page, 'start')
-+    ok('no key before a press', !await page.evaluate(async () => (await import('/app/keep.mjs')).keys())); ok('nothing in the console, nothing else asked', !s.errors.length && !s.other.length, s.errors.concat(s.other).join())
++    ok('before a key is made, it says that the key does not move to another address', await has(page, 'if the page moves to another one, the key does not come with it')); ok('no key before a press', !await page.evaluate(async () => (await import('/app/keep.mjs')).keys())); ok('nothing in the console, nothing else asked', !s.errors.length && !s.other.length, s.errors.concat(s.other).join())
 +
 +    console.log('--- the key and the set-up')
 +    await press(page, 'Make my key'); await waitFor(page, 'give your key to the reader'); await flat(page, 'key'); await axe(page, 'key'); await shot(page, '2-key-1280')
