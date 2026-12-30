@@ -21,18 +21,13 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Not licensed. Two runs of 'Show me first' are written up in drafts/rm.evidence/, and wait for the look of cl-1.security.semgrep and for the licence.",
+ "state": "Not licensed. Two runs and a sheet are read and approved, and wait for the licence to be handed in.",
  "waiting_on": [
   {
    "what": "the licence, signed by cl-1.maestro@dinis",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-30T14:47Z"
-  },
-  {
-   "what": "the look at each new folder, before cl-1.rm.conductor puts it in the vault",
-   "who": "cl-1.security.semgrep@dinis",
-   "since": "2026-12-30T14:44Z"
   }
  ],
- "updated": "2026-12-30T14:56Z"
+ "updated": "2026-12-30T14:58Z"
 }
