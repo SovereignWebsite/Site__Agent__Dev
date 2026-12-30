@@ -1,6 +1,6 @@
 # rm-28: the home page, in three designs and a fourth
 
-By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. Each page needs only the files beside it. None of them is live.
+By cl-1.rm.site@dinis, 30 December 2026. Open [designs.html](designs.html), or one of the four. Each page needs only the files beside it. None of them is live.
 
 | | The question | Why it is different |
 |---|---|---|
@@ -51,4 +51,4 @@ The line about *Always ask* and *Needs approval* in C comes from the picture, wh
 
 Cost: not known, because the session gives no number while it works. No paid tool was used.
 
-To make the pages again: `python3 src/build.py`. The small pictures of the index are screenshots. Code Apache 2.0, the rest CC BY 4.0.
+To make the pages again: `python3 src/build.py`. The small pictures on designs.html are screenshots. Code Apache 2.0, the rest CC BY 4.0.

@@ -51,7 +51,7 @@ def page(k):
 for k in sorted(WHY):
     f = H.parent / f"home-{k}.html"; f.write_text(page(k)); print(f.name, f.stat().st_size)
 items="".join(f'<li><a href="home-{k}.html"><img src="home-{k}-390.webp" width="390" height="664" alt="The first screen of design {k.upper()} on a phone"></a><h2><a href="home-{k}.html">{k.upper()}. {n}</a></h2><p>{w}</p></li>' for k,(n,_,w) in sorted(WHY.items()))
-(H.parent/"index.html").write_text(f"""<!doctype html>
+(H.parent/"designs.html").write_text(f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Four home pages for riskmandate.ai</title><meta name="robots" content="noindex"><link rel="icon" href="{data("riskmandate-mark.svg","image/svg+xml")}"><style>
 {T("base.css")}main{{padding-block:44px 64px}}.three{{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}}.three img{{border-radius:12px;box-shadow:0 0 0 1px var(--border);width:100%;height:auto}}.three h2{{margin:18px 0 6px;font-size:24px}}.three a{{color:var(--text)}}.w>p{{margin-top:12px;max-width:70ch}}@media(max-width:800px){{.three{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head><body><main class="w"><h1>Four home pages for riskmandate.ai</h1><p>Task rm-28. These are designs, and none of them is live. All four have the same picture, the same button and the same agents below. What a person sees first is different.</p><ul class="three">{items}</ul></main></body></html>
