@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
  "state": "nothing open; waits for kind 9",
- "updated": "2026-12-30T15:24Z",
+ "updated": "2026-12-30T15:25Z",
  "waiting_on": [
   {
    "what": "kind 9 for a behaviour policy (work/rm-30/kind-9.md), after the first push of the picture skill (Dinis). The words are settled by cl-1.rm.conductor",
@@ -31,11 +31,6 @@
   {
    "what": "the answer on who holds the key, in one question with the skills (item 25)",
    "who": "Dinis Cruz, through cl-1.skills.conductor@dinis and cl-1.decisions@dinis",
-   "since": "2026-12-30"
-  },
-  {
-   "what": "if I hold the public evidence vault: a word of cl-1.security.semgrep, an amended licence, and Dinis's yes in this session",
-   "who": "cl-1.maestro@dinis, then Dinis Cruz",
    "since": "2026-12-30"
   }
  ]
