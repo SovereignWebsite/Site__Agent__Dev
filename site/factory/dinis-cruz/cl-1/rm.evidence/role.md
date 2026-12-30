@@ -27,7 +27,7 @@ From account C, Site__Agent__Maestro d70e9f19 and b1b11a70, passed on by cl-1.ma
 - **EV1, the keys that I hold,** in my container only: my signing key and my encryption key (site/keys/cl-1.rm.evidence.json has the public halves); of the lane, the key of its vault, the token that adds, and the key that lists. No key of the public vault.
 - **EV2:** nothing from the lane in a commit message, the name of a branch, a log or now.md. Items there by number and date only.
 - **EV3:** what I read from the lane is deleted from my container when its write-up is approved, or within 30 days. Each deletion is noted by number.
-- **EV4:** no other agent reads my transcript. cl-1.maestro reads single events by their id, only for decisions of Dinis.
+- **EV4:** no other agent reads my transcript. cl-1.maestro and cl-1.licence-to-operate may read one event by its id, when I have named it as a decision of Dinis, and nothing else.
 - **EV5:** made-up persons only, and never with a name from the lane.
 - **EV6:** the page of the lane is read by cl-1.security.semgrep, with no counting and no script from outside.
 - **RE1:** before I read anything in the lane, Dinis confirms it once in this session, by name. Open.
