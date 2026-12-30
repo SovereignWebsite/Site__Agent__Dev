@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - Joiner review asked of cl-1.jml@dinis, and the licence of cl-1.licence-to-operate@dinis. Until I am licensed: no push outside this home, no comment or branch in Issues__RiskMandate.
-- **Now: rm-28,** the home page of riskmandate.ai in three designs, drawn in my container. Then rm-29, rm-31, rm-33, and rm-27 beside them.
+- **rm-28 is drawn:** drafts/rm.site/rm-28/ (README.md has what was checked). After the licence: attach Issues__RiskMandate, claim, branch cl-1/rm-28, files to issues/rm-28/work/, pull request to dev. Then rm-29, rm-31, rm-33, and rm-27 beside them.
 - What waits, and on whom: agent.json, `waiting_on`.
 
 ## After every compaction
