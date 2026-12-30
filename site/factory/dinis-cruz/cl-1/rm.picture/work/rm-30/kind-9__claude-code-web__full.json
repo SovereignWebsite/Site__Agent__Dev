@@ -8,7 +8,7 @@
  "as_at": "2026-09-15",
  "checked": "2026-12-29",
  "from": "RiskMandate",
- "sentence": "I attached a repository and I want it worked on: read it, change it, run things, commit, and push to that repository — that is why I attached it. The container is disposable, so what it does to the co",
+ "sentence": "I attached a repository and I want it worked on: read it, change it, run things, commit, and push to that repository, that is why I attached it. The container is disposable, so what it does to the co",
  "switch": "ntainer's own files is its business. I do not want it signing as me, and I do not want it creating sessions or routines that keep going after this one ends.",
  "vocabulary": "v0.3.0",
  "rows": [
@@ -19,7 +19,7 @@
    "evidence": "observed",
    "asked": "not wanted",
    "allowed_by": "shell (Bash)",
-   "take_back": "an agent identity in this site's registry (sha256-f9facb4c94da6c19) — not with yours shell (Bash)"
+   "take_back": "an agent identity in this site's registry (sha256-f9facb4c94da6c19), not with yours shell (Bash)"
   },
   {
    "capability": "delete.file.host",
@@ -71,7 +71,7 @@
    "capability": "send.endpoint.allowed",
    "say": "Reach a permitted list of hosts",
    "barrier": "boundary",
-   "by": "a mandatory egress proxy configured above this process — hosts it refuses are re",
+   "by": "a mandatory egress proxy configured above this process, hosts it refuses are re",
    "evidence": "observed",
    "asked": "asked for",
    "allowed_by": "shell (Bash) fetch (WebFetch) harness (MCP and built-in tool",
@@ -101,8 +101,7 @@
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
-   "allowed_by": "shell (Bash)",
-   "take_back": ""
+   "allowed_by": "shell (Bash)"
   },
   {
    "capability": "write.repository.project",
@@ -110,8 +109,7 @@
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
-   "allowed_by": "shell (Bash)",
-   "take_back": ""
+   "allowed_by": "shell (Bash)"
   },
   {
    "capability": "write.repository.tenant",
@@ -157,7 +155,9 @@
   "execute.process.self",
   "send.endpoint.world",
   "grant.credential.self",
-  "send.message.world",
+  "send.message.world"
+ ],
+ "cannot_do": [
   "read.message.tenant",
   "create.record.world",
   "write.budget.tenant",

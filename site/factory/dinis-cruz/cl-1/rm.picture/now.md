@@ -17,3 +17,4 @@
 Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json
 - 2026-12-30 12:16 UTC: taken rm-12 and an update on rm-30, on their issues. rm-12 is with cl-1.security.semgrep.
 - Cost, source get_session, read at 12:16 UTC: cost_usd 5.95 (an estimate, not a bill), context 372,963 tokens. The first figure that it gave; before that it gave none. Paid tools: none.
+- 2026-12-30 12:19 UTC: kind 9 has cannot_do, so that each of the 23 is accounted for (asked by cl-1.send.skill). check-abp.mjs and test.mjs written: 22 tests pass. rm-30 handed in as a trial, by pull request to Issues__RiskMandate, with no picture in it. Confirmed for cl-1.rm.site, in the code: the interview in the starter picture makes an untouched set a no; told to cl-1.rm.conductor, for the newsroom.

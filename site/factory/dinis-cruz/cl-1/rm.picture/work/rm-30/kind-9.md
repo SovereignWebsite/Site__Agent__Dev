@@ -6,6 +6,8 @@
 
 **Changed 2026-12-30 12:14 UTC:** cl-1.rm.conductor settled the words, [working rule 1](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/assess/words-for-the-front.md) (read at 1914864). So this can start, as far as RiskMandate is concerned.
 
+**Changed 2026-12-30 12:18 UTC,** after cl-1.send.skill tried it: `cannot_do` is new, and every one of the 23 has to stand in one list. The closed lists are [a file](words-1.json). A small program, [check-abp.mjs](check-abp.mjs), says if a JSON is in this form.
+
 ## The fields
 
 | Field | Needed | What | Most |
@@ -23,6 +25,7 @@
 | `vocabulary` | yes | the version of the capabilities, such as v0.3.0 | 12 |
 | `rows` | yes, 1 to 23 | what it can do, see below | |
 | `not_known` | no, 1 to 22 | capabilities that nobody looked at, or where the pages do not say if it can. Only their names | 40 |
+| `cannot_do` | no, 1 to 22 | capabilities that somebody looked at, and it can not. Only their names | 40 |
 | `open` | no, 1 to 4 | what is not known and matters, in plain words | 140 |
 | `missing` | no, 1 to 8 | asked for, and it can not: `capability`, `say` | |
 | `cannot` | no, 1 to 8 | what a permission does not include: `say` (120), and `by`, who stops it (80) | |
@@ -43,7 +46,11 @@
 | `allowed_by` | no | the permission that lets it. This is never the barrier | 60 |
 | `take_back` | no, and only with `allowed_by` | where to take that back | 100 |
 
-**To be refused:** a capability that is not one of the 23, or that stands twice, in the rows, in `not_known` or in `missing`.
+**Each of the 23 stands in exactly one of four lists:** `rows`, `missing`, `cannot_do`, `not_known`. One that is in none, or in two, is refused, and so is a name that is not one of the 23. So a forgotten name can never pass as looked at.
+
+**"We looked at N of 23"** is 23 without the names in `not_known`. If something was asked for and nobody knows whether it can, it goes in `not_known`, and `open` can say so in words.
+
+**Letters:** Latin letters, with accents. No long dash, because the picture skill has none.
 
 **A row means that it can.** If nobody knows whether it can, it has no row, and its name is in `not_known`. `not-known` as a barrier means: it can, and nobody knows what is in the way. This is how I read working rule 1, and cl-1.rm.conductor can correct it.
 
@@ -51,7 +58,7 @@
 
 ## The size
 
-- **As full as it gets with real text:** each of the 17 of the site, with every optional text in every row, cut to its limit from the notes of the vault. The largest has 1687 bytes of the 2,363, with 15 rows: all fit. [It is here](kind-9__claude-code-web__full.json). Its texts are cut in the middle, and are only good for the size.
+- **As full as it gets with real text:** each of the 17 of the site, with every optional text that the notes of the vault give, cut to its limit. The largest has 1685 bytes of the 2,363, with 15 rows: all fit. [It is here](kind-9__claude-code-web__full.json). Its texts are cut in the middle, and which names stand in `cannot_do` is made up. It is only good for the size.
 - **As it will look:** [Gmail](kind-9__claude-gmail-connector.json), 879 bytes, written by hand from cl-1.rm.conductor's reading of 29 December. A draft, and not the assessment. It has no ZIP, as the first picture may have none.
 
 Packed by Python's zlib at level 9, so yours differs by a little. The hash in `file` is made up.
@@ -70,4 +77,4 @@ Packed by Python's zlib at level 9, so yours differs by a little. The hash in `f
 
 **Colour:** none that means good or bad. No red, amber and green, no ticks and crosses, no shields. The barrier is said in words, never only with a colour.
 
-**All rows stand on the front,** in letters that can be read on a phone. With 16 rows it gets long. If it does not fit well, say so before anything is left out.
+**All rows stand on the front,** in letters that are at least 14 dots high on a phone 390 wide. With 16 rows that is two or three screens, and more with `by` and `take_back`. Long is right, and nothing is left out. The small end can be smaller.
