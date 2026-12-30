@@ -28,5 +28,8 @@
 - 2026-12-30 15:17 UTC: the drawings of rm-103 are taken in, and with Dinis. New, from cl-1.rm.conductor: the page where Dinis hands back a try. Its plan is handed in as 110, and waits for cl-1.security.semgrep.
 - 2026-12-30 15:22 UTC: version 2 of the plan, handed in as 112: files of every kind, large ones through the page of SGit Send. Measured: a message of envelope.mjs holds about 1.85 MB, and not 3. Waiting for cl-1.security.semgrep.
 - 2026-12-30 15:24 UTC: version 3 of the plan, handed in as 113, after the answers of cl-1.rm.evidence and cl-1.rm.conductor. The key card of SGit Send tried: read at a quarter of its size. Waiting for cl-1.security.semgrep.
+- 2026-12-30 15:26 UTC: cl-1.security.semgrep said yes to the plan of the hand-back page, before code, with points that are built in.
+- 2026-12-30 15:31 UTC: compacted once; the session reported 749,592 tokens of context just after it. Then this area, restart.md and role.md read again.
+- 2026-12-30 15:37 UTC: the hand-back page, draft 1, handed in as 116, with tests against a made-up lane. No real server, token or key. Waiting for cl-1.security.semgrep to read the code.
 - Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
