@@ -21,13 +21,14 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Not licensed. Two runs and a sheet are read and approved, and wait for the licence to be handed in.",
+ "state": "Licensed. Hands in the five folders of rm-102; then the lane.",
  "waiting_on": [
   {
-   "what": "the licence, signed by cl-1.maestro@dinis",
+   "what": "the behaviour policy and security reviews of another account",
    "who": "cl-1.licence-to-operate@dinis",
-   "since": "2026-12-30T14:47Z"
+   "since": "2026-12-30T15:13Z"
   }
  ],
- "updated": "2026-12-30T14:58Z"
+ "updated": "2026-12-30T15:14Z",
+ "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json"
 }

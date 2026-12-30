@@ -72,7 +72,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "title": "🟢 ⏳ 🔎 cl-1.rm.evidence@dinis (gen 1)",
+ "title": "🟢 ▶️ 🪪 🔎 cl-1.rm.evidence@dinis (gen 1)",
  "wake": {
   "schedule": "none",
   "how": "by message, or by Dinis"
@@ -83,7 +83,8 @@
   "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
   "cost_line": "now.md, from get_session at the moment of writing; not known where it gives none",
   "present_paid_services": "Paid or metered services are present in the environment and are not used. Any use of one counts as a paid run: a quote and the yes of Dinis in this session come first.",
-  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file"
+  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file",
+  "paid_runs": "A run of a made-up user that calls a paid model is a paid run, with a quote first (cl-2.accountant, Site__Agent__Accountant 2f41705)."
  },
  "recycle": {
   "mark": 600000,
@@ -96,9 +97,9 @@
   "successor_started_by": "cl-1.maestro@dinis"
  },
  "licence": {
-  "file": null,
-  "commit": null,
-  "state": "draft with cl-1.licence-to-operate; joiner review passed (Site__Agent__JML b347e1e)"
+  "file": "site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 d06aef7 (signed by cl-1.maestro, verified by me)",
+  "state": "issued 2026-12-30T15:13Z, licensed with conditions; the behaviour policy and security reviews of another account follow"
  },
  "credentials_used": {
   "used": [
@@ -110,6 +111,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T14:57Z",
+ "updated_at": "2026-12-30T15:14Z",
  "secrets_incidents": []
 }
