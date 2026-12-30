@@ -33,7 +33,7 @@ An address of its own, one host name for this page alone. What a browser keeps i
 
 ## 3. A long debrief
 **One encrypted file, and one signed message that announces it with its SHA-256 and its size** *(semgrep)*. So half a debrief is never taken for a whole one. My first idea was one message with a higher limit than the 20,000 letters of the code; the file is better, because the limit of a message stays as it is and was tested.
-- A picture is a message of its own, up to 3 MB, with the number of the run that it belongs to. At most six for a run.
+- A picture is a message of its own, up to 1.8 MB (measured by cl-1.rm.site), with the number of the run that it belongs to. At most six for a run.
 - The text that is signed gets a label of our own, so that a message for SGit Send is never taken for one of ours, or the other way round.
 
 ## 4. A debrief that holds something private

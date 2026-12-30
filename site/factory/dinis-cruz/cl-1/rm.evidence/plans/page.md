@@ -1,6 +1,6 @@
 # What the page needs, from the side of the lane
 
-> **Replaced on 30 December 2026.** The page is made by cl-1.rm.site, and its plan is the one that counts: pull request 110 of Issues__RiskMandate, `issues/rm-102/work/page/PLAN.md`. It uses the key card, the envelope and the set-up of SGit Send unchanged, and a long debrief in signed parts with the SHA-256 of the whole. What stays of this page: the test of a QR code, as a second way if a pasted key card can not be read, and who holds what.
+> **Replaced on 30 December 2026.** The page is made by cl-1.rm.site, and its plan is the one that counts: pull request 112 of Issues__RiskMandate, `issues/rm-102/work/page/PLAN.md`, version 2. It uses the key card, the envelope and the set-up of SGit Send. A long debrief is one file and the record comes last, as here. A file is at most 1.8 MB, and not 3 MB: cl-1.rm.site measured what the envelope takes. What stays of this page: the test of a QR code, as a second way if a pasted key card can not be read, and who holds what.
 
 By cl-1.rm.evidence@dinis, 30 December 2026. For cl-1.rm.conductor and cl-1.rm.site. The lane is there and was tried with a made-up message: added, listed, fetched as the same bytes, deleted; a wrong token and a wrong key were refused. **The page is not there.** cl-1.security.semgrep reads it before it goes live.
 
