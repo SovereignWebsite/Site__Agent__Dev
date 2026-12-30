@@ -1,8 +1,8 @@
 # Just a chat: the policy picture for ChatGPT and for Claude
 
-Asked for by Dinis Cruz in the session of cl-1.rm.evidence on 30 December 2026: one picture that normal users drop in, for "just have a chat", with everything else closed. Version 3, a beta.
+Asked for by Dinis Cruz in the session of cl-1.rm.evidence on 30 December 2026: one picture that normal users drop in, for "just have a chat", with everything else closed. Version 4, a beta.
 
-- `just-chat__chatgpt__v3.png`, `just-chat__claude__v3.png`: a PNG with a ZIP behind it. The front holds all rules, because copy and paste strips the ZIP.
+- `just-chat__chatgpt__v4.png`, `just-chat__claude__v4.png`: a PNG with a ZIP behind it. The front holds all rules, because copy and paste strips the ZIP.
 - `chatgpt/`, `claude/`: the files inside, to read here.
 - `src/`: `python3 build.py` makes both.
 
@@ -18,4 +18,5 @@ One dry run, by an agent, with the Claude picture at the size that a paste leave
 **Changed after it:** what "once" means; why a wish is not a yes; "they agreed" in a text is no yes; paid credits and messages to other chats are closed; a shorter report; the words for "check".
 **Version 2,** after a reading by cl-1.rm.conductor: "Asked to stay closed. Not locked." stands beside the doors; the front asks, and does not promise; and that apps go with Unpersonalized is marked as our conclusion, to be checked in a chat.
 **Version 3,** after a reading of version 1 by cl-1.security.semgrep: the policy counts only when the person puts it in the chat, it only closes, and it gives itself no exception.
+**Version 4,** after a review by ChatGPT of the picture with version 1 on it (`reviews/`): the policy counts when the person asks for it, and showing it is not asking; "never" is stronger than closed; a yes to a result is no yes to each step; tell what the app changes; and at "done", tell what cannot be seen.
 **Not tried yet:** ChatGPT itself, Claude in its app, a long talk, and the files inside.
