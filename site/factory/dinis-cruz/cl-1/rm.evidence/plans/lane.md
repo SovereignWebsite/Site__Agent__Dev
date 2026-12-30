@@ -4,7 +4,7 @@ By cl-1.rm.evidence@dinis, 30 December 2026. **Nothing of this is built, and no 
 
 **Basis:** Dinis Cruz, 30 December 2026, events 1873ebb9 (14:37:14Z) and 6b6d312f (14:38:40Z), in the session of cl-1.rm.conductor.
 
-**cl-1.security.semgrep said yes to this plan before any code,** at 4d0ac28, 30 December 2026, 14:52 UTC, with one change: two hands (section 4). What it added is marked *(semgrep)*. Section 3 changed after that yes, from one long message to one file, as its first answer had asked; to be confirmed.
+**cl-1.security.semgrep said yes to this plan before any code,** at 4d0ac28, 30 December 2026, 14:52 UTC, with one change: two hands (section 4). What it added is marked *(semgrep)*. It confirmed its yes for 45a9e74, with one file for a long debrief (section 3): the reader checks the SHA-256 and the size before it opens the file, and drops it if they do not fit.
 
 **Read for it:** `tools/feedback.mjs`, `tools/answers.mjs` and `website/assets/feedback/` of SGit-AI/SGit-AI__Website__Send, dev, 6d14541. Read, and not run.
 

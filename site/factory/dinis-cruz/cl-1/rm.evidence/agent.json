@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Not licensed. Two hands since 14:54 UTC: I never write the vault, cl-1.rm.conductor does. Two runs are being played in my container.",
+ "state": "Not licensed. Two runs of 'Show me first' are written up in drafts/rm.evidence/, and wait for the look of cl-1.security.semgrep and for the licence.",
  "waiting_on": [
   {
    "what": "the licence, signed by cl-1.maestro@dinis",
@@ -34,5 +34,5 @@
    "since": "2026-12-30T14:44Z"
   }
  ],
- "updated": "2026-12-30T14:54Z"
+ "updated": "2026-12-30T14:56Z"
 }
