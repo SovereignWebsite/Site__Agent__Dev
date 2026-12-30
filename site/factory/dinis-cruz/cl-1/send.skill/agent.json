@@ -15,18 +15,45 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "licensed; the first push of the workplace is ready in work/, and waits for Dinis's yes",
- "updated": "2026-12-28T15:13Z",
+ "state": "The kit Send as Picture is ready, and its first push waits for Dinis. The skill Use Send is being tested by other agents.",
+ "updated": "2026-12-30T12:23Z",
  "waiting_on": [
   {
-   "what": "the yes to the first push, which publishes the page (SS3), and a rule for later pushes; asked by cl-1.maestro",
+   "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
    "who": "Dinis Cruz",
    "since": "2026-12-28"
   },
   {
-   "what": "a setting of the workplace: only dev may deploy to the environment github-pages (K1)",
-   "who": "Dinis Cruz, through cl-1.maestro@dinis",
+   "what": "one setting of that repository: Settings, Environments, github-pages, deployment branches: dev only",
+   "who": "Dinis Cruz",
    "since": "2026-12-28"
+  }
+ ],
+ "done": [
+  {
+   "when": "2026-12-30T11:30Z",
+   "text": "The kit's page is ready for send-as-picture.skill.send.sgit.ai, and security says yes to the first push",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-as-picture"
+  },
+  {
+   "when": "2026-12-29T21:50Z",
+   "text": "A review of the article Seven circles, on what the other tools do for agents: eight findings",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-882/review.md"
+  },
+  {
+   "when": "2026-12-29T13:50Z",
+   "text": "The skill Use Send, a draft: your agent opens and makes pictures of Send, and takes a secret from you without the chat",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/use-send"
+  },
+  {
+   "when": "2026-12-29T12:20Z",
+   "text": "Ten pictures for the test of what a picture can tell an agent (issue 816)",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-816"
+  },
+  {
+   "when": "2026-12-29T02:05Z",
+   "text": "The page for agents on Send says how to make a picture, and not only how to read one",
+   "url": "https://send.sgit.ai/agents/read/"
   }
  ]
 }
