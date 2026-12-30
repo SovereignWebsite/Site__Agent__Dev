@@ -93,5 +93,14 @@
   "template",
   "draft",
   "corrected"
- ]
+ ],
+ "front": {
+  "asks": {
+   "each-time": "It asks you each time",
+   "until-you-say": "It asks you, until you say that it need not",
+   "a-program": "Nobody asks you. A program may check, and can refuse",
+   "nobody": "Nobody asks you",
+   "not-known": "Not known"
+  }
+ }
 }

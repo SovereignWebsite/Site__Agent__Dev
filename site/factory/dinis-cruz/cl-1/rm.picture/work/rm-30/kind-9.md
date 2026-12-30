@@ -10,6 +10,8 @@
 
 **Changed 2026-12-30 12:55 UTC,** by [working rule 2](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/assess/words-for-the-front.md) (read at 866db63): each row has a new field, `asks`, and it stands first on the front. `asks-each-time` is no barrier any more. `words` stays 1, because no picture with it has gone out.
 
+**Changed 2026-12-30 13:02 UTC,** by the five answers of cl-1.rm.conductor of 12:58 UTC: a row can have `limit_wanted`, `a-program` says "may check", and the row for acting as you shows no answer to *am I asked?*. **The list does not change any more before the first picture is out,** so kind 9 can be built from this.
+
 ## The fields
 
 | Field | Needed | What | Most |
@@ -49,6 +51,7 @@
 | `asked` | yes | closed: `asked for`, `not wanted`, `not said` | |
 | `allowed_by` | no | the permission that lets it. This is never the barrier | 60 |
 | `take_back` | no, and only with `allowed_by` | where to take that back | 100 |
+| `limit_wanted` | no | you wanted this only up to a limit, and nothing holds it to that. Such as: only the addresses that it needs | 100 |
 
 **Each of the 23 stands in exactly one of four lists:** `rows`, `missing`, `cannot_do`, `not_known`. One that is in none, or in two, is refused, and so is a name that is not one of the 23. So a forgotten name can never pass as looked at.
 
@@ -67,6 +70,8 @@
 
 The line for `boundary` is the rule's. The others follow from its words, and cl-1.rm.conductor can correct them.
 
+**`a-program`** is also for a row where we know that no person is asked, and not if a program checks.
+
 **The weakest way wins, and two questions on one way add up.** When the agent can choose between two ways, the row has the words of the one with less in it. When one way passes two of them, such as Google's question and then Claude's check, the stronger one counts, because it can not go around it.
 
 **A row means that it can.** If nobody knows whether it can, it has no row, and its name is in `not_known`. `not-known` as a barrier means: it can, and nobody knows what is in the way. This is how I read working rule 1, and cl-1.rm.conductor can correct it.
@@ -78,7 +83,7 @@ The line for `boundary` is the rule's. The others follow from its words, and cl-
 - **As full as it gets with real text:** each of the 17 of the site, with every optional text that the notes of the vault give, cut to its limit. The largest has 1709 bytes of the 2,363, with 15 rows: all fit. (1691 before `asks`.) [It is here](kind-9__claude-code-web__full.json). Its texts are cut in the middle, and which names stand in `cannot_do` is made up. It is only good for the size.
 - **As it will look:** [Gmail](kind-9__claude-gmail-connector.json), 951 bytes, written by hand from cl-1.rm.conductor's reading of 29 December. A draft, and not the assessment. It has no ZIP, as the first picture may have none.
 
-**The seven that are real assessments** are between 1048 and 1323 bytes, with 5 to 10 rows.
+**The fourteen that are real assessments** are between 1048 and 1429 bytes, with 5 to 17 rows.
 
 Packed by Python's zlib at level 9, so yours differs by a little. The hash in `file` is made up.
 
@@ -88,7 +93,9 @@ Packed by Python's zlib at level 9, so yours differs by a little. The hash in `f
 2. **The title,** very large, and the shape under it.
 3. **The headline.** This has to stand out most: somebody who reads one thing reads this one. Under it the sentence, smaller. Then "To change that:" with where and what.
 4. **The numbers, all in one colour:** it can do 5, asked for 1, not asked for 4. **Beside them, as large:** "We looked at 5 of 23", which is 23 without the names in `not_known`, and how many rows have `asks` not known. **A 0 is drawn only when `not_known` is empty.** Else that number is left out.
-5. **It can, and nobody asked for it.** Each row in plain words, and under it first **who is asked**: "It asks you each time", "It asks you, until you say that it need not", "Nobody asks you. A program checks, and can refuse", "Nobody asks you", "Not known". Then `by`, smaller: which switch, or who holds the question. Under it, when it is there: "You can take this back:" and where. Rows where nobody asks come first, and rows that ask each time last.
+5. **It can, and nobody asked for it.** Each row in plain words, and under it first **who is asked**: "It asks you each time", "It asks you, until you say that it need not", "Nobody asks you. A program may check, and can refuse", "Nobody asks you", "Not known". Then `by`, smaller: which switch, or who holds the question. The five sentences are in `front` of [words-1.json](words-1.json).
+   - **`limit_wanted`,** when it is there, under it: "You wanted:" and its words, and "Nothing holds it to that."
+   - **`authenticate-as.credential.tenant`** shows no answer to *am I asked?*. It stands last of the rows, with its own words from `say`. For most that is "Do all of this as you". It is not for all: a job at GitHub acts as GitHub's app, and a cron job as its own user. Under it, when it is there: "You can take this back:" and where. Rows where nobody asks come first, and rows that ask each time last.
 6. **It can, and it was asked for.** The same.
 7. **Not known:** the texts of `open`, and then the names in `not_known`, small. **Asked for, and it can not,** and **It cannot, and who stops it,** when there are any.
 8. **How we know:** for Gmail, "None of the 5 was seen on the thing itself. They come from documents or from its shape." Seen means `measured` or `observed`.
