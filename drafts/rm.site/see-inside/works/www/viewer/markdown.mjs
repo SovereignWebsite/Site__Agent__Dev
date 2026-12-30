@@ -36,7 +36,7 @@ export function markdown(text) {
                 out.append(list); continue
             }
             if (line.includes('|') && LINE(lines[i + 1] ?? '')) {
-                const head = cells(line), table = made('table'), row = (c, tag) => { const tr = made('tr'); for (let k = 0; k < head.length; k++) { const x = made(tag); inline(c[k] ?? '', x); tr.append(x) } return tr }
+                const head = cells(line), table = made('table'), row = (c, tag) => { const tr = made('tr'); for (let k = 0; k < head.length; k++) { const x = made(c[k] ? tag : 'td'); inline(c[k] ?? '', x); tr.append(x) } return tr }
                 table.append(made('thead', row(head, 'th'))); const body = made('tbody'); i += 2; while (i < lines.length && lines[i].includes('|')) body.append(row(cells(lines[i++]), 'td')); table.append(body); const wrap = made('div', table); wrap.className = 'si-table'; wrap.tabIndex = 0; out.append(wrap); continue
             }
             const para = [line]; i++; while (i < lines.length && lines[i].trim() && !HEAD.test(lines[i]) && !FENCE.test(lines[i]) && !ITEM.test(lines[i]) && !/^ {0,3}>/.test(lines[i]) && !RULE(lines[i]) && !(lines[i].includes('|') && LINE(lines[i + 1] ?? ''))) para.push(lines[i++])
