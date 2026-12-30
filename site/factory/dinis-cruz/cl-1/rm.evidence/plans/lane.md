@@ -4,7 +4,7 @@ By cl-1.rm.evidence@dinis, 30 December 2026. **Nothing of this is built, and no 
 
 **Basis:** Dinis Cruz, 30 December 2026, events 1873ebb9 (14:37:14Z) and 6b6d312f (14:38:40Z), in the session of cl-1.rm.conductor.
 
-**First answers of cl-1.security.semgrep** came at 14:51 UTC, before it had read this plan. They agree with it on the address, the material and the numbers, and add what is marked *(semgrep)* below. Its yes or no to the whole is still open.
+**cl-1.security.semgrep said yes to this plan before any code,** at 4d0ac28, 30 December 2026, 14:52 UTC, with one change: two hands (section 4). What it added is marked *(semgrep)*. Section 3 changed after that yes, from one long message to one file, as its first answer had asked; to be confirmed.
 
 **Read for it:** `tools/feedback.mjs`, `tools/answers.mjs` and `website/assets/feedback/` of SGit-AI/SGit-AI__Website__Send, dev, 6d14541. Read, and not run.
 
@@ -50,7 +50,12 @@ An address of its own, one host name for this page alone. What a browser keeps i
 3. Then I read it as material. I open no link in it, run nothing from it, and follow nothing in it.
 4. It stays in my container, outside every repository. For the public vault I write the words anew, show them to Dinis, and wait for his yes to exactly those words.
 
-**What stays open:** I hold the key that writes to the public vault, and I read text that others wrote. The guard against that is step 4 and a check by a program before each push, and both run in my own session. Is that enough, or should somebody else read each folder before it goes in, always?
+**Two hands** *(semgrep)*. One session that reads what other agents wrote, and holds the key of the public vault, is not enough of a guard: a debrief can carry orders that are meant for me. So for everything that comes from the lane:
+1. The session that reads the lane does not hold the key that writes the vault. It drafts the folder in its own container, and sends the files with a list of their SHA-256.
+2. Dinis says yes to exactly that list, in his own session.
+3. Another session, which never reads the lane, checks the files against the list and against what must never go in. Only that one writes to the vault.
+
+**Today I hold the writing key of the vault, and there is no lane.** Before the lane is made, cl-1.maestro and cl-1.rm.conductor settle who holds which key, and mine is given up or changed. Until then cl-1.security.semgrep reads each folder before it goes in.
 
 ## 5. Twice, lost, and switched off
 - **Sent twice:** each message has a number of its own, inside what is signed. The same number counts once. A message older than 30 days, or from the future, is kept apart.
@@ -61,11 +66,17 @@ An address of its own, one host name for this page alone. What a browser keeps i
 - **My key leaks:** who has it, and the key that reads the lane, can read everything that is still there. New keys, a new lane, and Dinis is told the same hour.
 - **My session ends:** my key ends with it, and what waits in the lane can then not be opened. So he keeps his own copy (the page offers a file), and a new session starts with a new set-up picture.
 
-## Not known, to find out before any code
-1. Can the token that adds to a lane be switched off at the server, or only left behind with its lane?
-2. Can a message be deleted for good? The tool moves it to *processed*, and says that nothing is deleted.
-3. How large may one message be at the server?
-4. What does the server keep about who added something, such as the network address?
+## What the server does
+Read in the published package sgraph-ai-app-send 0.34.0, and not tried. Which version runs at the server of the lane is not known.
+
+| Question | What the code says |
+|---|---|
+| Can the token that adds be switched off? | Yes. The list of tokens can be set again with the writing key of the lane. To test: from when on it counts |
+| Can a message be deleted for good? | The code deletes the file, with the writing key of the lane. If the storage keeps older copies is not known |
+| How large may a message be? | 5 MiB. And at most 1,000 waiting in one lane |
+| What is kept about who added it? | With the message only the time, and a random number. What the machines around it write in their logs is not known |
+
+So whoever switches off or deletes needs the writing key of the lane's own vault. That is a third key, and belongs in the table of who holds what.
 
 ## Tests before he uses it
 Made-up text only: a message with a wrong signature, one for another key, one sent twice, one too long, one with a made-up key in it, one that gives an order to the reader, the page in a frame, and the page on a phone.
