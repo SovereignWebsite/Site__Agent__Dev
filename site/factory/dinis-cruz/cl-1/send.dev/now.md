@@ -459,3 +459,4 @@
 - 2026-12-30 15:30 UTC: send-950-password joined (v0.2.65). Private question from the conductor answered privately (transfer path in a server package, read only; no detail here).
 - 2026-12-30 15:30 UTC: security yes to send-843-start 6224c2dd3.
 - 2026-12-30 16:47 UTC: security yes to send-843-start. #963 (Dinis, via the conductor): Taking this; point 2 built send-963-agents 6d5c0cf14 (Our agents under One person); point 3 way written on #963, waiting for security and design.
+- 2026-12-30 17:07 UTC: #963 design's four look changes: send-963-agents 109728595. Point 3 waits for security (passing on) and the button stays off until then.
