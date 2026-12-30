@@ -7,6 +7,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **What Dinis pastes here is public:** "note that everything that i will paste here is public and can be published" (Dinis Cruz, in this session, 30 December 2026, 15:31:57 UTC, event 3ed1d1d0-966c-4da1-aecd-9a6e7890f919). He drops the debriefs of his tries here; cl-1.rm.conductor gets about 25 lines of each. Keys, and names of other people, never.
 - **Dinis wants from the debriefs** (30 Dec, here): a place on the site, an ABP picture, a licence to operate, drawings, a security review, and over time what works for each release. The first one: drafts/rm.evidence/real/2026-12-30__chatgpt__interview-me/. Real tries are never added to made-up runs.
 - **A pasted picture** reaches me as a file, made smaller, as WebP, without its ZIP.
+- **Before the first reading of the lane:** Dinis's yes in this session (RE1 in role.md). Open.
+- **abp.sgit.ai:** cl-1.rm.site is its keeper after the amendment; a push to dev there is a release. I prepare, and never push. Before a debrief goes there: Dinis's yes to the exact bytes, and the reading of cl-1.security.semgrep.
 - **Nothing from the lane in any file,** before Dinis has said yes here to the exact words.
 - **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, s6u7z8er, which replaces agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
 - **Each run:** a pull request to Issues__RiskMandate, files only in issues/rm-102/work/, `Account: DinisCruz` on each commit. cl-1.security.semgrep looks at the folder, cl-1.rm.conductor puts it in the vault.

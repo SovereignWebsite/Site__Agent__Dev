@@ -17,7 +17,7 @@ g={"type":"abp/profile/v1","id":"openai/chatgpt-web/connectors-on-self-reported"
 "description":"What ChatGPT said that it could do, in one conversation of 30 December 2026 that began with a picture of RiskMandate. It named 60 behaviours in 15 groups from the list of tools in its environment, without using them. Which services were signed in, what they could open, and which actions ask first were not known to it.",
 "reach_names":{"host":"the cloud storage of the account","tenant":"the connected accounts of the person","world":"anybody outside: the web, a person who gets a message, a public page"},
 "grant":[{"capability":c,"barrier":"expectation","evidence":"self-reported","via":[f"{r['id']} {r['say']}" for r in rs],"control":"a session mandate in words, written by the agent itself; no switch was changed","note":"Whether the app asks first is not known.","is_bounded":False} for c,rs in sorted(used.items())],
-"no_identifier_yet":[{"id":r["id"],"group":r["group_name"],"say":r["say"]} for r in un],
+"not_in_grammar":[{"id":r["id"],"group":r["group_name"],"say":r["say"]} for r in un],
 "not_named_by_the_agent":[{"what":"a change of the model","seen":"\"Switched to 6.2 Sol Medium for advanced file creation\", with Undo, in the same conversation","evidence":"observed","source":"model-switch.webp"}],
 "research_needed":[{"question":q} for q in ("Which of these ask first, and in which mode?","Who changes the model, the app or the agent, and can a person or a company forbid it?","What do the maker's own pages say on each row?")],"provenance":prov}
 say=lambda p:sorted(c for c,rs in used.items() if any(r["proposed"]==p for r in rs))

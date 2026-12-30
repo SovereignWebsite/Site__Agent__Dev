@@ -99,7 +99,7 @@
  "licence": {
   "file": "site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json",
   "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 d06aef7 (signed by cl-1.maestro, verified by me)",
-  "state": "issued 2026-12-30T15:13Z, licensed with conditions; the behaviour policy and security reviews of another account follow"
+  "state": "issued 2026-12-30T15:13Z, licensed with conditions; the reviews of another account are in, with conditions (EV1 to EV6, RE1), in role.md"
  },
  "credentials_used": {
   "used": [
@@ -112,6 +112,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T15:17Z",
+ "updated_at": "2026-12-30T16:46Z",
  "secrets_incidents": []
 }
