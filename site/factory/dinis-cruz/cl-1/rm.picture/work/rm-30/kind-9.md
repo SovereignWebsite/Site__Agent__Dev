@@ -20,8 +20,8 @@
 | `as_at` | yes | the date that the rows describe | date |
 | `checked` | no | the date of the last check against the makers' pages | date |
 | `from` | yes | who says it | 40 |
-| `sentence` | yes | the one thing that matters most | 200 |
-| `switch` | yes | what to change, and where | 160 |
+| `sentence` | yes | the one thing that matters most. Its first sentence is the headline, and has to be true alone | 200 |
+| `switch` | yes | exactly two sentences: first where, then what to do there | 160 |
 | `vocabulary` | yes | the version of the capabilities, such as v0.3.0 | 12 |
 | `rows` | yes, 1 to 23 | what it can do, see below | |
 | `not_known` | no, 1 to 22 | capabilities that nobody looked at, or where the pages do not say if it can. Only their names | 40 |

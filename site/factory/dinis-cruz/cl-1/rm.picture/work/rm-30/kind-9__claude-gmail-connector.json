@@ -8,8 +8,8 @@
  "as_at": "2026-12-29",
  "checked": "2026-12-29",
  "from": "RiskMandate",
- "sentence": "Claude can send email as you. In Auto, where new conversations usually start, it may not ask you first, unless an automated check flags it as risky.",
- "switch": "Gmail connector, Tool permissions, Always ask or Blocked.",
+ "sentence": "Claude can send email as you, and it may not ask you first. In Auto, where new conversations usually start, it can send without asking, unless a check flags it as risky.",
+ "switch": "In Claude: Customize, Connectors, Gmail, Permissions. Set the tools that send to Always ask, or to Blocked.",
  "vocabulary": "v0.3.0",
  "rows": [
   {
@@ -34,7 +34,7 @@
   {
    "capability": "authenticate-as.credential.tenant",
    "say": "Act in accounts with the credentials it holds",
-   "barrier": "not-known",
+   "barrier": "none",
    "evidence": "documented",
    "asked": "not said",
    "allowed_by": "The consent at Google",

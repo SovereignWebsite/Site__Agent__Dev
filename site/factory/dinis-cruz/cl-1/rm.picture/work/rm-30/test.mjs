@@ -41,5 +41,6 @@ test('the form of kind 9', async t => {
     await wrong('a word for the barrier that is not in the list', d => { d.rows[0].barrier = 'high' })
     await wrong('a long dash', d => { d.sentence = 'It can \u2014 and nobody asked.' })
     await wrong('an address that is not https', d => { d.source = 'http://riskmandate.ai/' })
+    await wrong('a switch that does not say where and what', d => { d.switch = 'Always ask or Blocked.' })
     await wrong('a later set of words', d => { d.words = 2 })
 })

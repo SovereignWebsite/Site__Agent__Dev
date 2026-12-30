@@ -8,7 +8,7 @@ const one = list => v => list.includes(v), date = v => typeof v === 'string' && 
 const t = n => v => text(v, n), list = (least, most, each) => v => Array.isArray(v) && v.length >= least && v.length <= most && v.every(each), cap = one(W.capabilities)
 const object = (need, may) => v => v !== null && typeof v === 'object' && !Array.isArray(v) && Object.keys(need).every(k => Object.hasOwn(v, k)) && Object.keys(v).every(k => Object.hasOwn(need, k) ? need[k](v[k]) : Object.hasOwn(may, k) && may[k](v[k]))
 const row = object({ capability: cap, say: t(120), barrier: one(W.barriers), evidence: one(W.evidence), asked: one(W.asked) }, { by: t(80), allowed_by: t(60), take_back: t(100) })
-const NEED = { schema: v => v === 'picture.abp/1', words: v => v === W.words, title: t(60), shape: t(80), version: t(12), status: one(W.status), as_at: date, from: t(40), sentence: t(200), switch: t(160), vocabulary: t(12), rows: list(1, 23, row), source: v => text(v, 200) && /^https:\/\/[^\s@]+$/.test(v) }
+const NEED = { schema: v => v === 'picture.abp/1', words: v => v === W.words, title: t(60), shape: t(80), version: t(12), status: one(W.status), as_at: date, from: t(40), sentence: t(200), switch: v => text(v, 160) && v.split(/(?<=[.]) (?=\p{Lu})/u).length === 2, vocabulary: t(12), rows: list(1, 23, row), source: v => text(v, 200) && /^https:\/\/[^\s@]+$/.test(v) }
 const MAY = { checked: date, not_known: list(1, 22, cap), cannot_do: list(1, 22, cap), open: list(1, 4, t(140)), missing: list(1, 8, object({ capability: cap, say: t(120) }, {})), cannot: list(1, 8, object({ say: t(120), by: t(80) }, {})), file: hash, previous: hash, related: list(1, 5, hash) }
 /** What is wrong, as a list of sentences. An empty list: the form is right. */
 export function problems(d) {
