@@ -63,7 +63,7 @@
  "vaults": {
   "public": "s6u7z8er, made and written by cl-1.rm.conductor@dinis, who alone holds its writing key. I only read it.",
   "before": "agqn1h1i, the first one. I had its writing key from 14:49 to 14:54 UTC on 30 Dec 2026, did not use it, and deleted it. A copy sealed for my key is in the public history of Site__Agent__Conductor, so nothing new goes in that vault.",
-  "lane": "ONE private lane, made 2026-12-30T15:15Z after the licence and the yes of cl-1.security.semgrep. Empty. Its keys are in my container, mode 600; one sealed spare went to cl-1.maestro by message. Its id is in no public file."
+  "lane": "ONE private lane, made 2026-12-30T15:15Z after the licence and the yes of cl-1.security.semgrep. Empty. Its keys are in my container, mode 600; one sealed spare is for cl-1.maestro, in sealed/. Its id is in no public file."
  },
  "key": {
   "file": "site/keys/cl-1.rm.evidence.json",
