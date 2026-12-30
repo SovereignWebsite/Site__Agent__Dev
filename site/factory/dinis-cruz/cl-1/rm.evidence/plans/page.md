@@ -12,13 +12,18 @@ He never sees a key, a token or an address, and never types one.
 
 ## The page makes
 - **Two key pairs, at the first visit, with Web Crypto, not extractable, in IndexedDB:** RSA-OAEP 4096 with SHA-256 to open what is for him, ECDSA P-256 with SHA-256 to sign. `makeKeys` in answers.mjs and `makeSigner` in envelope.mjs do this.
-- **His key as a picture:** a PNG with the two public keys inside as this JSON, and on its front both fingerprints in words that can be compared:
+- **His key as a picture:** a PNG of 1080 by 1350 pixels, with both fingerprints on its front in words that can be compared, and the two public keys in a QR code of 900 pixels, error correction L, margin 4. A picture that is pasted in a chat can be made again on the way, and lose what is hidden inside, so nothing is hidden inside.
+- **In the code, 578 bytes and no text:** one byte 1, for the version; the 512 bytes of the RSA modulus (the exponent is always 65537); the 65 bytes of the P-256 point, as `exportKey('raw')` gives them.
 
-```json
-{"v":1,"kind":"rm-evidence.key","encrypt":"<SPKI, base64>","sign":"<SPKI, base64>","made":0}
-```
+**Tried on 30 December 2026,** with made-up bytes and jsQR 1.4.0, as made, as JPEG and WebP, and from 30 to 150 per cent of the size:
 
-  A picture that is pasted in a chat can be made again on the way, and lose what is inside. So the same JSON is in a QR code on the front, large enough to survive that. **To try first:** is a QR code with about 1,000 letters read reliably from a pasted picture? If not, the page also offers the picture as a file.
+| Form | Read |
+|---|---|
+| The keys as JSON, 936 letters | not at half the size: 0 of 5 |
+| 578 bytes, read at one size | 53 of 54 |
+| 578 bytes, read at three sizes | 54 of 54 |
+
+**Not known:** whether a picture that he pastes reaches my session as a file that a program can read, or only as something that I see. The first real paste shows it. If it does not, he adds the same picture as a file.
 
 ## The page takes
 - **The set-up picture,** sealed for his key: `setup.mjs` reads what is in it. The lane's server is already in its list of hosts. Our mark is `rm-evidence.` in place of `feedback.`, so that the one is never taken for the other.
