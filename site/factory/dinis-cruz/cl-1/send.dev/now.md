@@ -469,3 +469,6 @@
 - 2026-12-30 18:37 UTC: send-267-own 59b6d44f5 (l267, one commit on send-267-join 378b3daa1): #966 security changes + nit, for v0.2.67; swap 37, open 31; lang 1 failure not mine (test_problems.mjs:170 PT in a test, from 60a225773), told the conductor.
 - 2026-12-30 18:40 UTC: security yes on #963 step 1 with two conditions, both done: send-963-messages f71cc299d (picture checked in open() for v2; handOnFile fixed fields). feedback 15/15, feedback_page 12/12, gate. Next: the page button.
 - 2026-12-30 18:41 UTC: security yes on f71cc299d. Step 2 plan written: plans/send-963-send-in-messages-button.md; asked design and security about moving READERS/LANE/readerOf/signer from page.mjs into feedback/lane.mjs.
+- 2026-12-30 18:42 UTC: security yes to feedback/lane.mjs on five terms (in the plan). Waiting for design.
+- 2026-12-30 18:42 UTC: design: lane.mjs all right, but proposes way B (Messages frame sends, via messages-about). Put A and B to security; preferred B.
+- 2026-12-30 18:43 UTC: security chose way B with five terms (in the plan); lane.mjs dropped. Building B on send-963-messages next.
