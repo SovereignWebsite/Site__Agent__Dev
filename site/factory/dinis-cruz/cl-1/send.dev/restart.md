@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
+- 2026-12-30 14:15 UTC: v0.2.63 = send-263-join f8e77740a (has #882, #941). #951 send-951-pt-twins 97d7c8df9 (l951) with the conductor for v0.2.64.
 - 2026-12-30 13:29 UTC: send-263-dev 1aed7d5f5 (l882, on send-262-join 81138e8c0) with the conductor for v0.2.63. Read every suite result before a push.
 - 2026-12-30 12:48 UTC: send-263-dev e179f2fab (l882; #882 + #941) with the conductor for v0.2.63; merge send-262-join into it when named. Keep agent.json state/done/waiting_on/updated at each wake (conductor, Dinis's wish for Admin).
 - 2026-12-30 12:39 UTC: #882 send-882-sign f30e93481 (l882) and #941 send-941-frame 02301e982 (l941), both on send-261-join fee9f77a1, with the conductor and security. At a release: python3 tools/frame.py --freeze.

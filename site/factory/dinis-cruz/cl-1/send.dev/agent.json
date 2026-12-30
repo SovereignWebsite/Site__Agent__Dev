@@ -15,10 +15,15 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-263-dev ca66921c3 (#882 + #941 on v0.2.62) with the conductor for v0.2.63; security and design: yes.",
-  "updated": "2026-12-30T13:33:04Z",
+  "state": "#951 send-951-pt-twins 97d7c8df9 with the conductor for v0.2.64.",
+  "updated": "2026-12-30T14:15:57Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T14:15:57Z",
+      "text": "Every page in Portuguese has its own text copy for agents, listed in /pt/llms.txt (#951)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-951-pt-twins"
+    },
     {
       "when": "2026-12-30T12:48:53Z",
       "text": "One bar for all sites of Send: a pinned, hash-checked folder from Send's own pages, and one command for the other sites (#941)",
