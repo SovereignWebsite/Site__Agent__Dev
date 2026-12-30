@@ -7,6 +7,22 @@ SITE = H.parents[2] / "rm-28/work/src/site.json"  # one setting, for all pages
 CONTACT = json.loads(SITE.read_text())["contact"]
 T = lambda n: (H / n).read_text(); D = lambda p, m: f"data:{m};base64," + base64.b64encode(p.read_bytes()).decode()
 ASK = {"asked": "In our draft, you asked for this.", "never": "In our draft, you never asked for this.", "not said": "Our draft does not say if you want this."}
+HOW = {"measured": "Seen on the thing itself", "observed": "Seen on the thing itself", "documented": "The makers’ pages", "derived": "We worked it out. No page says it", "inferred": "We think so, from how it is made", "self-reported": "The agent says so"}
+WAY = {"none": lambda r: "Nothing.", "expectation": lambda r: "A rule in words.", "setting": lambda r: f"A setting. {r['by'].rstrip('.')}.", "boundary": lambda r: f"Held from outside: {r['by'].rstrip('.')}.", "not-known": lambda r: "Not known."}
+def join(d):
+    """With "abp", every fact comes from the data of the picture (picture.abp/1, issues/rm-30/work/kind-9.md), and this file has only what the picture has not."""
+    if "abp" not in d: return d
+    a = json.loads((H.parents[2] / d["abp"]).read_text())
+    if a["schema"] != "picture.abp/1" or a["words"] != 1: sys.exit(d["slug"] + ": another form of data")
+    first, _, rest = a["sentence"].partition(". "); where, _, do = a["switch"].partition(". ")
+    back = {(r.get("allowed_by"), r.get("take_back")) for r in a["rows"]}; one = len(back) == 1 and None not in next(iter(back))
+    gone = [k for k, v in (("row_src", {r["capability"] for r in a["rows"]}), ("not_known_say", set(a.get("not_known", [])))) if set(d[k]) != v] + (["open_src"] if len(d["open_src"]) != len(a.get("open", [])) else [])
+    if gone: sys.exit(d["slug"] + ": the data of the picture has changed, look at " + ", ".join(gone))
+    d.update(name=a["title"], **{"is": a["shape"]}, version=f"{a['version']}, {day(a['as_at'])}", checked=a.get("checked", a["as_at"]), sentence=first + ".", because={"t": rest, "src": d["sentence_src"]},
+        switch=[{"do": do or where, "where": where + "." if do else "", "note": d["switch_note"], "src": d["switch_src"]}] + ([{"do": "Or take it all back.", "where": next(iter(back))[1] + ".", "note": "Then it can do none of this. " + next(iter(back))[0] + " is what allows it.", "src": d["take_back_src"]}] if one else []),
+        rows=[{"id": r["capability"], "can": r["say"], "short": r["say"], "answer": "Yes", "way": WAY[r["barrier"]](r) + ("" if one or "take_back" not in r else f" You can take this back: {r['take_back']}."), "asked": {"asked for": "asked", "not wanted": "never", "not said": "not said"}[r["asked"]], "how": HOW[r["evidence"]], "src": d["row_src"][r["capability"]] + (d["way_src"] if r["barrier"] == "setting" else [])} for r in a["rows"]],
+        not_known=[{"can": q, "way": "", "src": src} for q, src in zip(a.get("open", []), d["open_src"])] + [{"can": d["not_known_say"][c][0], "way": "", "src": d["not_known_say"][c][1]} for c in a.get("not_known", [])], unknown=[], cannot=a.get("cannot", []), looked=23 - len(a.get("not_known", [])))
+    return d
 def check(d):
     ids = {s["id"] for s in d["sources"]}; bad = []
     for x in [d["because"], *d["switch"], *d["rows"], *d["missing"], *d["not_known"]]:
@@ -25,7 +41,7 @@ def check(d):
 def day(s): y, m, d = s[:10].split("-"); return f"{int(d)} {['','January','February','March','April','May','June','July','August','September','October','November','December'][int(m)]} {y}"
 def cite(x): return "".join(f'<sup><a href="#s-{i}" aria-label="Source {i}">{i}</a></sup>' for i in x["src"])
 def front(d):
-    li = "".join(f'<li><span>{E(r["short"])}</span><b>{E(r["answer"].split(",")[0])}</b></li>' for r in d["rows"][:5]) + "".join(f'<li><span>{E(r["short"])}</span><b>Not known</b></li>' for r in d["not_known"])
+    li = "".join(f'<li><span>{E(r["short"])}</span><b>{E(r["answer"].split(",")[0])}</b></li>' for r in d["rows"][:5]) + "".join(f'<li><span>{E(r["short"])}</span><b>Not known</b></li>' for r in d["not_known"] if "short" in r)
     more = f'<li><span>and {len(d["rows"]) - 5} more, on the page</span></li>' if len(d["rows"]) > 5 else ""
     return f'<!doctype html><html lang="en-GB"><meta charset="utf-8"><style>{T("front.css")}</style><header><span>Agent Behaviour Policy</span><span>Checked {day(d["checked"])}</span></header><main><h1>{E(d["name"])}</h1><p class="big">{E(d["sentence"])}</p><p class="be">{E(d["because"]["t"])}</p><p class="to"><b>To change that:</b> {E(d["switch"][0]["do"])}</p><h2>What it can do</h2><ul>{li}{more}</ul></main><footer><b>A stand-in, to show the page. The real picture is not made yet.</b><span>It is a description, and it stops nothing by itself. riskmandate.ai</span></footer></html>'
 def page(d):
@@ -46,10 +62,10 @@ def page(d):
 <main><div class="w p"><div class="pica"><img src="{img}" width="{W}" height="{Hh}" alt="The front of the picture. Everything on it is also in the text of this page."></div>
 <div class="t"><h1>{E(d["name"])}</h1><p class="big">{E(d["sentence"])}</p><p class="be">{E(d["because"]["t"])}{cite(d["because"])}</p><p class="you">{E(d["you"])}</p>
 <div class="press"><a class="go" href="{s}.png" download data-event="policy.taken" data-value="{s}">Take the picture</a><a class="b2" href="#open">Open it here</a><p>Checked on {day(d["checked"])} by {E(d["checked_by"])}.</p></div>
-<p class="stand"><b>A stand-in.</b> {E(d["stand_in"])}</p></div></div>
+<p class="stand">{"" if "abp" in d else "<b>A stand-in.</b> "}{E(d["stand_in"])}</p></div></div>
 <section class="sec white"><div class="w"><h2>What to switch, and where</h2><ul class="sw">{sw}</ul></div></section>
-<section class="sec" id="open"><div class="w"><h2>What it can do</h2><p class="stand">This is the Agent Behaviour Policy (ABP): what it can do, what you asked for, and what is in the way. It describes, and it stops nothing by itself. What the person on this page asked for is our draft. Your answer can be different.</p><ul class="rows">{rows}</ul></div></section>
-<section class="sec white"><div class="w two"><div><h2>What we do not know</h2><ul>{"".join(f'<li>{E(x["can"])}. {E(x["way"])}{cite(x)}</li>' for x in d["not_known"])}{"".join(f"<li>{E(x)}</li>" for x in d["unknown"])}</ul></div><div><h2>What is not in the list yet</h2><ul>{"".join(f'<li>{E(x["t"])}{cite(x)}</li>' for x in d["missing"])}</ul></div></div></section>
+<section class="sec" id="open"><div class="w"><h2>What it can do</h2><p class="stand">This is the Agent Behaviour Policy (ABP): what it can do, what you asked for, and what is in the way. It describes, and it stops nothing by itself. What the person on this page asked for is our draft. Your answer can be different.{" We looked at " + str(d["looked"]) + " of the 23 things that our list has for any agent." if "looked" in d else ""}</p><ul class="rows">{rows}</ul></div></section>
+<section class="sec white"><div class="w two"><div><h2>What we do not know</h2><ul>{"".join(f'<li>{E(x["can"].rstrip("."))}{"" if x["can"][-1] == "?" else "."} {E(x["way"])}{cite(x)}</li>' for x in d["not_known"])}{"".join(f"<li>{E(x)}</li>" for x in d["unknown"])}</ul></div><div><h2>What is not in the list yet</h2><ul>{"".join(f'<li>{E(x["t"])}{cite(x)}</li>' for x in d["missing"])}</ul>{"<h2 class=more>What it cannot do</h2><ul>" + "".join(f"<li>{E(x["say"])}. {E(x["by"])}.</li>" for x in d["cannot"]) + "</ul>" if d.get("cannot") else ""}</div></div></section>
 <section class="sec" id="correct"><div class="w"><h2>Is something wrong?</h2><p class="be">Or did it say something that you did not expect? Write it here, copy it, and paste it on our contact page. This page sends nothing. Please leave out names and passwords.</p>
 <div class="fix"><label for="row">What is it about?<select id="row"><option>All of it</option>{opts}</select></label><label for="say">What is wrong, or what did you not expect?<textarea id="say" rows="4"></textarea></label><button class="go" type="button" id="copy">Copy my correction</button><output id="st" aria-live="polite"></output><a href="{CONTACT}">Go to the contact page</a><pre id="out" hidden></pre></div></div></section>
 <section class="sec white"><div class="w two"><div><h2>Where it comes from</h2><ul class="src">{src}</ul></div><div><h2>Who did what, and when</h2><ol class="log">{log}</ol><p class="stand">The page of today is <a href="{E(d["old"]["page"])}">the one of {day(d["old"]["as_at"])}</a>. {E(d["old"]["why"])}</p></div></div></section></main>
@@ -58,6 +74,6 @@ def page(d):
 {T("page.js")}}}</script></body></html>
 """
 for f in sorted((H / "data").glob("*.json")):
-    d = json.loads(f.read_text()); check(d); (O / f"{d['slug']}.html").write_text(page(d))
+    d = join(json.loads(f.read_text())); check(d); (O / f"{d['slug']}.html").write_text(page(d))
     if len(sys.argv) > 1: (pathlib.Path(sys.argv[1]) / f"{d['slug']}.front.html").write_text(front(d))
     print(d["slug"], (O / f"{d['slug']}.html").stat().st_size)

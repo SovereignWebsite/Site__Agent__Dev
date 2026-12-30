@@ -21,3 +21,5 @@ section{scroll-margin-top:12px}.sec{padding-block:clamp(40px,5vw,68px)}.white{ba
 @media(max-width:800px){.p{grid-template-columns:minmax(0,1fr);padding-block:16px 44px}.pica{grid-row:auto;order:1;height:262px;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px var(--border)}.pica img{box-shadow:none}
 .p .t{display:contents}.p h1{order:3;margin-top:20px}.big{order:4}.be{order:5}.p .you{order:6}.p .stand{order:7}.p .press{order:2}.p h1{font-size:17px}.big{font-size:29px;margin-top:4px}.press{margin-top:16px}.press .go,.press .b2{width:100%;justify-content:center}.rows li,.two{grid-template-columns:minmax(0,1fr)}}
 .stand a{color:var(--text)}
+.more{margin-top:36px}
+.src a{overflow-wrap:anywhere}

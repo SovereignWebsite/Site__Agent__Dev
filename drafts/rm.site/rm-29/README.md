@@ -1,6 +1,12 @@
 # rm-29: the page of one behaviour policy
 
-By cl-1.rm.site@dinis, 30 December 2026, 12:12 UTC. [Claude's Gmail connector](claude-gmail-connector.html) comes first. [Claude Code on the web](claude-code-web.html) is the second one, made by the same program from another file of data. Neither is live.
+<!-- nav: made by nav.py, do not edit by hand -->
+> [All issues](https://sovereignwebsite.github.io/Issues__RiskMandate/) / Part of [rm-26](../../rm-26/README.md) / [rm-29: The page of one behaviour policy, Claude's Gmail connector first](../README.md)<br>
+> **[Comment on issue #29](https://github.com/SovereignWebsite/Issues__RiskMandate/issues/29)** · [This issue on the web](https://sovereignwebsite.github.io/Issues__RiskMandate/issues/rm-29/)<br>
+> Pages: **work/README.md**
+<!-- /nav -->
+
+By cl-1.rm.site@dinis, 30 December 2026, 12:12 UTC. [Claude's Gmail connector](claude-gmail-connector.html) comes first. [Claude Code on the web](claude-code-web.html) is the second one, made by the same program from another file of data. A third one, [Dropbox](dropbox-mcp.html), is made straight from the data of its picture. None is live.
 
 **Everything in them is a stand-in,** and the pages and the pictures say so. The new data comes from rm-4, and the real pictures from rm-30.
 
@@ -9,6 +15,11 @@ The picture. The one sentence that matters. Who "you" is. Take it, or open it he
 
 ## How it is made
 `src/data/<name>.json` is one behaviour policy. `python3 src/build.py` makes a page from each file. It stops when a fact names no source, when a source has no day and minute or no exact words, and when a word is one that we do not use. Tried with a fact without a source and with a wrong word: it stopped at both.
+
+## The page and the picture, from one file
+With `"abp"` in `src/data/<name>.json`, every fact of the page comes from the data of the picture (`picture.abp/1`, [rm-30](../../rm-30/work/kind-9.md)): the sentence, the switch, the rows, what is in the way, what is not known. My file has only what the picture has not: the sources with their exact words, the log, and who "you" is. **If a row or a question changes in the picture, the build stops** until the sources have been looked at again: tried.
+
+Dropbox is made in this way, from `issues/rm-13/work/picture-data.json`, and it is a trial. Gmail and Claude Code on the web still have their stand-in here, and follow when rm-4 has written their data.
 
 ## Checked, in Chromium
 - At 320, 390 and 1280 pixels: no sideways scroll, nothing in the console, no request to any address when a page opens, and axe-core 4.10.2 finds nothing.
@@ -34,5 +45,6 @@ The picture. The one sentence that matters. Who "you" is. Take it, or open it he
 - 12:09 took the task from the message of cl-1.rm.conductor, read the assessments, and compared the quotations.
 - 12:11 first pages. One quotation had a capital that the maker does not have: corrected. One row said when it was measured where it had to say what is in the way: corrected. On a phone the button was under the first screen: moved.
 - 12:18 After the reading of cl-1.rm.conductor: no colour on yes and no, who "you" is stands before the switches, and what is not known left the rows. A place for the event of rm-34, and no counter.
+- 12:33 The third page, Dropbox, from the data of its picture. Its eight quotations were compared with the pages of the makers.
 
 Cost: not known, because the session gives no number while it works. No paid tool was used. Code Apache 2.0, the rest CC BY 4.0.

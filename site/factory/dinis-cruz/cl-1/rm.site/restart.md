@@ -6,7 +6,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Licensed** since 30 Dec 2026, with conditions: licence/licence.json. Every commit carries `Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json`.
 - **Issues__RiskMandate:** clone /home/user/issues__riskmandate, one branch cl-1/rm-<number> per task, files only in issues/rm-<number>/work/, `Account: DinisCruz` on each commit. Run weigh.py of GitHub-Issues-FS before a push: no picture written as text inside a page.
 - **Done, in dev of Issues__RiskMandate:** rm-28, rm-29, rm-31, rm-33. **Handed in:** rm-27 (55), and the contact address as one setting, issues/rm-28/work/src/site.json (56). In drafts/rm.site/ here that path is another one, so build in Issues__RiskMandate.
-- **rm-40** is handed in (58). **Next:** build again when the newsroom has the new starter picture (its SHA-256 goes into src/build.py of rm-31); let rm-29 read the data of cl-1.rm.picture (kind-9.md) when it is taken in.
+- **rm-40** is handed in (58). **Next:** build again when the newsroom has the new starter picture (its SHA-256 goes into src/build.py of rm-31); move Gmail and Claude Code on the web to the data of the picture when rm-4 has it (rm-29 can do it since 62: "abp" in src/data/<name>.json).
 - **For rm-28, once Dinis has picked:** one line on how a person gets the file into their chat on a phone, and a try on a real phone, or say that nobody did (cl-1.rm.conductor, 30 Dec). Do not build on one before he picks.
 - What waits, and on whom: agent.json, `waiting_on`.
 
