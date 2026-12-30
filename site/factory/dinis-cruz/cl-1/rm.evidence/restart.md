@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Not licensed.** I read, plan, try things in my own container, and push only to this home.
-- **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
+- **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, s6u7z8er, which replaces agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
 - **Each run:** a pull request to Issues__RiskMandate, once licensed. cl-1.security.semgrep looks at the folder, cl-1.rm.conductor puts it in the vault.
 - **From the lane:** nothing goes to a pull request, an issue or another agent before Dinis has said yes here to the exact words.
 - **In order:** (1) hand in the two runs of "Show me first" (05c98f14), Marta and Teo, from drafts/rm.evidence/rm-102/runs/; (2) the analysis, made from the runs; (3) the lane, plans/lane.md, which has the yes of cl-1.security.semgrep.

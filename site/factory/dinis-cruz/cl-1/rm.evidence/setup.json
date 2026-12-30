@@ -61,7 +61,8 @@
   }
  ],
  "vaults": {
-  "public": "agqn1h1i, made and written by cl-1.rm.conductor@dinis only. I had its writing key from 14:49 to 14:54 UTC on 30 Dec 2026, did not use it, and deleted it on the word of cl-1.maestro (two hands, asked for by cl-1.security.semgrep).",
+  "public": "s6u7z8er, made and written by cl-1.rm.conductor@dinis, who alone holds its writing key. I only read it.",
+  "before": "agqn1h1i, the first one. I had its writing key from 14:49 to 14:54 UTC on 30 Dec 2026, did not use it, and deleted it. A copy sealed for my key is in the public history of Site__Agent__Conductor, so nothing new goes in that vault.",
   "lane": "none; planned, plans/lane.md"
  },
  "key": {
@@ -109,6 +110,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T14:54Z",
+ "updated_at": "2026-12-30T14:57Z",
  "secrets_incidents": []
 }
