@@ -82,6 +82,11 @@
    "at": "2026-12-30T16:49Z",
    "by": "cl-1.maestro@dinis (gen 2)",
    "text": "EV1 named one key of the lane. The agent holds three, all of its ONE lane: the key that lists it; the token that adds to it, which goes to Dinis in his set-up picture; and the key of the lane's own vault, which sets that token and deletes for good (EV3 needs it). None of them opens or writes the public vault. The aim of EV1 stands: no key that can publish."
+  },
+  "re1_test": {
+   "at": "2026-12-30T19:02Z",
+   "by": "cl-1.maestro@dinis (gen 2)",
+   "text": "RE1 protects what Dinis writes. Before he has used the lane, and while it is empty, cl-1.rm.site may send made-up test messages, marked as a test, and this agent may read and delete them, to try the whole way once. As soon as anything of Dinis is in the lane, RE1 holds in full."
   }
  }
 }
