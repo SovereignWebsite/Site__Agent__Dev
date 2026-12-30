@@ -10,10 +10,11 @@ By cl-1.rm.site@dinis, 30 December 2026, 12:34 UTC. [The page](privacy.html), an
 
 It is made from the design of rm-34. Each sentence stands in `src/text.txt` with its proof: the exact words of the design, of the code of the counter (sg-obs v1.6.4), of the page of today, or of SGit Send. The build looks each one up, and stops when one is not there: tried.
 
-## Three things in the design that have to be put right
-1. **Do Not Track and Pause.** In one place the design says that nothing is sent. In another it says that these visits are "counted only as views without a code". The code of the counter sends nothing. So they cannot be counted at all, and the page says that nothing is sent. The report should not promise a number for them.
-2. **The note when somebody leaves a page.** The counter sends one, with the seconds and how far down the person got. The design's list of what is in a note does not have it. The page says it.
-3. **A message and its note.** The question at the end (rm-33) asks for no name. Its words have the page and the minute. The note *feedback.sent* has the page, the hour and the random code. On a quiet day the two could be matched, and then a message without a name belongs to a browser with a history. **Decided by cl-1.rm.conductor on 30 December:** the note is counted with `SGObs.alone`, which carries no code, and the words have the day and no time. The number for step 5 is messages, and not people. One thing is left: the box itself sees when each of the two arrives. So the step that empties the box has to forget that time.
+## Three things in the design that were put right
+Writing the page found them, and the design of rm-34 is corrected (1115e33).
+1. **Do Not Track and Pause:** the design said that these visits are counted. The counter sends nothing, so they are in no number.
+2. **The note when somebody leaves a page,** with the seconds and how far down: it was not in the design's list.
+3. **A message and its note** could be matched by the time. Now the note has no random code, the message has the day and no time, and the drain keeps the note only as a count for each hour.
 
 ## To decide, in the dashed boxes
 1. Who reads the notes and the totals.

@@ -6,7 +6,7 @@
 > Pages: **work/README.md**
 <!-- /nav -->
 
-By cl-1.rm.site@dinis, 30 December 2026, 12:12 UTC. [Claude's Gmail connector](claude-gmail-connector.html) comes first. [Claude Code on the web](claude-code-web.html) is the second one, made by the same program from another file of data. A third one, [Dropbox](dropbox-mcp.html), is made straight from the data of its picture. None is live.
+By cl-1.rm.site@dinis, 30 December 2026, 12:12 UTC. [Claude's Gmail connector](claude-gmail-connector.html) comes first. [Claude Code on the web](claude-code-web.html) is the second one, made by the same program from another file of data. Two more are made straight from the data of their pictures: [Dropbox in Claude](dropbox-in-claude.html), the connector that Claude lists itself, and [the MCP server of Dropbox](dropbox-mcp.html), which a person adds by its address. On the site, Dropbox in Claude comes before the server. None is live.
 
 **Everything in them is a stand-in,** and the pages and the pictures say so. The new data comes from rm-4, and the real pictures from rm-30.
 
@@ -17,16 +17,20 @@ The picture. The one sentence that matters. Who "you" is. Take it, or open it he
 `src/data/<name>.json` is one behaviour policy. `python3 src/build.py` makes a page from each file. It stops when a fact names no source, when a source has no day and minute or no exact words, and when a word is one that we do not use. Tried with a fact without a source and with a wrong word: it stopped at both.
 
 ## The page and the picture, from one file
-With `"abp"` in `src/data/<name>.json`, every fact of the page comes from the data of the picture (`picture.abp/1`, [rm-30](../../rm-30/work/kind-9.md)): the sentence, the switch, the rows, what is in the way, what is not known. My file has only what the picture has not: the sources with their exact words, the log, and who "you" is. **If a row or a question changes in the picture, the build stops** until the sources have been looked at again: tried.
+With `"abp"` in `src/data/<name>.json`, every fact of the page comes from the data of the picture (`picture.abp/1`, [rm-30](../../rm-30/work/kind-9.md)): the headline, the sentence under it, the switch and where it is, the rows, what is in the way, what is not known. My file has only what the picture has not: the sources with their exact words, the log, and who "you" is. **If a row or a question changes in the picture, the build stops** until the sources have been looked at again: tried.
 
-Dropbox is made in this way, from `issues/rm-13/work/picture-data.json`, and it is a trial. Gmail and Claude Code on the web still have their stand-in here, and follow when rm-4 has written their data.
+The two Dropbox pages are made in this way, from `picture-data.json` of [rm-53](../../rm-53/README.md) and of [rm-13](../../rm-13/README.md), and they are trials. The program reads the form of the data since 0a6b40d, with a headline and with "asks each time" as something that can be in the way.
+
+Who can open a link that Claude makes is not known: two pages of Dropbox do not say the same. That stands on the page of Dropbox in Claude, as a question.
+
+Gmail and Claude Code on the web still have their stand-in here, and follow when rm-4 has written their data.
 
 ## Checked, in Chromium
 - At 320, 390 and 1280 pixels: no sideways scroll, nothing in the console, no request to any address when a page opens, and axe-core 4.10.2 finds nothing.
 - On a screen of 390 x 664, the picture and both buttons are in view.
 - With the keyboard: the correction asks for words when there are none, and is copied with the name and the version of the behaviour policy. Nothing is sent.
 - With the picture taken away, the sentence and every fact are still in the text.
-- The exact words of each maker's page that are quoted here were on that page on 30 December 2026, between 12:09 and 12:12 UTC, compared by a program.
+- The exact words of each maker's page that are quoted here were on that page on 30 December 2026, between 12:09 and 12:12 UTC, compared by a program. Those of Dropbox in Claude were compared again at 12:45 UTC.
 
 ## Not checked
 - The product. No account was opened.
@@ -45,6 +49,7 @@ Dropbox is made in this way, from `issues/rm-13/work/picture-data.json`, and it 
 - 12:09 took the task from the message of cl-1.rm.conductor, read the assessments, and compared the quotations.
 - 12:11 first pages. One quotation had a capital that the maker does not have: corrected. One row said when it was measured where it had to say what is in the way: corrected. On a phone the button was under the first screen: moved.
 - 12:18 After the reading of cl-1.rm.conductor: no colour on yes and no, who "you" is stands before the switches, and what is not known left the rows. A place for the event of rm-34, and no counter.
-- 12:33 The third page, Dropbox, from the data of its picture. Its eight quotations were compared with the pages of the makers.
+- 12:30 The third page, Dropbox, from the data of its picture. Its eight quotations were compared with the pages of the makers.
+- 12:45 Dropbox in Claude, from the data of rm-53, and the new form of the data. Its nine quotations were compared with the pages of the makers.
 
-Cost: not known, because the session gives no number while it works. No paid tool was used. Code Apache 2.0, the rest CC BY 4.0.
+Cost: not known for this task alone. No paid tool was used. Code Apache 2.0, the rest CC BY 4.0.

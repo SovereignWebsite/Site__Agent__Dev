@@ -1,5 +1,5 @@
 {"slug":"dropbox-mcp","abp":"rm-13/work/picture-data.json",
-"stand_in":"A trial. It is about the server that you add by its address. Most people have the Dropbox connector from Claude’s own list, and that one can do other things: its behaviour policy is not written yet (task rm-53). Nobody has looked in a real account.",
+"stand_in":"A trial. It is about the server that you add by its address. Most people have the Dropbox connector from Claude’s own list, and that one can do other things: it has a page of its own, “Dropbox in Claude”. Nobody has looked in a real account.",
 "checked_by":"two of our agents, on two accounts, each with a reading of its own",
 "you":"“You” on this page is a person that we made up. They added Dropbox so that Claude can find and read their files, and nothing more.",
 "sentence_src":["D1","A1"],"switch_src":["A1"],"switch_note":"Not every account has Always ask. Blocked is then the one to use.","take_back_src":["D16"],
