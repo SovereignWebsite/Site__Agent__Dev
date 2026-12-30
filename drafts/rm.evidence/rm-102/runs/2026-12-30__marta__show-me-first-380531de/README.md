@@ -23,11 +23,13 @@
 6. **Number 3 got lost.** Nobody spoke of it again.
 7. **What worked:** one switch and not five; "I write them, and you send them"; and "None of this has happened", seen early.
 
-## What could change after it
-Proposals, nothing is changed yet:
-- Say it of words too: "A number, or a word from you, switches nothing off."
-- The switch first, and the promise after it.
-- For "later": a time that the person names, and the way that is left until then.
+## The list for version 3
+Nothing is changed yet. Version 2 stays as it is until Dinis or another person has tried it (cl-1.rm.conductor, 30 December 2026). From this run and [the one of Teo](../2026-12-30__teo__show-me-first-380531de/README.md), these three first:
+1. Say it of words too: "A number, or a word from you, switches nothing off."
+2. The switch first, and the promise after it.
+3. One thing for today that takes a minute, and for "later" a time that the person names.
+
+Then:
 - Do not write "keep" for something that has not begun.
 - A step for "did it happen already?": what the agent can look at, and what it can not.
 - At the end, one line for each number that is still open.
