@@ -1,0 +1,8 @@
+{"made_up": true, "about": "Not one of these numbers was counted. They are here to draw the page. The dates are of a year when this site did not exist.",
+ "weeks": [
+  {"from": "1999-03-01", "to": "1999-03-07", "counted": false, "why": "The counter was not switched on yet.", "steps": null},
+  {"from": "1999-03-08", "to": "1999-03-14", "counted": true, "steps": [41, 12, 3, 2, 0], "sessions": 48, "without_code": 2, "out": {"programs": 61, "tests": 9}},
+  {"from": "1999-03-15", "to": "1999-03-21", "counted": false, "why": "The counter was down from Monday to Sunday.", "steps": null},
+  {"from": "1999-03-22", "to": "1999-03-28", "counted": true, "steps": [777, 333, 99, 55, 33], "sessions": 888, "without_code": 11, "out": {"programs": 444, "tests": 55}},
+  {"from": "1999-03-29", "to": "1999-04-04", "counted": true, "steps": [999, 444, 111, 77, 55], "sessions": 1111, "without_code": 22, "out": {"programs": 555, "tests": 66}}
+ ]}

@@ -15,4 +15,5 @@
 - 2026-12-30 12:27 UTC: rm-33 taken in. Handed in: rm-27, the list of all 219 pages (55), and the contact address as one setting (56).
 - 2026-12-30 12:28 UTC: rm-40 handed in (58). Nothing is left to start before an answer: the home page (Dinis), the new starter picture (the newsroom), the data of cl-1.rm.picture.
 - 2026-12-30 12:31 UTC: rm-29 reads the data of the picture (picture.abp/1). First page: Dropbox, from rm-13. Handed in as 62.
+- 2026-12-30 12:37 UTC: rm-36, the words of the privacy page (68), and rm-35, the page with the numbers (69), handed in. rm-40 changed after its review (58). Told cl-1.rm.conductor of three things to put right in the design of rm-34.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.

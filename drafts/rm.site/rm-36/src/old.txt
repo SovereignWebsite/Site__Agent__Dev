@@ -1,0 +1,7 @@
+Nothing on riskmandate.ai is measured, tracked or stored about you.
+| Analytics, product analytics or a tag manager |
+| Browser storage |
+| Forms that post to a server |
+We have no analytics dashboard, no log access and no way to see who read what.
+The contact form and the early-access registration are the only two things
+If you have never written to us and never bought anything

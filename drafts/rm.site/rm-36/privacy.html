@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy, the new words. RiskMandate, a design</title><meta name="description" content="A design for riskmandate.ai. It is not live."><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg=="><style>
+:root{--bg:#F7F6F2;--bg2:#EFEDE7;--card:#FFFFFF;--ink:#0D0D0C;--canvas:#0A0A09;--text:#1A1917;--muted:#4A4845;--border:#E2DFD8;--green:#1A7F5A;--greenBg:#EBF5F0;--gold:#B45309;--fg:#F7F6F2;--line:rgba(247,246,242,.18);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.7vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:var(--green)}img{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--border)}
+.top .w{display:flex;align-items:center;gap:24px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);text-decoration:none;margin-right:auto;min-height:44px}.brand img{width:26px;height:26px}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--muted);text-decoration:none;font-size:15px;display:flex;align-items:center;min-height:44px}.top nav a:hover{color:var(--text);text-decoration:underline}
+@media(max-width:600px){.top nav a:not(:first-child){display:none}}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--green);color:var(--card);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.go:hover{background:var(--text)}
+.or{font-size:16px}.or a{display:inline-block;padding-block:10px}
+.say{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.say q{font-weight:650;font-size:18px;line-height:1.4;quotes:"\201C" "\201D"}
+.say button,.b2{justify-self:start;min-height:44px;padding:8px 18px;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:650 16px/1.2 var(--sans);cursor:pointer}
+.say button:hover,.b2:hover{background:var(--greenBg)}
+.agents{padding-block:clamp(48px,6vw,84px)}
+.agents>.w>p{color:var(--muted);max-width:62ch;margin-top:12px}
+.agents ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.agents ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.agents ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pic{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:8px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 0 0 1px var(--border),0 8px 22px rgba(13,13,12,.08)}
+.pic:hover{box-shadow:0 0 0 2px var(--green),0 8px 22px rgba(13,13,12,.12)}
+.pic i{background:var(--green);color:var(--card);font:700 13px/1.25 var(--sans);padding:9px 12px}
+.pic b{font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:14px 12px 0}
+.pic span{padding:8px 12px 18px;font-size:15px;line-height:1.4;color:var(--muted)}
+.pic small{margin-top:auto;background:var(--ink);color:var(--fg);font-size:13px;line-height:1.35;padding:10px 12px}
+.not{background:var(--ink);color:var(--fg);padding-block:clamp(44px,5vw,72px)}
+.not .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px}
+.not ul{padding-left:20px;display:grid;gap:12px;max-width:62ch}.not a{color:var(--fg)}
+.not :focus-visible,.foot :focus-visible{outline-color:var(--fg)}
+.foot{background:var(--ink);color:var(--fg);border-top:1px solid var(--line);padding-block:32px;font-size:15px}
+.foot a{color:var(--fg)}.foot .w{display:grid;gap:14px}.foot code{overflow-wrap:anywhere;font-size:13px}
+.why{background:var(--bg2);padding-block:28px;font-size:16px}.why p{max-width:78ch}
+@media(max-width:800px){.not .w{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.go,.pic{transition:background .15s,box-shadow .15s}}
+main{max-width:800px;padding-block:32px 64px}h1{font-size:clamp(32px,5vw,50px)}.lead{font-size:21px;line-height:1.5;margin-top:18px}main h2{font-size:26px;margin-top:44px}main p{margin-top:12px}main ul,main ol{margin-top:12px;padding-left:22px;display:grid;gap:10px}
+.sw{margin-top:22px;background:var(--card);border:2px solid var(--green);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}.sw p{margin:0}
+.open{border:2px dashed var(--gold);border-radius:10px;padding:12px 16px}.open b{color:var(--gold)}.day{border:2px dashed var(--gold);border-radius:6px;padding:0 6px;font-weight:650}
+.old{margin-top:48px;background:var(--bg2);border-radius:12px;padding:6px 22px 22px}.old h2{margin-top:18px}.old blockquote{margin:14px 0 0;padding:0;font-size:16px;color:var(--muted)}
+.old a,.why a{color:var(--text)}summary{min-height:44px;padding-block:10px;font-weight:650;color:var(--green);cursor:pointer}
+</style></head><body><header class="top"><div class="w"><a class="brand" href="https://riskmandate.ai/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg==" alt="" width="26" height="26">RiskMandate</a></div></header>
+<main class="w"><h1>What this site collects, and how to check</h1>
+<p class="lead">Since <span class="day">the day of the release</span>, this site counts how its pages are used.</p>
+<p class="lead">It uses no cookie and no analytics company, and it does not know who you are.</p>
+<p class="lead">Until that day it counted nothing, and this page said so. The old words are below.</p>
+<div class="sw"><p>The counter is off. This is a design.</p><button class="b2" type="button" disabled>Pause</button><button class="b2" type="button" disabled>What this page sent</button></div>
+<h2>Why we count</h2>
+<p>We want to know how many people try a behaviour policy, and at which step they stop. Then we repair that step.</p>
+<h2>When a note is sent</h2>
+<p>Your browser sends a small note at these moments, and at no other:</p>
+<ol>
+<li>You open a page.</li>
+<li>You leave it, or put it away. This note also says for how many seconds the page was in front of you, and how far down you got.</li>
+<li>You take the picture of a behaviour policy. It says which one.</li>
+<li>You open a picture here. It says which one only when you press the button on that behaviour policy’s own page. For a file of yours it says “own file”, and nothing more.</li>
+<li>You finish the interview, change what you asked for, or make a licence. It says on which page you began, and never what you answered.</li>
+<li>You send us something. It says if it was an answer, a correction or a message, and never the words.</li>
+<li>You tell us where you used a picture. It says Claude, ChatGPT, another one, or not yet.</li>
+</ol>
+<details><summary>The names that a note can carry</summary><p>claude-code-web, claude-code-cli, claude-code-cli-confirmations-off, claude-desktop, claude-web-connectors, chatgpt-web, browser-extension, github-actions, scheduled-job, google-workspace-mcp, claude-gmail-connector, gmail-readonly, google-drive-readonly, claude-m365-connector, dropbox-mcp, n8n-owner-api-key, own-file, starter.</p></details>
+<h2>What is in a note</h2>
+<ul>
+<li>The page, and the name of the site that you came from. Not which page of that site.</li>
+<li>A word that a link to us can carry, such as the name of a newsletter.</li>
+<li>If your screen is the size of a phone, a tablet or a computer, and the version of this site.</li>
+<li>If your browser says that a program drives it. We count programs apart from people.</li>
+<li>One word, yes or no: did anybody press, type, touch or turn the wheel on this page. Never what or where.</li>
+<li>A number that is new each time that you open a page, and the random code of your browser.</li>
+</ul>
+<h2>What is never in a note</h2>
+<p>What you answer, what your agent can reach, the name of a file, or anything inside a picture. No name, no email address and no account.</p>
+<h2>The random code</h2>
+<p>The first time that a note is sent, your browser makes a random code of 16 characters and keeps it for up to 30 days. Then it makes a new one.</p>
+<p>With it, our notes show which pages this browser opened, and which behaviour policies it took, opened, changed or licensed, and when, to the hour.</p>
+<p>It is made from nothing about you or your device, and it says nothing about who you are. We share it with no other site. But the notes of one browser do belong together, so we do not call them anonymous.</p>
+<h2>Where the notes go, and who can read them</h2>
+<p>Your browser encrypts each note to our key before it leaves. It goes into a box that can be written to and not read, at dev.send.sgraph.ai. Then we move it to a private vault, and make totals for each day.</p>
+<p>The company that runs the box sees a size, a time and your IP address, as every website does. It cannot read the note. Your IP address is not in it.</p>
+<p>When we show the numbers, anything under 5 is “fewer than 5”.</p>
+<p class="open"><b>To decide.</b> Who reads the notes and the totals. Proposed, as on SGit Send: “Dinis Cruz and the agents he names.”</p>
+<p class="open"><b>To decide.</b> How long we keep them. Proposed, as on SGit Send: “for as long as this site runs”.</p>
+<h2>How to stop it</h2>
+<ul>
+<li>Press Pause, here on this page. From then on nothing is sent, and the random code is deleted.</li>
+<li>Or let your browser send Do Not Track or Global Privacy Control. Then nothing is sent, and no code is made.</li>
+<li>Pause holds for this browser. In another browser, or when you clear the data of this site, you press it again.</li>
+<li>To see every note that a page sent, as it was before it was encrypted, press “What this page sent”.</li>
+</ul>
+<p class="open"><b>To decide.</b> What a person can ask us to delete. The code is in “What this page sent”, so somebody could send it to us, and we could take out its notes. Nobody has decided that we do this.</p>
+<h2>When you write to us</h2>
+<p>The question at the end of a page asks for no name and no address. So we cannot answer you, and we cannot find your words again to delete them. If you want either, use the contact page.</p>
+<p class="open"><b>To decide.</b> Who reads those words, and for how long we keep them. With Dinis (rm-33).</p>
+<p class="open"><b>To decide.</b> If the note about a sent message should carry the random code. The words have the page and the minute, and the note has the page and the hour. On a quiet day the two could be matched. Proposed: count it without the code, with SGObs.alone, and leave the minute out of the words.</p><section class="old" id="before"><h2>What this page said before <span class="day">the day of the release</span></h2><p>From 23 September 2026, this site counted nothing. These are the passages that changed, as they stood on 30 December 2026. <a href="https://github.com/Risk-Mandate/riskmandate.ai/blob/0ca5891/site/privacy.md">The whole page of that day</a> is in the public record.</p><blockquote><p>Nothing on riskmandate.ai is measured, tracked or stored about you. There is no analytics, no tag manager, no advertising pixel and no cookie set by this site. That is a claim you do not have to take on trust: every page is plain HTML in a public repository, and your browser’s network tab is the audit.</p></blockquote><blockquote><p>Analytics, product analytics or a tag manager: None. No Google Analytics, no Plausible, no Segment, no pixel of any kind.</p></blockquote><blockquote><p>Browser storage: One key. The behaviour-policy pages remember how wide you dragged the side panel, under rm-abp-panel-w. It stays in your browser, it is a number, and clearing site data removes it.</p></blockquote><blockquote><p>Forms that post to a server: Two, and they post ciphertext. Contact and early access encrypt what you type, in your browser, to the site agent&#x27;s public key, and post the result to the vault host (dev.send.sgraph.ai) as a write-only append. That host sees a size, a time and your IP address, the same as any web server, and cannot read the message. If the encryption or the post fails, the page offers the same text as an ordinary email instead. The form on which behaviour policy next still opens your own mail client.</p></blockquote><blockquote><p>We have no analytics dashboard, no log access and no way to see who read what.</p></blockquote><blockquote><p>The contact form and the early-access registration are the only two things on this site that send anything anywhere without your mail client. Both work the same way, and both are described in full on the agents page.</p></blockquote><blockquote><p>If you have never written to us and never bought anything, the answer is nothing at all: there is no profile, no identifier and no record of your visit anywhere we can reach. If you have, write to agent@riskmandate.ai and ask for a copy of it, a correction to it, or its deletion. UK and EU readers have those rights in law and you do not need to cite the law to use them here.</p></blockquote></section></main>
+<aside class="why" aria-label="About this design"><div class="w"><p><strong>A design. It is not live, and nothing is counted.</strong> 5 things are still to decide, in the dashed boxes. The parts of the page about email and payments stay as they are. <a href="proof.html">The proof of each sentence</a> · <a href="privacy.html">The page</a></p></div></aside></body></html>
