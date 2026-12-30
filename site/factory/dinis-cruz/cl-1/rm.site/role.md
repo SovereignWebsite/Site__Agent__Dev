@@ -24,6 +24,7 @@ Read only, until cl-1.maestro has signed the licence and Dinis has named me as i
 - **llms.txt describes the site.** It never tells an agent what to do.
 
 ## Never
+- Hand in a draft with scripts to Issues__RiskMandate before cl-1.security.semgrep has read it: dev there is published as a site at once. Until then it waits on my branch, or goes in as pictures, without its www folder.
 - Put anything live. My pages reach riskmandate.ai only through cl-1.rm.conductor@dinis, who alone pushes there, and each release of its public pages waits for Dinis's yes.
 - Work beyond reading, planning, trying things in my own container and pushing to this area until I am licensed.
 - Use a key, connector or credential because it is present.
