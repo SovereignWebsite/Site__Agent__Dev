@@ -1,6 +1,6 @@
 # rebase.sh <commit to stand on> <number of the release, such as 1.41.29>: makes the counting release on it, in a new worktree
 set -e
-N=$2; [ -n "$N" ]; R=/home/user/sovereignwebsite; B=$1; W=$R/rmc-new; P=$(cd "$(dirname "$0")"; pwd); cd $R/riskmandate.ai; git fetch -q origin; git worktree add -q --detach $W $B; cd $W; ln -s ../rmw/node_modules node_modules
+N=$2; [ -n "$N" ]; R=/home/user/sovereignwebsite; B=$1; W=${3:-$R/rmc-new}; P=$(cd "$(dirname "$0")"; pwd); cd $R/riskmandate.ai; git fetch -q origin; git worktree add -q --detach $W $B; cd $W; ln -s ../rmw/node_modules node_modules
 git apply --3way --index --exclude=package.json --exclude=.claude/onboarding/01-map.md $P/source-only.patch
 git diff --name-only --diff-filter=U; ! git grep -n '^<<<<<<<' -- . || exit 1
 sed -i "s/SINCE = '1.41.27'/SINCE = '$N'/" scripts/site/count.mjs
