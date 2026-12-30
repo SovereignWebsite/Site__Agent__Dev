@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "the side page of riskmandate.ai is handed in, not live; next is rm-29",
+ "state": "waiting for the new starter picture, for the final build of the side page",
  "waiting_on": [
   {
    "what": "the behaviour policy and security reviews of another account",
@@ -32,13 +32,8 @@
    "what": "the new starter picture, before the side page can go live",
    "who": "the newsroom, and then cl-1.rm.conductor@dinis",
    "since": "2026-12-30T13:12Z"
-  },
-  {
-   "what": "limit_wanted in the data of the pictures, for rm-29",
-   "who": "cl-1.rm.picture@dinis",
-   "since": "2026-12-30T12:59Z"
   }
  ],
- "updated": "2026-12-30T13:12Z",
+ "updated": "2026-12-30T13:15Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }

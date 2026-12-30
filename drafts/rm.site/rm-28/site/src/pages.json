@@ -1,0 +1,1214 @@
+{
+  "note": "The site's own list of its pages. generate.mjs injects the menu entries into every page as RM.data.pages, so this file is the only place the list lives. `unlisted` pages are real pages with their own URL that the header menu does not show. `private` pages are additionally kept out of the sitemap, llms.txt and the 404 list, carry noindex, and get no markdown twin — they are working pages for us, not published ones, and site/ is a public web root so they are reachable by anyone who has the URL. The header carries three entries and one button (Product, How it works, Open source; Try it free), after a partner's review on 3 November 2026: everything else is a section inside one of the three, not a fourth entry. `section` names the heading a page sits under inside its dropdown; a group's sections are contiguous too. A `link` entry is a menu entry and not a page (a folder the site serves, or an https address such as the code on GitHub): no twin, not in the sitemap, not in llms.txt.",
+  "pages": [
+    {
+      "name": "home",
+      "file": "index.html",
+      "label": "Home",
+      "unlisted": true
+    },
+    {
+      "name": "abp",
+      "label": "What an ABP is",
+      "file": "abp.html",
+      "group": "Product",
+      "section": "Agent Behaviour Policy"
+    },
+    {
+      "name": "pricing",
+      "label": "Four ways in, and pricing",
+      "file": "pricing.html",
+      "group": "Product",
+      "section": "Agent Behaviour Policy"
+    },
+    {
+      "name": "abp-reviewed",
+      "label": "The reviewed level",
+      "file": "abp-reviewed.html",
+      "group": "Product",
+      "section": "Agent Behaviour Policy"
+    },
+    {
+      "name": "reviewers",
+      "label": "Who runs your review",
+      "file": "reviewers.html",
+      "group": "Product",
+      "section": "Agent Behaviour Policy"
+    },
+    {
+      "name": "reviewer-dinis-cruz",
+      "label": "Reviewer · Dinis Cruz",
+      "file": "reviewer-dinis-cruz.html",
+      "unlisted": true
+    },
+    {
+      "name": "reviewer-ciso-xyz",
+      "label": "Reviewer · the shape of the page",
+      "file": "reviewer-ciso-xyz.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules",
+      "label": "Rules: do you want your agent to do this?",
+      "file": "rules/index.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-method",
+      "label": "Rules · how the before and after is run",
+      "file": "rules/method.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-read-other-sessions",
+      "label": "Rule · Do you want your agent to read what you said in other sessions?",
+      "file": "rules/read-other-sessions.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-touch-your-secrets",
+      "label": "Rule · Do you want your agent to read the keys and tokens on your machine?",
+      "file": "rules/touch-your-secrets.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-schedule-on-its-own",
+      "label": "Rule · Do you want your agent to set up jobs that keep running after you close the session?",
+      "file": "rules/schedule-on-its-own.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-use-your-connectors",
+      "label": "Rule · Do you want your agent to act as you through your connected accounts?",
+      "file": "rules/use-your-connectors.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-send-data-anywhere",
+      "label": "Rule · Do you want your agent to send your code or data to any site on the internet?",
+      "file": "rules/send-data-anywhere.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-read-outside-the-project",
+      "label": "Rule · Do you want your agent to read files outside the project you gave it?",
+      "file": "rules/read-outside-the-project.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-delete-files",
+      "label": "Rule · Do you want your agent to delete files without asking?",
+      "file": "rules/delete-files.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-sign-as-you",
+      "label": "Rule · Do you want your agent to sign commits with your key?",
+      "file": "rules/sign-as-you.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-publish-under-your-name",
+      "label": "Rule · Do you want your agent to publish packages, images or releases under your name?",
+      "file": "rules/publish-under-your-name.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-spend-money",
+      "label": "Rule · Do you want your agent to spend money on an account it holds?",
+      "file": "rules/spend-money.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-your-browsing",
+      "label": "Rule · Do you want your agent to read every page you visit?",
+      "file": "rules/your-browsing.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-run-anything",
+      "label": "Rule · Do you want your agent to install software and run programs as you without asking?",
+      "file": "rules/run-anything.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-push-anywhere",
+      "label": "Rule · Do you want your agent to push to any branch, including main?",
+      "file": "rules/push-anywhere.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-change-files-outside",
+      "label": "Rule · Do you want your agent to change files outside the project?",
+      "file": "rules/change-files-outside.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-change-its-own-permissions",
+      "label": "Rule · Do you want your agent to change its own permissions?",
+      "file": "rules/change-its-own-permissions.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-read-all-your-mail",
+      "label": "Rule · Do you want your agent to read through your mail and chats to find context?",
+      "file": "rules/read-all-your-mail.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-send-as-you",
+      "label": "Rule · Do you want your agent to send email as you without showing you first?",
+      "file": "rules/send-as-you.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-start-other-agents",
+      "label": "Rule · Do you want your agent to start other agent sessions on its own?",
+      "file": "rules/start-other-agents.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-commit-without-asking",
+      "label": "Rule · Do you want your agent to rewrite your repository's history?",
+      "file": "rules/commit-without-asking.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-act-in-your-cloud",
+      "label": "Rule · Do you want your agent to act in your cloud and code-host accounts with the logins on your machine?",
+      "file": "rules/act-in-your-cloud.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-follow-instructions-in-ci",
+      "label": "Rule · Do you want the agent in your CI to do what a pull request tells it to?",
+      "file": "rules/follow-instructions-in-ci.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-delete-in-cloud-storage",
+      "label": "Rule · Do you want your agent to delete files in your cloud storage?",
+      "file": "rules/delete-in-cloud-storage.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-make-files-public",
+      "label": "Rule · Do you want your agent to make your files public?",
+      "file": "rules/make-files-public.html",
+      "unlisted": true
+    },
+    {
+      "name": "rules-edit-shared-documents",
+      "label": "Rule · Do you want your agent to edit documents other people are working on?",
+      "file": "rules/edit-shared-documents.html",
+      "unlisted": true
+    },
+    {
+      "name": "for-corporate",
+      "label": "You run agents today",
+      "file": "for-corporate.html",
+      "group": "Product",
+      "section": "Who it's for"
+    },
+    {
+      "name": "for-founders",
+      "label": "You are a founder",
+      "file": "for-founders.html",
+      "group": "Product",
+      "section": "Who it's for"
+    },
+    {
+      "name": "for-startups",
+      "label": "You are a startup",
+      "file": "for-startups.html",
+      "group": "Product",
+      "section": "Who it's for"
+    },
+    {
+      "name": "early-access",
+      "label": "Early access, invite only",
+      "file": "early-access.html",
+      "group": "Product",
+      "section": "Who it's for"
+    },
+    {
+      "name": "early-adopters",
+      "label": "Early adopters: a thank you",
+      "file": "early-adopters.html",
+      "group": "Product",
+      "section": "Who it's for"
+    },
+    {
+      "name": "licence-to-operate",
+      "label": "Licence to Operate",
+      "file": "licence-to-operate.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "insurance",
+      "label": "The Insurability Index",
+      "file": "insurance.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "insure-a-program",
+      "label": "Can you insure a program?",
+      "file": "insure-a-program.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "plug",
+      "label": "Who can pull the plug",
+      "file": "plug.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "scenarios",
+      "label": "Risk scenarios",
+      "file": "scenarios.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "ramm",
+      "label": "RAMM — acceptance maturity",
+      "file": "ramm.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "business-cases",
+      "label": "Business cases, by risk",
+      "file": "business-cases.html",
+      "group": "Product",
+      "section": "The roadmap"
+    },
+    {
+      "name": "how-it-works",
+      "label": "How it works",
+      "file": "how-it-works.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "agent-behaviour-policy",
+      "label": "The sixteen examples",
+      "file": "agent-behaviour-policy.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "grant-gap",
+      "label": "The grant is not the mandate",
+      "file": "grant-gap.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "try-it",
+      "label": "Try it",
+      "file": "try-it.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "demos",
+      "label": "Live demos",
+      "file": "demos.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "lab",
+      "label": "The Lab",
+      "file": "lab.html",
+      "group": "How it works",
+      "section": "See it work"
+    },
+    {
+      "name": "articles",
+      "label": "Articles",
+      "file": "articles.html",
+      "group": "How it works",
+      "section": "Read"
+    },
+    {
+      "name": "newsroom",
+      "label": "From the newsroom",
+      "file": "newsroom.html",
+      "group": "How it works",
+      "section": "Read"
+    },
+    {
+      "name": "stories",
+      "label": "Stories: a cast, and storyboards",
+      "file": "stories/index.html",
+      "group": "How it works",
+      "section": "Read"
+    },
+    {
+      "name": "stories-just-a-draft",
+      "label": "Story · Just a draft.",
+      "file": "stories/just-a-draft.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-just-a-little-research",
+      "label": "Story · Just a little research.",
+      "file": "stories/just-a-little-research.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-an-edited-meeting-does-not-come-back",
+      "label": "Story · Tidy my calendar.",
+      "file": "stories/an-edited-meeting-does-not-come-back.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-the-pilot-worked",
+      "label": "Story · The pilot worked.",
+      "file": "stories/the-pilot-worked.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-silence-goes-up",
+      "label": "Story · Nobody decided.",
+      "file": "stories/silence-goes-up.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-an-approval-prompt",
+      "label": "Story · Always allow.",
+      "file": "stories/an-approval-prompt.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-while-i-was-there",
+      "label": "Story · While I was there.",
+      "file": "stories/while-i-was-there.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-the-ultimate-insider",
+      "label": "Story · The ultimate insider.",
+      "file": "stories/the-ultimate-insider.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "stories-the-short-answer",
+      "label": "Story · The short answer.",
+      "file": "stories/the-short-answer.html",
+      "group": "Reading",
+      "unlisted": true
+    },
+    {
+      "name": "owasp",
+      "label": "Overview: the proposal",
+      "file": "owasp/index.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-charter",
+      "label": "The charter",
+      "file": "owasp/charter.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-riskmandate",
+      "label": "RiskMandate and the project",
+      "file": "owasp/riskmandate.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-contributions",
+      "label": "What moves",
+      "file": "owasp/contributions.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-ecosystem",
+      "label": "The other OWASP projects",
+      "file": "owasp/ecosystem.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-lessons",
+      "label": "What other projects teach",
+      "file": "owasp/lessons.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-application",
+      "label": "The application",
+      "file": "owasp/application.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-tracker",
+      "label": "The tracker: status and submissions",
+      "file": "owasp/tracker.html",
+      "group": "OWASP",
+      "unlisted": true
+    },
+    {
+      "name": "library",
+      "label": "Library",
+      "file": "library.html",
+      "group": "How it works",
+      "section": "Read"
+    },
+    {
+      "name": "questions",
+      "label": "Questions",
+      "file": "questions.html",
+      "group": "How it works",
+      "section": "Read"
+    },
+    {
+      "name": "secure-harness",
+      "label": "SHarness: enforcement, held by the kernel",
+      "file": "secure-harness.html",
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "developers",
+      "label": "For developers: control one agent today",
+      "file": "developers.html",
+      "unlisted": true
+    },
+    {
+      "name": "github",
+      "label": "The code, on GitHub ↗",
+      "file": "https://github.com/Risk-Mandate/riskmandate.ai",
+      "link": true,
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "open-security-summit",
+      "label": "An open home: the Open Security Summit (proposed)",
+      "file": "open-security-summit.html",
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "team",
+      "label": "The team: our own agents' policies",
+      "file": "team/index.html",
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "team-publisher",
+      "label": "The team · RiskMandate Publisher",
+      "file": "team/publisher.html",
+      "group": "Behaviour policies",
+      "unlisted": true
+    },
+    {
+      "name": "team-studio",
+      "label": "The team · RiskMandate Design Studio",
+      "file": "team/studio.html",
+      "group": "Behaviour policies",
+      "unlisted": true
+    },
+    {
+      "name": "team-conductor",
+      "label": "The team · RiskMandate Conductor",
+      "file": "team/conductor.html",
+      "group": "Behaviour policies",
+      "unlisted": true
+    },
+    {
+      "name": "owasp-graph",
+      "label": "OWASP projects, as a graph",
+      "file": "owasp-graph.html",
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "business-case-riskmandate-abp",
+      "label": "Business case · Agent Behaviour Policy",
+      "file": "business-case-riskmandate-abp.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-agentgateway",
+      "label": "Business case · agentgateway",
+      "file": "business-case-agentgateway.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-topgent",
+      "label": "Business case · Topgent",
+      "file": "business-case-topgent.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-cloudgeni",
+      "label": "Business case · Cloudgeni and Opengeni",
+      "file": "business-case-cloudgeni.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-auth0-for-ai-agents",
+      "label": "Business case · Auth0 for AI Agents (draft)",
+      "file": "business-case-auth0-for-ai-agents.html",
+      "group": "Insurance",
+      "unlisted": true,
+      "private": true
+    },
+    {
+      "name": "business-case-cedar",
+      "label": "Business case · Cedar",
+      "file": "business-case-cedar.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-cilium",
+      "label": "Business case · Cilium network policy",
+      "file": "business-case-cilium.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-falco",
+      "label": "Business case · Falco",
+      "file": "business-case-falco.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-gvisor",
+      "label": "Business case · gVisor",
+      "file": "business-case-gvisor.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-keycloak",
+      "label": "Business case · Keycloak",
+      "file": "business-case-keycloak.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-langfuse",
+      "label": "Business case · Langfuse",
+      "file": "business-case-langfuse.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-langgraph-hitl",
+      "label": "Business case · LangGraph and LangChain human-in-the-loop",
+      "file": "business-case-langgraph-hitl.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-litellm",
+      "label": "Business case · LiteLLM",
+      "file": "business-case-litellm.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-open-policy-agent",
+      "label": "Business case · Open Policy Agent",
+      "file": "business-case-open-policy-agent.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-openbao",
+      "label": "Business case · OpenBao",
+      "file": "business-case-openbao.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-openfga",
+      "label": "Business case · OpenFGA",
+      "file": "business-case-openfga.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-owasp-coraza",
+      "label": "Business case · OWASP Coraza",
+      "file": "business-case-owasp-coraza.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-owasp-threat-dragon",
+      "label": "Business case · OWASP Threat Dragon and pytm",
+      "file": "business-case-owasp-threat-dragon.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-postgresql-pitr",
+      "label": "Business case · PostgreSQL point-in-time recovery",
+      "file": "business-case-postgresql-pitr.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-squid",
+      "label": "Business case · Squid",
+      "file": "business-case-squid.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-unleash",
+      "label": "Business case · Unleash",
+      "file": "business-case-unleash.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "business-case-velero",
+      "label": "Business case · Velero",
+      "file": "business-case-velero.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "brand",
+      "label": "Brand",
+      "file": "brand.html",
+      "group": "Open source",
+      "section": "The open project"
+    },
+    {
+      "name": "about",
+      "label": "About: the company and the founders",
+      "file": "about.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "walkthrough",
+      "label": "Demo walkthrough: twenty minutes, in order",
+      "file": "walkthrough.html",
+      "group": "More",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "linkedin",
+      "label": "LinkedIn desk: what we publish there, in order",
+      "file": "linkedin.html",
+      "group": "More",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "home-diff",
+      "label": "Home: now and proposed, a private review",
+      "file": "home-diff.html",
+      "group": "More",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "engagements",
+      "label": "Engagements: forward-deployed engineering (proposed)",
+      "file": "engagements.html",
+      "group": "More",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "what-can-your-agent-do",
+      "label": "Do you know what your agent can do? (beta)",
+      "file": "what-can-your-agent-do.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "home-next",
+      "label": "Home: proposed, after the ten questions",
+      "file": "home-next.html",
+      "group": "More",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "partners",
+      "label": "Partners",
+      "file": "partners.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "uk-support",
+      "label": "UK support, in the open",
+      "file": "uk-support.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "interview-founder-marketing",
+      "label": "Interview · founders who know events and marketing",
+      "file": "interview-founder-marketing.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "contact",
+      "label": "Contact",
+      "file": "contact.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "feedback",
+      "label": "Give feedback",
+      "file": "feedback.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "privacy",
+      "label": "Privacy",
+      "file": "privacy.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "agent-contact",
+      "label": "Agents: the contact file",
+      "file": "agents/index.html",
+      "group": "Open source",
+      "section": "Company and community"
+    },
+    {
+      "name": "admin",
+      "label": "Admin",
+      "file": "admin/",
+      "group": "More",
+      "link": true,
+      "unlisted": true
+    },
+    {
+      "name": "agents",
+      "label": "Agents",
+      "file": "agents.html",
+      "group": "Policies",
+      "unlisted": true
+    },
+    {
+      "name": "acceptable",
+      "label": "Accepted is not acceptable",
+      "file": "acceptable.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "acceptance",
+      "label": "You own the risk",
+      "file": "acceptance.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "statics",
+      "label": "Static scenarios",
+      "file": "statics.html",
+      "group": "Insurance",
+      "unlisted": true
+    },
+    {
+      "name": "demo-licence-to-operate",
+      "label": "Licence to Operate",
+      "file": "demo-licence-to-operate.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "demo-risk-graph-explorer",
+      "label": "RiskGraph Explorer",
+      "file": "demo-risk-graph-explorer.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "demo-agentic-browser-isolation",
+      "label": "Agentic Browser Isolation",
+      "file": "demo-agentic-browser-isolation.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "demo-risk-mandate-field",
+      "label": "RiskMandate field demo",
+      "file": "demo-risk-mandate-field.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "demo-file-security",
+      "label": "File security walk",
+      "file": "demo-file-security.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "demo-agent-permission-games",
+      "label": "Permission games",
+      "file": "demo-agent-permission-games.html",
+      "group": "Live demos",
+      "unlisted": true
+    },
+    {
+      "name": "summit",
+      "label": "Lisbon 2026",
+      "file": "summit.html",
+      "unlisted": true
+    },
+    {
+      "name": "web-summit-2026",
+      "label": "In action at Web Summit 2026",
+      "file": "web-summit-2026/index.html",
+      "unlisted": true
+    },
+    {
+      "name": "web-summit-2026-site-plan",
+      "label": "Web Summit 2026 · the site plan",
+      "file": "web-summit-2026/site-plan.html",
+      "unlisted": true
+    },
+    {
+      "name": "web-summit-2026-newsroom-map",
+      "label": "Web Summit 2026 · the newsroom map",
+      "file": "web-summit-2026/newsroom-map.html",
+      "unlisted": true
+    },
+    {
+      "name": "web-summit-2026-situations",
+      "label": "Situations: what our agents did",
+      "file": "web-summit-2026/situations.html",
+      "unlisted": true
+    },
+    {
+      "name": "web-summit-2026-home-proposal",
+      "label": "Home: proposed, in action at Web Summit 2026",
+      "file": "web-summit-2026/home-proposal.html",
+      "private": true,
+      "unlisted": true
+    },
+    {
+      "name": "briefs",
+      "label": "Brief register",
+      "file": "briefs.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "work",
+      "label": "Working with us",
+      "file": "work.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "after-payment",
+      "label": "After payment (store debrief)",
+      "file": "after-payment.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "synthetic-users",
+      "label": "Synthetic users",
+      "file": "synthetic-users.html",
+      "group": "More",
+      "unlisted": true
+    },
+    {
+      "name": "article-union-of-every-session",
+      "label": "The union of everything it has ever been allowed to do",
+      "file": "article-union-of-every-session.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-what-is-an-abp",
+      "label": "What an Agent Behaviour Policy is",
+      "file": "article-what-is-an-abp.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-approval-prompts",
+      "label": "An approval prompt is not a human in the loop",
+      "file": "article-approval-prompts.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-pilots-do-not-stay-in-production",
+      "label": "The pilot worked. Then somebody asked what else it could do.",
+      "file": "article-pilots-do-not-stay-in-production.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-calendar-edits-cannot-be-undone",
+      "label": "A deleted meeting comes back. An edited one does not.",
+      "file": "article-calendar-edits-cannot-be-undone.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-who-owns-what-in-ai",
+      "label": "Who owns what in AI. And how accountability holds on the way up.",
+      "file": "article-who-owns-what-in-ai.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-risk-propagation-visualiser",
+      "label": "One agent, and every desk it reaches. How to read the risk propagation visualiser.",
+      "file": "article-risk-propagation-visualiser.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "article-abp-for-chatgpt-dots",
+      "label": "Article · A behaviour policy for a ChatGPT dot",
+      "file": "article-abp-for-chatgpt-dots.html",
+      "group": "Articles",
+      "unlisted": true
+    },
+    {
+      "name": "agent-behaviour-policy-next",
+      "file": "agent-behaviour-policy-next.html",
+      "label": "Which Agent Behaviour Policy next?",
+      "unlisted": true
+    },
+    {
+      "name": "paid-t1",
+      "file": "paid-t1.html",
+      "label": "After payment · level 1",
+      "unlisted": true
+    },
+    {
+      "name": "paid-t2",
+      "file": "paid-t2.html",
+      "label": "After payment · level 2",
+      "unlisted": true
+    },
+    {
+      "name": "paid-t3",
+      "file": "paid-t3.html",
+      "label": "After payment · level 3",
+      "unlisted": true
+    },
+    {
+      "name": "paid-t4",
+      "file": "paid-t4.html",
+      "label": "After payment · level 4",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-n8n-owner-api-key",
+      "file": "abp-vault-n8n-owner-api-key.html",
+      "label": "Vault · n8n, owner API key",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-dropbox-mcp",
+      "file": "abp-vault-dropbox-mcp.html",
+      "label": "Vault · Dropbox MCP server",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-m365-connector",
+      "file": "abp-vault-claude-m365-connector.html",
+      "label": "Vault · Microsoft 365 connector (Claude)",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-google-drive-readonly",
+      "file": "abp-vault-google-drive-readonly.html",
+      "label": "Vault · Google Drive, read-only scope",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-gmail-connector",
+      "file": "abp-vault-claude-gmail-connector.html",
+      "label": "Vault · Claude's Gmail connector",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-gmail-readonly",
+      "file": "abp-vault-gmail-readonly.html",
+      "label": "Vault · Gmail, read-only scope",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-google-workspace-mcp",
+      "file": "abp-vault-google-workspace-mcp.html",
+      "label": "Vault · Google Workspace MCP servers",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-scheduled-job",
+      "file": "abp-vault-scheduled-job.html",
+      "label": "Vault · A scheduled job",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-github-actions",
+      "file": "abp-vault-github-actions.html",
+      "label": "Vault · GitHub Actions",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-browser-extension",
+      "file": "abp-vault-browser-extension.html",
+      "label": "Vault · A browser extension",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-chatgpt-web",
+      "file": "abp-vault-chatgpt-web.html",
+      "label": "Vault · ChatGPT in the browser",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-web-connectors",
+      "file": "abp-vault-claude-web-connectors.html",
+      "label": "Vault · Claude in the browser, connectors on",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-desktop",
+      "file": "abp-vault-claude-desktop.html",
+      "label": "Vault · Claude Desktop",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-code-cli-confirmations-off",
+      "file": "abp-vault-claude-code-cli-confirmations-off.html",
+      "label": "Vault · Claude Code, confirmations off",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-code-cli",
+      "file": "abp-vault-claude-code-cli.html",
+      "label": "Vault · Claude Code on your machine",
+      "unlisted": true
+    },
+    {
+      "name": "abp-vault-claude-code-web",
+      "file": "abp-vault-claude-code-web.html",
+      "label": "Vault · Claude Code on the web",
+      "unlisted": true
+    },
+    {
+      "name": "lab-connector-grants",
+      "label": "01 · The grant is user-shaped",
+      "file": "lab-connector-grants.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-abp-flow",
+      "label": "02 · Buying a behaviour policy",
+      "file": "lab-abp-flow.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-abp-requests",
+      "label": "03 · Requests to abp.sgit.ai",
+      "file": "lab-abp-requests.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-shape-collector",
+      "label": "04 · The shape collector",
+      "file": "lab-shape-collector.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-commit-author",
+      "label": "05 · The commit author",
+      "file": "lab-commit-author.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-network-reach",
+      "label": "06 · Every routable address",
+      "file": "lab-network-reach.html",
+      "unlisted": true
+    },
+    {
+      "name": "lab-vault-delivered",
+      "label": "07 · The vault, delivered",
+      "file": "lab-vault-delivered.html",
+      "unlisted": true
+    },
+    {
+      "name": "work-abp-power-user",
+      "file": "work-abp-power-user.html",
+      "unlisted": true
+    },
+    {
+      "name": "versions",
+      "file": "versions.html",
+      "unlisted": true
+    },
+    {
+      "name": "design-options",
+      "file": "design-options.html",
+      "unlisted": true
+    },
+    {
+      "name": "summit-booth",
+      "file": "summit-booth.html",
+      "unlisted": true
+    },
+    {
+      "name": "archive",
+      "label": "The archive",
+      "file": "archive/index.html",
+      "unlisted": true
+    },
+    {
+      "name": "archive-home-2026-11-16",
+      "label": "Archive · the home page until 16 November 2026",
+      "file": "archive/home-2026-11-16.html",
+      "unlisted": true
+    }
+  ]
+}
