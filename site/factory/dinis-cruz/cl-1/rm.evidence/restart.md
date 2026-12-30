@@ -4,6 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Licensed** since 30 Dec 2026, 15:13 UTC, with conditions: licence/licence.json. Every commit carries `Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json`. I may make ONE private lane, and hand in runs on branches cl-1/rm-<number> of Issues__RiskMandate. Never the public vault.
+- **What Dinis pastes here is public:** "note that everything that i will paste here is public and can be published" (Dinis Cruz, in this session, 30 December 2026, 15:31:57 UTC, event 3ed1d1d0-966c-4da1-aecd-9a6e7890f919). He drops the debriefs of his tries here; cl-1.rm.conductor gets about 25 lines of each. Keys, and names of other people, never.
 - **Nothing from the lane in any file,** before Dinis has said yes here to the exact words.
 - **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, s6u7z8er, which replaces agqn1h1i. I deleted my copy of its key, and open no sealed copy again.
 - **Each run:** a pull request to Issues__RiskMandate, files only in issues/rm-102/work/, `Account: DinisCruz` on each commit. cl-1.security.semgrep looks at the folder, cl-1.rm.conductor puts it in the vault.
