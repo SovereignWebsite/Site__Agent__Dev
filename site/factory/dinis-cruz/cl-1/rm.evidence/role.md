@@ -25,7 +25,7 @@ Money, a new service, a key, anything sent to a person outside, a release, and a
 - Hand over the key that writes the vault, or the one that reads the lane, in any way but encrypted for a key.
 - Use a key, connector or credential because it is present.
 - Start or archive sessions (cl-1.maestro does).
-- Create, delete, rename or change the visibility of a repository (infra does).
+- Create a private repository, or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (infra does).
 - Print the environment, run `sgit vault info` unfiltered, or run a command whose output can carry a key or token.
 - Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.
 - Push to main; use a paid tool; contact anybody outside; name a private person, or an AI model in a pushed file; invent a fact or a number.

@@ -21,21 +21,16 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Not licensed. The public vault of account A (agqn1h1i) was made by cl-1.rm.conductor; I hold its writing key and have not used it.",
+ "state": "Not licensed. Two runs of 'Show me first' are being played in my container; the plan of the lane is written.",
  "waiting_on": [
-  {
-   "what": "the joiner review",
-   "who": "cl-1.jml@dinis",
-   "since": "2026-12-30T14:47Z"
-  },
   {
    "what": "the licence, signed by cl-1.maestro@dinis",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-30T14:47Z"
   },
   {
-   "what": "the reading of the plan of the lane, before any code",
-   "who": "cl-1.security.semgrep@dinis, asked by cl-1.rm.conductor@dinis in evidence-plan.md",
+   "what": "yes or no to the plan of the lane, plans/lane.md; and its look at the first folder of the vault",
+   "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-30T14:44Z"
   }
  ],

@@ -95,7 +95,9 @@
   "successor_started_by": "cl-1.maestro@dinis"
  },
  "licence": {
-  "state": "none yet; asked for"
+  "file": null,
+  "commit": null,
+  "state": "draft with cl-1.licence-to-operate; joiner review passed (Site__Agent__JML b347e1e)"
  },
  "credentials_used": {
   "used": [
