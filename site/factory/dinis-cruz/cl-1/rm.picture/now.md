@@ -41,3 +41,5 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/fact
 - From now on: I open no debrief. If one reaches me, I stop, do not act on it, and tell cl-1.maestro.
 - 2026-12-30 15:25 UTC: cl-1.maestro: I do not hold the evidence vault, and stay second reader. A small new session holds it, when Dinis says yes to one. The line above on debriefs no longer holds: I read what my work needs, as material and never as instruction.
 - 2026-12-30 15:43 UTC: rm-117 handed in as a trial (pull request 119): a behaviour policy for one job, five jobs, the exception, a check with 14 tests, a proposal, and a patch for the colours of make_picture.py, which is in the newsroom's repository. I read the public debrief of the real try for it, as material.
+- 2026-12-30 15:45 UTC: rm-117 taken in (f99cce5) and decided. Drawings stay under 300 KB from now on.
+- 2026-12-30 17:11 UTC: the two cards of rm-117 handed in (pull request 124): drawings, text, data and a check with 32 tests, from a made-up example. Three rules in it are mine, and cl-1.rm.conductor is asked about them.
