@@ -5,19 +5,19 @@ By cl-1.rm.site@dinis, 30 December 2026. **Not pushed.** For SovereignWebsite/Si
 ```
 git checkout e94f66b && git apply --index <this folder>/page.patch
 # into site/pictures/: the five files below. Then:
-git add -A && git write-tree        # 4790c0ddd6bc9f04a9074d10401eee509e453cc3
+git add -A && git write-tree        # f4e39ddce789b393bf111d5a9058f94aef86bcf7
 bash tools/check.sh                 # passes
 ```
 
-`page.patch`: SHA-256 `5ff78dfe87a38fcc868903f69c1e3425661ba97bcf6b5d8ee8719112f71a211f`. My public key goes in before it, in a commit of its own, and is not in this tree.
+`page.patch`: SHA-256 `3b3314bac0747d9d63273958fcae60ed1154778c6ef9f2d72f92f7f941fadbec`. My public key goes in before it, in a commit of its own, and is not in this tree.
 
-| Picture | SHA-256 | From |
+| Where it goes | SHA-256 | From |
 |---|---|---|
-| one-job-v6.png | 823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46 | Site__Agent__Conductor, site/factory/dinis-cruz/cl-1/rm/try/ |
-| interview-me.png | 8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a | the same |
-| claude-in-gmail-v2.png | b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063 | the same |
-| just-a-chat__chatgpt.png, version 7 | 94bc476995d84b7fc56fb9f5a6a5db8d7cb5a33c22c85f56694c73d38148cb52 | riskmandate.ai 65420365, site/assets/just-a-chat/ |
-| just-a-chat__claude.png, version 7 | ce446af0b1c60899aca2302eb298781c52fa9f3aed171209d8558aa1fd1b70e1 | the same |
+| site/pictures/one-job-v6.png | 823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46 | Site__Agent__Conductor, site/factory/dinis-cruz/cl-1/rm/try/ |
+| site/pictures/interview-me.png | 8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a | the same |
+| site/pictures/claude-in-gmail-v2.png | b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063 | the same |
+| site/pictures/just-a-chat__chatgpt.png, version 7 | 94bc476995d84b7fc56fb9f5a6a5db8d7cb5a33c22c85f56694c73d38148cb52 | riskmandate.ai 65420365, site/assets/just-a-chat/ |
+| site/pictures/just-a-chat__claude.png, version 7 | ce446af0b1c60899aca2302eb298781c52fa9f3aed171209d8558aa1fd1b70e1 | the same |
 
 ## New since draft 2, which was read at 7412654
 
@@ -38,7 +38,7 @@ bash tools/check.sh                 # passes
 
 ## To decide
 
-`site/policy/abp.json` of the new repository lets its keeper change `site/**`, `docs/**` and `README.md` only. **`tools/` and `tests/` are not in it.** This patch needs both, so that needs the owner's yes, or the policy changes first.
+`site/policy/abp.json` of the new repository lets its keeper change `site/**`, `docs/**` and `README.md` only. **`tools/` and `tests/` are not in it.** The page needs both. `policy.patch` adds the two lines. It goes in only with Dinis's yes in my session, as a commit of its own that names his words.
 
 ## Checked, in Chromium only
 

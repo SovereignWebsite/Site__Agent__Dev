@@ -3770,16 +3770,16 @@ index 0000000..9b86139
 +})().catch(e => { console.error('FAIL', e); process.exit(1) })
 diff --git a/tests/page.test.mjs b/tests/page.test.mjs
 new file mode 100644
-index 0000000..fca627f
+index 0000000..0707398
 --- /dev/null
 +++ b/tests/page.test.mjs
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,57 @@
 +// What can be said of the page without a browser. The browser tests are in tests/browser/. Apache 2.0.
 +import assert from 'node:assert/strict'
 +import { test } from 'node:test'
 +import { execFileSync } from 'node:child_process'
 +import { generateKeyPairSync, createHash } from 'node:crypto'
-+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
++import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 +import os from 'node:os'
 +import path from 'node:path'
 +import * as F from '../site/app/config.mjs'
@@ -3822,6 +3822,9 @@ index 0000000..fca627f
 +    assert.equal(r.tries.length, 1); assert.deepEqual(r.tries[0].faults, []); assert.equal(r.apart.unknown, 1); assert.equal(Object.values(r.apart).reduce((a, b) => a + b), 3)
 +    const out = mkdtempSync(path.join(os.tmpdir(), 'rm-try-')); try { const say = (await R.writeTries(r, out)).join('\n'); assert.match(say, /STOP: something looks like a key/); assert.doesNotMatch(say, /quiet|sk-made/); assert.deepEqual(readdirSync(path.join(out, t.id)).sort(), ['01.md', 'record.json']) } finally { rmSync(out, { recursive: true }) }
 +    const old = await R.readTries({ messages, pinned: { ...pinned, made: now - 91 * 86400e3 }, privateKey, me }); assert.equal(old.tries.length, 0); assert.equal(old.apart['after its 90 days'], 2)
++})
++test('a file with a secret is read as it is, and not when others can read it', async () => {
++    const d = mkdtempSync(path.join(os.tmpdir(), 'rm-try-')), f = path.join(d, 'pass'); try { writeFileSync(f, ' ends in a space \n', { mode: 0o600 }); assert.equal(await R.secretFrom(f), ' ends in a space '); chmodSync(f, 0o640); if (process.platform !== 'win32') await assert.rejects(R.secretFrom(f), /Others on this machine/); await assert.rejects(R.secretFrom(path.join(d, 'none')), /not there/) } finally { rmSync(d, { recursive: true }) }
 +})
 +test('the set-up picture is made for the reader of the page only, and not for an old key', async () => {
 +    const pem = (t, o) => generateKeyPairSync(t, o).publicKey.export({ type: 'spki', format: 'pem' }), bundle = { label: 'cl-1.rm.evidence@dinis', encrypt: pem('rsa', { modulusLength: 4096 }), sign: pem('ec', { namedCurve: 'P-256' }) }
@@ -3913,10 +3916,10 @@ index 0000000..f00c3ce
 +6bd46edbd6b2b88125ad8c25f165a72f1a00cb090635848a5557c5d99bd3edb4 /assets/secret/picture.mjs 4418
 diff --git a/tools/reader.mjs b/tools/reader.mjs
 new file mode 100644
-index 0000000..6c3b71d
+index 0000000..f5b1722
 --- /dev/null
 +++ b/tools/reader.mjs
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,122 @@
 +#!/usr/bin/env node
 +/* reader.mjs: the tools of the one who reads the lane of this page (cl-1.rm.evidence@dinis). It asks no server, holds no key and no token: they come from files that you name.
 + * It never prints a token, a key, a name of a file or a word of a try. Those are material, and stand in the folder that it writes.
@@ -3931,7 +3934,7 @@ index 0000000..6c3b71d
 + *     A whole try goes to <out>/<its number>/: record.json, and its files as 01.md, 02.png ... A closed file is written as 03.closed, and nothing looks into it.
 + *     A try with a fault is not written. One that is there already is not written again.
 + * card with --picture, and setup, need Playwright: the drawing is read and made in a browser without a network. Apache 2.0. */
-+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
++import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises'
 +import { existsSync } from 'node:fs'
 +import { createPrivateKey } from 'node:crypto'
 +import { createRequire } from 'node:module'
@@ -3947,6 +3950,12 @@ index 0000000..6c3b71d
 +const b64 = b => Buffer.from(b).toString('base64'), un = s => new Uint8Array(Buffer.from(s, 'base64')), der = pem => un(pem.replace(/-----[^-]+-----|\s/g, ''))
 +export class ReaderError extends Error {}
 +const stop = m => { throw new ReaderError(m) }
++
++/** A key, a passphrase or a token, from its file: only the end of the last line is taken off, and nobody else on this machine may read the file (cl-1.security.semgrep). */
++export async function secretFrom(file) {
++    const s = await stat(file).catch(() => stop('A file with a key, a passphrase or a token is not there.')); if (process.platform !== 'win32' && s.mode & 0o077) stop('Others on this machine can read a file with a key, a passphrase or a token. Write: chmod 600 <the file>')
++    return (await readFile(file, 'utf8')).replace(/\r?\n$/, '')
++}
 +
 +/** A page in a browser that can reach nothing: only the files of site/, at an address that does not exist. */
 +async function inBrowser(f) {
@@ -4023,11 +4032,11 @@ index 0000000..6c3b71d
 +        console.log(`name: ${p.name}\nmade: ${new Date(p.made).toISOString()}\nkey: ${p.fingerprint}\nsigns: ${p.signing_fingerprint}`)
 +        if (a.pin) { await writeFile(a.pin, JSON.stringify(p, null, 1) + '\n', { mode: 0o600, flag: 'wx' }); console.log('pinned') }
 +    } else if (what === 'setup') {
-+        const pinned = await json('pinned'), out = need('out'), png = await setupPicture({ pinned, token: await text('token-file'), bundle: await bundleOf() })
++        const pinned = await json('pinned'), out = need('out'), png = await setupPicture({ pinned, token: await secretFrom(need('token-file')), bundle: await bundleOf() })
 +        await writeFile(out, png, { mode: 0o600, flag: 'wx' }); console.log(`written: the set-up picture for ${pinned.fingerprint}, lane ${LANE.vault}`)
 +    } else if (what === 'read') {
 +        const pinned = await json('pinned'), bundle = await bundleOf(); await theReader(bundle)
-+        const privateKey = await openKey(await text('key-file'), a['pass-file'] ? await text('pass-file') : undefined), me = await subtle.importKey('spki', der(bundle.encrypt), RSA, true, ['encrypt'])
++        const privateKey = await openKey(await secretFrom(need('key-file')), a['pass-file'] ? await secretFrom(a['pass-file']) : undefined), me = await subtle.importKey('spki', der(bundle.encrypt), RSA, true, ['encrypt'])
 +        const dir = need('messages'), messages = []; for (const f of (await readdir(dir, { withFileTypes: true })).filter(f => f.isFile()).map(f => f.name).sort()) { const s = (await readFile(path.join(dir, f), 'utf8')).trim(); let j = null; if (s.startsWith('{')) try { j = JSON.parse(s) } catch { /* damaged: counted below */ } messages.push(j ? j.content ?? j.payload : s) }
 +        console.log((await writeTries(await readTries({ messages, pinned, privateKey, me }), need('out'))).join('\n'))
 +    } else stop('node tools/reader.mjs card ... | setup ... | read ... (see the top of this file)')

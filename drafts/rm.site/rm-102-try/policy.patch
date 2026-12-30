@@ -1,0 +1,13 @@
+diff --git a/site/policy/abp.json b/site/policy/abp.json
+index 5a3035b..5a8ee59 100644
+--- a/site/policy/abp.json
++++ b/site/policy/abp.json
+@@ -11,6 +11,8 @@
+       "may_change": [
+         "site/**",
+         "docs/**",
++        "tools/**",
++        "tests/**",
+         "README.md"
+       ],
+       "needs_owner_yes": [
