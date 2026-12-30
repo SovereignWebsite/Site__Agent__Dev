@@ -15,10 +15,15 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#843 follow-ups: send-843-early 020d21f8a with the conductor and security.",
-  "updated": "2026-12-30T14:47:23Z",
+  "state": "#950 problem 3: send-950-password 08e9ddf66 with the conductor.",
+  "updated": "2026-12-30T15:11:50Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T15:11:50Z",
+      "text": "Adding a contact from the send box keeps what you typed; Send a password shows the way to one person (#950)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-950-password"
+    },
     {
       "when": "2026-12-30T14:47:23Z",
       "text": "A friend kept before your first key goes into your persona only within a day, and the page says who came in (#843)",
@@ -38,11 +43,6 @@
       "when": "2026-12-30T12:48:53Z",
       "text": "Words and files for a contact go signed inside the seal of their picture; the reader sees one line saying who it is from (#882)",
       "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-882-sign"
-    },
-    {
-      "when": "2026-12-30T11:05:00Z",
-      "text": "Words and files in one picture for one person, counted as one thing sent (#844, v0.2.61)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-dev-844c"
     }
   ]
 }
