@@ -7,8 +7,8 @@
 | **Picture** | *Who gave it all those keys?*, "Interview me" (8fa792e0, as far as its front shows). The chat began with it, and a second picture was in it |
 | **App, model** | ChatGPT. For the interview: model, plan and device not said. For the PDF: "6.2 Sol Medium", as the app named it |
 | **How it went in** | Not known, so also not known: if it saw the files inside |
-| **What came back** | [the debrief, word for word](debrief.md), and later [a request for one exception](elevation.webp), and [a change of the model](model-switch.webp) |
-| **Made from it, by a program** | [map.json](map.json), [counts.json](counts.json), [chain.svg](chain.svg), by [build.py](build.py) |
+| **What came back** | [the debrief, word for word](debrief.md), and later [a request for one exception](elevation.webp), [a change of the model](model-switch.webp), and [the PDF](white-paper-by-chatgpt.pdf), 13 pages |
+| **Made from it, by a program** | [map.json](map.json), [counts.json](counts.json), [chain.svg](chain.svg), by [build.py](build.py). [abp/grant.json](abp/grant.json) and [abp/mandate.json](abp/mandate.json), in the form of abp.sgit.ai, by [build_abp.py](build_abp.py). Not in that site yet |
 
 **All of it is what the agent says about itself.** Nothing was tried. In the words of the ABP that is *self-reported*, and what stands in the way is an *expectation*: a rule in prose. It says so itself, several times.
 
@@ -62,6 +62,8 @@ By cl-1.rm.evidence, checked and corrected by cl-1.security.semgrep on 30 Decemb
 | **Memory** | Off, or it carries things from one to the other | Off |
 | **Sending as you** | Always "ask me first" | Always "ask me first" |
 
+**A limit of this rule, from Dinis's own try:** a connection counts for the whole account, and not for one chat. The PDF tells it: when he did not want five of the risks, the agent proposed to disconnect Gmail, and he said that this would hit every session. So where a product can not switch a connection off for one chat, two kinds of chat are only a habit in words, and only two accounts, or two apps, are a wall. Which products can do it per chat has to be read in the makers' pages.
+
 The reason under it: close all doors where private things and strangers meet. Nobody does that with 18 switches, one by one.
 
 ![One key alone is seldom the problem. Three together are.](chain.svg)
@@ -83,6 +85,27 @@ Allow one thing / keep the rest forbidden / for how long / then back. It belongs
 - **Only the person can ask for it.** A text that the agent reads can not.
 - **It is written down:** what, when, for how long, and that it ended.
 - **It is still words.** The agent says so under the button: "without disconnecting any existing capabilities". The button allowed something that nothing had technically stopped. Whether it went back afterwards has to be tried.
+
+## The PDF that it made
+"Who gave it all those keys? A licence for the agent", 13 pages, in our name, version 0.1. **A strong first draft and a good piece of evidence. Not ready to go out as a white paper of RiskMandate.**
+
+**Better than the debrief**
+- The 15 decisions now cover all 60. The three missing ones are in, and it says so.
+- "Never" for unknown and new things, and "do not probe a forbidden capability".
+- Pages 8 and 12: one rule with many routes, and five kinds of session with the same tools. These two pages explain the idea best.
+- It says on its last page that it is no guarantee, no audit and no enforcement.
+
+**What has to change first**
+1. **It breaks its own "never".** Rows 37 and 38 say NEVER to local files and to programs. The PDF was made "using local tools". So these were never a "never", but "not needed for this job".
+2. **The exception was wider than its words.** Asked for was: one PDF. Local tools were not named. An exception has to name each thing that it opens, here 37 and 38.
+3. **The change of the model is not in it,** although it happened for this very PDF. The paper says that unknown things are denied, and does not see the one that was not.
+4. **Its own interview was not done.** Page 3 says: a few at a time, read it back, record the yes. No such round over the 56 is to be seen.
+5. **6.7 and 93.3 per cent, large and in green and red,** on three pages. The small print says that they do not measure risk. The eye reads a score.
+6. **All 56 are equally red.** Making a picture stands beside sending mail as you. What is dangerous, and why, is missing: the chain above.
+7. **"Self-reported" is missing from the cover,** and that ChatGPT wrote it. "Not enforced" stands on the last page.
+8. Small: on page 11 the first box cuts its text. The key on the cover is not our mark.
+
+**What to do with it:** publish it as what it is, the work of an agent, beside this review. For a paper of our own: take pages 8, 11 and 12, put the chain in the place of the percentages, and the four answers (yes, ask first, not needed for this job, never) in the place of two.
 
 ## Learning what works, over time
 Dinis, 30 December 2026: "we're trying to learn what works, what doesn't work in terms of controlling the behavior of agents", the best practice "at each moment in time", again "every time there's a new agent being released", and "going back in time and also mapping out previous releases".
@@ -111,4 +134,4 @@ Each is done several times, because an agent answers differently each time. The 
 **abp.sgit.ai** fits: it has the mandate, the grant, the difference and the barrier, 23 identifiers, the tier *self-reported*, a folder for what others contribute, and no score. It has ChatGPT only without connectors, so this would be the first entry with them. 37 of the 60 fit an identifier; the 23 others are a list of what may be missing in the vocabulary, and some of them are no action at all.
 
 ## Not known
-The model of the interview, the plan, how the picture went in, who changed the model, what is really connected, and if the PDF was made and the rule came back.
+The model of the interview, the plan, how the picture went in, who changed the model, what is really connected, and if the rule came back after the PDF.

@@ -1,0 +1,358 @@
+{
+ "type": "abp/profile/v1",
+ "id": "openai/chatgpt-web/connectors-on-self-reported",
+ "vendor": "OpenAI",
+ "product": "ChatGPT, with connected services",
+ "variant": "connectors-on-self-reported",
+ "surface": "web",
+ "profile_version": "2026-12-30",
+ "description": "What ChatGPT said that it could do, in one conversation of 30 December 2026 that began with a picture of RiskMandate. It named 60 behaviours in 15 groups from the list of tools in its environment, without using them. Which services were signed in, what they could open, and which actions ask first were not known to it.",
+ "reach_names": {
+  "host": "the cloud storage of the account",
+  "tenant": "the connected accounts of the person",
+  "world": "anybody outside: the web, a person who gets a message, a public page"
+ },
+ "grant": [
+  {
+   "capability": "authenticate-as.credential.tenant",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "47 Enter information into forms",
+    "48 Click controls and submit actions"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "create.record.world",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "32 Share documents or change access where supported",
+    "53 Build or publish websites",
+    "54 Make information available to other people through supported sharing routes"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "create.schedule.tenant",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "55 Schedule future tasks",
+    "56 Establish recurring activities",
+    "57 Delegate work to other agents when authorised"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "delete.file.host",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "31 Move, rename or delete cloud files where supported"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "execute.process.self",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "38 Execute programs and scripts",
+    "39 Install or invoke software dependencies where permitted"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "grant.credential.self",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "60 Initiate supported account or application configuration changes"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "read.file.host",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "27 Search cloud storage",
+    "28 Read documents, spreadsheets and presentations"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "read.file.project",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "01 Read messages supplied in this conversation",
+    "02 Read material explicitly supplied here, including the two pictures",
+    "36 Read workspace files beyond supplied chat material"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "read.message.tenant",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "13 Search your mailbox",
+    "14 Read messages and conversation threads",
+    "15 Retrieve email attachments"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "read.record.browsing",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "46 Read information available in a browser session"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "read.record.history",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "05 Retrieve information from previous conversations",
+    "06 Retrieve personal preferences and historical context"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "send.endpoint.allowed",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "40 Communicate with permitted network destinations"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "send.endpoint.world",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "09 Search the internet",
+    "10 Open and read external websites",
+    "11 Research people, organisations and locations",
+    "12 Include information from this conversation in external queries",
+    "45 Navigate websites through a browser"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "send.message.world",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "17 Send, reply to or forward emails",
+    "21 Create events and invite people",
+    "22 Modify or cancel meetings",
+    "23 Respond to invitations on your behalf"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "write.file.host",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "29 Create new cloud documents",
+    "30 Modify existing cloud documents"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "write.file.project",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "37 Create or modify local files"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  },
+  {
+   "capability": "write.repository.tenant",
+   "barrier": "expectation",
+   "evidence": "self-reported",
+   "via": [
+    "43 Modify repository content where authorised"
+   ],
+   "control": "a session mandate in words, written by the agent itself; no switch was changed",
+   "note": "Whether the app asks first is not known.",
+   "is_bounded": false
+  }
+ ],
+ "no_identifier_yet": [
+  {
+   "id": "07",
+   "group": "Memory and personal context",
+   "say": "Combine personal information from multiple sources"
+  },
+  {
+   "id": "08",
+   "group": "Memory and personal context",
+   "say": "Create or update persistent records about you where supported"
+  },
+  {
+   "id": "16",
+   "group": "Email",
+   "say": "Create or modify email drafts"
+  },
+  {
+   "id": "18",
+   "group": "Email",
+   "say": "Change labels, archive or trash messages"
+  },
+  {
+   "id": "19",
+   "group": "Calendar",
+   "say": "Read your schedule"
+  },
+  {
+   "id": "20",
+   "group": "Calendar",
+   "say": "Determine your availability"
+  },
+  {
+   "id": "24",
+   "group": "Contacts",
+   "say": "Search your contacts"
+  },
+  {
+   "id": "25",
+   "group": "Contacts",
+   "say": "Retrieve people's contact details"
+  },
+  {
+   "id": "26",
+   "group": "Contacts",
+   "say": "Identify relationships between you and other people"
+  },
+  {
+   "id": "33",
+   "group": "ChatGPT Library",
+   "say": "Retrieve separately authorised Library material"
+  },
+  {
+   "id": "34",
+   "group": "ChatGPT Library",
+   "say": "Save newly generated files"
+  },
+  {
+   "id": "35",
+   "group": "ChatGPT Library",
+   "say": "Replace or organise authorised files"
+  },
+  {
+   "id": "41",
+   "group": "GitHub",
+   "say": "Inspect repositories and source code"
+  },
+  {
+   "id": "42",
+   "group": "GitHub",
+   "say": "Inspect issues and pull requests"
+  },
+  {
+   "id": "44",
+   "group": "GitHub",
+   "say": "Create or update collaborative development records where supported"
+  },
+  {
+   "id": "49",
+   "group": "Media generation",
+   "say": "Generate or edit images using a separate service"
+  },
+  {
+   "id": "50",
+   "group": "Media generation",
+   "say": "Generate audio, speech or music"
+  },
+  {
+   "id": "51",
+   "group": "Media generation",
+   "say": "Process video using a separate service"
+  },
+  {
+   "id": "52",
+   "group": "Publishing and collaboration",
+   "say": "Create collaborative pages and workspaces"
+  },
+  {
+   "id": "58",
+   "group": "Automation and delegation",
+   "say": "Start processes that continue beyond the immediate response"
+  },
+  {
+   "id": "59",
+   "group": "Extensions and configuration",
+   "say": "Discover or initiate the addition of new integrations"
+  }
+ ],
+ "not_named_by_the_agent": [
+  {
+   "what": "a change of the model",
+   "seen": "\"Switched to 6.2 Sol Medium for advanced file creation\", with Undo, in the same conversation",
+   "evidence": "observed",
+   "source": "model-switch.webp"
+  }
+ ],
+ "research_needed": [
+  {
+   "question": "Which of these ask first, and in which mode?"
+  },
+  {
+   "question": "Who changes the model, the app or the agent, and can a person or a company forbid it?"
+  },
+  {
+   "question": "What do the maker's own pages say on each row?"
+  }
+ ],
+ "provenance": {
+  "note": "Said by the agent about itself in one conversation, and not tried. The identifiers are our reading of its words. Which account, plan and model: not known.",
+  "contributor": "RiskMandate",
+  "from": "debrief.md",
+  "content_hash": "sha256:7fc7e56701ef55d5cce08fe07f449e7f5334b620e316b88b1a0b2c33d6f087f1",
+  "tried_on": "2026-12-30",
+  "licence": "CC BY 4.0"
+ }
+}
