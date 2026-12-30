@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Made-up numbers: The five steps, week by week</title><meta name="description" content="A design for the console of riskmandate.ai."><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJpc2tNYW5kYXRlIj4KICA8dGl0bGU+Umlza01hbmRhdGU8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE3IiBmaWxsPSIjMTYxNjE1Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTkiIHN0cm9rZT0iIzFBN0Y1QSIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMy41IiBzdHJva2U9InJnYmEoMjQ3LDI0NiwyNDIsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+CiAgPGcgc3Ryb2tlPSIjMUE3RjVBIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjMyIiB5MT0iOSIgeDI9IjMyIiB5Mj0iMTQiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjUwIiB4Mj0iMzIiIHkyPSI1NSIvPgogICAgPGxpbmUgeDE9IjkiIHkxPSIzMiIgeDI9IjE0IiB5Mj0iMzIiLz4KICAgIDxsaW5lIHgxPSI1MCIgeTE9IjMyIiB4Mj0iNTUiIHkyPSIzMiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMiIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIFNGIE1vbm8sIE1lbmxvLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGN0Y2RjIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5STTwvdGV4dD4KPC9zdmc+Cg=="><style>
+:root{--bg:#F7F6F2;--bg2:#EFEDE7;--card:#FFFFFF;--ink:#0D0D0C;--canvas:#0A0A09;--text:#1A1917;--muted:#4A4845;--border:#E2DFD8;--green:#1A7F5A;--greenBg:#EBF5F0;--gold:#B45309;--fg:#F7F6F2;--line:rgba(247,246,242,.18);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.7vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:var(--green)}img{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{background:var(--card);border-bottom:1px solid var(--border)}
+.top .w{display:flex;align-items:center;gap:24px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);text-decoration:none;margin-right:auto;min-height:44px}.brand img{width:26px;height:26px}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--muted);text-decoration:none;font-size:15px;display:flex;align-items:center;min-height:44px}.top nav a:hover{color:var(--text);text-decoration:underline}
+@media(max-width:600px){.top nav a:not(:first-child){display:none}}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--green);color:var(--card);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.go:hover{background:var(--text)}
+.or{font-size:16px}.or a{display:inline-block;padding-block:10px}
+.say{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.say q{font-weight:650;font-size:18px;line-height:1.4;quotes:"\201C" "\201D"}
+.say button,.b2{justify-self:start;min-height:44px;padding:8px 18px;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:650 16px/1.2 var(--sans);cursor:pointer}
+.say button:hover,.b2:hover{background:var(--greenBg)}
+.agents{padding-block:clamp(48px,6vw,84px)}
+.agents>.w>p{color:var(--muted);max-width:62ch;margin-top:12px}
+.agents ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.agents ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.agents ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.pic{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:8px;overflow:hidden;color:var(--text);text-decoration:none;box-shadow:0 0 0 1px var(--border),0 8px 22px rgba(13,13,12,.08)}
+.pic:hover{box-shadow:0 0 0 2px var(--green),0 8px 22px rgba(13,13,12,.12)}
+.pic i{background:var(--green);color:var(--card);font:700 13px/1.25 var(--sans);padding:9px 12px}
+.pic b{font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:14px 12px 0}
+.pic span{padding:8px 12px 18px;font-size:15px;line-height:1.4;color:var(--muted)}
+.pic small{margin-top:auto;background:var(--ink);color:var(--fg);font-size:13px;line-height:1.35;padding:10px 12px}
+.not{background:var(--ink);color:var(--fg);padding-block:clamp(44px,5vw,72px)}
+.not .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px}
+.not ul{padding-left:20px;display:grid;gap:12px;max-width:62ch}.not a{color:var(--fg)}
+.not :focus-visible,.foot :focus-visible{outline-color:var(--fg)}
+.foot{background:var(--ink);color:var(--fg);border-top:1px solid var(--line);padding-block:32px;font-size:15px}
+.foot a{color:var(--fg)}.foot .w{display:grid;gap:14px}.foot code{overflow-wrap:anywhere;font-size:13px}
+.why{background:var(--bg2);padding-block:28px;font-size:16px}.why p{max-width:78ch}
+@media(max-width:800px){.not .w{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.go,.pic{transition:background .15s,box-shadow .15s}}
+main{padding-block:32px 64px}.wk{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wk p{font-weight:650;font-size:18px;min-width:13em;text-align:center}.wk button:disabled{border-color:var(--border);color:var(--muted);background:none;cursor:default}
+h1{margin-top:22px;font-size:clamp(30px,4.4vw,52px);max-width:22ch}.sub{margin-top:12px;font-size:19px;color:var(--muted);max-width:60ch}.kpi{margin-top:26px}.kpi b{display:block;font-size:56px;line-height:1;letter-spacing:-.03em}.kpi span{font-size:17px}
+.ch{position:relative;margin-top:30px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;overflow:hidden}.ch ol{list-style:none;margin:0;padding:0;position:relative}
+.st{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 150px;gap:4px 20px;align-items:center}.st b{font-size:18px;line-height:1.25}.tr{position:relative;height:22px}.tr i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:0 4px 4px 0;min-width:2px}.tr u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--text)}
+.tr.few{border:1.5px dashed var(--muted);border-radius:4px;width:44px}.st .n{font-size:20px;font-weight:700;white-space:nowrap}.go2{margin:6px 0 6px 250px;padding:5px 0;font-size:16px;color:var(--muted)}.go2.weak{color:var(--text);font-weight:700}.go2.weak span{background:var(--text);color:var(--card);border-radius:6px;padding:4px 10px;margin-right:8px;display:inline-block}
+.key{margin-top:16px;font-size:15px;color:var(--muted)}.key i{display:inline-block;width:2px;height:16px;background:var(--text);vertical-align:-3px;margin:0 6px 0 0}
+.mu{background:repeating-linear-gradient(-45deg,var(--text) 0 12px,var(--muted) 12px 24px);color:var(--card);font-weight:800;font-size:18px;padding:12px 20px;text-align:center}.mu span{background:var(--text);padding:2px 10px}.ch .mu{margin:-22px -24px 20px}.ch.made::after{content:"MADE UP";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:clamp(60px,12vw,150px);font-weight:900;color:var(--text);opacity:.07;transform:rotate(-14deg);white-space:nowrap}
+.chip{display:inline-block;background:repeating-linear-gradient(-45deg,var(--text) 0 6px,var(--muted) 6px 12px);color:var(--card);border-radius:6px;padding:4px 10px;font-size:16px;line-height:1.3;letter-spacing:0;font-weight:700;vertical-align:middle}.kpi b{display:inline-block;margin-right:12px}.kpi>span:last-child{display:block;margin-top:6px}.none{font-size:20px;padding:30px 0}.facts{margin-top:28px;display:grid;gap:10px;padding-left:20px;max-width:70ch}details{margin-top:22px}summary{min-height:44px;padding-block:10px;font-weight:650;color:var(--green);cursor:pointer}.tb{overflow-x:auto}table{border-collapse:collapse;font-size:16px;min-width:560px}th,td{text-align:left;padding:9px 18px 9px 0;border-top:1px solid var(--border)}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr) auto}.tr{grid-column:1/-1;order:3}.go2{margin-left:0}.ch{padding:18px 16px}.ch .mu{margin:-18px -16px 16px}.wk p{order:-1;flex-basis:100%;text-align:left}}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}</style></head><body>
+<header><p class="mu" id="top"><span>Made-up numbers, to draw this page. Nothing was counted.</span></p></header>
+<main class="w"><div class="wk" role="group" aria-label="Which week"><button class="b2" type="button" id="prev">The week before</button><p id="week" aria-live="polite"></p><button class="b2" type="button" id="next">The week after</button></div>
+<h1 id="h"></h1><p class="sub" id="sub"></p><p class="kpi" id="kpi"></p><section class="ch made" id="chart" aria-label="People in each step"></section>
+<div id="more"><ul class="facts" id="facts"></ul><details><summary>The same as a table</summary><div class="tb" id="table" tabindex="0" role="region" aria-label="The numbers as a table"></div></details></div>
+<p class="sub">There is no target. Dinis Cruz sets one after two weeks of counting. “People” means browsers with their own random code: one person with a phone and a computer counts as two.</p></main>
+<script>{const DATA={"made_up": true, "about": "Not one of these numbers was counted. They are here to draw the page. The dates are of a year when this site did not exist.", "weeks": [{"from": "1999-03-01", "to": "1999-03-07", "counted": false, "why": "The counter was not switched on yet.", "steps": null}, {"from": "1999-03-08", "to": "1999-03-14", "counted": true, "steps": [41, 12, "few", "few", "few"], "sessions": 48, "without_code": "few", "out": {"programs": 61, "tests": 9}}, {"from": "1999-03-15", "to": "1999-03-21", "counted": false, "why": "The counter was down from Monday to Sunday.", "steps": null}, {"from": "1999-03-22", "to": "1999-03-28", "counted": true, "steps": [777, 333, 99, 55, 33], "sessions": 888, "without_code": 11, "out": {"programs": 444, "tests": 55}}, {"from": "1999-03-29", "to": "1999-04-04", "counted": true, "steps": [999, 444, 111, 77, 55], "sessions": 1111, "without_code": 22, "out": {"programs": 555, "tests": 66}}]}
+// Draws one week. DATA.made_up has to be false, in so many words, before the marks go away.
+const STEPS=["They come","They try","They go on","They make it theirs","They tell us"],TRY=["came","tried a behaviour policy","went on","made it theirs","told us something"],g=i=>document.getElementById(i),MU=DATA.made_up!==false
+const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null));return e},few=n=>n==="few",num=n=>few(n)?"fewer than 5":n.toLocaleString("en-GB")
+const day=s=>new Date(s+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),mark=()=>MU?el("p","mu",el("span","","Made-up numbers. Nothing was counted.")):null
+// The share from a step to the next. Not calculated when one of the two is under 5, or when the later step has more people: they need not be the same ones.
+const share=(s,i)=>few(s[i])||few(s[i+1])?null:s[i+1]>s[i]?Infinity:s[i+1]/s[i],pct=x=>Math.round(x*100)+"%"
+// Every step with the lowest share, as it is shown: two that round to the same number are equally weak.
+const weakest=s=>{const x=[0,1,2,3].map(i=>share(s,i)),y=x.filter(v=>v!==null&&v!==Infinity).map(v=>Math.round(v*100)),m=Math.min(...y);return x.flatMap((v,i)=>v!==null&&v!==Infinity&&Math.round(v*100)===m?[i]:[])}
+const chip=()=>MU?el("span","chip","Made up"):null
+let at=DATA.weeks.length-1
+const draw=()=>{const w=DATA.weeks[at],b=DATA.weeks[at-1],p=b&&b.counted?b.steps:null,c=g("chart"),h=g("h"),sub=g("sub"),kpi=g("kpi");g("week").textContent=`${day(w.from)} to ${day(w.to)}`;g("prev").disabled=at===0;g("next").disabled=at===DATA.weeks.length-1
+ c.replaceChildren(...[mark()].filter(Boolean));kpi.replaceChildren();g("facts").replaceChildren();g("table").replaceChildren();g("more").hidden=!w.counted
+ if(!w.counted){h.textContent="We did not count in this week.";sub.textContent=w.why+" So we do not know how many people came. It does not mean that nobody did.";c.append(el("p","none","No numbers for this week."));h.prepend(...(MU?[chip()," "]:[]));return}
+ const s=w.steps,k=weakest(s),max=Math.max(...[...s,...(p||[])].filter(n=>!few(n)),1),blind=s.some((n,i)=>i<4&&share(s,i)===null),pair=i=>`from “${STEPS[i]}” to “${STEPS[i+1]}”`
+ h.textContent=!k.length?"Too few people to say which step is the weakest.":`${k.length>1?"Equally weak":blind?"The weakest step that we can see":"The weakest step"}: ${k.map(pair).join(", and ")}.`
+ sub.textContent=(k.length?k.map(i=>`Of 100 people who ${TRY[i]}, ${Math.round(share(s,i)*100)} ${TRY[i+1]}.`).join(" "):"")+(blind?" Some steps have too few people to give a share.":"")
+ kpi.append(...[el("b","",num(s[1]))," ",chip()," ",el("span","","people tried a behaviour policy. "+(!p?"There is no number for the week before.":few(p[1])||few(s[1])?"The week before: "+num(p[1])+".":s[1]===p[1]?"The same as the week before.":`${Math.abs(s[1]-p[1]).toLocaleString("en-GB")} ${s[1]>p[1]?"more":"fewer"} than the week before.`))].filter(x=>x!=null))
+ const ol=el("ol");s.forEach((n,i)=>{const t=el("div","tr"+(few(n)?" few":""));if(!few(n)){const f=el("i");f.style.width=n/max*100+"%";t.append(f)}if(p&&!few(p[i])&&!few(n)){const u=el("u");u.style.left=`calc(${p[i]/max*100}% - 2px)`;t.append(u)}t.title=`${STEPS[i]}: ${num(n)}`+(p?`. The week before: ${num(p[i])}`:"")
+  const li=el("li","",el("div","st",el("b","",`${i+1}. ${STEPS[i]}`),t,el("span","n",num(n))));if(i<4){const x=share(s,i),q=el("p","go2"+(k.includes(i)?" weak":""));if(k.includes(i))q.append(el("span","","Weakest"));q.append(x===null?"Too few to give a share":x===Infinity?"More people than in the step before. They need not be the same ones":`${pct(x)} go to the next step`+(p&&share(p,i)!==null&&share(p,i)!==Infinity?`. The week before: ${pct(share(p,i))}`:""));li.append(q)}ol.append(li)})
+ c.append(ol);if(p){const y=el("p","key");y.append(el("i"),"The week before");c.append(y)}if(MU)h.prepend(chip()," ")
+ for(const f of [`${num(w.sessions)} visits. A visit ends after 30 minutes without a new page.`,`Taken out: ${num(w.out.programs)} views by programs, and ${num(w.out.tests)} by our own tests.`,`Apart from the people: ${num(w.without_code)} views from browsers that keep no code.`,"Not in any number: whoever paused the counting, or whose browser asks not to be tracked. They send us nothing."])g("facts").append(el("li","",f))
+ const T=el("table"),r=(t,...x)=>el("tr","",...x.map(v=>el(t,"",v)));T.append(el("caption","vh",MU?"Made-up numbers":"The numbers"),el("thead","",r("th","Step","This week","The week before","Goes to the next step")));const tb=el("tbody");s.forEach((n,i)=>{const x=i<4?share(s,i):null;tb.append(r("td",STEPS[i],num(n)+(MU?" (made up)":""),p?num(p[i])+(MU?" (made up)":""):"not counted",i>3?"":x===null?"too few":x===Infinity?"more than before":pct(x)))});T.append(tb);g("table").append(T)}
+g("prev").onclick=()=>{at--;draw();if(g("prev").disabled)g("next").focus()};g("next").onclick=()=>{at++;draw();if(g("next").disabled)g("prev").focus()};draw()
+}</script></body></html>
