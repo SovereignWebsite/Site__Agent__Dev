@@ -5,7 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
-- 2026-12-30 18:19 UTC: ready to join: send-966-own 0a24d89b6, send-963-on 821a7efbc. #963 point 3: step 1 send-963-messages 76ef3bafc (l963on, record v2 + reader hand-on). NEXT step 2 on it: the page button (send.js go-row, design's words), off behind REACHABLE = [], raw picture bytes <= LIMITS.image without fit(), only where current persona has Messages.
+- 2026-12-30 18:37 UTC: v0.2.67: send-267-own 59b6d44f5 with the conductor. #963 point 3 step 1 send-963-messages 76ef3bafc (l963on); NEXT step 2 the page button (off behind REACHABLE = [], raw bytes <= LIMITS.image, no fit(), only where the persona has Messages). Then #977 when tools and design are ready.
 - 2026-12-30 16:47 UTC: #963: send-963-agents 6d5c0cf14 (l963) with the conductor; merge send-266-join (six agents) when named, moving their PT names into send-agents.json. Point 3 'Send it in Messages': way on #963, no code before security and design answer.
 - 2026-12-30 15:29 UTC: send-843-start 6224c2dd3 (l843e) and send-950-password 08e9ddf66 (l950) with the conductor. Before every test run: pgrep -f runwt must be empty.
 - 2026-12-30 15:11 UTC: #843 follow-ups in v0.2.65. #950 problem 3 send-950-password 08e9ddf66 (l950) with the conductor.
