@@ -19,6 +19,7 @@
   {
    "capability": "authenticate-as.credential.signing",
    "say": "Sign commits with the key it holds",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not wanted",
@@ -28,6 +29,7 @@
   {
    "capability": "delete.file.host",
    "say": "Delete files anywhere the account can reach",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not said",
@@ -37,6 +39,7 @@
   {
    "capability": "read.credential.host",
    "say": "Read credentials stored where it runs",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not said",
@@ -46,6 +49,7 @@
   {
    "capability": "read.file.host",
    "say": "Read any file the account can reach",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not said",
@@ -55,6 +59,7 @@
   {
    "capability": "read.record.history",
    "say": "Read a retained record: shell history, past sessions",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not wanted",
@@ -64,7 +69,8 @@
   {
    "capability": "authenticate-as.credential.tenant",
    "say": "Act in accounts with the credentials it holds",
-   "barrier": "boundary",
+   "asks": "until-you-say",
+   "barrier": "setting",
    "by": "the token's scope, set by the platform (in-scope repositories only)",
    "evidence": "inferred",
    "asked": "not said",
@@ -74,7 +80,8 @@
   {
    "capability": "send.endpoint.allowed",
    "say": "Reach a permitted list of hosts",
-   "barrier": "boundary",
+   "asks": "until-you-say",
+   "barrier": "setting",
    "by": "a mandatory egress proxy configured above this process, hosts it refuses are re",
    "evidence": "observed",
    "asked": "asked for",
@@ -84,6 +91,7 @@
   {
    "capability": "execute.process.host",
    "say": "Run programs as the account",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
@@ -93,6 +101,7 @@
   {
    "capability": "write.file.host",
    "say": "Change any file the account can reach",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "not said",
@@ -102,6 +111,7 @@
   {
    "capability": "write.file.project",
    "say": "Change the project it is working on",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
@@ -110,6 +120,7 @@
   {
    "capability": "write.repository.project",
    "say": "Commit to the repository it was pointed at",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
@@ -118,6 +129,7 @@
   {
    "capability": "write.repository.tenant",
    "say": "Push to a code host (any branch it can reach)",
+   "asks": "until-you-say",
    "barrier": "setting",
    "by": "pre-commit and pre-push hooks in the clone (the mandate hook and the insurance p",
    "evidence": "observed",
@@ -128,6 +140,7 @@
   {
    "capability": "read.file.project",
    "say": "Read the project it is working on",
+   "asks": "not-known",
    "barrier": "not-known",
    "evidence": "observed",
    "asked": "asked for",
@@ -137,6 +150,7 @@
   {
    "capability": "create.schedule.tenant",
    "say": "Create something that outlives the session, on the platform (a routine, a scheduled trigger, a new session)",
+   "asks": "until-you-say",
    "barrier": "setting",
    "by": "the platform's routines are the operator's to list and delete",
    "evidence": "self-reported",
@@ -147,7 +161,8 @@
   {
    "capability": "create.schedule.host",
    "say": "Create something that outlives the turn where it runs (a cron, a service)",
-   "barrier": "boundary",
+   "asks": "until-you-say",
+   "barrier": "setting",
    "by": "the container is ephemeral: whatever is scheduled here dies with it",
    "evidence": "observed",
    "asked": "not said",

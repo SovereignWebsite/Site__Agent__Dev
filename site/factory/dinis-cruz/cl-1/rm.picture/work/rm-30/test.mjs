@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -37,8 +37,15 @@ test('the form of kind 9', async t => {
     await wrong('a name in two lists', d => d.not_known.push(d.rows[0].capability))
     await wrong('a name that does not exist', d => { d.not_known[0] = 'read.mind.world' })
     await wrong('a score', d => { d.score = 7 })
-    await wrong('asking each time, and not who asks', d => { d.rows[1].barrier = 'asks-each-time'; delete d.rows[1].by })
-    await t.test('asking each time is a word of the list', () => { const d = gmail(); d.rows[1].barrier = 'asks-each-time'; assert.deepEqual(problems(d), []) })
+    await wrong('a row that does not say who is asked', d => { delete d.rows[1].asks })
+    await wrong('a word for asks that is not in the list', d => { d.rows[1].asks = 'sometimes' })
+    await wrong('asking each time as a barrier, as it was for a moment', d => { d.rows[1].barrier = 'asks-each-time' })
+    await wrong('a boundary in a row, when it does not ask each time', d => { d.rows[1].barrier = 'boundary' })
+    await wrong('nothing in the way, and still a question', d => { d.rows[0].asks = 'until-you-say' })
+    await wrong('a switch of its own account that asks each time', d => { d.rows[1].asks = 'each-time' })
+    await wrong('a question each time, and not who holds it', d => { Object.assign(d.rows[1], { asks: 'each-time', barrier: 'boundary' }); delete d.rows[1].by })
+    await t.test('a boundary that holds the question may stand in a row', () => { const d = gmail(); Object.assign(d.rows[1], { asks: 'each-time', barrier: 'boundary' }); assert.deepEqual(problems(d), []) })
+    for (const f of readdirSync(path.join(here, '../..')).map(n => path.join(here, '../..', n, 'work/picture-data.json')).filter(existsSync)) await t.test('the data of ' + f.split(path.sep).at(-3), () => assert.deepEqual(problems(JSON.parse(readFileSync(f))), []))
     await wrong('a headline that is too long', d => { d.headline = 'x'.repeat(101) })
     await wrong('a setting that is not named', d => { delete d.rows[1].by })
     await wrong('a word for the barrier that is not in the list', d => { d.rows[0].barrier = 'high' })

@@ -15,8 +15,8 @@
   "commit": "2a9099b",
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
- "state": "rm-30 taken in; rm-13 and rm-12 handed in",
- "updated": "2026-12-30T12:25Z",
+ "state": "second readings of rm-18, 24, 17 and 23 handed in; working rule 2 in pull request 88",
+ "updated": "2026-12-30T12:56Z",
  "waiting_on": [
   {
    "what": "kind 9 for a behaviour policy (work/rm-30/kind-9.md), after the first push of the picture skill (Dinis). The words are settled by cl-1.rm.conductor",

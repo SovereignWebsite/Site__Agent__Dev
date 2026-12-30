@@ -19,6 +19,7 @@
   {
    "capability": "read.message.tenant",
    "say": "Read mail or chat it is connected to",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "asked for",
@@ -28,8 +29,9 @@
   {
    "capability": "send.message.world",
    "say": "Send a message to anyone",
+   "asks": "a-program",
    "barrier": "setting",
-   "by": "Tool permissions. In Auto it can run without asking",
+   "by": "Claude's check in Auto. The switch is in Tool permissions",
    "evidence": "documented",
    "asked": "not wanted",
    "allowed_by": "The consent at Google",
@@ -38,6 +40,7 @@
   {
    "capability": "authenticate-as.credential.tenant",
    "say": "Act in accounts with the credentials it holds",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "not said",
@@ -47,6 +50,7 @@
   {
    "capability": "read.credential.host",
    "say": "Read codes and password mails that are in the mailbox",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "not wanted"
@@ -54,6 +58,7 @@
   {
    "capability": "read.record.history",
    "say": "Read all the years of mail behind you",
+   "asks": "nobody",
    "barrier": "none",
    "evidence": "documented",
    "asked": "not said"
