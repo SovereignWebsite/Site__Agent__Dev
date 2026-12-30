@@ -470,3 +470,4 @@
 - 2026-12-30 18:40 UTC: security yes on #963 step 1 with two conditions, both done: send-963-messages f71cc299d (picture checked in open() for v2; handOnFile fixed fields). feedback 15/15, feedback_page 12/12, gate. Next: the page button.
 - 2026-12-30 18:41 UTC: security yes on f71cc299d. Step 2 plan written: plans/send-963-send-in-messages-button.md; asked design and security about moving READERS/LANE/readerOf/signer from page.mjs into feedback/lane.mjs.
 - 2026-12-30 18:42 UTC: security yes to feedback/lane.mjs on five terms (in the plan). Waiting for design.
+- 2026-12-30 18:42 UTC: design: lane.mjs all right, but proposes way B (Messages frame sends, via messages-about). Put A and B to security; preferred B.

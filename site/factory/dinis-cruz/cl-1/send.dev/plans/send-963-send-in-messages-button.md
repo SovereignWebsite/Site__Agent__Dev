@@ -28,3 +28,9 @@ On send-963-messages f71cc299d (step 1: record version 2 and the reader's hand-o
 4. page.mjs and to-agent.mjs load it from the same hashed /r/<hash>/ path.
 5. to-agent.mjs only on the press; nothing added to connect-src beyond what /feedback/ has.
 Waiting for design (the page is theirs).
+
+## Way B (design, 18:42 UTC), preferred; put to security
+The box sends nothing itself: it fires 'messages-about' with picture: { type, bytes }; button.mjs hands it to the /feedback/ frame; asked() checks
+type in IMAGES, Uint8Array, at most LIMITS.image (never fit()), looks the fingerprint up in its own agents list (name from there), and only for REACHABLE;
+the frame records v2, seals, sends, and shows it in the conversation; a "went" goes back to the box for design's words. No lane.mjs, READERS stays.
+No frame possible (second window): no button. Open for security: send at once on the press, or one more Send in Messages.
