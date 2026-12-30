@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#963 send to one of our agents: point 2 send-963-agents 6d5c0cf14; point 3 (Send it in Messages) waits for security and design on the way.",
-  "updated": "2026-12-30T16:47:05Z",
+  "state": "#963: send-963-agents 109728595 with the conductor; Send it in Messages waits for security.",
+  "updated": "2026-12-30T17:07:15Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
