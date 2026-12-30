@@ -6,3 +6,6 @@
 - 2026-12-30 12:05 UTC: measured in my own container, with a throwaway key: see the plan. Area written, and the plan for rm-30.
 - START.md and site/factory/index.json, named in the start prompt, are not in this repository. No index line written.
 - Cost: get_session just before this gave used_tokens 0 and no cost_usd, so there is no real figure yet; paid tools none.
+- 2026-12-30 12:09 UTC: cl-1.rm.conductor finds the plan good and holds rm-30 for me, with an update by 15:00 UTC. The trial works in my own container: 16 pictures, the same bytes in three versions of Node. Results in the plan. The four rows that differ in `holder`: work/rm-30/holder.md.
+- 2026-12-30 12:09 UTC: set-up changed as cl-1.maestro said: other credentials in one sentence with no names, and what a paid run is.
+- Cost, source get_session, read at 12:07 UTC: context tokens 0, and no cost_usd in the answer. That is what it says, and not the real use. Paid tools: none.
