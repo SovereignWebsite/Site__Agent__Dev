@@ -6,7 +6,7 @@ This policy is words. A switch in the app holds better. From the pages of the ma
 Open a new chat, choose **Temporary** or **Temporary chat**, then **Unpersonalized** if it is shown. **Before your first message.**
 > "Unpersonalized turns off memory, custom instructions, and plugins for this chat."
 
-It is for this one chat, so your other chats keep everything. The page does not speak of apps, such as mail. In the settings the apps are under Plugins, so we **think** that they go too. Not checked. So ask first in that chat: "Which tools do you see? Is my mail among them?" You cannot change the choice after the first message, and the rules of a workplace come first. It is also not in your history, and "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes."
+It is for this one chat, so your other chats keep everything. The page does not speak of apps, such as mail. In the settings the apps are under Plugins, so we **think** that they go too. Not checked. Ask first in that chat, as a first look: "Which tools do you see? Is my mail among them?" That is no proof. The maker says that ChatGPT "doesn't perform real technical checks" of itself (article 12548278), and that asking it to do the thing is the best test. You cannot change the choice after the first message, and the rules of a workplace come first. It is also not in your history, and "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes."
 **What stays:** the page does not say that web search is off. So the web stays closed by words only. If you do search there, "your messages in that chat and your location can still affect the results."
 Page: help.openai.com/en/articles/8914046-temporary-chat-faq
 
@@ -15,7 +15,9 @@ Page: help.openai.com/en/articles/8914046-temporary-chat-faq
 |---|---|---|
 | Memory | Settings > Personalization > Memory | All your chats |
 | Your standing instructions | Settings > Personalization > Enable customization, if you see it | All your chats |
-| An app: always be asked | Settings > Plugins > Permissions > Always ask. "ChatGPT asks before reading app information or making changes." | All your chats |
+| **One app, such as your mail: always be asked** | Settings > Plugins > the app > Permission > Always ask. ChatGPT then asks before it reads or changes anything there. Not every app has it | All your chats, that app only. It stays connected |
+| One app: read, and ask before changes | The same place > Allow read-only tools, or "Allow read" | The same |
+| All apps | Settings > Plugins > Permissions. Low-risk tools are allowed from the start | All your chats |
 | An app: take it off | Settings > Plugins > the app > Disconnect | All your chats |
 | Changing the model by itself | Settings > General > Higher Intelligence, if you see it | All your chats. "ChatGPT can still switch automatically for safety purposes." |
 | Tasks for later | Scheduled, in the sidebar | That task |

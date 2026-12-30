@@ -1,6 +1,6 @@
 {
  "name": "just-chat",
- "version": "7",
+ "version": "8",
  "product": "ChatGPT",
  "made": "2026-12-30",
  "status": "beta",
@@ -72,7 +72,13 @@
   }
  ],
  "exception": {
-  "opens": "one named thing, once",
+  "opens": "one named thing, for one question and one result",
+  "ask_again_for": [
+   "a new file",
+   "a changed file",
+   "a picture of it",
+   "another search"
+  ],
   "a_yes": [
    "yes to an offer that names it",
    "the person names the thing"

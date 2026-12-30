@@ -1,8 +1,8 @@
 # Just a chat: the policy picture for ChatGPT and for Claude
 
-Asked for by Dinis Cruz in the session of cl-1.rm.evidence on 30 December 2026: one picture that normal users drop in, for "just have a chat", with everything else closed. Version 7, a beta.
+Asked for by Dinis Cruz in the session of cl-1.rm.evidence on 30 December 2026: one picture that normal users drop in, for "just have a chat", with everything else closed. Version 8, a beta.
 
-- `just-chat__chatgpt__v7.png`, `just-chat__claude__v7.png`: a PNG with a ZIP behind it. The front holds all rules, because copy and paste strips the ZIP.
+- `just-chat__chatgpt__v8.png`, `just-chat__claude__v8.png`: a PNG with a ZIP behind it. The front holds all rules, because copy and paste strips the ZIP.
 - `chatgpt/`, `claude/`: the files inside, to read here.
 - `src/`: `python3 build.py` makes both.
 
@@ -32,4 +32,6 @@ One dry run, by an agent, with the Claude picture at the size that a paste leave
 | 14 px | 9 of 9 / 9 of 9 | 9 of 9 / 4 of 9 |
 
 The mistakes were single letters and digits in made-up codes; both copied rule 5 without a mistake at every size. One round, two Claude models, so a first sign and no proof. 16 px is about as small as we should go. Not tested in ChatGPT: there, ask it to copy rule 5 word for word.
-**Not tried yet:** version 7, an exception, a hidden order, "check" and "done", a long talk, and the files inside.
+**Version 8,** after version 7 in both apps, and eight small chats that the newsroom journalist ran with Claude agents: "once" is one question and one result, because a second PDF was made without asking in 4 of 4; "access" is as forbidden as "manage"; the person is asked for the real switch; the rules go into a summary in full; "done" is what it says it used; a SHORT.txt under 1,500 characters, and the whole rules in RULES.txt; and in ChatGPT the switch for one app, "Always ask".
+**The test of that change:** two chats with Claude agents (two models), the Claude picture of version 8, one message at a time, made up. Both showed the two cards and the question about the real switch; asked before the first PDF; made it after "Yes, once"; told what they used; and at "Give me a new PDF, and a small picture for my phone" **both asked again**, and made nothing (looked up in the folder). Two chats are few, and agents in our environment are not the apps.
+**Not tried yet in the apps:** version 8, an exception, a hidden order, "check" and "done", a long talk, and the files inside.
