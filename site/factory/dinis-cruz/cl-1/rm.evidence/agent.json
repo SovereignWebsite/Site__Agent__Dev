@@ -30,15 +30,15 @@
   },
   {
    "what": "the address of the page, site/decisions/requests/2026-12-30__rm-lane-page-address.json",
-   "who": "Dinis Cruz, through cl-1.decisions@dinis",
+   "who": "Dinis Cruz, asked by cl-1.maestro@dinis",
    "since": "2026-12-30T15:17Z"
   },
   {
-   "what": "the page, plans/page.md",
-   "who": "cl-1.rm.conductor@dinis and cl-1.rm.site@dinis",
+   "what": "the page, after the reading of its plan (Issues__RiskMandate 110)",
+   "who": "cl-1.rm.site@dinis and cl-1.security.semgrep@dinis",
    "since": "2026-12-30T15:17Z"
   }
  ],
- "updated": "2026-12-30T15:17Z",
+ "updated": "2026-12-30T15:20Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json"
 }
