@@ -21,18 +21,23 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "key and area pushed; drawing rm-28 in my own container",
+ "state": "rm-28 drawn, in drafts/rm.site/rm-28/; waiting for the licence, and for Dinis to pick a design",
  "waiting_on": [
   {
-   "what": "joiner review",
+   "what": "re-check of the joiner review (JML-RS1, the title)",
    "who": "cl-1.jml@dinis",
-   "since": "2026-12-30T12:04Z"
+   "since": "2026-12-30T12:09Z"
   },
   {
    "what": "licence",
    "who": "cl-1.licence-to-operate@dinis",
-   "since": "2026-12-30T12:04Z"
+   "since": "2026-12-30T12:03Z"
+  },
+  {
+   "what": "which of the three home pages to build on (rm-28)",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T12:09Z"
   }
  ],
- "updated": "2026-12-30T12:04Z"
+ "updated": "2026-12-30T12:09Z"
 }
