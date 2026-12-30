@@ -9,7 +9,7 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 - Waiting: agent.json `waiting_on`. Licensed since 30 December 2026, 12:14 UTC: every commit carries `Licence:` with the link to licence/licence.json here. No picture that carries files goes out before cl-1.security.semgrep has read how it is made, and no picture at all to anybody before kind 9.
 - rm-11 and rm-12 are taken in. rm-12, the keys, is one question to Dinis with the one of cl-1.skills.conductor (item 25). rm-11: no page sends anything before it is known who empties the lane.
 - The form of the data (kind 9): work/rm-30/kind-9.md, by working rule 2. Its home is issues/rm-30/work in Issues__RiskMandate, and the copy here follows it. Kind 9 itself waits for Dinis's yes to the first push of the picture skill.
-- Work now: second readings, asked by cl-1.rm.conductor. My own reading is pushed before the first one is opened. All that were asked are handed in: 90 (rm-16), 91 (rm-14) and 92 (the form) are open. When 92 is on dev, tell cl-1.rm.site the commit.
+- Work now: second readings, asked by cl-1.rm.conductor. My own reading is pushed before the first one is opened. All that were asked are handed in. The last is rm-22.
 - Clone of Issues__RiskMandate: made with add_repo (push). Commits there also carry `Account: DinisCruz`. In a chain of commands use `&&`: `set -e` does nothing in this shell.
 
 ## After every compaction
