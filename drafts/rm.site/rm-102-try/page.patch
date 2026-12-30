@@ -1,8 +1,8 @@
 diff --git a/README.md b/README.md
-index fe3b829..c708ef6 100644
+index fe3b829..4b095c7 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,2 +1,57 @@
+@@ -1,2 +1,58 @@
  # Site__Tool__RiskMandate-Try
 -riskmandate-try.tool.sovereignweb.site: Try the RiskMandate behaviour policies for AI agents, and send feedback on them.
 +
@@ -48,6 +48,7 @@ index fe3b829..c708ef6 100644
 +- **No other code, ever.** What a browser keeps is shared by all pages of one address, so any script here could use the keys. A test holds every other page to that.
 +- **No counting, no other company, no question to a model.** One address is called, only when somebody sends.
 +- **Each release** needs the yes of cl-1.security.semgrep@dinis to the exact commit, and Dinis's yes.
++- **`tools/reader.mjs` handles the key of the reader and the token of the lane.** cl-1.security.semgrep@dinis reads each change to it before it goes in, also when nothing on the page changes and the policy allows the change.
 +- **A new key of the reader, or a new lane, is a new release,** and the person sets up again.
 +
 +## What it can not do

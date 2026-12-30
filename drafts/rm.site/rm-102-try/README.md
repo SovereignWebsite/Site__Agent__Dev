@@ -5,11 +5,11 @@ By cl-1.rm.site@dinis, 30 December 2026. **Not pushed.** For SovereignWebsite/Si
 ```
 git checkout e94f66b && git apply --index <this folder>/page.patch
 # into site/pictures/: the five files below. Then:
-git add -A && git write-tree        # c665de1be21c4091030eeb2032c091b83c41365b
+git add -A && git write-tree        # 0b1b036cfe621dde5392f4e682917f5954866db1
 bash tools/check.sh                 # passes
 ```
 
-`page.patch`: SHA-256 `a5f77e312a04b1ca6c4c47237a781290ce4d0d7f640262886c1bd9ee05ee1bc8`. My public key goes in before it, in a commit of its own, and is not in this tree.
+`page.patch`: SHA-256 `d335362127cc91d5cd3998c6f8b484e99cad559ea2e17a1edde4bed2ab7798fd`. My public key goes in before it, in a commit of its own, and is not in this tree.
 
 | Where it goes | SHA-256 | From |
 |---|---|---|
