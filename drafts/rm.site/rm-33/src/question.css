@@ -1,0 +1,3 @@
+.one-q{max-width:640px}.one-q form{display:grid;gap:12px;margin-top:14px}.one-q label{font-size:17px}.one-q textarea{font:18px/1.45 var(--sans);width:100%;padding:14px;border:2px solid var(--muted);border-radius:12px;background:var(--card);color:var(--text)}
+.hp{position:absolute;left:-9999px}.next{display:flex;flex-wrap:wrap;gap:12px}#q-send:disabled{background:var(--muted);cursor:default}#q-status:empty{display:none}#q-done{margin-top:16px;border:2px solid var(--green);border-radius:12px;padding:16px 18px}#q-done p{margin-top:6px}
+.one-q details{margin-top:14px;font-size:16px}.one-q summary{min-height:44px;padding-block:10px;font-weight:650;color:var(--green);cursor:pointer}.one-q details p{margin-bottom:10px}

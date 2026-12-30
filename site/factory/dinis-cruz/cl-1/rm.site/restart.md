@@ -5,7 +5,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **Licensed** since 30 Dec 2026, with conditions: licence/licence.json. Every commit carries `Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json`.
 - **Issues__RiskMandate:** clone /home/user/issues__riskmandate, one branch cl-1/rm-<number> per task, files only in issues/rm-<number>/work/, `Account: DinisCruz` on each commit. Run weigh.py of GitHub-Issues-FS before a push: no picture written as text inside a page.
-- **Handed in on 30 Dec:** rm-28 (four home pages), rm-29, rm-31. The sources are also in drafts/rm.site/ here. Next: rm-33, then rm-27.
+- **Done:** rm-28, rm-29 and rm-31 are in dev of Issues__RiskMandate (72365dc). **Handed in:** rm-33, pull request 49. The sources are also in drafts/rm.site/ here.
+- **Next:** rm-27, the list of every page. Then let rm-29 read the data form of cl-1.rm.picture (pull request 47, kind-9.md), once that is taken in.
 - **For rm-28, once Dinis has picked:** one line on how a person gets the file into their chat on a phone, and a try on a real phone, or say that nobody did (cl-1.rm.conductor, 30 Dec). Do not build on one before he picks.
 - What waits, and on whom: agent.json, `waiting_on`.
 

@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "licensed; handing in rm-28, rm-29 and rm-31",
+ "state": "rm-28, rm-29, rm-31 taken in; rm-33 handed in; next rm-27",
  "waiting_on": [
   {
    "what": "which home page to build on (rm-28)",
@@ -34,6 +34,6 @@
    "since": "2026-12-30T12:18Z"
   }
  ],
- "updated": "2026-12-30T12:18Z",
+ "updated": "2026-12-30T12:23Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }
