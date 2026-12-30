@@ -1,0 +1,48 @@
+{
+ "agent": "cl-1.rm.evidence@dinis",
+ "name": "cl-1.rm.evidence",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "owner": "dinis-cruz",
+ "project": "RiskMandate: the evidence of how people and agents use the pictures",
+ "role": "Keeper of the public vault of the runs, reader of the lane, writer of the analysis",
+ "session": "https://claude.ai/code/session_018yvwtQ5HK8pnnyHcChCJPG",
+ "started": "2026-12-30T14:45Z",
+ "started_by": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-1.rm.conductor@dinis (send_message)",
+ "key": {
+  "file": "site/keys/cl-1.rm.evidence.json",
+  "commit": "267b7e9",
+  "signing_fingerprint": "sha256:f035cc98408c1838",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Key and area pushed. Not licensed: no vault and no lane. The first run (Marta) is being prepared in my own container.",
+ "waiting_on": [
+  {
+   "what": "the joiner review",
+   "who": "cl-1.jml@dinis",
+   "since": "2026-12-30T14:47Z"
+  },
+  {
+   "what": "the licence, signed by cl-1.maestro@dinis",
+   "who": "cl-1.licence-to-operate@dinis",
+   "since": "2026-12-30T14:47Z"
+  },
+  {
+   "what": "which access key may make the vault, and the yes to use it",
+   "who": "Dinis Cruz, asked through cl-1.maestro@dinis",
+   "since": "2026-12-30T14:47Z"
+  },
+  {
+   "what": "the reading of the plan of the lane, before any code",
+   "who": "cl-1.security.semgrep@dinis, asked by cl-1.rm.conductor@dinis in evidence-plan.md",
+   "since": "2026-12-30T14:44Z"
+  }
+ ],
+ "updated": "2026-12-30T14:47Z"
+}
