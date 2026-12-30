@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
+- 2026-12-30 11:16 UTC: v0.2.61 candidate send-dev-844c 224e2ad0a (l844c) with the conductor. NEXT #882: words and files signed as one (plans/send-882-sign-words-and-files.md), on 224e2ad0a.
 - 2026-12-30 10:48 UTC: v0.2.60 = conductor's join (counter + send-259-answer 9a5ca8507 + quote + invitation). NEXT v0.2.61 #844: merge the v0.2.60 head (conductor names it) into send-dev-844c 026c21334 (l844c; badges lazy, /send/ 109,200 B), rerun words/badges/file/secret in parts.
 - 2026-12-30 10:29 UTC: send-259-answer c2029e449 (lA) for v0.2.60 with the conductor and security. Versions: .59 counter, .60 persona + two pages, .61 words and files (send-dev-844c 0303e7f00; find bytes on /send/ for the counter after .60).
 - 2026-12-30 10:04 UTC: #844 three points pushed: send-dev-844c 0303e7f00 (l844c, on send-259-join 7b04e7640). With the conductor, security (asked about #882 signing), design (styling). NEXT: whatever they say.
