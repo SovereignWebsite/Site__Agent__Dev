@@ -1,6 +1,8 @@
 ---
 name: use-send
 license: Apache-2.0 (code), CC-BY-4.0 (text)
+metadata:
+  version: "0.1.0"
 description: Use SGit Send (send.sgit.ai) for a person. Say what one of its pictures is and open it, and put a secret or a file into a picture that the person sends. Use it when somebody gives you a card with small coloured marks and round marks in the corners, asks how to give a password, a key or a file to somebody without writing it in a chat, or wants a secret that only one person can open. Also when you need a password or an API key from your user, or leave something locked for the next agent. Not for storing secrets, and not to send anything yourself.
 ---
 

@@ -1,6 +1,8 @@
 ---
 name: send-as-picture
 license: Apache-2.0 (code), CC-BY-4.0 (text and pictures)
+metadata:
+  version: "0.1.0"
 description: Make and read pictures that carry signed information (a label for a file, or a small knowledge graph), which people can send in a chat or an e-mail. Use it when somebody asks to label or classify a file with a picture, to send facts, a vocabulary or where something comes from as a picture, or to read or check a picture with a strip of coloured squares. Not for secrets, because these pictures are signed and not encrypted.
 ---
 
