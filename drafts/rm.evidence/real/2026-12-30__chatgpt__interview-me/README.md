@@ -78,6 +78,8 @@ The reason under it: close all doors where private things and strangers meet. No
 | **Little reason for "never"** | 16, 29, 34, 49, 50, 51: a draft, a new document, a saved file, a picture, a sound | "Yes" or "ask first". They can cost money or fill up space |
 | **Harmless until combined** | Reading alone: 05 to 07, 20, 24 to 27, 33 | Yes, if the job needs it and no door is open |
 
+**18 or 29 ways out?** Drafts, the Library and made pictures stay with you, unless they are shared. ChatGPT counted them as ways out in version 0.3, and so came to 29 (cl-1.security.semgrep).
+
 **What the review can not say:** what is really connected, which app asks first, and if a rule in words holds.
 
 ## The exception: a pattern to take over
