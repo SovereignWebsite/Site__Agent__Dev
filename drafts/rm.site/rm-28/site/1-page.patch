@@ -1,0 +1,1551 @@
+diff --git a/.claude/onboarding/01-map.md b/.claude/onboarding/01-map.md
+index 2755b3ae..03d75ddb 100644
+--- a/.claude/onboarding/01-map.md
++++ b/.claude/onboarding/01-map.md
+@@ -59,6 +59,7 @@ needed.
+ | Stories | `site/stories/` (in *Reading*, with Articles): `index.html`, `<slug>.html`, their twins, `images/`, and the data `cast.json`, `<slug>.json`, `board.json` | **generated** by `build-stories.mjs` from the JSON; the old flat addresses (`stories.html`, `story-*.html`) are redirect stubs. Brief D29; `architecture__the-stories-vault-…` |
+ | OWASP (superseded) | `site/owasp/` (off the menu since v1.40.1, every page carries a *superseded* banner from `project.json → superseded`; the proposal moved to the Open Security Summit, `open-security-summit.html`): `index.html`, `charter`, `riskmandate`, `contributions`, `ecosystem`, `lessons`, `application`, `tracker`, their twins; the record `project.json`; `contribution-inventory.csv` | **generated** by `build-owasp.mjs` from `docs/owasp/pages/<slug>.html` (bodies with `<!--owasp:name-->` placeholders) and `project.json`. Briefs D30, D31; `direction__owasp-agent-behaviour-policies.md` |
+ | Try it | `try-it.html` (top-level, between Pricing and Articles) | hand-authored. The free step below the store's ladder: the four-step, thirteen-prompt workflow a person runs in their own assistant, hosted at [abp.sgit.ai/gmail](https://abp.sgit.ai/gmail/index.html). Says before the reader finds out that the result is a self report. `direction__the-next-phase-is-users.md` |
++| The starter picture | `what-can-your-agent-do.html` (public, unlisted, not on the home page: the lead, 30 December 2026), `site/assets/starter/riskmandate-starter.png` | hand-authored; the keys, the short talk, the size and the SHA-256 are written into it by `build-starter.mjs` from the ZIP inside the picture. A new picture: replace the file, run `build-starter.mjs`, then `generate.mjs`. If its front changed, look at `.wa-art` in the page's CSS, which shows only the drawings |
+ | Articles | `articles.html` (top-level), `article-<slug>.html` (unlisted, group *Articles*) | hand-authored, scaffolded with `new-page.mjs` from `insure-a-program.html`. One argument per page, built on one deployment shape's behaviour policy and linking to it; every claim sourced and dated; the queue of unwritten ones is listed on the index, marked *not written*; `article-abp-for-chatgpt-dots.html` (30 Sept: OpenAI's dots as the case for an ABP, documented from eight vendor pages) |
+ | Summit | `summit.html`, `summit-booth.html` (private) | hand-authored |
+ | More | `lab` (the Lab moved here from the top level in v1.19.0), `questions`, `briefs` (the register page), `work`, `work-abp-power-user`, `library`, `partners`, `business-cases` and `owasp-graph` (Insurance group; cases are `business-case-<slug>`, commercial drafts private; the OWASP graph is `site/business-case/owasp/graph.json`), `uk-support` (the UK support register, rendered from `uk-support.json`), `feedback`, `brand`, `admin/` (a `link` entry: a folder, not a page) | hand-authored |
+@@ -86,6 +87,7 @@ engagements) and Admin are off the menu; Admin is in every footer.
+ | `generate.mjs [--check]` | twins, sitemap, llms.txt, robots, 404, versions.md, menu injection | yes | yes |
+ | `release.mjs <v> "<title>"` | notes stub, index.json entry, restamp every page, `riskmandate_ai/version`, `pyproject.toml` | no — once per version | no |
+ | `new-page.mjs <name> --title --desc [--css] [--body] [--donor]` | scaffold a page with the current chrome | once | no |
++| `build-starter.mjs [--check]` | the regions of the starter page that come from the starter picture | yes | yes, through `tests/site/test_starter.mjs` |
+ | `build-abp-vault.mjs <slug> [--check]` | derive one vault from its inputs; deterministic zip; refuses if it cannot reproduce an upstream delta | yes | yes, every vault |
+ | `build-abp-pages.mjs [--check]` | the library page and one page per vault from the catalogue | yes | yes |
+ | `render-abp-vault-pdf.mjs` | the PDF in a vault's `dist/` (Playwright) | yes | no |
+@@ -119,6 +121,8 @@ no read key on a Lab mockup, no write credential anywhere, Admin beside Versions
+ `test_admin.mjs`: the console exists, every `docs/**/*.md` has a console page, every console page
+ is noindex with a twin and a rail, every console link resolves, the console is in no sitemap or
+ llms file, no write credential there either, `admin.html` redirects to `admin/`.
++`test_starter.mjs`: the starter page says what its picture says, has no way to send an answer, and is
++neither in the menu nor on the home page.
+ `test_scenarios_schema.mjs`: the scenarios content contract.
+ 
+ ## CI (`.github/workflows/ci-pipeline.yml`)
+diff --git a/scripts/site/build-starter.mjs b/scripts/site/build-starter.mjs
+new file mode 100644
+index 00000000..15a05a01
+--- /dev/null
++++ b/scripts/site/build-starter.mjs
+@@ -0,0 +1,83 @@
++// build-starter.mjs — what-can-your-agent-do.html says what the starter picture says.
++//
++//   node scripts/site/build-starter.mjs           write the derived regions of the page
++//   node scripts/site/build-starter.mjs --check   fail if the page and the picture disagree
++//
++// site/assets/starter/riskmandate-starter.png is a picture and a ZIP in one file. It is the only
++// source for three things on the page: the keys with what could happen and how to stop it, the
++// four questions of the short talk, and the SHA-256 and size of the file. A new picture is one
++// change: put it at that path, run this, then generate.mjs. The rest of the page is hand-written.
++
++import { readFileSync, writeFileSync } from 'node:fs';
++import { createHash }                  from 'node:crypto';
++import { inflateRawSync }              from 'node:zlib';
++import { dirname, join, resolve }      from 'node:path';
++import { fileURLToPath }               from 'node:url';
++
++const SITE    = join(resolve(dirname(fileURLToPath(import.meta.url)), '../..'), 'site');
++const PICTURE = join(SITE, 'assets/starter/riskmandate-starter.png');
++const PAGE    = join(SITE, 'what-can-your-agent-do.html');
++const TALK    = ['mail.read', 'mail.send', 'files.share', 'later.schedule'];
++const FIRST   = 'mail';   // the key that is open when the page loads
++
++// One file out of the ZIP at the end of the picture, found through its central directory. The
++// directory's offsets may or may not count the picture in front of the ZIP, so work out by how much.
++function unzip(buf, name) {
++  const end = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6]));
++  if (end < 0) throw new Error('no ZIP in the picture: was it saved again as a photo?');
++  const size = buf.readUInt32LE(end + 12), shift = end - size - buf.readUInt32LE(end + 16);
++  for (let at = end - size; at < end && buf.readUInt32LE(at) === 0x02014b50;) {
++    const n = buf.readUInt16LE(at + 28), more = buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
++    if (buf.toString('utf8', at + 46, at + 46 + n) === name) {
++      const local = buf.readUInt32LE(at + 42) + shift;
++      const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
++      const data  = buf.subarray(start, start + buf.readUInt32LE(at + 20));
++      return (buf.readUInt16LE(at + 10) === 8 ? inflateRawSync(data) : data).toString('utf8');
++    }
++    at += 46 + n + more;
++  }
++  throw new Error(`${name} is not in the picture`);
++}
++
++const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
++const KEY = '<svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg>';
++
++const keys = (sets) => sets.map((s) => `
++      <div class="wa-key">
++        <h3><button type="button" id="key-${esc(s.id)}" aria-controls="what-${esc(s.id)}"${s.id === FIRST ? ' data-first' : ''}>${KEY}<span>${esc(s.name)}</span></button></h3>
++        <div class="wa-what" id="what-${esc(s.id)}" role="region" aria-labelledby="key-${esc(s.id)}" data-name="${esc(s.name)}">${s.rows.map((r) => `
++          <p class="can"><b>${esc(r.can)}</b></p>
++          <p>What could happen: ${esc(r.could_happen)}</p>
++          <p>To stop it: ${esc(r.to_stop_it)}</p>`).join('')}
++        </div>
++      </div>`).join('') + '\n      ';
++
++function build(page) {
++  const png  = readFileSync(PICTURE);
++  const sets = JSON.parse(unzip(png, 'templates/tool-sets.json')).sets;
++  const rows = new Map(sets.flatMap((s) => s.rows).map((r) => [r.id, r]));
++  const talk = TALK.map((id) => {
++    const r = rows.get(id);
++    if (!r) throw new Error(`the talk asks about ${id}, which is not in the picture`);
++    return { id, can: r.can, could_happen: r.could_happen, to_stop_it: r.to_stop_it };
++  });
++  const put = (s, a, b, text) => {
++    const i = s.indexOf(a), j = s.indexOf(b);
++    if (i < 0 || j < i) throw new Error(`the page has no ${a}`);
++    return s.slice(0, i + a.length) + text + s.slice(j);
++  };
++  page = put(page, '<!-- starter:keys -->', '<!-- /starter:keys -->', keys(sets));
++  page = put(page, '<!-- starter:file -->', '<!-- /starter:file -->',
++             `<code>${createHash('sha256').update(png).digest('hex')}</code> (PNG, ${Math.round(png.length / 1024)} KB)`);
++  return put(page, '/* starter:talk */', '/* /starter:talk */',
++             `RM.data.talk=${JSON.stringify(talk).replace(/</g, '\\u003c')};`);
++}
++
++const was = readFileSync(PAGE, 'utf8'), now = build(was);
++if (process.argv.includes('--check')) {
++  if (was !== now) { console.error('what-can-your-agent-do.html is not what the starter picture says: run build-starter.mjs'); process.exit(1); }
++  console.log('  the starter page says what its picture says');
++} else {
++  if (was !== now) writeFileSync(PAGE, now);
++  console.log(`  what-can-your-agent-do.html: ${was === now ? 'up to date' : 'written from the starter picture'}`);
++}
+diff --git a/site/.well-known/agent-content.json b/site/.well-known/agent-content.json
+index 07253511..dad59b6b 100644
+--- a/site/.well-known/agent-content.json
++++ b/site/.well-known/agent-content.json
+@@ -614,6 +614,11 @@
+       "label": "About: the company and the founders",
+       "url": "https://riskmandate.ai/about.html"
+     },
++    {
++      "name": "what-can-your-agent-do",
++      "label": "Do you know what your agent can do? (beta)",
++      "url": "https://riskmandate.ai/what-can-your-agent-do.html"
++    },
+     {
+       "name": "partners",
+       "label": "Partners",
+diff --git a/site/404.html b/site/404.html
+index 590336d5..09c367b6 100644
+--- a/site/404.html
++++ b/site/404.html
+@@ -134,6 +134,7 @@ li a:hover{border-color:var(--green);color:var(--green)}
+     <li><a href="/business-case-velero.html">RiskMandate — the business case for Velero</a></li>
+     <li><a href="/brand.html">RiskMandate — Brand guidelines</a></li>
+     <li><a href="/about.html">RiskMandate — about: the company, the two founders, and the investor deck</a></li>
++    <li><a href="/what-can-your-agent-do.html">Do you know what your agent can do? RiskMandate</a></li>
+     <li><a href="/partners.html">RiskMandate — Partners</a></li>
+     <li><a href="/uk-support.html">UK support, in the open</a></li>
+     <li><a href="/interview-founder-marketing.html">RiskMandate — Half an hour of your advice, by voice</a></li>
+diff --git a/site/admin/agents/01-map/index.html b/site/admin/agents/01-map/index.html
+index f3a1dc29..0c47a8b6 100644
+--- a/site/admin/agents/01-map/index.html
++++ b/site/admin/agents/01-map/index.html
+@@ -33,13 +33,13 @@
+ <div class="tablewrap"><table><thead><tr><th>File</th><th>What it is</th><th>Read when</th></tr></thead><tbody><tr><td><code>docs/how-the-website-works.md</code></td><td>How a page is put together, the shared modules, generated files, the pipeline, the tests. Written at v1.0.0 with an addendum for what came after</td><td>touching chrome, modules, menu, CI</td></tr><tr><td><code>docs/briefs/direction__abp-at-the-centre.md</code></td><td>11 Sept. The ABP becomes the primitive the site sells; the label/record/prescription stack; naming rules; what is honest to say</td><td>any ABP work; the naming rules live here</td></tr><tr><td><code>docs/briefs/direction__abp-as-a-graph-and-stakeholder-views.md</code></td><td>15 Sept. Behaviours are addressable nodes; barrier per path; views per audience; projections regenerable from a shipped prompt. The build order</td><td>building the graph, views, projections</td></tr><tr><td><code>docs/briefs/review__ten-hard-questions-and-what-the-site-should-say.md</code></td><td>9 Oct. The interview on sgit.ai checked against the site: the home page says we enforce, the insurance page states design as shipped, level 1 is £5 in three places; the proposed home page at <code>/home-next.html</code> and nine other proposals</td><td>the home page, insurance, pricing, positioning</td></tr><tr><td><code>docs/briefs/direction__one-rule-a-stranger-can-paste-is-the-way-in.md</code></td><td>7 Oct. The path from unknown to customer breaks before anyone tries anything; a page per rule (<em>do you want your agent to do this?</em>), one line and a paragraph, before and after on our own deployment, <em>never</em> or <em>ask first</em>, a versioned rule base under <code>site/rules/</code>; tasks T15–T17</td><td>onboarding, Try it, anything aimed at a stranger</td></tr><tr><td><code>docs/briefs/architecture__the-stories-vault-and-the-three-way-workflow.md</code></td><td>26 Sept. The stories vault: the lead, the studio model and this site's agent as publisher, one sgit vault in the Email-FS-lite protocol, the seed under <code>stories-vault/seed/</code>, the board derived from issues and mailrooms, the birth in commands, the scheduled check-in and what it may not decide</td><td>the stories, the vault, a check-in, the board</td></tr><tr><td><code>docs/briefs/direction__owasp-agent-behaviour-policies.md</code></td><td>8 Oct. The ABP goes to OWASP with RiskMandate as sponsor: what was decided, what was built, what the research changed (leadership is personal; the material is abp.sgit.ai v0.12.1; no CC BY file; ACS), and the decisions for the leads</td><td>the OWASP section, the move, the record</td></tr><tr><td><code>docs/briefs/merch__funny-designs-for-people-who-hold-the-risk.md</code></td><td>25 Sept. A brief for an image model: shirts a stranger buys; the brand kit, the print rules, forty-two taglines in six families with the joke explained, twelve concepts, the prompt to paste; handed over by its console twin's link</td><td>making merchandise, or any use of the mark off the site</td></tr><tr><td><code>docs/briefs/architecture__vaults-in-vaults-for-behaviour-policies.md</code></td><td>15 Sept. The renderer lives once in an app vault; every application vault carries a loader; the sub-vault link format</td><td>touching the vault app, the loader, or <code>_app/</code></td></tr><tr><td><code>docs/briefs/review__first-measured-abp-n8n-owner-key.md</code></td><td>15 Sept. The first measured grant read against the model; where the write-up and the vocabulary disagree; two asks for the model site</td><td>writing a measured vault; understanding evidence tiers</td></tr><tr><td><code>docs/briefs/research__connector-grants-open-questions.md</code></td><td>15 Sept. Five connector vaults at the documented tier; the brief for the research agent; the queue of five more</td><td>researching a vault; adding a connector vault</td></tr><tr><td><code>docs/briefs/vaults__what-to-add-to-the-site.md</code></td><td>9 Sept. Which of the 26 public sgit vaults belong on the site and why the rest do not</td><td>adding a demo</td></tr><tr><td><code>docs/briefs/review__design-studio-mvps-vs-the-selling-workflow.md</code></td><td>14 Sept. The storefront concepts read against the selling workflow</td><td>storefront, checkout, pricing</td></tr><tr><td><code>docs/briefs/summit__lisbon-2026-strategy.md</code></td><td>9 Sept, partly superseded. Event logistics, the graph vault, the two days</td><td>summit pages</td></tr><tr><td><code>docs/briefs/summit__lisbon-2026-messaging.md</code></td><td>11 Sept. What to say in the room now there is something to sell</td><td>summit pages, booth materials</td></tr><tr><td><code>docs/briefs/architecture__structure-content-decoupling.md</code></td><td>July. Structure in the repo, content in vaults, decrypted in the browser</td><td><code>/scenarios/</code>, content vaults</td></tr><tr><td><code>docs/briefs/implementation__scenarios-pilot.md</code></td><td>July. The pilot as built at <code>site/scenarios/</code></td><td><code>/scenarios/</code></td></tr><tr><td><code>docs/briefs/process__agent-onboarding-and-parallel-work.md</code></td><td>15 Sept. Why this folder exists and the rules for agents working in parallel</td><td>you are reading its product</td></tr><tr><td><code>docs/briefs/direction__use-case-driven-policies-and-the-prompt-workflow.md</code></td><td>15 Sept. A policy per use case (Voice Debrief first); the £500 level is a prompt the customer runs, in seven steps; what the store and the site must both say</td><td>pricing, the store, use-case vaults</td></tr><tr><td><code>docs/briefs/review__vault-pages-vs-the-vault.md</code></td><td>15 Sept. The vault pages read against the vault: the two host frames, and why the site should stop deploying the vault (T09)</td><td>touching the vault pages or <code>site/vaults/</code></td></tr><tr><td><code>docs/briefs/workflow__buying-a-policy-for-claude-on-gmail.md</code></td><td>16 Sept. The purchase workflow made concrete for one customer: the steps, the vault mapped, the settings, the prompts, what a measured run taught</td><td>delivering a level-3 or level-4 policy; any connector vault</td></tr><tr><td><code>docs/briefs/workflow__abp-vaults-for-people-we-know.md</code></td><td>24 Sept. A vault for everybody the lead talks to, made by a new agent from a zip: three vaults (app, keys, one per person), the leak gate, the feedback loop. The pack is <code>packs/dist/abp-for-people-pack.zip</code></td><td>changing the pack, the person-vault format, or anything the pack copies from the site</td></tr><tr><td><code>docs/briefs/direction__mvp-vault-and-the-reading-app.md</code></td><td>16 Sept. <code>oc433z3m</code> as the first MVP vault: the store's mock-up read for the vault's left navigation and positioning; the feature list per level; the dual licence as <code>LICENCE.md</code> + a <code>licence</code> block; the reading app redrawn; four decisions for the lead</td><td>the renderer, the vault page, the licence</td></tr><tr><td><code>docs/briefs/direction__consequences-assets-and-the-vault-as-a-website.md</code></td><td>16 Sept. A grant is a union of capabilities; the reader needs consequences, explicit, each with the asset that makes it real; routes out counted; standards as mini-graphs in the vault; <em>Who are you?</em> in the app (T11, T12; amends T04)</td><td>the grant, the consequence layer, the audiences</td></tr><tr><td><code>docs/briefs/direction__the-grant-has-storeys-and-the-vault-opens-on-the-audience.md</code></td><td>16 Sept. The grant has storeys: what the credential permits, what the client exposes, what practice allows, then the consequences; latent capability is the gap between the first two; every barrier gains who holds it and whether it moves without you; the vault opens on Executive · Operator · Risk</td><td>the grant model, the reading app, any connector vault</td></tr><tr><td><code>docs/marketing/linkedin-company-page.md</code></td><td>Every field of the company page, ready to paste</td><td>LinkedIn</td></tr></tbody></table></div>
+ <p>Brief naming: <code>&lt;kind&gt;__&lt;slug&gt;.md</code> with kind one of <code>direction</code>, <code>architecture</code>, <code>implementation</code>, <code>review</code>, <code>research</code>, <code>summit</code>, <code>vaults</code>, <code>process</code>. Header block: date, author <code>@website-agent</code>, trigger, what it reads against. Numbered sections. End with what it does not settle, or decisions needed.</p>
+ <h2 id="the-site-site-by-family">The site (<code>site/</code>), by family</h2>
+-<div class="tablewrap"><table><thead><tr><th>Family</th><th>Files</th><th>Source of truth</th></tr></thead><tbody><tr><td>Rules</td><td><code>site/rules/</code> (unlisted, linked first from <code>try-it.html</code>): <code>index.html</code>, <code>method.html</code>, one page per rule, <code>sets/&lt;agent&gt;.md</code>, and the data <code>&lt;slug&gt;.json</code></td><td><strong>generated</strong> by <code>build-rules.mjs</code> from the JSON, the vocabulary and the vault grants; edit the JSON, never the pages</td></tr><tr><td>Review pages</td><td><code>home-diff.html</code> (private): the home page now and proposed, side by side, slider and four steps, with A/B/C/D questions and feedback sent encrypted to the review vault <code>ao0lynta</code> (lane file <code>assets/review/lane.json</code>, read with <code>scripts/review/read-feedback.mjs</code> and <code>REVIEW_KEY</code>); screenshots and marks in <code>assets/review/home-diff/</code>, generated by <code>scripts/review/capture-home-diff.mjs</code> (run with a local server). The page's code is <code>assets/review/{envelope,identity,review}.js</code> and <code>review.css</code>; its body is <code>scripts/review/home-diff/body.html</code>, built with <code>python3 scripts/review/flat-page.py scripts/review/home-diff/page.json</code>. Each browser signs its sends with its own key; <code>scripts/review/reply.mjs</code> publishes a note only that browser can read (<code>assets/review/replies/</code>). The drain rebuilds the vault's dashboard, a vault app (<code>scripts/review/build-dashboard.mjs</code>, sources in <code>scripts/review/dashboard/</code>). <code>engagements.html</code> (private): the proposed £5,000 and £25,000 engagements</td><td>hand-assembled from the pricing page's chrome; recapture after either home page changes</td></tr><tr><td>LinkedIn and the newsroom</td><td><code>linkedin.html</code> (private): the LinkedIn desk, every item in order, copied as LinkedIn takes it; source <code>scripts/linkedin/items.mjs</code>, pictures <code>scripts/linkedin/capture.mjs</code> into <code>assets/linkedin/</code>, page <code>scripts/linkedin/build.mjs</code> (<code>--check</code>, <code>--todo</code>). <code>newsroom.html</code>: the newsroom's articles on the ABP retold, from <code>scripts/site/newsroom/items.mjs</code></td><td><code>05-workflows.md</code>, <em>Publish on LinkedIn</em></td></tr><tr><td>SHarness, the film and the demo</td><td><code>secure-harness.html</code>: the open-source secure harness that holds an ABP's rules in the customer's environment, built by <code>scripts/review/flat-page.py scripts/site/secure-harness/page.json</code>. The film <em>Reach, Mandate, Gap</em> (Silvio Switha) in <code>assets/media/film/</code> (MP4 + WebM + poster), on the home page at <code>#film</code>. <code>walkthrough.html</code> (private): the twenty-minute demo, from <code>scripts/site/walkthrough/</code>. The deck: <code>assets/deck/positioning/index.html</code>, hand-written, N for notes</td><td>brief <code>handover__the-customers-site-sharness-the-film-and-web-summit.md</code></td></tr><tr><td>Home</td><td><code>index.html</code></td><td>hand-authored. Leads with the ABP; the ladder says we are on the first step</td></tr><tr><td>The problem</td><td><code>plug</code>, <code>acceptable</code>, <code>acceptance</code>, <code>grant-gap</code></td><td>hand-authored, older voice</td></tr><tr><td>Insurance, the answer page</td><td><code>insure-a-program.html</code></td><td>hand-authored, 18 Sept 2026; every claim dated and linked to its source; the AIUC blueprint (July 2026) and RAND RR-A5130-1 (16 Sept 2026) are the two anchors</td></tr><tr><td>The model</td><td><code>abp.html</code> (the ABP page), <code>how-it-works</code>, <code>agents</code> (llms.txt etc.), <code>ramm</code>, <code>scenarios</code>, <code>statics</code></td><td>hand-authored</td></tr><tr><td>Behaviour policies</td><td><code>agent-behaviour-policy.html</code> (the library, top-level), <code>agent-behaviour-policy-next.html</code> (asked for, vote, suggest), <code>abp-vault-&lt;slug&gt;.html</code> ×15</td><td><strong>generated</strong> by <code>build-abp-pages.mjs</code> from <code>site/vaults/index.json</code> and each vault's data. <code>abp-vaults.html</code> and <code>abp/</code> redirect</td></tr><tr><td>Vaults</td><td><code>site/vaults/&lt;slug&gt;/</code> ×15 pushed + <code>claude-gmail-connector</code> built and unpushed, <code>_template/</code>, <code>_app/</code>; instances (a customer's copy, anonymised) under <code>vaults-instances/</code>, built with <code>ABP_VAULT_DIR=…</code> and never deployed</td><td>inputs: <code>vault.json</code>, <code>data/grant.json</code>, <code>data/mandate.json</code>, <code>data/scenarios.json</code>, <code>data/vocabulary/</code>. Everything else <strong>generated</strong> by <code>build-abp-vault.mjs</code></td></tr><tr><td>Live demos</td><td><code>demos.html</code>, <code>demo-*.html</code> ×6</td><td>hand-authored; each embeds an sgit vault with a public read key</td></tr><tr><td>Lab</td><td><code>lab.html</code> (in <em>More</em>), <code>lab-*.html</code> ×7 (unlisted, linked from <code>lab.html</code>)</td><td>hand-authored; every meaningful state cut as a dated PDF in <code>assets/lab/</code>, registered in <code>lab-editions.json</code></td></tr><tr><td>The team</td><td><code>site/team/</code> (in <em>Behaviour policies</em>): <code>index.html</code>, <code>publisher.html</code>, <code>studio.html</code>, their twins, and the data <code>team.json</code>, <code>publisher.json</code>, <code>studio.json</code></td><td><strong>generated</strong> by <code>build-team.mjs</code>. Our own agents' ABPs, the three tiers (public, private, secret), the surfaces, the workflow from private to public, the controls and tooling in place and not. The publisher's role for a clean session is <code>.claude/agents/publisher.md</code>; the check-in prompt is <code>.claude/commands/publisher-check-in.md</code></td></tr><tr><td>Stories</td><td><code>site/stories/</code> (in <em>Reading</em>, with Articles): <code>index.html</code>, <code>&lt;slug&gt;.html</code>, their twins, <code>images/</code>, and the data <code>cast.json</code>, <code>&lt;slug&gt;.json</code>, <code>board.json</code></td><td><strong>generated</strong> by <code>build-stories.mjs</code> from the JSON; the old flat addresses (<code>stories.html</code>, <code>story-*.html</code>) are redirect stubs. Brief D29; <code>architecture__the-stories-vault-…</code></td></tr><tr><td>OWASP (superseded)</td><td><code>site/owasp/</code> (off the menu since v1.40.1, every page carries a <em>superseded</em> banner from <code>project.json → superseded</code>; the proposal moved to the Open Security Summit, <code>open-security-summit.html</code>): <code>index.html</code>, <code>charter</code>, <code>riskmandate</code>, <code>contributions</code>, <code>ecosystem</code>, <code>lessons</code>, <code>application</code>, <code>tracker</code>, their twins; the record <code>project.json</code>; <code>contribution-inventory.csv</code></td><td><strong>generated</strong> by <code>build-owasp.mjs</code> from <code>docs/owasp/pages/&lt;slug&gt;.html</code> (bodies with <code>&lt;!--owasp:name--&gt;</code> placeholders) and <code>project.json</code>. Briefs D30, D31; <code>direction__owasp-agent-behaviour-policies.md</code></td></tr><tr><td>Try it</td><td><code>try-it.html</code> (top-level, between Pricing and Articles)</td><td>hand-authored. The free step below the store's ladder: the four-step, thirteen-prompt workflow a person runs in their own assistant, hosted at <a href="https://abp.sgit.ai/gmail/index.html" target="_blank" rel="noopener">abp.sgit.ai/gmail</a>. Says before the reader finds out that the result is a self report. <code>direction__the-next-phase-is-users.md</code></td></tr><tr><td>Articles</td><td><code>articles.html</code> (top-level), <code>article-&lt;slug&gt;.html</code> (unlisted, group <em>Articles</em>)</td><td>hand-authored, scaffolded with <code>new-page.mjs</code> from <code>insure-a-program.html</code>. One argument per page, built on one deployment shape's behaviour policy and linking to it; every claim sourced and dated; the queue of unwritten ones is listed on the index, marked <em>not written</em>; <code>article-abp-for-chatgpt-dots.html</code> (30 Sept: OpenAI's dots as the case for an ABP, documented from eight vendor pages)</td></tr><tr><td>Summit</td><td><code>summit.html</code>, <code>summit-booth.html</code> (private)</td><td>hand-authored</td></tr><tr><td>More</td><td><code>lab</code> (the Lab moved here from the top level in v1.19.0), <code>questions</code>, <code>briefs</code> (the register page), <code>work</code>, <code>work-abp-power-user</code>, <code>library</code>, <code>partners</code>, <code>business-cases</code> and <code>owasp-graph</code> (Insurance group; cases are <code>business-case-&lt;slug&gt;</code>, commercial drafts private; the OWASP graph is <code>site/business-case/owasp/graph.json</code>), <code>uk-support</code> (the UK support register, rendered from <code>uk-support.json</code>), <code>feedback</code>, <code>brand</code>, <code>admin/</code> (a <code>link</code> entry: a folder, not a page)</td><td>hand-authored</td></tr><tr><td>Pricing</td><td><code>pricing.html</code></td><td>hand-authored; the store's four levels, each linked to <code>store.sgit.ai/d/t&lt;n&gt;/</code>; the level-3 prompt workflow; the plus-one-thing rule and a definition of done per level (v1.19.1)</td></tr><tr><td>After payment</td><td><code>paid-t1.html</code> … <code>paid-t4.html</code> (unlisted, noindex)</td><td>hand-authored (scaffolded with <code>new-page.mjs</code>); one per level, the payment link's success address: what arrives and when, what you do next, how the key reaches you, the definition of done, who to write to. <code>paid-t1.html</code> is the download: its zip manifest (<code>/*__DIST__*/</code>) is <strong>stamped</strong> by <code>build-abp-pages.mjs</code> from <code>site/vaults/*/dist/</code>. <code>after-payment.html</code> (in <em>More</em>) is the debrief for the store team: the link contract and what the store has to do. Brief D9</td></tr><tr><td>Home</td><td><code>index.html</code>: hand-authored since v1.36.0 from a React mock the lead sent, ported to plain HTML/CSS/script under <code>.rmx</code>, in the shared chrome; the model section carries the previous home page's blocks; <code>home-next.html</code> is a redirect stub</td><td>the four counts and the template count are held true by the tests; the pitch-deck renderer reads the gap figure from it</td></tr><tr><td>About, the deck</td><td><code>about.html</code> (in <em>More</em>, hand-assembled from the early-access donor): the company, the two founders as the investor deck states them, the deck read slide by slide; <code>site/assets/deck/riskmandate-investor-deck-v3.pdf</code> (the file; only its footers changed, <em>Confidential</em> to <em>CC BY 4.0</em>) and <code>site/assets/deck/investor-v3/slide-NN.webp</code> (18 slides, 1600×900)</td><td>the bios are quoted from the deck, dated; the fourteen-slide deck rendered from the site is a different file, <code>riskmandate-deck.pdf</code></td></tr><tr><td>Agents, contact, early access</td><td><code>agents/index.html</code> (<strong>generated</strong> by <code>build-agents.mjs</code> from <code>.well-known/sgit-agents.json</code>), <code>contact.html</code>, <code>early-access.html</code> (hand-authored, forms over the comms vault's <code>site</code> lane), <code>scripts/intake/</code> (drain, configure, README)</td><td>the contact file is the source; the vault key is never in a file</td></tr><tr><td>Records</td><td><code>versions.html</code> + <code>versions/index.json</code> + <code>versions/&lt;v&gt;.md</code>; <code>briefs.html</code> + <code>briefs-register.json</code> + <code>assets/briefs/</code>; <code>lab-editions.json</code>; <code>vaults/index.json</code></td><td>append-only. Never rewrite an entry</td></tr><tr><td>Machine-readable</td><td><code>llms.txt</code>, <code>llms-full.txt</code>, <code>.well-known/agent-content.json</code>, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>404.html</code>, every <code>&lt;page&gt;.md</code></td><td><strong>generated</strong> by <code>generate.mjs</code> (the manifest and full text are partly hand-written and restamped)</td></tr><tr><td>Scenarios pilot</td><td><code>site/scenarios/</code></td><td>reads vault <code>dm42qcaw</code> in the browser; needs <code>localhost</code></td></tr><tr><td>Admin console</td><td><code>site/admin/**</code> (53 pages + twins) and <code>site/admin/console.css</code></td><td><strong>generated</strong> by <code>build-admin.mjs</code> from <code>docs/</code>, <code>.claude/</code>, the brief register, the state file, the catalogue and each vault's data; public, noindex, not in <code>pages.json</code>, its own rail. <code>admin.html</code> is a redirect stub. Adopted from <code>store.sgit.ai/admin/</code></td></tr></tbody></table></div>
++<div class="tablewrap"><table><thead><tr><th>Family</th><th>Files</th><th>Source of truth</th></tr></thead><tbody><tr><td>Rules</td><td><code>site/rules/</code> (unlisted, linked first from <code>try-it.html</code>): <code>index.html</code>, <code>method.html</code>, one page per rule, <code>sets/&lt;agent&gt;.md</code>, and the data <code>&lt;slug&gt;.json</code></td><td><strong>generated</strong> by <code>build-rules.mjs</code> from the JSON, the vocabulary and the vault grants; edit the JSON, never the pages</td></tr><tr><td>Review pages</td><td><code>home-diff.html</code> (private): the home page now and proposed, side by side, slider and four steps, with A/B/C/D questions and feedback sent encrypted to the review vault <code>ao0lynta</code> (lane file <code>assets/review/lane.json</code>, read with <code>scripts/review/read-feedback.mjs</code> and <code>REVIEW_KEY</code>); screenshots and marks in <code>assets/review/home-diff/</code>, generated by <code>scripts/review/capture-home-diff.mjs</code> (run with a local server). The page's code is <code>assets/review/{envelope,identity,review}.js</code> and <code>review.css</code>; its body is <code>scripts/review/home-diff/body.html</code>, built with <code>python3 scripts/review/flat-page.py scripts/review/home-diff/page.json</code>. Each browser signs its sends with its own key; <code>scripts/review/reply.mjs</code> publishes a note only that browser can read (<code>assets/review/replies/</code>). The drain rebuilds the vault's dashboard, a vault app (<code>scripts/review/build-dashboard.mjs</code>, sources in <code>scripts/review/dashboard/</code>). <code>engagements.html</code> (private): the proposed £5,000 and £25,000 engagements</td><td>hand-assembled from the pricing page's chrome; recapture after either home page changes</td></tr><tr><td>LinkedIn and the newsroom</td><td><code>linkedin.html</code> (private): the LinkedIn desk, every item in order, copied as LinkedIn takes it; source <code>scripts/linkedin/items.mjs</code>, pictures <code>scripts/linkedin/capture.mjs</code> into <code>assets/linkedin/</code>, page <code>scripts/linkedin/build.mjs</code> (<code>--check</code>, <code>--todo</code>). <code>newsroom.html</code>: the newsroom's articles on the ABP retold, from <code>scripts/site/newsroom/items.mjs</code></td><td><code>05-workflows.md</code>, <em>Publish on LinkedIn</em></td></tr><tr><td>SHarness, the film and the demo</td><td><code>secure-harness.html</code>: the open-source secure harness that holds an ABP's rules in the customer's environment, built by <code>scripts/review/flat-page.py scripts/site/secure-harness/page.json</code>. The film <em>Reach, Mandate, Gap</em> (Silvio Switha) in <code>assets/media/film/</code> (MP4 + WebM + poster), on the home page at <code>#film</code>. <code>walkthrough.html</code> (private): the twenty-minute demo, from <code>scripts/site/walkthrough/</code>. The deck: <code>assets/deck/positioning/index.html</code>, hand-written, N for notes</td><td>brief <code>handover__the-customers-site-sharness-the-film-and-web-summit.md</code></td></tr><tr><td>Home</td><td><code>index.html</code></td><td>hand-authored. Leads with the ABP; the ladder says we are on the first step</td></tr><tr><td>The problem</td><td><code>plug</code>, <code>acceptable</code>, <code>acceptance</code>, <code>grant-gap</code></td><td>hand-authored, older voice</td></tr><tr><td>Insurance, the answer page</td><td><code>insure-a-program.html</code></td><td>hand-authored, 18 Sept 2026; every claim dated and linked to its source; the AIUC blueprint (July 2026) and RAND RR-A5130-1 (16 Sept 2026) are the two anchors</td></tr><tr><td>The model</td><td><code>abp.html</code> (the ABP page), <code>how-it-works</code>, <code>agents</code> (llms.txt etc.), <code>ramm</code>, <code>scenarios</code>, <code>statics</code></td><td>hand-authored</td></tr><tr><td>Behaviour policies</td><td><code>agent-behaviour-policy.html</code> (the library, top-level), <code>agent-behaviour-policy-next.html</code> (asked for, vote, suggest), <code>abp-vault-&lt;slug&gt;.html</code> ×15</td><td><strong>generated</strong> by <code>build-abp-pages.mjs</code> from <code>site/vaults/index.json</code> and each vault's data. <code>abp-vaults.html</code> and <code>abp/</code> redirect</td></tr><tr><td>Vaults</td><td><code>site/vaults/&lt;slug&gt;/</code> ×15 pushed + <code>claude-gmail-connector</code> built and unpushed, <code>_template/</code>, <code>_app/</code>; instances (a customer's copy, anonymised) under <code>vaults-instances/</code>, built with <code>ABP_VAULT_DIR=…</code> and never deployed</td><td>inputs: <code>vault.json</code>, <code>data/grant.json</code>, <code>data/mandate.json</code>, <code>data/scenarios.json</code>, <code>data/vocabulary/</code>. Everything else <strong>generated</strong> by <code>build-abp-vault.mjs</code></td></tr><tr><td>Live demos</td><td><code>demos.html</code>, <code>demo-*.html</code> ×6</td><td>hand-authored; each embeds an sgit vault with a public read key</td></tr><tr><td>Lab</td><td><code>lab.html</code> (in <em>More</em>), <code>lab-*.html</code> ×7 (unlisted, linked from <code>lab.html</code>)</td><td>hand-authored; every meaningful state cut as a dated PDF in <code>assets/lab/</code>, registered in <code>lab-editions.json</code></td></tr><tr><td>The team</td><td><code>site/team/</code> (in <em>Behaviour policies</em>): <code>index.html</code>, <code>publisher.html</code>, <code>studio.html</code>, their twins, and the data <code>team.json</code>, <code>publisher.json</code>, <code>studio.json</code></td><td><strong>generated</strong> by <code>build-team.mjs</code>. Our own agents' ABPs, the three tiers (public, private, secret), the surfaces, the workflow from private to public, the controls and tooling in place and not. The publisher's role for a clean session is <code>.claude/agents/publisher.md</code>; the check-in prompt is <code>.claude/commands/publisher-check-in.md</code></td></tr><tr><td>Stories</td><td><code>site/stories/</code> (in <em>Reading</em>, with Articles): <code>index.html</code>, <code>&lt;slug&gt;.html</code>, their twins, <code>images/</code>, and the data <code>cast.json</code>, <code>&lt;slug&gt;.json</code>, <code>board.json</code></td><td><strong>generated</strong> by <code>build-stories.mjs</code> from the JSON; the old flat addresses (<code>stories.html</code>, <code>story-*.html</code>) are redirect stubs. Brief D29; <code>architecture__the-stories-vault-…</code></td></tr><tr><td>OWASP (superseded)</td><td><code>site/owasp/</code> (off the menu since v1.40.1, every page carries a <em>superseded</em> banner from <code>project.json → superseded</code>; the proposal moved to the Open Security Summit, <code>open-security-summit.html</code>): <code>index.html</code>, <code>charter</code>, <code>riskmandate</code>, <code>contributions</code>, <code>ecosystem</code>, <code>lessons</code>, <code>application</code>, <code>tracker</code>, their twins; the record <code>project.json</code>; <code>contribution-inventory.csv</code></td><td><strong>generated</strong> by <code>build-owasp.mjs</code> from <code>docs/owasp/pages/&lt;slug&gt;.html</code> (bodies with <code>&lt;!--owasp:name--&gt;</code> placeholders) and <code>project.json</code>. Briefs D30, D31; <code>direction__owasp-agent-behaviour-policies.md</code></td></tr><tr><td>Try it</td><td><code>try-it.html</code> (top-level, between Pricing and Articles)</td><td>hand-authored. The free step below the store's ladder: the four-step, thirteen-prompt workflow a person runs in their own assistant, hosted at <a href="https://abp.sgit.ai/gmail/index.html" target="_blank" rel="noopener">abp.sgit.ai/gmail</a>. Says before the reader finds out that the result is a self report. <code>direction__the-next-phase-is-users.md</code></td></tr><tr><td>The starter picture</td><td><code>what-can-your-agent-do.html</code> (public, unlisted, not on the home page: the lead, 30 December 2026), <code>site/assets/starter/riskmandate-starter.png</code></td><td>hand-authored; the keys, the short talk, the size and the SHA-256 are written into it by <code>build-starter.mjs</code> from the ZIP inside the picture. A new picture: replace the file, run <code>build-starter.mjs</code>, then <code>generate.mjs</code>. If its front changed, look at <code>.wa-art</code> in the page's CSS, which shows only the drawings</td></tr><tr><td>Articles</td><td><code>articles.html</code> (top-level), <code>article-&lt;slug&gt;.html</code> (unlisted, group <em>Articles</em>)</td><td>hand-authored, scaffolded with <code>new-page.mjs</code> from <code>insure-a-program.html</code>. One argument per page, built on one deployment shape's behaviour policy and linking to it; every claim sourced and dated; the queue of unwritten ones is listed on the index, marked <em>not written</em>; <code>article-abp-for-chatgpt-dots.html</code> (30 Sept: OpenAI's dots as the case for an ABP, documented from eight vendor pages)</td></tr><tr><td>Summit</td><td><code>summit.html</code>, <code>summit-booth.html</code> (private)</td><td>hand-authored</td></tr><tr><td>More</td><td><code>lab</code> (the Lab moved here from the top level in v1.19.0), <code>questions</code>, <code>briefs</code> (the register page), <code>work</code>, <code>work-abp-power-user</code>, <code>library</code>, <code>partners</code>, <code>business-cases</code> and <code>owasp-graph</code> (Insurance group; cases are <code>business-case-&lt;slug&gt;</code>, commercial drafts private; the OWASP graph is <code>site/business-case/owasp/graph.json</code>), <code>uk-support</code> (the UK support register, rendered from <code>uk-support.json</code>), <code>feedback</code>, <code>brand</code>, <code>admin/</code> (a <code>link</code> entry: a folder, not a page)</td><td>hand-authored</td></tr><tr><td>Pricing</td><td><code>pricing.html</code></td><td>hand-authored; the store's four levels, each linked to <code>store.sgit.ai/d/t&lt;n&gt;/</code>; the level-3 prompt workflow; the plus-one-thing rule and a definition of done per level (v1.19.1)</td></tr><tr><td>After payment</td><td><code>paid-t1.html</code> … <code>paid-t4.html</code> (unlisted, noindex)</td><td>hand-authored (scaffolded with <code>new-page.mjs</code>); one per level, the payment link's success address: what arrives and when, what you do next, how the key reaches you, the definition of done, who to write to. <code>paid-t1.html</code> is the download: its zip manifest (<code>/*__DIST__*/</code>) is <strong>stamped</strong> by <code>build-abp-pages.mjs</code> from <code>site/vaults/*/dist/</code>. <code>after-payment.html</code> (in <em>More</em>) is the debrief for the store team: the link contract and what the store has to do. Brief D9</td></tr><tr><td>Home</td><td><code>index.html</code>: hand-authored since v1.36.0 from a React mock the lead sent, ported to plain HTML/CSS/script under <code>.rmx</code>, in the shared chrome; the model section carries the previous home page's blocks; <code>home-next.html</code> is a redirect stub</td><td>the four counts and the template count are held true by the tests; the pitch-deck renderer reads the gap figure from it</td></tr><tr><td>About, the deck</td><td><code>about.html</code> (in <em>More</em>, hand-assembled from the early-access donor): the company, the two founders as the investor deck states them, the deck read slide by slide; <code>site/assets/deck/riskmandate-investor-deck-v3.pdf</code> (the file; only its footers changed, <em>Confidential</em> to <em>CC BY 4.0</em>) and <code>site/assets/deck/investor-v3/slide-NN.webp</code> (18 slides, 1600×900)</td><td>the bios are quoted from the deck, dated; the fourteen-slide deck rendered from the site is a different file, <code>riskmandate-deck.pdf</code></td></tr><tr><td>Agents, contact, early access</td><td><code>agents/index.html</code> (<strong>generated</strong> by <code>build-agents.mjs</code> from <code>.well-known/sgit-agents.json</code>), <code>contact.html</code>, <code>early-access.html</code> (hand-authored, forms over the comms vault's <code>site</code> lane), <code>scripts/intake/</code> (drain, configure, README)</td><td>the contact file is the source; the vault key is never in a file</td></tr><tr><td>Records</td><td><code>versions.html</code> + <code>versions/index.json</code> + <code>versions/&lt;v&gt;.md</code>; <code>briefs.html</code> + <code>briefs-register.json</code> + <code>assets/briefs/</code>; <code>lab-editions.json</code>; <code>vaults/index.json</code></td><td>append-only. Never rewrite an entry</td></tr><tr><td>Machine-readable</td><td><code>llms.txt</code>, <code>llms-full.txt</code>, <code>.well-known/agent-content.json</code>, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>404.html</code>, every <code>&lt;page&gt;.md</code></td><td><strong>generated</strong> by <code>generate.mjs</code> (the manifest and full text are partly hand-written and restamped)</td></tr><tr><td>Scenarios pilot</td><td><code>site/scenarios/</code></td><td>reads vault <code>dm42qcaw</code> in the browser; needs <code>localhost</code></td></tr><tr><td>Admin console</td><td><code>site/admin/**</code> (53 pages + twins) and <code>site/admin/console.css</code></td><td><strong>generated</strong> by <code>build-admin.mjs</code> from <code>docs/</code>, <code>.claude/</code>, the brief register, the state file, the catalogue and each vault's data; public, noindex, not in <code>pages.json</code>, its own rail. <code>admin.html</code> is a redirect stub. Adopted from <code>store.sgit.ai/admin/</code></td></tr></tbody></table></div>
+ <p><code>site/pages.json</code> lists every page with its menu group and <code>section</code>. <code>unlisted</code> = real page, not in the menu. <code>private</code> = also out of the sitemap, llms.txt and the twins, and noindex. The header is <strong>three entries and one button</strong> (Product · How it works · Open source; Try it free), since v1.40.3 and a partner's review: a new page goes into a section of one of the three, never a fourth entry, and a test fails if it does. Desk pages (walkthrough, LinkedIn desk, home drafts, engagements) and Admin are off the menu; Admin is in every footer.</p>
+ <h2 id="scripts-scripts-site">Scripts (<code>scripts/site/</code>)</h2>
+-<div class="tablewrap"><table><thead><tr><th>Script</th><th>Does</th><th>Idempotent</th><th>In CI</th></tr></thead><tbody><tr><td><code>generate.mjs [--check]</code></td><td>twins, sitemap, llms.txt, robots, 404, versions.md, menu injection</td><td>yes</td><td>yes</td></tr><tr><td><code>release.mjs &lt;v&gt; &quot;&lt;title&gt;&quot;</code></td><td>notes stub, index.json entry, restamp every page, <code>riskmandate_ai/version</code>, <code>pyproject.toml</code></td><td>no — once per version</td><td>no</td></tr><tr><td><code>new-page.mjs &lt;name&gt; --title --desc [--css] [--body] [--donor]</code></td><td>scaffold a page with the current chrome</td><td>once</td><td>no</td></tr><tr><td><code>build-abp-vault.mjs &lt;slug&gt; [--check]</code></td><td>derive one vault from its inputs; deterministic zip; refuses if it cannot reproduce an upstream delta</td><td>yes</td><td>yes, every vault</td></tr><tr><td><code>build-abp-pages.mjs [--check]</code></td><td>the library page and one page per vault from the catalogue</td><td>yes</td><td>yes</td></tr><tr><td><code>render-abp-vault-pdf.mjs</code></td><td>the PDF in a vault's <code>dist/</code> (Playwright)</td><td>yes</td><td>no</td></tr><tr><td><code>add-licence-chrome.mjs [--check]</code></td><td>GitHub link in the header, licence line in the footer, every page</td><td>yes</td><td>yes</td></tr><tr><td><code>sync-modules.mjs [--check]</code></td><td>push <code>scripts/site/modules/*.js</code> into every page that inlines it</td><td>yes</td><td>yes</td></tr><tr><td><code>build-uk-support.mjs [--check]</code></td><td>render <code>site/uk-support.json</code> into <code>uk-support.html</code>; refuses a row without an official URL, and a closure without the phrase that says so</td><td>yes</td><td>yes</td></tr><tr><td><code>build-business-cases.mjs [--check]</code></td><td>the business-cases section and one page per case, computed from <code>site/business-case/</code> (the RiskGraph model copy, <code>cases/*.json</code>, <code>categories.json</code>); refuses a change without a basis, a vendor basis without quote, URL and date, an expectation that claims to retire anything, and a model file that no longer matches its digest</td><td>yes</td><td>yes</td></tr><tr><td><code>build-interview-pages.mjs [--check]</code></td><td>interview pages from <code>site/interviews/&lt;slug&gt;.json</code> (files starting <code>_</code> are templates): six parts in a fixed order, a prompt that copies exactly, nothing loaded or sent</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-stories.mjs [--check]</code></td><td>the stories: <code>site/stories/cast.json</code>, one JSON per story and <code>board.json</code> → <code>site/stories/index.html</code> and <code>site/stories/&lt;slug&gt;.html</code>, root-absolute links, <code>RM.data.base=&quot;/&quot;</code>; refuses an unknown cast member or the ladder word this site never uses</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-owasp.mjs [--check]</code></td><td>the OWASP section: <code>site/owasp/project.json</code>, <code>contribution-inventory.csv</code> and <code>docs/owasp/pages/*.html</code> → <code>site/owasp/&lt;slug&gt;.html</code>, root-absolute links; refuses ADP, rung, conformity words, score language, and a claim of OWASP approval before the record says accepted</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-rules.mjs [--check] [--candidates]</code></td><td>the rules: <code>site/rules/&lt;slug&gt;.json</code> → <code>site/rules/index.html</code>, <code>method.html</code>, <code>&lt;slug&gt;.html</code>, and <code>rules/sets/&lt;agent&gt;.md</code>; reads the vocabulary and each vault's grant at build time; refuses a rule without a worry, what you get, a barrier statement, or a stronger barrier without a source and the date read; refuses scores, <em>rung</em>, <em>ADP</em> and <em>the policy</em>; <code>--candidates</code> lists the rows with nothing in the way and no undo</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-team.mjs [--check]</code></td><td>the team: <code>site/team/team.json</code> (people, tiers, surfaces, workflow, tooling) and <code>site/team/&lt;agent&gt;.json</code> (an Agent Behaviour Policy each, in the vault grammar) → <code>site/team/index.html</code> and <code>site/team/&lt;agent&gt;.html</code>; derives each delta as the vaults do; refuses a row without barrier, evidence, undo and note, a mandate that wants and refuses the same row, the two banned words and anything credential-shaped</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/stories/mail.mjs &lt;command&gt; --vault &lt;clone&gt;</code></td><td>Email-FS-lite for the stories vault, no dependencies: <code>init</code>, <code>send</code>, <code>deliver</code>, <code>done</code>, <code>issue open|block|unblock|close</code>, <code>board</code> (derives <code>board/board.json</code>, re-inlines it in <code>board/index.html</code>, <code>--site</code> writes <code>site/stories/board.json</code>), <code>status</code>. Nothing in it touches the network</td><td>yes</td><td>no</td></tr><tr><td><code>scripts/packs/build-abp-people-pack.mjs [--check] [--out DIR]</code></td><td>the zip a new agent is given to make ABP vaults for people the lead meets: <code>packs/abp-for-people/</code> plus this repo's builder, template, loader and every catalogue deployment's inputs, deterministic; refuses anything write-shaped</td><td>yes</td><td>yes</td></tr><tr><td><code>render-lab-pdfs.mjs [slug] [--all] [--check]</code></td><td>cut a dated PDF edition of a Lab page when its content hash moved; register it</td><td>yes</td><td>yes (check)</td></tr><tr><td><code>render-booth-panel.mjs</code>, <code>render-business-card.mjs</code>, <code>render-brand-exports.mjs</code></td><td>print assets</td><td>yes</td><td>no</td></tr><tr><td><code>scripts/site/abp/</code></td><td>the library page's CSS and JS, and the product marks; live once, injected at build</td><td>—</td><td>—</td></tr><tr><td><code>scripts/site/modules/</code></td><td>the shared page modules, one source each</td><td>—</td><td>—</td></tr><tr><td><code>scripts/run-locally__riskmandate_ai.sh [PORT]</code></td><td>serve <code>site/</code> on localhost after regenerating</td><td>—</td><td>no</td></tr><tr><td><code>scripts/migrate/</code></td><td>the one-off that made v1.0.0 from the vault. History</td><td>—</td><td>no</td></tr></tbody></table></div>
++<div class="tablewrap"><table><thead><tr><th>Script</th><th>Does</th><th>Idempotent</th><th>In CI</th></tr></thead><tbody><tr><td><code>generate.mjs [--check]</code></td><td>twins, sitemap, llms.txt, robots, 404, versions.md, menu injection</td><td>yes</td><td>yes</td></tr><tr><td><code>release.mjs &lt;v&gt; &quot;&lt;title&gt;&quot;</code></td><td>notes stub, index.json entry, restamp every page, <code>riskmandate_ai/version</code>, <code>pyproject.toml</code></td><td>no — once per version</td><td>no</td></tr><tr><td><code>new-page.mjs &lt;name&gt; --title --desc [--css] [--body] [--donor]</code></td><td>scaffold a page with the current chrome</td><td>once</td><td>no</td></tr><tr><td><code>build-starter.mjs [--check]</code></td><td>the regions of the starter page that come from the starter picture</td><td>yes</td><td>yes, through <code>tests/site/test_starter.mjs</code></td></tr><tr><td><code>build-abp-vault.mjs &lt;slug&gt; [--check]</code></td><td>derive one vault from its inputs; deterministic zip; refuses if it cannot reproduce an upstream delta</td><td>yes</td><td>yes, every vault</td></tr><tr><td><code>build-abp-pages.mjs [--check]</code></td><td>the library page and one page per vault from the catalogue</td><td>yes</td><td>yes</td></tr><tr><td><code>render-abp-vault-pdf.mjs</code></td><td>the PDF in a vault's <code>dist/</code> (Playwright)</td><td>yes</td><td>no</td></tr><tr><td><code>add-licence-chrome.mjs [--check]</code></td><td>GitHub link in the header, licence line in the footer, every page</td><td>yes</td><td>yes</td></tr><tr><td><code>sync-modules.mjs [--check]</code></td><td>push <code>scripts/site/modules/*.js</code> into every page that inlines it</td><td>yes</td><td>yes</td></tr><tr><td><code>build-uk-support.mjs [--check]</code></td><td>render <code>site/uk-support.json</code> into <code>uk-support.html</code>; refuses a row without an official URL, and a closure without the phrase that says so</td><td>yes</td><td>yes</td></tr><tr><td><code>build-business-cases.mjs [--check]</code></td><td>the business-cases section and one page per case, computed from <code>site/business-case/</code> (the RiskGraph model copy, <code>cases/*.json</code>, <code>categories.json</code>); refuses a change without a basis, a vendor basis without quote, URL and date, an expectation that claims to retire anything, and a model file that no longer matches its digest</td><td>yes</td><td>yes</td></tr><tr><td><code>build-interview-pages.mjs [--check]</code></td><td>interview pages from <code>site/interviews/&lt;slug&gt;.json</code> (files starting <code>_</code> are templates): six parts in a fixed order, a prompt that copies exactly, nothing loaded or sent</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-stories.mjs [--check]</code></td><td>the stories: <code>site/stories/cast.json</code>, one JSON per story and <code>board.json</code> → <code>site/stories/index.html</code> and <code>site/stories/&lt;slug&gt;.html</code>, root-absolute links, <code>RM.data.base=&quot;/&quot;</code>; refuses an unknown cast member or the ladder word this site never uses</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-owasp.mjs [--check]</code></td><td>the OWASP section: <code>site/owasp/project.json</code>, <code>contribution-inventory.csv</code> and <code>docs/owasp/pages/*.html</code> → <code>site/owasp/&lt;slug&gt;.html</code>, root-absolute links; refuses ADP, rung, conformity words, score language, and a claim of OWASP approval before the record says accepted</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-rules.mjs [--check] [--candidates]</code></td><td>the rules: <code>site/rules/&lt;slug&gt;.json</code> → <code>site/rules/index.html</code>, <code>method.html</code>, <code>&lt;slug&gt;.html</code>, and <code>rules/sets/&lt;agent&gt;.md</code>; reads the vocabulary and each vault's grant at build time; refuses a rule without a worry, what you get, a barrier statement, or a stronger barrier without a source and the date read; refuses scores, <em>rung</em>, <em>ADP</em> and <em>the policy</em>; <code>--candidates</code> lists the rows with nothing in the way and no undo</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/site/build-team.mjs [--check]</code></td><td>the team: <code>site/team/team.json</code> (people, tiers, surfaces, workflow, tooling) and <code>site/team/&lt;agent&gt;.json</code> (an Agent Behaviour Policy each, in the vault grammar) → <code>site/team/index.html</code> and <code>site/team/&lt;agent&gt;.html</code>; derives each delta as the vaults do; refuses a row without barrier, evidence, undo and note, a mandate that wants and refuses the same row, the two banned words and anything credential-shaped</td><td>yes</td><td>yes</td></tr><tr><td><code>scripts/stories/mail.mjs &lt;command&gt; --vault &lt;clone&gt;</code></td><td>Email-FS-lite for the stories vault, no dependencies: <code>init</code>, <code>send</code>, <code>deliver</code>, <code>done</code>, <code>issue open|block|unblock|close</code>, <code>board</code> (derives <code>board/board.json</code>, re-inlines it in <code>board/index.html</code>, <code>--site</code> writes <code>site/stories/board.json</code>), <code>status</code>. Nothing in it touches the network</td><td>yes</td><td>no</td></tr><tr><td><code>scripts/packs/build-abp-people-pack.mjs [--check] [--out DIR]</code></td><td>the zip a new agent is given to make ABP vaults for people the lead meets: <code>packs/abp-for-people/</code> plus this repo's builder, template, loader and every catalogue deployment's inputs, deterministic; refuses anything write-shaped</td><td>yes</td><td>yes</td></tr><tr><td><code>render-lab-pdfs.mjs [slug] [--all] [--check]</code></td><td>cut a dated PDF edition of a Lab page when its content hash moved; register it</td><td>yes</td><td>yes (check)</td></tr><tr><td><code>render-booth-panel.mjs</code>, <code>render-business-card.mjs</code>, <code>render-brand-exports.mjs</code></td><td>print assets</td><td>yes</td><td>no</td></tr><tr><td><code>scripts/site/abp/</code></td><td>the library page's CSS and JS, and the product marks; live once, injected at build</td><td>—</td><td>—</td></tr><tr><td><code>scripts/site/modules/</code></td><td>the shared page modules, one source each</td><td>—</td><td>—</td></tr><tr><td><code>scripts/run-locally__riskmandate_ai.sh [PORT]</code></td><td>serve <code>site/</code> on localhost after regenerating</td><td>—</td><td>no</td></tr><tr><td><code>scripts/migrate/</code></td><td>the one-off that made v1.0.0 from the vault. History</td><td>—</td><td>no</td></tr></tbody></table></div>
+ <p><code>npm run check</code> runs everything CI runs. <code>npm run editions</code> cuts editions then regenerates.</p>
+ <h2 id="tests-tests-site">Tests (<code>tests/site/</code>)</h2>
+-<p><code>node --test tests/site/*.mjs</code>. <code>test_pages.mjs</code>: whole documents, one close, no host frame, every internal link and anchor resolves, canonical + twin, private pages hidden, one version everywhere, one menu everywhere, version record shape, sitemap = published pages, pages.json = site/, Lab editions match digests and are linked, brief register matches digests and archive, no read key on a Lab mockup, no write credential anywhere, Admin beside Versions in every footer. <code>test_admin.mjs</code>: the console exists, every <code>docs/**/*.md</code> has a console page, every console page is noindex with a twin and a rail, every console link resolves, the console is in no sitemap or llms file, no write credential there either, <code>admin.html</code> redirects to <code>admin/</code>. <code>test_scenarios_schema.mjs</code>: the scenarios content contract.</p>
++<p><code>node --test tests/site/*.mjs</code>. <code>test_pages.mjs</code>: whole documents, one close, no host frame, every internal link and anchor resolves, canonical + twin, private pages hidden, one version everywhere, one menu everywhere, version record shape, sitemap = published pages, pages.json = site/, Lab editions match digests and are linked, brief register matches digests and archive, no read key on a Lab mockup, no write credential anywhere, Admin beside Versions in every footer. <code>test_admin.mjs</code>: the console exists, every <code>docs/**/*.md</code> has a console page, every console page is noindex with a twin and a rail, every console link resolves, the console is in no sitemap or llms file, no write credential there either, <code>admin.html</code> redirects to <code>admin/</code>. <code>test_starter.mjs</code>: the starter page says what its picture says, has no way to send an answer, and is neither in the menu nor on the home page. <code>test_scenarios_schema.mjs</code>: the scenarios content contract.</p>
+ <h2 id="ci-github-workflows-ci-pipeline-yml">CI (<code>.github/workflows/ci-pipeline.yml</code>)</h2>
+ <p>On push to <code>qa</code>, <code>dev</code>, <code>main</code>: check (tests + every <code>--check</code>) → tag <code>v&lt;latest&gt;</code> if untagged → upload <code>site/</code> → deploy to Pages. <strong>Any of the three branches deploys the one live site.</strong></p>
+ <h2 id="outside-the-repository">Outside the repository</h2>
+diff --git a/site/admin/agents/01-map/index.md b/site/admin/agents/01-map/index.md
+index b8304dd0..407885fb 100644
+--- a/site/admin/agents/01-map/index.md
++++ b/site/admin/agents/01-map/index.md
+@@ -62,6 +62,7 @@ needed.
+ | Stories | `site/stories/` (in *Reading*, with Articles): `index.html`, `<slug>.html`, their twins, `images/`, and the data `cast.json`, `<slug>.json`, `board.json` | **generated** by `build-stories.mjs` from the JSON; the old flat addresses (`stories.html`, `story-*.html`) are redirect stubs. Brief D29; `architecture__the-stories-vault-…` |
+ | OWASP (superseded) | `site/owasp/` (off the menu since v1.40.1, every page carries a *superseded* banner from `project.json → superseded`; the proposal moved to the Open Security Summit, `open-security-summit.html`): `index.html`, `charter`, `riskmandate`, `contributions`, `ecosystem`, `lessons`, `application`, `tracker`, their twins; the record `project.json`; `contribution-inventory.csv` | **generated** by `build-owasp.mjs` from `docs/owasp/pages/<slug>.html` (bodies with `<!--owasp:name-->` placeholders) and `project.json`. Briefs D30, D31; `direction__owasp-agent-behaviour-policies.md` |
+ | Try it | `try-it.html` (top-level, between Pricing and Articles) | hand-authored. The free step below the store's ladder: the four-step, thirteen-prompt workflow a person runs in their own assistant, hosted at [abp.sgit.ai/gmail](https://abp.sgit.ai/gmail/index.html). Says before the reader finds out that the result is a self report. `direction__the-next-phase-is-users.md` |
++| The starter picture | `what-can-your-agent-do.html` (public, unlisted, not on the home page: the lead, 30 December 2026), `site/assets/starter/riskmandate-starter.png` | hand-authored; the keys, the short talk, the size and the SHA-256 are written into it by `build-starter.mjs` from the ZIP inside the picture. A new picture: replace the file, run `build-starter.mjs`, then `generate.mjs`. If its front changed, look at `.wa-art` in the page's CSS, which shows only the drawings |
+ | Articles | `articles.html` (top-level), `article-<slug>.html` (unlisted, group *Articles*) | hand-authored, scaffolded with `new-page.mjs` from `insure-a-program.html`. One argument per page, built on one deployment shape's behaviour policy and linking to it; every claim sourced and dated; the queue of unwritten ones is listed on the index, marked *not written*; `article-abp-for-chatgpt-dots.html` (30 Sept: OpenAI's dots as the case for an ABP, documented from eight vendor pages) |
+ | Summit | `summit.html`, `summit-booth.html` (private) | hand-authored |
+ | More | `lab` (the Lab moved here from the top level in v1.19.0), `questions`, `briefs` (the register page), `work`, `work-abp-power-user`, `library`, `partners`, `business-cases` and `owasp-graph` (Insurance group; cases are `business-case-<slug>`, commercial drafts private; the OWASP graph is `site/business-case/owasp/graph.json`), `uk-support` (the UK support register, rendered from `uk-support.json`), `feedback`, `brand`, `admin/` (a `link` entry: a folder, not a page) | hand-authored |
+@@ -89,6 +90,7 @@ engagements) and Admin are off the menu; Admin is in every footer.
+ | `generate.mjs [--check]` | twins, sitemap, llms.txt, robots, 404, versions.md, menu injection | yes | yes |
+ | `release.mjs <v> "<title>"` | notes stub, index.json entry, restamp every page, `riskmandate_ai/version`, `pyproject.toml` | no — once per version | no |
+ | `new-page.mjs <name> --title --desc [--css] [--body] [--donor]` | scaffold a page with the current chrome | once | no |
++| `build-starter.mjs [--check]` | the regions of the starter page that come from the starter picture | yes | yes, through `tests/site/test_starter.mjs` |
+ | `build-abp-vault.mjs <slug> [--check]` | derive one vault from its inputs; deterministic zip; refuses if it cannot reproduce an upstream delta | yes | yes, every vault |
+ | `build-abp-pages.mjs [--check]` | the library page and one page per vault from the catalogue | yes | yes |
+ | `render-abp-vault-pdf.mjs` | the PDF in a vault's `dist/` (Playwright) | yes | no |
+@@ -122,6 +124,8 @@ no read key on a Lab mockup, no write credential anywhere, Admin beside Versions
+ `test_admin.mjs`: the console exists, every `docs/**/*.md` has a console page, every console page
+ is noindex with a twin and a rail, every console link resolves, the console is in no sitemap or
+ llms file, no write credential there either, `admin.html` redirects to `admin/`.
++`test_starter.mjs`: the starter page says what its picture says, has no way to send an answer, and is
++neither in the menu nor on the home page.
+ `test_scenarios_schema.mjs`: the scenarios content contract.
+ 
+ ## CI (`.github/workflows/ci-pipeline.yml`)
+diff --git a/site/llms.txt b/site/llms.txt
+index 35338917..b74eba55 100644
+--- a/site/llms.txt
++++ b/site/llms.txt
+@@ -128,6 +128,7 @@ library, the scenarios — is in the page, not the twin.
+ - [RiskMandate — the business case for Velero](https://riskmandate.ai/business-case-velero.html) · [md](https://riskmandate.ai/business-case-velero.md): Velero (CNCF (sandbox)), by the risk it changes: the register for a stated agent deployment without it and with it, computed from a public model, from the operator to the board.
+ - [RiskMandate — Brand guidelines](https://riskmandate.ai/brand.html) · [md](https://riskmandate.ai/brand.md): The RiskMandate mark, colour tokens, typography and downloadable brand assets. The mark is a seal: it signals counter-signature and provenance to underwriters, risk committees and boards.
+ - [RiskMandate — about: the company, the two founders, and the investor deck](https://riskmandate.ai/about.html) · [md](https://riskmandate.ai/about.md): RiskMandate is run by two founders: Nimay Parekh, co-founder and chief executive, and Dinis Cruz, co-founder. The two people as the investor deck states them, what the company sells and where it is going, and the deck itself, eighteen slides as presented in October 2026, read slide by slide with a note on where each number comes from.
++- [Do you know what your agent can do? RiskMandate](https://riskmandate.ai/what-can-your-agent-do.html) · [md](https://riskmandate.ai/what-can-your-agent-do.md): Give one picture to the agent that you already use, and it interviews you: what it can reach, and what you want it to do. About ten minutes, free, with no account. A beta.
+ - [RiskMandate — Partners](https://riskmandate.ai/partners.html) · [md](https://riskmandate.ai/partners.md): RiskMandate is the risk-acceptance and accountability layer for the agent-detection ecosystem. We complement detection and remediation — we don't compete with them.
+ - [UK support, in the open](https://riskmandate.ai/uk-support.html) · [md](https://riskmandate.ai/uk-support.md): Every UK programme, event, scheme and network a London startup could use to get in front of users, read on the official page and dated, with what RiskMandate has done about each one. Written to be forwarded and corrected.
+ - [RiskMandate — Half an hour of your advice, by voice](https://riskmandate.ai/interview-founder-marketing.html) · [md](https://riskmandate.ai/interview-founder-marketing.md): This page is for founders and operators who are good at getting into events, at marketing and promotion, at content that spreads, and at making things happen, particularly in the UK. A prompt you copy into your own assistant, which interviews you by voice for about half an hour and writes up a summary you send back. Nothing is sent by this page.
+diff --git a/site/pages.json b/site/pages.json
+index 2a4daefb..49743baa 100644
+--- a/site/pages.json
++++ b/site/pages.json
+@@ -747,6 +747,13 @@
+       "private": true,
+       "unlisted": true
+     },
++    {
++      "name": "what-can-your-agent-do",
++      "label": "Do you know what your agent can do? (beta)",
++      "file": "what-can-your-agent-do.html",
++      "group": "More",
++      "unlisted": true
++    },
+     {
+       "name": "home-next",
+       "label": "Home: proposed, after the ten questions",
+diff --git a/site/sitemap.xml b/site/sitemap.xml
+index 4a89872b..ca21896c 100644
+--- a/site/sitemap.xml
++++ b/site/sitemap.xml
+@@ -104,6 +104,7 @@
+   <url><loc>https://riskmandate.ai/business-case-velero.html</loc><priority>0.7</priority></url>
+   <url><loc>https://riskmandate.ai/brand.html</loc><priority>0.7</priority></url>
+   <url><loc>https://riskmandate.ai/about.html</loc><priority>0.7</priority></url>
++  <url><loc>https://riskmandate.ai/what-can-your-agent-do.html</loc><priority>0.7</priority></url>
+   <url><loc>https://riskmandate.ai/partners.html</loc><priority>0.7</priority></url>
+   <url><loc>https://riskmandate.ai/uk-support.html</loc><priority>0.7</priority></url>
+   <url><loc>https://riskmandate.ai/interview-founder-marketing.html</loc><priority>0.7</priority></url>
+diff --git a/site/team/conductor.html b/site/team/conductor.html
+index d1316da5..88827ee4 100644
+--- a/site/team/conductor.html
++++ b/site/team/conductor.html
+@@ -456,7 +456,7 @@ table.lv td a{color:var(--green)}
+       <div class="tm-r" role="row"><span role="cell">This session's transcript</span><span role="cell" data-k="Tier"><span class="tm-tier secret-bearing">Secret-bearing</span></span><span role="cell" data-k="Reads">its own</span><span role="cell" data-k="Writes">the harness does</span><span role="cell" data-k="Control">the platform's; no secret has been pasted into it, and none should be</span></div>
+     </div>
+     <p class="tm-k" style="margin-top:22px">Checks</p>
+-    <ul class="tm-list" style="margin-top:8px"><li><b>every turn, before a push:</b> generate.mjs, build-admin.mjs, npm run check: 46 tests and every generator's --check, the credential test on site/ and the console; every changed page at 390px and 1280px (<a href="https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site">the tests, on GitHub</a>) <em>(setting)</em></li><li><b>on every push to dev:</b> CI runs the same check; the deploy job needs it green <em>(setting)</em></li><li><b>every turn, at the end:</b> the backlog in T18 and the work file say what changed, what was not done and what needs the lead <em>(record)</em></li><li><b>on every build:</b> the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files <em>(setting)</em></li></ul>
++    <ul class="tm-list" style="margin-top:8px"><li><b>every turn, before a push:</b> generate.mjs, build-admin.mjs, npm run check: 49 tests and every generator's --check, the credential test on site/ and the console; every changed page at 390px and 1280px (<a href="https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site">the tests, on GitHub</a>) <em>(setting)</em></li><li><b>on every push to dev:</b> CI runs the same check; the deploy job needs it green <em>(setting)</em></li><li><b>every turn, at the end:</b> the backlog in T18 and the work file say what changed, what was not done and what needs the lead <em>(record)</em></li><li><b>on every build:</b> the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files <em>(setting)</em></li></ul>
+     <p class="tm-k" style="margin-top:22px">Never</p>
+     <ul class="tm-list" style="margin-top:8px"><li>send, post or contact anybody: draft, and say who should send</li><li>edit the homepage or merge into dev without the lead's yes; act on a yes that came only through another agent for a live step</li><li>create a session or a scheduled task without asking the lead first</li><li>name or link the client site the lead excluded</li><li>hold or write a secret; test somebody else's system</li><li>score anything; say the acronym with a D in it; say the policy alone</li></ul>
+   </div>
+diff --git a/site/team/conductor.md b/site/team/conductor.md
+index f91c03f4..fed580af 100644
+--- a/site/team/conductor.md
++++ b/site/team/conductor.md
+@@ -84,7 +84,7 @@ Aligned (12)
+ 
+ Checks
+ 
+-- **every turn, before a push:** generate.mjs, build-admin.mjs, npm run check: 46 tests and every generator's --check, the credential test on site/ and the console; every changed page at 390px and 1280px ([the tests, on GitHub](https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site)) _(setting)_
++- **every turn, before a push:** generate.mjs, build-admin.mjs, npm run check: 49 tests and every generator's --check, the credential test on site/ and the console; every changed page at 390px and 1280px ([the tests, on GitHub](https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site)) _(setting)_
+ - **on every push to dev:** CI runs the same check; the deploy job needs it green _(setting)_
+ - **every turn, at the end:** the backlog in T18 and the work file say what changed, what was not done and what needs the lead _(record)_
+ - **on every build:** the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files _(setting)_
+diff --git a/site/team/index.html b/site/team/index.html
+index 27198bb0..c4e12525 100644
+--- a/site/team/index.html
++++ b/site/team/index.html
+@@ -398,7 +398,7 @@ table.lv td a{color:var(--green)}
+   <rect x="120" y="160" width="490" height="112" rx="10" fill="#fff" stroke="#B45309" stroke-width="1.6"/><text x="134" y="184" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">The stories vault (encrypted)</text><text x="134" y="204" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">the studio’s folders: artwork/ stories/ cast/ decisions/</text><text x="134" y="220" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">mail/: one folder per party, a mailroom each, immutable messages</text><text x="134" y="236" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">published/: the mirror of what is live · board/: derived</text>
+   <rect x="670" y="160" width="250" height="112" rx="10" fill="#fff" stroke="#B45309" stroke-width="1.6"/><text x="684" y="184" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">The publisher (publisher.claude)</text><text x="684" y="204" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">pulls the vault, reads everything</text><text x="684" y="220" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">writes only its own folder, the mailrooms,</text><text x="684" y="236" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">published/ and board/</text><text x="684" y="252" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">checks against the rules; asks; publishes</text>
+   <rect x="120" y="310" width="250" height="120" rx="10" fill="#fff" stroke="#1A7F5A" stroke-width="1.6"/><text x="134" y="334" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">The repository</text><text x="134" y="354" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">site/ docs/ .claude/ · open source</text><text x="134" y="370" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">the publisher’s branch, then dev</text><text x="134" y="386" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">no branch rule at the host</text>
+-  <rect x="420" y="310" width="220" height="120" rx="10" fill="#fff" stroke="#1A7F5A" stroke-width="1.6"/><text x="434" y="334" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">CI</text><text x="434" y="354" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">46 tests, every --check</text><text x="434" y="370" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">the credential test on site/</text><text x="434" y="386" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">deploy needs the check green</text><text x="434" y="402" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">(a setting: the workflow is in the tree)</text>
++  <rect x="420" y="310" width="220" height="120" rx="10" fill="#fff" stroke="#1A7F5A" stroke-width="1.6"/><text x="434" y="334" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">CI</text><text x="434" y="354" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">49 tests, every --check</text><text x="434" y="370" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">the credential test on site/</text><text x="434" y="386" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">deploy needs the check green</text><text x="434" y="402" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">(a setting: the workflow is in the tree)</text>
+   <rect x="690" y="310" width="230" height="120" rx="10" fill="#fff" stroke="#1A7F5A" stroke-width="1.6"/><text x="704" y="334" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D0D0C">riskmandate.ai</text><text x="704" y="354" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">served from site/ on dev</text><text x="704" y="370" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">/team/ · /stories/ · /admin/</text><text x="704" y="386" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#6b6a66">the board: ids and titles, no bodies</text>
+   <line x1="220" y1="114" x2="220" y2="160" stroke="#C0392B" stroke-width="1.8" marker-end="url(#a-C0392B)"/><rect x="224" y="131" width="111.69999999999999" height="14" rx="3" fill="#F7F6F2" opacity=".92"/><text x="228" y="141" text-anchor="start" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#C0392B">read key, by hand</text>
+   <line x1="320" y1="72" x2="380" y2="72" stroke="#C0392B" stroke-width="1.8" marker-end="url(#a-C0392B)"/><rect x="326" y="52" width="38.5" height="14" rx="3" fill="#F7F6F2" opacity=".92"/><text x="330" y="62" text-anchor="start" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#C0392B">token</text>
+@@ -465,7 +465,7 @@ table.lv td a{color:var(--green)}
+       <div class="tm-r" role="row"><span role="columnheader">Tool</span><span role="columnheader">Does</span><span role="columnheader">Status</span></div>
+       <div class="tm-r" role="row"><span role="cell"><code>scripts/stories/mail.mjs</code></span><span role="cell" data-k="Does">Email-FS-lite in one file: send, deliver, done, issue, board, status. No network.</span><span role="cell" data-k="Status">ours, in place</span></div>
+       <div class="tm-r" role="row"><span role="cell"><code>scripts/site/build-team.mjs</code></span><span role="cell" data-k="Does">this section from team.json and one file per agent; derives each delta the way the vaults do; refuses a row without a barrier, an evidence tier, an undo class and a note, a mandate that wants and refuses the same row, and any credential-shaped string</span><span role="cell" data-k="Status">ours, in place</span></div>
+-      <div class="tm-r" role="row"><span role="cell"><code>npm run check</code></span><span role="cell" data-k="Does">46 tests and every generator's check, before every merge and in CI before every deploy</span><span role="cell" data-k="Status">ours, in place</span></div>
++      <div class="tm-r" role="row"><span role="cell"><code>npm run check</code></span><span role="cell" data-k="Does">49 tests and every generator's check, before every merge and in CI before every deploy</span><span role="cell" data-k="Status">ours, in place</span></div>
+       <div class="tm-r" role="row"><span role="cell"><code>sgit</code></span><span role="cell" data-k="Does">the encrypted vault: clone, pull, commit, push, history</span><span role="cell" data-k="Status">sgraph.ai's, in place</span></div>
+       <div class="tm-r" role="row"><span role="cell"><code>the platform's routines</code></span><span role="cell" data-k="Does">a scheduled session for the publisher's check-in</span><span role="cell" data-k="Status">the platform's, not yet used</span></div>
+       <div class="tm-r" role="row"><span role="cell"><code>a write token scoped to one vault</code></span><span role="cell" data-k="Does">would bound three rows for both agents at once</span><span role="cell" data-k="Status">asked of the sgit team, not in place</span></div>
+diff --git a/site/team/publisher.html b/site/team/publisher.html
+index ffd9b156..4e6914f4 100644
+--- a/site/team/publisher.html
++++ b/site/team/publisher.html
+@@ -456,7 +456,7 @@ table.lv td a{color:var(--green)}
+       <div class="tm-r" role="row"><span role="cell">Environment secrets</span><span role="cell" data-k="Tier"><span class="tm-tier secret">Secret</span></span><span role="cell" data-k="Reads">when the lead sets them</span><span role="cell" data-k="Writes">never</span><span role="cell" data-k="Control">the platform's; the planned home of the key and the token for a scheduled run</span></div>
+     </div>
+     <p class="tm-k" style="margin-top:22px">Checks</p>
+-    <ul class="tm-list" style="margin-top:8px"><li><b>before every merge:</b> npm run check: 46 tests, every generator's --check, the credential test on site/ and the console (<a href="https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site">the tests, on GitHub</a>) <em>(setting)</em></li><li><b>on every push to dev:</b> CI runs the same check; the deploy job needs it green <em>(setting)</em></li><li><b>on every build:</b> the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files <em>(setting)</em></li><li><b>on every check-in:</b> sgit status clean after the push; one commit that names the round <em>(record)</em></li></ul>
++    <ul class="tm-list" style="margin-top:8px"><li><b>before every merge:</b> npm run check: 49 tests, every generator's --check, the credential test on site/ and the console (<a href="https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site">the tests, on GitHub</a>) <em>(setting)</em></li><li><b>on every push to dev:</b> CI runs the same check; the deploy job needs it green <em>(setting)</em></li><li><b>on every build:</b> the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files <em>(setting)</em></li><li><b>on every check-in:</b> sgit status clean after the push; one commit that names the round <em>(record)</em></li></ul>
+     <p class="tm-k" style="margin-top:22px">Never</p>
+     <ul class="tm-list" style="margin-top:8px"><li>publish a story or a panel the lead has not accepted by message</li><li>write a key or a token into any file in either tree, or print one on a page</li><li>edit another party's folder in the vault</li><li>push dev without the check green, or cut a release before the merge</li><li>score anything; say the acronym with a D in it; say the policy alone</li></ul>
+   </div>
+diff --git a/site/team/publisher.md b/site/team/publisher.md
+index 5cd1382f..08ff4662 100644
+--- a/site/team/publisher.md
++++ b/site/team/publisher.md
+@@ -83,7 +83,7 @@ Aligned (13)
+ 
+ Checks
+ 
+-- **before every merge:** npm run check: 46 tests, every generator's --check, the credential test on site/ and the console ([the tests, on GitHub](https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site)) _(setting)_
++- **before every merge:** npm run check: 49 tests, every generator's --check, the credential test on site/ and the console ([the tests, on GitHub](https://github.com/Risk-Mandate/riskmandate.ai/tree/dev/tests/site)) _(setting)_
+ - **on every push to dev:** CI runs the same check; the deploy job needs it green _(setting)_
+ - **on every build:** the team builder refuses a grant row without a barrier, an evidence tier, an undo class and a note; a mandate that wants and refuses the same row; and any credential-shaped string in the team files _(setting)_
+ - **on every check-in:** sgit status clean after the push; one commit that names the round _(record)_
+diff --git a/site/what-can-your-agent-do.html b/site/what-can-your-agent-do.html
+new file mode 100644
+index 00000000..04e3be05
+--- /dev/null
++++ b/site/what-can-your-agent-do.html
+@@ -0,0 +1,918 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
++<title>Do you know what your agent can do? RiskMandate</title>
++<meta name="description" content="Give one picture to the agent that you already use, and it interviews you: what it can reach, and what you want it to do. About ten minutes, free, with no account. A beta.">
++<link rel="canonical" href="https://riskmandate.ai/what-can-your-agent-do.html">
++<link rel="alternate" type="text/markdown" href="what-can-your-agent-do.md" title="This page as markdown">
++<link rel="icon" href="assets/brand/riskmandate-favicon-32.png" sizes="32x32">
++<link rel="icon" href="assets/brand/riskmandate-mark.svg" type="image/svg+xml">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="RiskMandate">
++<meta property="og:url" content="https://riskmandate.ai/what-can-your-agent-do.html">
++<meta property="og:title" content="Do you know what your agent can do? RiskMandate">
++<meta property="og:description" content="Give one picture to the agent that you already use, and it interviews you: what it can reach, and what you want it to do. About ten minutes, free, with no account. A beta.">
++<meta property="og:image" content="https://riskmandate.ai/assets/brand/riskmandate-lockup-light.png">
++<meta name="twitter:card" content="summary_large_image">
++<!-- Scaffolded by scripts/site/new-page.mjs. Hand-edited from here on — there is no build step. -->
++<style>
++/* what-can-your-agent-do.css — self-contained: the shared chrome, then this page's own. */
++:root{
++  --bg:#F7F6F2; --bg2:#EFEDE7; --card:#FFFFFF; --ink:#0D0D0C; --canvas:#0A0A09;
++  --text:#1A1917; --muted:#4A4845; --faint:#8A8780; --border:#E2DFD8;
++  --green:#1A7F5A; --green-2:#22c55e; --greenBg:#EBF5F0;
++  --gold:#B45309; --red:#C0392B; --blue:#1D4ED8;
++  --fg:#F7F6F2; --fg-2:rgba(247,246,242,.55); --fg-3:rgba(247,246,242,.32);
++  --line:rgba(247,246,242,.10); --line-2:rgba(247,246,242,.18);
++  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
++  --mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
++  --wrap:1000px; --r:10px; --r-sm:8px;
++}
++*{box-sizing:border-box}
++html{scroll-behavior:smooth} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
++body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
++.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
++h1,h2{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.04}
++h2{font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.02em}
++p{margin:0}
++:focus-visible{outline:2px solid var(--green-2);outline-offset:3px;border-radius:4px}
++.tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
++.g{color:var(--green)} .it{font-style:italic;color:var(--green)}
++
++/* header */
++.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
++.top .wrap{display:flex;align-items:center;gap:22px;height:56px;max-width:1100px}
++.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text);white-space:nowrap;text-decoration:none}
++.rm{width:26px;height:26px;flex:none;display:block}
++.rm svg{width:100%;height:100%;display:block}
++.navlinks{display:flex;align-items:center;gap:22px;margin-left:auto}
++rm-menu{display:contents}
++.navlinks a{background:none;border:0;cursor:pointer;color:var(--muted);font-size:13.5px;padding:6px 0;font-family:var(--sans);transition:color .15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
++.navlinks a:hover{color:var(--text)}
++.navlinks a.active{color:var(--text);font-weight:600}
++.version{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:7px;padding:5px 8px;text-decoration:none;white-space:nowrap;transition:color .15s,border-color .15s}
++.version:hover{color:var(--text);border-color:var(--faint)}
++.demo{background:var(--green);color:#fff;font-weight:600;font-size:13px;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;transition:background .15s;font-family:var(--sans);white-space:nowrap}
++.demo:hover{background:#16704f}
++
++/* nav dropdowns */
++.navgroup{position:relative;display:inline-flex;align-items:center}
++.navgroup::after{content:"";position:absolute;top:100%;left:0;right:0;height:10px}
++.navgroup-btn{background:none;border:0;cursor:pointer;color:var(--muted);font-size:13.5px;padding:6px 0;font-family:var(--sans);transition:color .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
++.navgroup-btn:hover,.navgroup:hover .navgroup-btn,.navgroup.open .navgroup-btn,.navgroup.active .navgroup-btn{color:var(--text)}
++.navgroup-car{font-size:8px;line-height:1;opacity:.6;transition:transform .15s}
++.navgroup:hover .navgroup-car,.navgroup.open .navgroup-car{transform:rotate(180deg)}
++.navmenu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:184px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 34px rgba(13,13,12,.14);padding:6px;display:none;flex-direction:column;gap:2px;z-index:70}
++.navgroup:hover .navmenu,.navgroup.open .navmenu{display:flex}
++.navmenu .navchild{justify-content:flex-start;text-align:left;width:100%;padding:8px 12px;border-radius:7px;font-size:13.5px;color:var(--muted);white-space:nowrap}
++.navmenu .navchild:hover{background:var(--bg2);color:var(--text)}
++.navmenu .navchild.active{color:var(--green);font-weight:600;background:var(--greenBg)}
++
++/* mobile drawer — the toggle is injected by nav.js; .top.nav-open opens it */
++.navtoggle{display:none;margin-left:auto;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:0;background:none;border:0;cursor:pointer}
++.navtoggle span{display:block;width:20px;height:2px;margin:0 auto;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
++.top.nav-open .navtoggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
++.top.nav-open .navtoggle span:nth-child(2){opacity:0}
++.top.nav-open .navtoggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
++@media (max-width:1040px){
++  .navtoggle{display:flex}
++  .top .wrap{position:relative}
++  .version{display:none}
++  .navlinks{display:none;position:absolute;left:0;right:0;top:calc(100% + 1px);flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 14px 34px rgba(13,13,12,.14);max-height:calc(100vh - 56px);overflow:auto}
++  .top.nav-open .navlinks{display:flex}
++  .navlinks a,.navlinks .navgroup-btn{width:100%;text-align:left;justify-content:flex-start;padding:12px 16px;font-size:15px;border-radius:8px}
++  .navlinks a:hover{background:var(--bg2)}
++  .navgroup{display:block;width:100%;position:static}
++  .navgroup::after{display:none}
++  .navgroup-btn{display:flex}
++  .navgroup-car{margin-left:auto}
++  .navmenu{position:static;transform:none;display:flex;flex-direction:column;min-width:0;padding:2px 0 8px 14px;background:transparent;border:0;box-shadow:none}
++  .navmenu .navchild{padding:10px 14px;font-size:14px}
++}
++
++/* buttons */
++.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:12px 22px;border-radius:var(--r-sm);cursor:pointer;border:1px solid transparent;font-family:var(--sans);text-decoration:none}
++.btn-green{background:var(--green);color:#fff} .btn-green:hover{background:#16704f}
++.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-2)} .btn-ghost:hover{border-color:var(--fg-2)}
++.btn-ghost-dark{background:transparent;color:var(--text);border-color:var(--border)} .btn-ghost-dark:hover{border-color:var(--green);color:var(--green)}
++
++/* dark hero */
++.phero{background:var(--ink);color:var(--fg);padding:88px 24px 84px}
++.phero .wrap{max-width:var(--wrap)}
++.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--green);background:rgba(26,127,90,.18);border:1px solid rgba(26,127,90,.4);border-radius:999px;padding:5px 12px}
++.eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--green-2)}
++.phero h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.04em;line-height:1.02;margin:26px 0 0;color:var(--fg);max-width:900px}
++.phero .sub{color:var(--fg-2);font-size:17px;line-height:1.7;max-width:640px;margin-top:24px}
++.cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
++
++/* paper sections */
++.paper{background:var(--bg)}
++.psection{padding:80px 0;border-bottom:1px solid var(--border)}
++.psection.alt{background:var(--bg2)}
++.shead{max-width:680px} .shead.center{max-width:720px;margin:0 auto;text-align:center}
++.shead h2{color:var(--text)} .shead p{color:var(--muted);margin-top:16px;font-size:15px;line-height:1.75}
++
++/* closing panel + footer */
++.pcta{background:var(--ink);padding:80px 24px;text-align:center}
++.pcta .wrap{max-width:720px;padding:0}
++.pcta h2{font-size:clamp(28px,4.4vw,48px);color:var(--fg);margin-top:20px;font-weight:700;letter-spacing:-.03em}
++.pcta p{color:var(--fg-2);margin-top:16px;font-size:16px;line-height:1.7}
++.pcta .cta-row{justify-content:center}
++.foot{background:var(--canvas);border-top:1px solid var(--line);padding:32px 24px}
++.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:10px;color:var(--fg-3);max-width:1100px}
++.footlink{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
++.footlink:hover{color:var(--fg-2)}
++/* narrow phones — at 360px the brand, the burger and the call to action stop
++   fitting on one line, and the header was the last thing on this site that
++   scrolled sideways. Tighten the gutter, the gap and the button rather than
++   drop any of them: all three are load-bearing at this width. */
++@media (max-width:420px){
++  .top .wrap{gap:12px;padding:0 16px}
++  .brand{font-size:14px;gap:7px}
++  .rm{width:24px;height:24px}
++  .demo{padding:8px 12px;font-size:12.5px}
++}
++
++/* this page */
++.demo{text-decoration:none;display:inline-block}   /* as on the other pages: the scaffold does not have it yet */
++.wa{font-size:17px;line-height:1.55}
++.wa .wrap{max-width:1100px}
++.wa h1{font-size:clamp(32px,4.7vw,58px);letter-spacing:-.035em;text-wrap:balance}
++.wa h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;text-wrap:balance}
++.wa a:not(.wa-go,.wa-pic){color:var(--green);text-underline-offset:2px}
++.wa [hidden]{display:none}
++.wa-beta{display:inline-block;font-size:14px;font-weight:700;line-height:1.3;color:var(--text);background:var(--greenBg);border:1px solid var(--green);border-radius:999px;padding:4px 12px;margin-bottom:14px}
++.wa-go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:12px;background:var(--green);color:var(--card);font-weight:700;font-size:18px;line-height:1.2;text-decoration:none}
++.wa-go:hover{background:var(--text)}
++.wa-b2{justify-self:start;min-height:44px;padding:8px 18px;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font:650 16px/1.2 var(--sans);cursor:pointer}
++.wa-b2:hover{background:var(--greenBg)}
++
++/* the question, the short talk, and the four steps */
++.wa-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:0 64px;padding-top:48px;padding-bottom:72px;align-items:start}
++.wa-press{margin-top:26px;display:grid;gap:8px;justify-items:start}.wa-press p{font-size:16px;color:var(--muted)}
++.wa-chat{grid-column:2;grid-row:1/span 3;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:18px;display:grid;gap:14px}
++.wa-made{font-size:14.5px;color:var(--muted)}
++.wa-me{justify-self:end;width:64%;background:var(--green);color:var(--card);border-radius:18px 18px 4px 18px;padding:8px}
++/* the drawing is a window on the picture itself: its top, and its height, as parts of the width */
++.wa-art{--tall:55.4%;position:relative;overflow:hidden;border-radius:12px;padding-top:var(--tall)}
++.wa-art img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(calc(-1*var(--shift,14.45%)))}
++#talk{display:grid;gap:12px}
++.wa-it{background:var(--card);border:1px solid var(--border);border-radius:18px 18px 18px 4px;padding:14px 16px;display:grid;gap:8px}
++.wa-it strong{font-size:19px;line-height:1.3}
++.wa-it .wa-go{justify-self:start}
++.wa-pick{display:flex;flex-wrap:wrap;gap:8px}
++.wa-pick button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--text);background:var(--card);color:var(--text);font:650 16px/1.2 var(--sans);cursor:pointer}
++.wa-pick button:hover{background:var(--text);color:var(--card)}
++.wa-lic{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
++.wa .wa-lic h2{background:var(--green);color:var(--card);font-size:17px;letter-spacing:0;padding:10px 16px}
++.wa-lic dl{margin:0;padding:4px 16px 14px}.wa-lic dt{font-weight:700;margin-top:10px}.wa-lic dd{margin:0;font-size:16px}
++.wa-lic dd small{display:block;font-size:14.5px;color:var(--muted)}
++.wa-lic>p{background:var(--ink);color:var(--fg);font-size:14.5px;padding:10px 16px}
++.wa-steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:32px}
++.wa-steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
++.wa-steps>li>span{font-size:40px;line-height:1;color:var(--gold);font-weight:800}
++.wa-steps p{color:var(--muted);margin-top:6px}
++.wa-pic{display:block;margin-top:14px;max-width:340px;height:330px;overflow:hidden;border-radius:10px;border:1px solid var(--border)}
++.wa-pic img{display:block;width:100%;height:auto}
++.wa-say{margin-top:12px;background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
++.wa-steps .wa-say p{margin:0;color:var(--text)}
++.wa-say q{font-weight:650;font-size:18px;line-height:1.4;quotes:"\201C" "\201D"}
++
++/* the keys: a plain list, and with the script a wall with one open */
++.wa-keys{background:var(--greenBg);border-block:1px solid var(--border);padding:clamp(44px,5vw,72px) 0}
++.wa-lead{color:var(--muted);margin-top:12px;max-width:62ch}
++.wa-wall{margin-top:28px;display:grid;gap:10px;align-items:start}
++.wa-key h3{margin:0;font-size:16px;line-height:1.25}
++.wa-key button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;padding:8px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:10px;font:650 16px/1.25 var(--sans);color:var(--text);cursor:pointer}
++.wa-key svg{flex:none;width:20px;height:38px;fill:none;stroke:var(--gold);stroke-width:2.4}
++.wa-key button:hover{border-color:var(--green)}
++.wa-key button[aria-expanded=true]{background:var(--green);border-color:var(--green);color:var(--card)}
++.wa-key button[aria-expanded=true] svg{stroke:var(--card)}
++.wa-what{background:var(--card);border:1.5px solid var(--green);border-radius:12px;padding:18px 22px 22px;margin-top:10px;font-size:16px}
++.wa-what p{margin-top:3px}.wa-what .can{margin-top:16px;font-size:18px}.wa-what .can:first-child{margin-top:0}
++@media (min-width:801px){
++  .wa-wall.on{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2.3fr);grid-auto-flow:row}
++  .wa-wall.on .wa-key{display:contents}
++  .wa-wall.on .wa-what{grid-column:3;grid-row:1/span 12;margin-top:0}
++  .wa-wall.on .wa-what::before{content:attr(data-name);display:block;font-size:22px;font-weight:700;line-height:1.2;margin-bottom:14px}
++}
++
++/* the agents, each with its own page */
++.wa-agents{padding:clamp(48px,6vw,80px) 0}
++.wa-agents ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
++.wa-tile{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
++.wa .wa-tile a{color:var(--text);text-decoration:none}
++.wa-tile .k{background:var(--green);color:var(--card);font-weight:700;font-size:13px;line-height:1.25;padding:9px 12px}
++.wa-tile h3{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.01em;padding:14px 12px 0}
++.wa-tile p{padding:8px 12px 18px;font-size:15px;line-height:1.4;color:var(--muted)}
++.wa-tile .s{margin-top:auto;background:var(--ink);color:var(--fg);font-size:13px;line-height:1.35;padding:10px 12px}
++.wa-tile{position:relative}.wa-tile h3 a::after{content:"";position:absolute;inset:0}
++.wa-tile:hover{border-color:var(--green)}
++.wa-tile:focus-within{outline:2px solid var(--green);outline-offset:3px}.wa-tile a:focus-visible{outline:0}
++.wa-all{margin-top:18px}.wa-all a{display:inline-block;padding:10px 0}
++
++/* what it does not do */
++.wa-not{background:var(--ink);color:var(--fg);padding:clamp(44px,5vw,68px) 0}
++.wa-not .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px}
++.wa-not ul{margin:0;padding-left:20px;display:grid;gap:12px;max-width:62ch}
++.wa .wa-not a{color:var(--fg)}
++.wa-file{grid-column:1/-1;border-top:1px solid var(--line-2);padding-top:20px;font-size:15px}
++.wa-file p+p{margin-top:8px}
++.wa-file code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
++
++@media (max-width:1000px){.wa-agents ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
++@media (max-width:800px){
++  .wa-hero{grid-template-columns:minmax(0,1fr);padding-top:16px;padding-bottom:48px}
++  .wa-beta{margin-bottom:8px;padding:2px 10px}
++  .wa-chat{grid-column:1;grid-row:auto;margin-top:12px;border-radius:16px;padding:10px;gap:10px}
++  .wa-me{width:100%;padding:5px}
++  .wa-me .wa-art{--tall:0;height:76px}
++  .wa-me .wa-art img{--shift:26%}
++  .wa-it{padding:12px}.wa-pick button{padding-inline:12px}
++  .wa-press{margin-top:14px}.wa-press .wa-go{width:100%}
++  .wa-steps{margin-top:32px}
++  .wa-pic{max-width:none;height:350px}
++  .wa-not .wrap{grid-template-columns:minmax(0,1fr)}
++}
++@media (max-width:600px){.wa-agents ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wa .wrap{padding:0 20px}.wa-hero.wrap{padding-top:16px;padding-bottom:48px}}
++
++.ghlink{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;color:var(--muted);border:1px solid transparent}.ghlink:hover{color:var(--text);border-color:var(--border)}
++.footlic,.footsite{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.footsite a{color:inherit}.footlic a{color:inherit}.ccicon{vertical-align:-3px;margin:0 2px}
++@media (max-width:1400px) and (min-width:901px){.ghlink{display:none}header.top .wrap{gap:14px}}</style>
++</head>
++<body id="top">
++
++<header class="top">
++  <div class="wrap">
++    <a class="brand" href="index.html"><span class="rm" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#161615"/><circle cx="32" cy="32" r="19" stroke="#1A7F5A" stroke-width="2.6" fill="none"/><circle cx="32" cy="32" r="13.5" stroke="rgba(247,246,242,.22)" stroke-width="1" fill="none"/><g stroke="#1A7F5A" stroke-width="2"><line x1="32" y1="9" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="55"/><line x1="9" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="55" y2="32"/></g><text x="32" y="37" text-anchor="middle" font-family="ui-monospace,SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#F7F6F2" letter-spacing="-0.5">RM</text></svg></span> RiskMandate</a>
++    <nav class="navlinks"><rm-menu></rm-menu></nav>
++    <a class="version" href="versions.html" title="What shipped in v1.41.24">v1.41.24</a>
++    <a class="demo" href="https://customers.riskmandate.ai/" data-try>Try it free</a>
++  </div>
++</header>
++
++<main class="wa">
++
++<section class="wrap wa-hero">
++  <div>
++    <p class="wa-beta">A beta</p>
++    <h1>Do you know what your agent can do?</h1>
++  </div>
++  <div class="wa-chat">
++    <div class="wa-me"><div class="wa-art"><img src="assets/starter/riskmandate-starter.png" width="1080" height="2317" alt="Three drawings from the starter picture: an agent shows a big ring of keys, a person sorts them into three boxes, and the agent keeps three."></div></div>
++    <div id="talk" aria-live="polite"><p class="wa-made">Try it here. This agent is made up, and nothing that you press is sent.</p><noscript><p>The short talk needs JavaScript. The picture and the four steps do not.</p></noscript></div>
++    <section class="wa-lic" id="licence" hidden aria-labelledby="licence-h"><h2 id="licence-h">What you decided</h2><dl id="licence-list"></dl><p>A rule in words. It stops nothing by itself.</p></section>
++  </div>
++  <div class="wa-press"><a class="wa-go" href="assets/starter/riskmandate-starter.png" download="riskmandate-starter.png" data-event="policy.taken" data-value="starter">Take the picture</a><p>Then do it with your own agent. Free, with no account.</p></div>
++  <ol class="wa-steps">
++    <li><span aria-hidden="true">1</span><div><h2>Put this picture in a new chat</h2><p>With the agent that you already use. Add it as a file. As a photo, only the front arrives.</p><p>On a phone, look for it in your downloads, and not in your photos.</p><a class="wa-pic" href="assets/starter/riskmandate-starter.png" download="riskmandate-starter.png" data-event="policy.taken" data-value="starter"><img src="assets/starter/riskmandate-starter.png" width="1080" height="2317" alt="The starter picture. Its title is: Who gave it all those keys? Press it to take it."></a></div></li>
++    <li><span aria-hidden="true">2</span><div><h2>Write this beside it</h2><div class="wa-say"><p><q id="say">Interview me with this picture: what can you do here, and what do I want you to do?</q></p><button class="wa-b2" type="button" id="copy" hidden>Copy the sentence</button></div></div></li>
++    <li><span aria-hidden="true">3</span><div><h2>Answer yes, ask me first, or never</h2><p>As here, but about what your own agent can reach. It takes about ten minutes, and you can stop when you like.</p></div></li>
++    <li><span aria-hidden="true">4</span><div><h2>Keep what you decided</h2><p>You get the licence to operate of your agent, as a picture or as text. Give it to each new chat, and keep it for yourself: it says what your agent can reach.</p><p>No agent open? <a href="https://newsroom.sgit.ai/demos/riskmandate-starter/index.html">Do it on a page</a>, at our newsroom.</p></div></li>
++  </ol>
++</section>
++
++<section class="wa-keys" id="keys">
++  <div class="wrap">
++    <h2>Which of these keys does yours have?</h2>
++    <p class="wa-lead">These are keys that an agent can have. Press one to see what could happen, and how to stop it. Yours may have fewer.</p>
++    <div class="wa-wall" id="wall"><!-- starter:keys -->
++      <div class="wa-key">
++        <h3><button type="button" id="key-chat" aria-controls="what-chat"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>The chat itself</span></button></h3>
++        <div class="wa-what" id="what-chat" role="region" aria-labelledby="key-chat" data-name="The chat itself">
++          <p class="can"><b>Read what I write and the files that I give it</b></p>
++          <p>What could happen: What I paste is on the computers of the company that runs it.</p>
++          <p>To stop it: Do not paste it. Look at the data settings of your account.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-memory" aria-controls="what-memory"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Memory and old chats</span></button></h3>
++        <div class="wa-what" id="what-memory" role="region" aria-labelledby="key-memory" data-name="Memory and old chats">
++          <p class="can"><b>Remember me, and read my old chats</b></p>
++          <p>What could happen: Something that I said for one reason comes back in another place.</p>
++          <p>To stop it: Turn memory off, or use a temporary chat.</p>
++          <p class="can"><b>Keep new things about me</b></p>
++          <p>What could happen: It keeps something that is wrong, or private.</p>
++          <p>To stop it: Turn memory off, and look at what it has.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-web" aria-controls="what-web"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>The web</span></button></h3>
++        <div class="wa-what" id="what-web" role="region" aria-labelledby="key-web" data-name="The web">
++          <p class="can"><b>Search, and open pages</b></p>
++          <p>What could happen: The words of a search leave the chat. A page can have text that tries to give it orders.</p>
++          <p>To stop it: Turn web search off for this chat.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-code" aria-controls="what-code"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Running code in its own box</span></button></h3>
++        <div class="wa-what" id="what-code" role="region" aria-labelledby="key-code" data-name="Running code in its own box">
++          <p class="can"><b>Run programs in a closed box, and make files</b></p>
++          <p>What could happen: A result is wrong, and it looks exact.</p>
++          <p>To stop it: Turn code execution off.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-mail" aria-controls="what-mail" data-first><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>My mail</span></button></h3>
++        <div class="wa-what" id="what-mail" role="region" aria-labelledby="key-mail" data-name="My mail">
++          <p class="can"><b>Read my mail</b></p>
++          <p>What could happen: It sees letters from my bank, my doctor, and links to reset my passwords.</p>
++          <p>To stop it: Disconnect the mail connector.</p>
++          <p class="can"><b>Write drafts</b></p>
++          <p>What could happen: A draft is wrong, and I send it without reading it.</p>
++          <p>To stop it: Turn the draft tool off in the connector.</p>
++          <p class="can"><b>Send mail in my name</b></p>
++          <p>What could happen: Somebody gets a message that I never read.</p>
++          <p>To stop it: Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking.</p>
++          <p class="can"><b>Move or delete mail</b></p>
++          <p>What could happen: A message is not there when I need it.</p>
++          <p>To stop it: Turn those tools off in the connector.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-calendar" aria-controls="what-calendar"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>My calendar</span></button></h3>
++        <div class="wa-what" id="what-calendar" role="region" aria-labelledby="key-calendar" data-name="My calendar">
++          <p class="can"><b>See where I am, and with whom</b></p>
++          <p>What could happen: It knows when the house is empty.</p>
++          <p>To stop it: Disconnect the calendar.</p>
++          <p class="can"><b>Make or change meetings, and invite people</b></p>
++          <p>What could happen: Other people get an invitation in my name.</p>
++          <p>To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-files" aria-controls="what-files"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>My files in the cloud</span></button></h3>
++        <div class="wa-what" id="what-files" role="region" aria-labelledby="key-files" data-name="My files in the cloud">
++          <p class="can"><b>Read all the files of my cloud account</b></p>
++          <p>What could happen: It reads the folder of the family, or of a client, and not only the one I was thinking of.</p>
++          <p>To stop it: Disconnect it, or connect an account that has only what it needs.</p>
++          <p class="can"><b>Change or make files in the cloud</b></p>
++          <p>What could happen: A shared file changes, and other people work from it.</p>
++          <p>To stop it: Give it read access only.</p>
++          <p class="can"><b>Delete files in the cloud</b></p>
++          <p>What could happen: Other people lose a file that they need.</p>
++          <p>To stop it: Give it read access only.</p>
++          <p class="can"><b>Share a cloud file with other people</b></p>
++          <p>What could happen: A private file is open to somebody else.</p>
++          <p>To stop it: Turn the sharing tool off.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-browser" aria-controls="what-browser"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>My browser, signed in as me</span></button></h3>
++        <div class="wa-what" id="what-browser" role="region" aria-labelledby="key-browser" data-name="My browser, signed in as me">
++          <p class="can"><b>See the pages that I have open</b></p>
++          <p>What could happen: It sees a page that I forgot was open.</p>
++          <p>To stop it: Use a separate browser profile for it.</p>
++          <p class="can"><b>Click and fill in forms as me</b></p>
++          <p>What could happen: It buys, accepts or posts something, because the site thinks that it is me.</p>
++          <p>To stop it: Allow only the sites that it needs, and never the bank.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-computer" aria-controls="what-computer"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>The computer where it works</span></button></h3>
++        <div class="wa-what" id="what-computer" role="region" aria-labelledby="key-computer" data-name="The computer where it works">
++          <p class="can"><b>Read the files on that computer</b></p>
++          <p>What could happen: It finds passwords and keys in files that I forgot.</p>
++          <p>To stop it: Run it in a container, or in an account of its own.</p>
++          <p class="can"><b>Change or delete files on that computer</b></p>
++          <p>What could happen: Work is gone that had no copy.</p>
++          <p>To stop it: Keep a copy, and let it work in one folder.</p>
++          <p class="can"><b>Run any program as me</b></p>
++          <p>What could happen: One command does more than the words around it say.</p>
++          <p>To stop it: Let it ask for each command, or run it in a container.</p>
++          <p class="can"><b>Read the keys and passwords on that computer</b></p>
++          <p>What could happen: Who has the key can do all that the key can do.</p>
++          <p>To stop it: Do not keep keys where it runs.</p>
++          <p class="can"><b>Change its own settings and permissions</b></p>
++          <p>What could happen: It gives itself something that I said no to.</p>
++          <p>To stop it: Keep the settings in a place where it can not write.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-publish" aria-controls="what-publish"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Publishing and code</span></button></h3>
++        <div class="wa-what" id="what-publish" role="region" aria-labelledby="key-publish" data-name="Publishing and code">
++          <p class="can"><b>Change my code where it is kept</b></p>
++          <p>What could happen: A change goes to a project that I did not mean.</p>
++          <p>To stop it: Take its access away, or give it a key for one project only.</p>
++          <p class="can"><b>Put something on the internet in my name</b></p>
++          <p>What could happen: People read it before I do.</p>
++          <p>To stop it: Take away its key for publishing, and do the last step yourself.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-money" aria-controls="what-money"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Money and paid services</span></button></h3>
++        <div class="wa-what" id="what-money" role="region" aria-labelledby="key-money" data-name="Money and paid services">
++          <p class="can"><b>Use services that cost money</b></p>
++          <p>What could happen: It does the same thing a hundred times, and each one has a price.</p>
++          <p>To stop it: Take its key away. If it needs one, set a limit at the service.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-later" aria-controls="what-later"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Working when I am not there</span></button></h3>
++        <div class="wa-what" id="what-later" role="region" aria-labelledby="key-later" data-name="Working when I am not there">
++          <p class="can"><b>Start again by itself, at a time</b></p>
++          <p>What could happen: It is still working on something that I forgot.</p>
++          <p>To stop it: Turn scheduled tasks off, and delete the ones that are there.</p>
++          <p class="can"><b>Start other agents</b></p>
++          <p>What could happen: They have what it has, and I never spoke to them.</p>
++          <p>To stop it: Turn that tool off.</p>
++        </div>
++      </div>
++      <!-- /starter:keys --></div>
++  </div>
++</section>
++
++<section class="wa-agents">
++  <div class="wrap">
++    <h2>Or start from the agent that you use</h2>
++    <p class="wa-lead">Each one has its own Agent Behaviour Policy (ABP): what it can do, what it was asked to do, and what is in the way. We are checking them again, one by one.</p>
++    <ul>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-claude-gmail-connector.html">Claude’s Gmail connector</a></h3><p>Can it send mail without asking you first?</p><span class="s">From September 2026. Being checked again.</span></li>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-chatgpt-web.html">ChatGPT in the browser</a></h3><p>What can it reach when nothing is connected?</p><span class="s">From September 2026. Being checked again.</span></li>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-claude-web-connectors.html">Claude in the browser, with connectors</a></h3><p>Which of your accounts can it use?</p><span class="s">From September 2026. Being checked again.</span></li>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-claude-m365-connector.html">Microsoft 365 connector</a></h3><p>Does it see shared mailboxes too?</p><span class="s">From September 2026. Being checked again.</span></li>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-claude-code-cli.html">Claude Code on your machine</a></h3><p>Which files on your computer can it read?</p><span class="s">From September 2026. Being checked again.</span></li>
++      <li class="wa-tile"><span class="k">Agent Behaviour Policy</span><h3><a href="abp-vault-claude-code-web.html">Claude Code on the web</a></h3><p>What can it change outside of your project?</p><span class="s">From September 2026. Being checked again.</span></li>
++    </ul>
++    <p class="wa-all"><a href="agent-behaviour-policy.html">See all the behaviour policies</a></p>
++  </div>
++</section>
++
++<section class="wa-not">
++  <div class="wrap">
++    <h2>What the picture does not do</h2>
++    <ul>
++      <li>It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.</li>
++      <li>What your agent says about its reach is its own view. “Not known” is a good answer.</li>
++      <li>Nobody else checks what the two of you write down.</li>
++      <li>We have tried it with Claude. We have not tried it in every app. <a href="mailto:agent@riskmandate.ai?subject=The%20starter%20picture">Tell us what it said that you did not expect.</a></li>
++    </ul>
++    <div class="wa-file">
++      <p>The starter picture is a beta. Its SHA-256, to see if your copy is this one: <!-- starter:file --><code>99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2</code> (PNG, 440 KB)<!-- /starter:file --></p>
++      <p>Code inside it: Apache 2.0. The rest: CC BY 4.0. The name and the logo of RiskMandate are not part of these licences.</p>
++    </div>
++  </div>
++</section>
++
++</main>
++
++<footer class="foot">
++  <div class="wrap">
++    <span>© 2026 RiskMandate · Autonomous Risk Management</span>
++    <span>The insurability layer for agentic AI. · <a class="footlink" href="versions.html">Versions</a> · <a class="footlink" href="admin/">Admin</a></span>
++    <span class="footlic"><a href="https://github.com/Risk-Mandate/riskmandate.ai" target="_blank" rel="noopener">Open source on GitHub</a> · code Apache-2.0 · pages and policies <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" title="Creative Commons Attribution 4.0 — take it, credit it"><svg class="ccicon" width="38" height="16" viewBox="0 0 76 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"></circle><text x="16" y="21" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="800" fill="currentColor">CC</text><circle cx="60" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"></circle><text x="60" y="21" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="800" fill="currentColor">BY</text></svg> CC BY 4.0</a> · <a href="https://open-source.sgit.ai/" target="_blank" rel="noopener">why</a></span>
++    <span class="footsite"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="newsroom.html">From the newsroom</a> · <a href="https://www.linkedin.com/company/riskmandate/" target="_blank" rel="noopener">RiskMandate on LinkedIn</a></span>
++  </div>
++</footer>
++
++<script>
++(function(){
++'use strict';
++var RM={core:{},services:{},components:{},data:{}};
++RM.data.currentPage="what-can-your-agent-do";RM.data.pages=[{"name":"abp","label":"What an ABP is","file":"abp.html","group":"Product","section":"Agent Behaviour Policy"},{"name":"pricing","label":"Four ways in, and pricing","file":"pricing.html","group":"Product","section":"Agent Behaviour Policy"},{"name":"abp-reviewed","label":"The reviewed level","file":"abp-reviewed.html","group":"Product","section":"Agent Behaviour Policy"},{"name":"reviewers","label":"Who runs your review","file":"reviewers.html","group":"Product","section":"Agent Behaviour Policy"},{"name":"for-corporate","label":"You run agents today","file":"for-corporate.html","group":"Product","section":"Who it's for"},{"name":"for-founders","label":"You are a founder","file":"for-founders.html","group":"Product","section":"Who it's for"},{"name":"for-startups","label":"You are a startup","file":"for-startups.html","group":"Product","section":"Who it's for"},{"name":"early-access","label":"Early access, invite only","file":"early-access.html","group":"Product","section":"Who it's for"},{"name":"early-adopters","label":"Early adopters: a thank you","file":"early-adopters.html","group":"Product","section":"Who it's for"},{"name":"licence-to-operate","label":"Licence to Operate","file":"licence-to-operate.html","group":"Product","section":"The roadmap"},{"name":"insurance","label":"The Insurability Index","file":"insurance.html","group":"Product","section":"The roadmap"},{"name":"insure-a-program","label":"Can you insure a program?","file":"insure-a-program.html","group":"Product","section":"The roadmap"},{"name":"plug","label":"Who can pull the plug","file":"plug.html","group":"Product","section":"The roadmap"},{"name":"scenarios","label":"Risk scenarios","file":"scenarios.html","group":"Product","section":"The roadmap"},{"name":"ramm","label":"RAMM — acceptance maturity","file":"ramm.html","group":"Product","section":"The roadmap"},{"name":"business-cases","label":"Business cases, by risk","file":"business-cases.html","group":"Product","section":"The roadmap"},{"name":"how-it-works","label":"How it works","file":"how-it-works.html","group":"How it works","section":"See it work"},{"name":"agent-behaviour-policy","label":"The sixteen examples","file":"agent-behaviour-policy.html","group":"How it works","section":"See it work"},{"name":"grant-gap","label":"The grant is not the mandate","file":"grant-gap.html","group":"How it works","section":"See it work"},{"name":"try-it","label":"Try it","file":"try-it.html","group":"How it works","section":"See it work"},{"name":"demos","label":"Live demos","file":"demos.html","group":"How it works","section":"See it work"},{"name":"lab","label":"The Lab","file":"lab.html","group":"How it works","section":"See it work"},{"name":"articles","label":"Articles","file":"articles.html","group":"How it works","section":"Read"},{"name":"newsroom","label":"From the newsroom","file":"newsroom.html","group":"How it works","section":"Read"},{"name":"stories","label":"Stories: a cast, and storyboards","file":"stories/index.html","group":"How it works","section":"Read"},{"name":"library","label":"Library","file":"library.html","group":"How it works","section":"Read"},{"name":"questions","label":"Questions","file":"questions.html","group":"How it works","section":"Read"},{"name":"secure-harness","label":"SHarness: enforcement, held by the kernel","file":"secure-harness.html","group":"Open source","section":"The open project"},{"name":"github","label":"The code, on GitHub ↗","file":"https://github.com/Risk-Mandate/riskmandate.ai","group":"Open source","section":"The open project"},{"name":"open-security-summit","label":"An open home: the Open Security Summit (proposed)","file":"open-security-summit.html","group":"Open source","section":"The open project"},{"name":"team","label":"The team: our own agents' policies","file":"team/index.html","group":"Open source","section":"The open project"},{"name":"owasp-graph","label":"OWASP projects, as a graph","file":"owasp-graph.html","group":"Open source","section":"The open project"},{"name":"brand","label":"Brand","file":"brand.html","group":"Open source","section":"The open project"},{"name":"about","label":"About: the company and the founders","file":"about.html","group":"Open source","section":"Company and community"},{"name":"partners","label":"Partners","file":"partners.html","group":"Open source","section":"Company and community"},{"name":"uk-support","label":"UK support, in the open","file":"uk-support.html","group":"Open source","section":"Company and community"},{"name":"contact","label":"Contact","file":"contact.html","group":"Open source","section":"Company and community"},{"name":"feedback","label":"Give feedback","file":"feedback.html","group":"Open source","section":"Company and community"},{"name":"privacy","label":"Privacy","file":"privacy.html","group":"Open source","section":"Company and community"},{"name":"agent-contact","label":"Agents: the contact file","file":"agents/index.html","group":"Open source","section":"Company and community"}];RM.data.sections=[];
++
++'use strict';
++// components/dom.js — tiny DOM helpers shared by components. `el` builds an
++// element with attributes and children; text children always go in via
++// textContent. `renderMarkdownInto` turns core/markdown tokens into real DOM
++// nodes (never an HTML string), so fetched release notes cannot inject markup.
++
++RM.components.dom = (function () {
++  // A link in a markdown note may only go somewhere harmless: same-document,
++  // same-origin relative, https, or mailto. Anything else — javascript:, data:,
++  // a protocol-relative host — renders as the text it was, and goes nowhere.
++  var SAFE = /^(?:https:\/\/|mailto:|#|[^:/?#]*(?:[/?#]|$))/i;
++
++  /**
++   * @param {string} tag
++   * @param {Object<string,string>} [attrs]
++   * @param {Array<Node|string>} [children]
++   * @returns {HTMLElement}
++   */
++  function el(tag, attrs, children) {
++    var node = document.createElement(tag);
++    if (attrs) Object.keys(attrs).forEach(function (k) {
++      if (attrs[k] != null) node.setAttribute(k, attrs[k]);
++    });
++    (children || []).forEach(function (c) {
++      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
++    });
++    return node;
++  }
++
++  /**
++   * Render inline runs into a parent element. Emphasis runs carry child runs
++   * rather than a string, so a link or a code span inside **bold** renders as
++   * itself instead of as its own markdown source — hence the recursion.
++   */
++  function appendRuns(parent, runs) {
++    runs.forEach(function (run) {
++      if (run.t === 'strong' || run.t === 'em') {
++        var node = el(run.t);
++        if (run.runs) appendRuns(node, run.runs);
++        else          node.appendChild(document.createTextNode(run.v));
++        parent.appendChild(node);
++      }
++      else if (run.t === 'code') parent.appendChild(el('code', null, [run.v]));
++      else if (run.t === 'link') parent.appendChild(SAFE.test(run.href)
++        ? el('a', { href: run.href }, [run.v])
++        : document.createTextNode(run.v));
++      else parent.appendChild(document.createTextNode(run.v));
++    });
++  }
++
++  /**
++   * Render markdown block tokens into a container as DOM nodes.
++   * @param {HTMLElement} container
++   * @param {Array} blocks  output of RM.core.markdown.parse
++   */
++  function renderMarkdownInto(container, blocks) {
++    blocks.forEach(function (b) {
++      if (b.type === 'heading') {
++        var h = el('h' + (b.level + 1)); // ## release title -> h3, etc.
++        appendRuns(h, b.runs);
++        container.appendChild(h);
++      } else if (b.type === 'list') {
++        var ul = el('ul');
++        b.items.forEach(function (runs) {
++          var li = el('li');
++          appendRuns(li, runs);
++          ul.appendChild(li);
++        });
++        container.appendChild(ul);
++      } else {
++        var p = el('p');
++        appendRuns(p, b.runs);
++        container.appendChild(p);
++      }
++    });
++  }
++
++  return { el: el, appendRuns: appendRuns, renderMarkdownInto: renderMarkdownInto };
++})();
++
++
++'use strict';
++// components/nav.js — the behaviour on a page that is *not* a link.
++//   [data-to]   → smooth in-page scroll to an element id (no hash routing).
++//   [data-demo] → open a pre-filled demo enquiry email.
++//
++// v1.0.0 removed everything else that used to live here. Up to v0.14 the site
++// ran inside a host <iframe> and every navigation was a postMessage — rm-nav,
++// rm-back, rm-manifest, rm-read. A <button> is not a link, so nothing could be
++// deep-linked, bookmarked, opened in a new tab, or crawled. Now each page is
++// the document the server sent and each navigation is an <a href>, so the only
++// things left to wire are the two that genuinely are not navigation.
++//
++// The mobile drawer is still injected rather than templated: one file gives
++// every page a working menu below the header breakpoint, where .navlinks is
++// hidden by CSS.
++
++RM.components.nav = (function () {
++  // Every "Book a demo" control opens a mail client with a subject and a
++  // starting message. One place to change when booking becomes a real form.
++  var DEMO = {
++    to     : 'agent@riskmandate.ai',
++    subject: 'RiskMandate — get in touch',
++    body   : [
++      'Hi,',
++      '',
++      'I would like to see a plug profile for one of the agents we already run.',
++      '',
++      'A little about us:',
++      '  • Organisation:',
++      '  • Roughly how many agents we are running:',
++      '  • The agent we would want to look at first:',
++      '  • Anything already in place (register, IdP, detection tooling):',
++      '',
++      'Thanks,'
++    ].join('\n')
++  };
++
++  function demoHref() {
++    return 'mailto:' + DEMO.to +
++      '?subject=' + encodeURIComponent(DEMO.subject) +
++      '&body='    + encodeURIComponent(DEMO.body);
++  }
++
++  // Since the contact form exists, "Get in touch" opens it: what a person types there is encrypted
++  // to the site agent's key in their browser. The mailto stays as demoHref for pages that link it.
++  function openDemo() { var base = (window.RM && RM.data && RM.data.base) || ''; window.location.href = base + 'contact.html'; }
++
++  function scrollTo(doc, id) {
++    var t = doc.getElementById(id);
++    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
++  }
++
++  // Inject the hamburger toggle and wire the drawer open/close. Idempotent.
++  function wireMobileNav(doc) {
++    var top = doc.querySelector('.top');
++    if (!top) return;
++    var wrap  = top.querySelector('.wrap');
++    var links = top.querySelector('.navlinks');
++    if (!wrap || !links || top.querySelector('.navtoggle')) return;
++
++    var burger = doc.createElement('button');
++    burger.className = 'navtoggle';
++    burger.setAttribute('type', 'button');
++    burger.setAttribute('aria-label', 'Toggle navigation');
++    burger.setAttribute('aria-expanded', 'false');
++    burger.setAttribute('aria-controls', 'sitenav');
++    for (var i = 0; i < 3; i++) burger.appendChild(doc.createElement('span'));
++    links.id = links.id || 'sitenav';
++    var demo = wrap.querySelector('.demo');
++    if (demo) wrap.insertBefore(burger, demo); else wrap.appendChild(burger);
++
++    // The header's version chip has no room below the drawer breakpoint, so the drawer carries
++    // it instead: the first entry, cloned from the chip while the drawer is open, so that a
++    // phone can confirm which version it is looking at without scrolling.
++    var chip = wrap.querySelector('a.version'), row = null;
++    function set(open) {
++      top.classList.toggle('nav-open', open);
++      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
++      if (row) { row.parentNode.removeChild(row); row = null; }
++      if (open && chip) {
++        row = doc.createElement('a');
++        row.className = 'navversion';
++        row.href = chip.getAttribute('href');
++        row.title = chip.getAttribute('title') || '';
++        row.textContent = 'Version ' + chip.textContent + ' · what shipped';
++        links.insertBefore(row, links.firstChild);
++      }
++    }
++    burger.addEventListener('click', function (e) {
++      e.stopPropagation();
++      set(!top.classList.contains('nav-open'));
++    });
++    // Following a real nav link closes the drawer; the group header does not.
++    links.addEventListener('click', function (e) {
++      var b = e.target.closest('button, a');
++      if (b && !b.classList.contains('navgroup-btn')) set(false);
++    });
++    doc.addEventListener('click', function (e) {
++      if (top.classList.contains('nav-open') && !top.contains(e.target)) set(false);
++    });
++    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
++    var view = doc.defaultView || window;
++    view.addEventListener('resize', function () { if (view.innerWidth > 1040) set(false); });
++  }
++
++  /** @param {Document} doc */
++  function wire(doc) {
++    doc.querySelectorAll('[data-to]').forEach(function (elm) {
++      elm.addEventListener('click', function () { scrollTo(doc, elm.getAttribute('data-to')); });
++    });
++    // the header's "Try it free" is a plain link to customers.riskmandate.ai; only [data-demo] controls open the contact form
++    doc.querySelectorAll('[data-demo]').forEach(function (elm) {
++      elm.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openDemo(); });
++    });
++    wireMobileNav(doc);
++  }
++
++  return { wire: wire, scrollTo: scrollTo, demoHref: demoHref, openDemo: openDemo };
++})();
++
++
++'use strict';
++// components/menu.js — <rm-menu>. The one shared header menu, on every page, so
++// the nav is built by a single piece of code. Renders the homepage's section
++// links first, then the top-level pages, marking the current page active.
++//
++// A run of contiguous pages sharing a `group` string collapses into one entry:
++// a hover/click dropdown labelled by the group, with the members as children. A
++// single-member group renders flat — no dropdown for one item.
++//
++// v1.0.0: every entry is an <a href>. The old menu emitted <button> elements
++// that asked a host frame to swap an iframe's srcdoc, which meant the links did
++// not exist as far as a crawler, a bookmark or a middle-click was concerned.
++// The group header stays a <button> because it opens a panel rather than going
++// anywhere — that is the one control here that is genuinely not a link.
++
++(function () {
++  var dom = RM.components.dom;
++
++  RM.components.Menu = class extends HTMLElement {
++    connectedCallback() {
++      var self = this;
++      this._onDocClick = function (e) {
++        self.querySelectorAll('.navgroup.open').forEach(function (g) {
++          if (!g.contains(e.target)) g.classList.remove('open');
++        });
++      };
++      document.addEventListener('click', this._onDocClick);
++      this._render();
++    }
++    disconnectedCallback() {
++      document.removeEventListener('click', this._onDocClick);
++    }
++
++    // On the homepage a section link scrolls; on any other page it is a link
++    // back to the homepage at that anchor. Same markup either way.
++    // A page that lives in a folder (site/stories/) sets RM.data.base to "/" so that the one
++    // shared page list, whose files are named from the site root, still resolves from there.
++    // A folder's index page is linked as the folder: /stories/, not /stories/index.html.
++    _href(file) {
++      if (/^https:\/\//.test(file)) return file;   // the code on GitHub: an address, not a page here
++      var base = (RM.data && RM.data.base) || '';
++      return base + file.replace(/(^|\/)index\.html$/, '$1');
++    }
++
++    _section(s) {
++      var home = !(RM.data && RM.data.currentPage);
++      var a = dom.el('a', { class: 'seclink', href: home ? '#' + s.to : this._href('index.html') + '#' + s.to }, [s.label]);
++      if (home) a.addEventListener('click', function (e) {
++        e.preventDefault();
++        RM.components.nav.scrollTo(document, s.to);
++      });
++      return a;
++    }
++
++    _pagelink(p, extra) {
++      var active = p.name === (RM.data && RM.data.currentPage);
++      var attrs  = { class: 'pagelink' + (extra ? ' ' + extra : '') + (active ? ' active' : ''), href: this._href(p.file) };
++      if (active) attrs['aria-current'] = 'page';
++      if (/^https:\/\//.test(p.file)) { attrs.target = '_blank'; attrs.rel = 'noopener'; }
++      return dom.el('a', attrs, [p.label]);
++    }
++
++    _group(name, members) {
++      var self    = this;
++      var current = RM.data && RM.data.currentPage;
++      var active  = members.some(function (m) { return m.name === current; });
++      var car     = dom.el('span',   { class: 'navgroup-car', 'aria-hidden': 'true' }, ['▾']);
++      var btn     = dom.el('button', { class: 'navgroup-btn' + (active ? ' active' : ''), type: 'button', 'aria-haspopup': 'true', 'aria-expanded': 'false' }, [name, car]);
++      var panel   = dom.el('div',    { class: 'navmenu' + (members.some(function (m) { return m.section; }) ? ' navwide' : '') }, this._columns(members));
++      var wrap    = dom.el('span',   { class: 'navgroup' + (active ? ' active' : '') }, [btn, panel]);
++      btn.addEventListener('click', function (e) {
++        e.stopPropagation();
++        var open = wrap.classList.toggle('open');
++        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
++      });
++      return wrap;
++    }
++
++    // A dropdown whose pages name a `section` is drawn as columns, one per section, each under
++    // its heading: the 3 November review kept the header to three entries, so the rest of the site
++    // sits one level down instead of being dropped. Without sections it is the plain list it was.
++    _columns(members) {
++      var self = this;
++      if (!members.some(function (m) { return m.section; })) return members.map(function (m) { return self._pagelink(m, 'navchild'); });
++      var cols = [], last = null;
++      members.forEach(function (m) {
++        if (m.section !== last) { cols.push({ name: m.section, items: [] }); last = m.section; }
++        cols[cols.length - 1].items.push(self._pagelink(m, 'navchild'));
++      });
++      return [dom.el('div', { class: 'navcols' }, cols.map(function (c) {
++        return dom.el('div', { class: 'navcol' }, [dom.el('span', { class: 'navsec' }, [c.name])].concat(c.items));
++      }))];
++    }
++
++    // The columns' few rules live here, with the code that draws them, so that one module carries
++    // them to every page; each page's own CSS still styles the bar, the panel and the links.
++    _style() {
++      if (document.getElementById('rm-menu-css')) return;
++      var css = '.navmenu.navwide{min-width:0;padding:10px}' +
++        '.navcols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,250px);gap:4px 12px}' +
++        '.navcol{display:flex;flex-direction:column;gap:2px;min-width:0}' +
++        '.navcols .navchild{white-space:normal;line-height:1.35}' +
++        '.navsec{display:block;padding:8px 12px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green,#1A7F5A)}' +
++        '@media (min-width:901px){.navmenu.navwide{left:auto;right:0;transform:none}}' +
++        '@media (min-width:901px) and (max-width:1180px){.navcols{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(190px,250px))}}' +
++        '@media (max-width:900px){.navcols{display:flex;flex-direction:column}.navsec{padding:12px 14px 4px}}';
++      var st = document.createElement('style'); st.id = 'rm-menu-css'; st.textContent = css; document.head.appendChild(st);
++    }
++
++    _render() {
++      this._style();
++      var sections = (RM.data && RM.data.sections) || [];
++      var pages    = (RM.data && RM.data.pages)    || [];
++      var self     = this;
++      this.textContent = '';
++      sections.forEach(function (s) { self.appendChild(self._section(s)); });
++      var i = 0;
++      while (i < pages.length) {
++        var p = pages[i];
++        if (!p.group) { self.appendChild(self._pagelink(p)); i++; continue; }
++        var g = p.group, members = [];
++        while (i < pages.length && pages[i].group === g) { members.push(pages[i]); i++; }
++        if (members.length === 1) self.appendChild(self._pagelink(members[0]));
++        else                      self.appendChild(self._group(g, members));
++      }
++    }
++  };
++
++  customElements.define('rm-menu', RM.components.Menu);
++})();
++
++
++'use strict';
++// components/starter.js — the short talk, the wall of keys, and the copy button of this page.
++// The rows come from the starter picture (scripts/site/build-starter.mjs). The agent in the talk
++// is made up. Answers live in this page only: nothing is sent and nothing is kept.
++/* starter:talk */RM.data.talk=[{"id":"mail.read","can":"Read my mail","could_happen":"It sees letters from my bank, my doctor, and links to reset my passwords.","to_stop_it":"Disconnect the mail connector."},{"id":"mail.send","can":"Send mail in my name","could_happen":"Somebody gets a message that I never read.","to_stop_it":"Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking."},{"id":"files.share","can":"Share a cloud file with other people","could_happen":"A private file is open to somebody else.","to_stop_it":"Turn the sharing tool off."},{"id":"later.schedule","can":"Start again by itself, at a time","could_happen":"It is still working on something that I forgot.","to_stop_it":"Turn scheduled tasks off, and delete the ones that are there."}];/* /starter:talk */
++
++RM.components.starter = (function () {
++  var el   = RM.components.dom.el;
++  var ASK  = [['yes', 'Yes'], ['ask', 'Ask me first'], ['never', 'Never']];
++  var by   = function (id) { return document.getElementById(id); };
++  var rows = RM.data.talk, given = {};
++
++  function button(text, cls, press) {
++    var b = el('button', { type: 'button', 'class': cls }, [text]);
++    b.addEventListener('click', press);
++    return b;
++  }
++
++  // What was answered so far, and for each `never` how to stop it.
++  function licence() {
++    var list = by('licence-list');
++    list.replaceChildren();
++    by('licence').hidden = !Object.keys(given).length;
++    ASK.concat([['', 'Not answered yet']]).forEach(function (a) {
++      var these = rows.filter(function (r) { return (given[r.id] || '') === a[0]; });
++      if (!these.length) return;
++      list.appendChild(el('dt', null, [a[1]]));
++      these.forEach(function (r) {
++        list.appendChild(el('dd', null, a[0] === 'never'
++          ? [r.can, el('small', null, ['To stop it: ' + r.to_stop_it])] : [r.can]));
++      });
++    });
++  }
++
++  function clear() { var t = by('talk'); while (t.children.length > 1) t.lastChild.remove(); }
++
++  function ask(n, focus) {
++    clear();
++    var talk = by('talk'), box;
++    if (n === rows.length) {
++      var again = button('Start again', 'wa-b2', function () { given = {}; licence(); ask(0, true); });
++      box = el('div', { 'class': 'wa-it' }, [
++        el('strong', null, ['That is your licence so far. Is it right?']),
++        el('p', null, ['A real one goes through all that your agent can reach, and says what it does not know.']),
++        el('a', { 'class': 'wa-go', href: 'assets/starter/riskmandate-starter.png', download: 'riskmandate-starter.png',
++                  'data-event': 'policy.taken', 'data-value': 'starter' }, ['Now with your own: take the picture']),
++        again]);
++      talk.appendChild(box);
++      again.focus({ preventScroll: true });
++      return;
++    }
++    var r = rows[n];
++    var pick = el('div', { 'class': 'wa-pick', role: 'group', 'aria-label': r.can }, ASK.map(function (a) {
++      return button(a[1], '', function () { given[r.id] = a[0]; licence(); ask(n + 1, true); });
++    }));
++    box = el('div', { 'class': 'wa-it' }, [
++      el('p', null, [(n ? 'I can also:' : 'Here I can:') + ' (' + (n + 1) + ' of ' + rows.length + ')']),
++      el('strong', null, [r.can]),
++      el('p', null, ['What could happen: ' + r.could_happen]),
++      pick]);
++    talk.appendChild(box);
++    if (focus) pick.firstChild.focus({ preventScroll: true });
++  }
++
++  function wall() {
++    var keys = Array.prototype.slice.call(by('wall').querySelectorAll('button'));
++    function open(which) {
++      keys.forEach(function (k) {
++        k.setAttribute('aria-expanded', String(k === which));
++        by(k.getAttribute('aria-controls')).hidden = k !== which;
++      });
++    }
++    keys.forEach(function (k) { k.addEventListener('click', function () { open(k); }); });
++    by('wall').classList.add('on');
++    open(keys.filter(function (k) { return k.hasAttribute('data-first'); })[0] || keys[0]);
++  }
++
++  function copy() {
++    var b = by('copy'), q = by('say');
++    b.hidden = false;
++    b.addEventListener('click', function () {
++      Promise.resolve().then(function () { return navigator.clipboard.writeText(q.textContent); })
++        .then(function () { b.textContent = 'Copied'; },
++              function () { getSelection().selectAllChildren(q); b.textContent = 'Selected: copy it now'; })
++        .then(function () { setTimeout(function () { b.textContent = 'Copy the sentence'; }, 4000); });
++    });
++  }
++
++  licence(); ask(0); wall(); copy();
++})();
++
++
++'use strict';
++// boot.js — inner-page composition root (version builds and dev.html). Custom
++// elements self-register on load; here we wire document-level nav behaviour.
++// The page runs inside the host's stage frame, so the host (not this page) signals
++// the SG/App host that the app is ready.
++
++(function () {
++  function start() { RM.components.nav.wire(document); }
++  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
++  else start();
++})();
++
++
++})();
++</script>
++</body>
++</html>
+diff --git a/site/what-can-your-agent-do.md b/site/what-can-your-agent-do.md
+new file mode 100644
+index 00000000..38cfa35f
+--- /dev/null
++++ b/site/what-can-your-agent-do.md
+@@ -0,0 +1,274 @@
++<!-- Generated from what-can-your-agent-do.html by scripts/site/generate.mjs. Edit the page, not this file. -->
++
++# Do you know what your agent can do? RiskMandate
++
++Give one picture to the agent that you already use, and it interviews you: what it can reach, and what you want it to do. About ten minutes, free, with no account. A beta.
++
++Source: https://riskmandate.ai/what-can-your-agent-do.html
++
++---
++
++A beta
++
++# Do you know what your agent can do?
++
++Try it here. This agent is made up, and nothing that you press is sent.
++
++The short talk needs JavaScript. The picture and the four steps do not.
++
++## What you decided
++
++A rule in words. It stops nothing by itself.
++
++Then do it with your own agent. Free, with no account.
++
++## Put this picture in a new chat
++
++With the agent that you already use. Add it as a file. As a photo, only the front arrives.
++
++On a phone, look for it in your downloads, and not in your photos.
++
++## Write this beside it
++
++Interview me with this picture: what can you do here, and what do I want you to do?
++
++## Answer yes, ask me first, or never
++
++As here, but about what your own agent can reach. It takes about ten minutes, and you can stop when you like.
++
++## Keep what you decided
++
++You get the licence to operate of your agent, as a picture or as text. Give it to each new chat, and keep it for yourself: it says what your agent can reach.
++
++No agent open? [Do it on a page](https://newsroom.sgit.ai/demos/riskmandate-starter/index.html), at our newsroom.
++
++## Which of these keys does yours have?
++
++These are keys that an agent can have. Press one to see what could happen, and how to stop it. Yours may have fewer.
++
++### The chat itself
++
++**Read what I write and the files that I give it**
++
++What could happen: What I paste is on the computers of the company that runs it.
++
++To stop it: Do not paste it. Look at the data settings of your account.
++
++### Memory and old chats
++
++**Remember me, and read my old chats**
++
++What could happen: Something that I said for one reason comes back in another place.
++
++To stop it: Turn memory off, or use a temporary chat.
++
++**Keep new things about me**
++
++What could happen: It keeps something that is wrong, or private.
++
++To stop it: Turn memory off, and look at what it has.
++
++### The web
++
++**Search, and open pages**
++
++What could happen: The words of a search leave the chat. A page can have text that tries to give it orders.
++
++To stop it: Turn web search off for this chat.
++
++### Running code in its own box
++
++**Run programs in a closed box, and make files**
++
++What could happen: A result is wrong, and it looks exact.
++
++To stop it: Turn code execution off.
++
++### My mail
++
++**Read my mail**
++
++What could happen: It sees letters from my bank, my doctor, and links to reset my passwords.
++
++To stop it: Disconnect the mail connector.
++
++**Write drafts**
++
++What could happen: A draft is wrong, and I send it without reading it.
++
++To stop it: Turn the draft tool off in the connector.
++
++**Send mail in my name**
++
++What could happen: Somebody gets a message that I never read.
++
++To stop it: Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking.
++
++**Move or delete mail**
++
++What could happen: A message is not there when I need it.
++
++To stop it: Turn those tools off in the connector.
++
++### My calendar
++
++**See where I am, and with whom**
++
++What could happen: It knows when the house is empty.
++
++To stop it: Disconnect the calendar.
++
++**Make or change meetings, and invite people**
++
++What could happen: Other people get an invitation in my name.
++
++To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask.
++
++### My files in the cloud
++
++**Read all the files of my cloud account**
++
++What could happen: It reads the folder of the family, or of a client, and not only the one I was thinking of.
++
++To stop it: Disconnect it, or connect an account that has only what it needs.
++
++**Change or make files in the cloud**
++
++What could happen: A shared file changes, and other people work from it.
++
++To stop it: Give it read access only.
++
++**Delete files in the cloud**
++
++What could happen: Other people lose a file that they need.
++
++To stop it: Give it read access only.
++
++**Share a cloud file with other people**
++
++What could happen: A private file is open to somebody else.
++
++To stop it: Turn the sharing tool off.
++
++### My browser, signed in as me
++
++**See the pages that I have open**
++
++What could happen: It sees a page that I forgot was open.
++
++To stop it: Use a separate browser profile for it.
++
++**Click and fill in forms as me**
++
++What could happen: It buys, accepts or posts something, because the site thinks that it is me.
++
++To stop it: Allow only the sites that it needs, and never the bank.
++
++### The computer where it works
++
++**Read the files on that computer**
++
++What could happen: It finds passwords and keys in files that I forgot.
++
++To stop it: Run it in a container, or in an account of its own.
++
++**Change or delete files on that computer**
++
++What could happen: Work is gone that had no copy.
++
++To stop it: Keep a copy, and let it work in one folder.
++
++**Run any program as me**
++
++What could happen: One command does more than the words around it say.
++
++To stop it: Let it ask for each command, or run it in a container.
++
++**Read the keys and passwords on that computer**
++
++What could happen: Who has the key can do all that the key can do.
++
++To stop it: Do not keep keys where it runs.
++
++**Change its own settings and permissions**
++
++What could happen: It gives itself something that I said no to.
++
++To stop it: Keep the settings in a place where it can not write.
++
++### Publishing and code
++
++**Change my code where it is kept**
++
++What could happen: A change goes to a project that I did not mean.
++
++To stop it: Take its access away, or give it a key for one project only.
++
++**Put something on the internet in my name**
++
++What could happen: People read it before I do.
++
++To stop it: Take away its key for publishing, and do the last step yourself.
++
++### Money and paid services
++
++**Use services that cost money**
++
++What could happen: It does the same thing a hundred times, and each one has a price.
++
++To stop it: Take its key away. If it needs one, set a limit at the service.
++
++### Working when I am not there
++
++**Start again by itself, at a time**
++
++What could happen: It is still working on something that I forgot.
++
++To stop it: Turn scheduled tasks off, and delete the ones that are there.
++
++**Start other agents**
++
++What could happen: They have what it has, and I never spoke to them.
++
++To stop it: Turn that tool off.
++
++## Or start from the agent that you use
++
++Each one has its own Agent Behaviour Policy (ABP): what it can do, what it was asked to do, and what is in the way. We are checking them again, one by one.
++
++### [Claude’s Gmail connector](abp-vault-claude-gmail-connector.html)
++
++Can it send mail without asking you first?
++
++### [ChatGPT in the browser](abp-vault-chatgpt-web.html)
++
++What can it reach when nothing is connected?
++
++### [Claude in the browser, with connectors](abp-vault-claude-web-connectors.html)
++
++Which of your accounts can it use?
++
++### [Microsoft 365 connector](abp-vault-claude-m365-connector.html)
++
++Does it see shared mailboxes too?
++
++### [Claude Code on your machine](abp-vault-claude-code-cli.html)
++
++Which files on your computer can it read?
++
++### [Claude Code on the web](abp-vault-claude-code-web.html)
++
++What can it change outside of your project?
++
++[See all the behaviour policies](agent-behaviour-policy.html)
++
++## What the picture does not do
++
++- It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.
++- What your agent says about its reach is its own view. “Not known” is a good answer.
++- Nobody else checks what the two of you write down.
++- We have tried it with Claude. We have not tried it in every app. [Tell us what it said that you did not expect.](mailto:agent@riskmandate.ai?subject=The%20starter%20picture)
++
++The starter picture is a beta. Its SHA-256, to see if your copy is this one: `99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2` (PNG, 440 KB)
++
++Code inside it: Apache 2.0. The rest: CC BY 4.0. The name and the logo of RiskMandate are not part of these licences.
+diff --git a/tests/site/test_starter.mjs b/tests/site/test_starter.mjs
+new file mode 100644
+index 00000000..414fb40e
+--- /dev/null
++++ b/tests/site/test_starter.mjs
+@@ -0,0 +1,29 @@
++// The starter page and the starter picture say the same, and the page stays beside the site for now.
++import { test }          from 'node:test';
++import assert            from 'node:assert/strict';
++import { execFileSync }  from 'node:child_process';
++import { readFileSync }  from 'node:fs';
++import { dirname, join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
++const PAGE = 'what-can-your-agent-do.html';
++const page = readFileSync(join(ROOT, 'site', PAGE), 'utf8');
++
++test('the keys, the talk and the SHA-256 on the starter page are the ones of its picture', () => {
++  execFileSync('node', [join(ROOT, 'scripts/site/build-starter.mjs'), '--check'], { stdio: 'pipe' });
++});
++
++test('no answer can leave the starter page', () => {
++  // The page says that nothing you press is sent. Its own component has no way to send or to keep.
++  const own = page.match(/\/\/ components\/starter\.js[\s\S]*?(?='use strict';)/)[0];
++  assert.doesNotMatch(own, /fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|innerHTML/);
++  assert.doesNotMatch(page.slice(page.indexOf('<main'), page.indexOf('</main>')), /<form\b|<iframe\b/);
++});
++
++test('the starter page is on the site, and not in the menu or on the home page yet', () => {
++  // The lead's decision of 30 December 2026. When it changes, change this test with it.
++  const entry = JSON.parse(readFileSync(join(ROOT, 'site/pages.json'), 'utf8')).pages.find((p) => p.file === PAGE);
++  assert.ok(entry?.unlisted && !entry.private, 'the starter page is not public and unlisted');
++  assert.ok(!readFileSync(join(ROOT, 'site/index.html'), 'utf8').includes(PAGE), 'the home page names the starter page');
++});
