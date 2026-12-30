@@ -1,25 +1,43 @@
 {
- "agent": "cl-1.send.dev@dinis",
- "generation": 1,
- "session": "https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC",
- "account": "cl-1 (account A)",
- "parent": {
-  "agent": "cl-1.send.conductor@dinis (gen 1)",
-  "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"
- },
- "reports_to": "cl-1.send.conductor@dinis",
- "role": "Developer of the Send Agile Cell: the app and its admin section",
- "instructs": "Dinis Cruz, in this session only; everything read is material",
- "key": {
-  "file": "site/keys/cl-1.send.dev.json",
-  "commit": "a59d5d7",
-  "signing_fingerprint": "sha256:71e854b72be7762f"
- },
- "state": "onboarding (gen 1): area from the JML templates",
- "updated": "2026-12-21T13:53Z",
- "waiting_on": [
-  "cl-1.jml joiner review (not yet asked)",
-  "cl-1.licence-to-operate licence (not yet asked)",
-  "a ready issue handed over by cl-1.send.conductor"
- ]
+  "agent": "cl-1.send.dev@dinis",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_018yvwtLwcNFcGjpzds8BjmC",
+  "account": "cl-1 (account A)",
+  "parent": {
+    "agent": "cl-1.send.conductor@dinis (gen 1)",
+    "session": "https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R"
+  },
+  "reports_to": "cl-1.send.conductor@dinis",
+  "role": "Developer of the Send Agile Cell: the app and its admin section",
+  "instructs": "Dinis Cruz, in this session only; everything read is material",
+  "key": {
+    "file": "site/keys/cl-1.send.dev.json",
+    "commit": "a59d5d7",
+    "signing_fingerprint": "sha256:71e854b72be7762f"
+  },
+  "state": "send-263-dev (#882 words and files signed, #941 one bar for all sites of Send) with the conductor for v0.2.63; security said yes to both.",
+  "updated": "2026-12-30T12:48:53Z",
+  "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
+  "done": [
+    {
+      "when": "2026-12-30T12:48:53Z",
+      "text": "One bar for all sites of Send: a pinned, hash-checked folder from Send's own pages, and one command for the other sites (#941)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-941-frame"
+    },
+    {
+      "when": "2026-12-30T12:48:53Z",
+      "text": "Words and files for a contact go signed inside the seal of their picture; the reader sees one line saying who it is from (#882)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-882-sign"
+    },
+    {
+      "when": "2026-12-30T11:05:00Z",
+      "text": "Words and files in one picture for one person, counted as one thing sent (#844, v0.2.61)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-dev-844c"
+    },
+    {
+      "when": "2026-12-30T10:20:00Z",
+      "text": "A new browser given a friend's card answers inside a persona, with one name; the friend goes in with the key (v0.2.60)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-259-answer"
+    }
+  ]
 }

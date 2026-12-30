@@ -446,3 +446,4 @@
 - 2026-12-30 11:39 UTC: security yes to send-259-answer as a whole (84f9fdc51). send-dev-844c 0ae4d188d = merge of send-260-join 06def42c1 (repaired); lang 33, words 9. #882 plan with security.
 - 2026-12-30 12:12 UTC: #882 built: send-882-sign dfbed6133 (l882, on send-dev-844c 0ae4d188d), with security (one addition: unknown signers still checked for to/content). #941 plan written (plans/send-941-one-bar.md), questions to the conductor and design.
 - 2026-12-30 12:39 UTC: #882 on send-261-join fee9f77a1: send-882-sign f30e93481 (/open/ badges lazy; 8 suites green). #941 built: send-941-frame 02301e982 (tools/frame.py + tools/frame/frame-put.mjs, tests/test_frame.mjs 5/5), waits for Dinis on the drawing; security told.
+- 2026-12-30 12:48 UTC: send-263-dev e179f2fab (#882 + #941 with design's four points 2fb5d8aad and security's kind/langs check); security yes to both. agent.json: state, done, waiting_on, updated for /admin/agents/.

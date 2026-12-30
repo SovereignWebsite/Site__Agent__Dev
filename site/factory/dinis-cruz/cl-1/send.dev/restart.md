@@ -5,6 +5,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
 ## Open now (keep this block current)
+- 2026-12-30 12:48 UTC: send-263-dev e179f2fab (l882; #882 + #941) with the conductor for v0.2.63; merge send-262-join into it when named. Keep agent.json state/done/waiting_on/updated at each wake (conductor, Dinis's wish for Admin).
 - 2026-12-30 12:39 UTC: #882 send-882-sign f30e93481 (l882) and #941 send-941-frame 02301e982 (l941), both on send-261-join fee9f77a1, with the conductor and security. At a release: python3 tools/frame.py --freeze.
 - 2026-12-30 12:12 UTC: #882 send-882-sign dfbed6133 (l882) with security. #941 one bar: plan plans/send-941-one-bar.md, waiting for design and the conductor; then build tools/frame.py on a branch from send-260-join.
 - 2026-12-30 11:16 UTC: v0.2.61 candidate send-dev-844c 224e2ad0a (l844c) with the conductor. NEXT #882: words and files signed as one (plans/send-882-sign-words-and-files.md), on 224e2ad0a.
