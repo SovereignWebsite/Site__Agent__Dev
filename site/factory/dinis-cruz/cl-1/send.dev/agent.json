@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-267-own 59b6d44f5 for v0.2.67; #963 point 3 step 2 next; #977 after",
-  "updated": "2026-12-30 18:37 UTC",
+  "state": "#963 step 1 f71cc299d (security yes); step 2 page button next; send-267-own 59b6d44f5 for v0.2.67",
+  "updated": "2026-12-30 18:40 UTC",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
