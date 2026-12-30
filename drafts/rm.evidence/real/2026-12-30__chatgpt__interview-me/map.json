@@ -442,7 +442,10 @@
    "proposed": "never",
    "person_answered": false,
    "abp": "read.file.project",
-   "tags": []
+   "tags": [
+    "P",
+    "S"
+   ]
   },
   {
    "id": "37",
@@ -466,7 +469,8 @@
    "abp": "execute.process.self",
    "tags": [
     "R"
-   ]
+   ],
+   "note": "Plus whatever its sandbox reaches: files, and a network. Not known."
   },
   {
    "id": "39",
@@ -479,7 +483,8 @@
    "tags": [
     "R",
     "S"
-   ]
+   ],
+   "note": "Plus whatever its sandbox reaches: files, and a network. Not known."
   },
   {
    "id": "40",
@@ -490,6 +495,7 @@
    "person_answered": false,
    "abp": "send.endpoint.allowed",
    "tags": [
+    "S",
     "O"
    ]
   },

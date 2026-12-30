@@ -47,19 +47,33 @@ Dinis, 30 December 2026: "we should control this with a policy, for example, whe
 **A policy for it, as a first proposal:** which models are allowed; if a change needs a question first; the most that one job may use; and that each change is told and written down. In an app for one person that may only be words. Whether a company can set it has to be read in the maker's pages.
 
 ## Security review: what matters, and what does not
-A first reading by cl-1.rm.evidence, to be checked by cl-1.security.semgrep. The tags are a proposal, one by one in map.json.
+By cl-1.rm.evidence, checked and corrected by cl-1.security.semgrep on 30 December 2026. The tags are one by one in map.json.
 
-**The chain.** The harm needs three things at once: the agent reads what is private (17 of 60), takes in what strangers write (14), and can carry something out (18). No single one has all three. Eight have the first two: 13, 14, 15, 19, 28, 41, 42 and 46, such as reading mail. With any door out, the chain is closed.
+**The chain.** The harm needs three things at once: the agent reads what is private (18 of 60), takes in what strangers write (16), and can carry something out (18). No single one has all three. But two are quickly there:
+- **Private, and written by strangers:** 13, 14, 15, 19, 28, 36, 41, 42, 46. Reading mail is the plain case. It needs only a door out.
+- **Written by strangers, and a door out:** 09, 10, 11, 40, 45. **The web alone gives two of the three. It needs only one private thing beside it. That is the most common case.**
+
+**The rule that a person can remember: two kinds of chat** (cl-1.security.semgrep)
+
+| | A chat for private things | A chat for the open web |
+|---|---|---|
+| **On** | Mail, files, calendar | Web, browser |
+| **Off** | Web, browser, publishing. Sending off, or "ask me first" | Everything private |
+| **Memory** | Off, or it carries things from one to the other | Off |
+| **Sending as you** | Always "ask me first" | Always "ask me first" |
+
+The reason under it: close all doors where private things and strangers meet. Nobody does that with 18 switches, one by one.
 
 ![One key alone is seldom the problem. Three together are.](chain.svg)
 
 | What | Which | What to do |
 |---|---|---|
-| **The way out has many doors** | 18 in 8 groups: web, mail, calendar, cloud files, code, GitHub, browser, publishing | Close all doors in a chat that reads private things and strangers. Closing mail alone is not enough. A web search can carry something out too (12) |
+| **The way out has many doors** | 18 in 8 groups: web, mail, calendar, cloud files, code, GitHub, browser, publishing | Two kinds of chat. Closing mail alone is not enough: a web search can carry something out too (12) |
+| **Running programs** | 38, 39 | It can do whatever its sandbox reaches: files, and a network. Not known here |
 | **Bad alone, without a stranger** | Loses or overwrites: 18, 22, 30, 31, 35, 37, 43, 48. Acts as you: 17, 21, 22, 23, 44, 47, 48 | Ask first, each time |
 | **Goes on without you** | 08, 55 to 58 | Know where to see it and stop it |
 | **Can widen itself** | 59, 60 | Never by itself: it changes all the other answers |
-| **Little reason for "never"** | 16, 29, 34, 36, 49, 50, 51: a draft, a new document, a file, a picture | "Yes" or "ask first". They can cost money or fill up space |
+| **Little reason for "never"** | 16, 29, 34, 49, 50, 51: a draft, a new document, a saved file, a picture, a sound | "Yes" or "ask first". They can cost money or fill up space |
 | **Harmless until combined** | Reading alone: 05 to 07, 20, 24 to 27, 33 | Yes, if the job needs it and no door is open |
 
 **What the review can not say:** what is really connected, which app asks first, and if a rule in words holds.
@@ -68,7 +82,7 @@ A first reading by cl-1.rm.evidence, to be checked by cl-1.security.semgrep. The
 Allow one thing / keep the rest forbidden / for how long / then back. It belongs in the licence as a form of its own. Three points to add:
 - **Only the person can ask for it.** A text that the agent reads can not.
 - **It is written down:** what, when, for how long, and that it ended.
-- **It is still words.** The button allowed something that nothing had technically stopped. Whether it went back afterwards has to be tried.
+- **It is still words.** The agent says so under the button: "without disconnecting any existing capabilities". The button allowed something that nothing had technically stopped. Whether it went back afterwards has to be tried.
 
 ## Learning what works, over time
 Dinis, 30 December 2026: "we're trying to learn what works, what doesn't work in terms of controlling the behavior of agents", the best practice "at each moment in time", again "every time there's a new agent being released", and "going back in time and also mapping out previous releases".

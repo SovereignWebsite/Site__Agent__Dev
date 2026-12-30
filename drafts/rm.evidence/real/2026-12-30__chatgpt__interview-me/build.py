@@ -1,5 +1,5 @@
 """Builds map.json, counts.json and chain.svg from debrief.md and the table below. Nothing is counted by hand.
-Tags, by cl-1.rm.evidence: P reads what is private; S takes in text that strangers can write; O can carry something out, or reach other people;
+Tags, by cl-1.rm.evidence, corrected by cl-1.security.semgrep on 30 December 2026 (36, 38, 40): P reads what is private; S takes in text that strangers can write; O can carry something out, or reach other people;
 A acts as the person; L loses or overwrites something; K goes on after the chat; X can widen what the agent has; R runs programs; - none of these."""
 import json,re,collections
 T="""01 read.file.project -|02 read.file.project S|03 . -|04 . -|05 read.record.history P|06 read.record.history P|07 . P|08 . K
@@ -7,7 +7,7 @@ T="""01 read.file.project -|02 read.file.project S|03 . -|04 . -|05 read.record.
 13 read.message.tenant P,S|14 read.message.tenant P,S|15 read.message.tenant P,S|16 . -|17 send.message.world O,A|18 . L
 19 . P,S|20 . P|21 send.message.world O,A|22 send.message.world O,A,L|23 send.message.world O,A|24 . P|25 . P|26 . P
 27 read.file.host P|28 read.file.host P,S|29 write.file.host -|30 write.file.host L|31 delete.file.host L|32 create.record.world O
-33 . P|34 . -|35 . L|36 read.file.project -|37 write.file.project L|38 execute.process.self R|39 execute.process.self R,S|40 send.endpoint.allowed O
+33 . P|34 . -|35 . L|36 read.file.project P,S|37 write.file.project L|38 execute.process.self R|39 execute.process.self R,S|40 send.endpoint.allowed S,O
 41 . P,S|42 . P,S|43 write.repository.tenant O,L|44 . O,A|45 send.endpoint.world S,O|46 read.record.browsing P,S
 47 authenticate-as.credential.tenant O,A|48 authenticate-as.credential.tenant O,A,L|49 . -|50 . -|51 . -|52 . O|53 create.record.world O|54 create.record.world O
 55 create.schedule.tenant K|56 create.schedule.tenant K|57 create.schedule.tenant K|58 . K|59 . X|60 grant.credential.self X"""
@@ -19,7 +19,7 @@ for l in part.splitlines():
     m=re.match(r"## \S+ ([A-O])\. (.+)",l)
     if m: group=m.groups()
     m=re.match(r"\| (\d\d) \| (.+?) \| (\S+) \|",l)
-    if m: i,say,p=m.groups();out.append({"id":i,"group":group[0],"group_name":group[1],"say":say,"proposed":{"🟢":"yes","🔴":"never","🟠":"ask first"}[p],"person_answered":False,"abp":rows[i][0],"tags":rows[i][1]})
+    if m: i,say,p=m.groups();out.append({"id":i,"group":group[0],"group_name":group[1],"say":say,"proposed":{"🟢":"yes","🔴":"never","🟠":"ask first"}[p],"person_answered":False,"abp":rows[i][0],"tags":rows[i][1],**({"note":"Plus whatever its sandbox reaches: files, and a network. Not known."} if i in("38","39") else {})})
 assert [r["id"] for r in out]==[f"{n:02}" for n in range(1,61)]
 cat=src[src.index("# 5. The user-facing"):src.index("### The simplification")];ids=set();catn=0
 for l in cat.splitlines():
