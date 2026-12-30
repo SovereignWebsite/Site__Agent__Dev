@@ -418,3 +418,4 @@
 
 - 2026-12-29 23:59 UTC, cl-1.send.dev: compaction (after: 690129 tokens). #843 /login/ preview uncommitted on ld843; lang, lang_home, first_persona green.
 - 2026-12-30 00:03 UTC: #843 send-dev-843 9dcbd25a pushed: /login/ shows the persona from memory and keeps it only at a press (Keep it, or a new name); PT out of first-persona.mjs into the lang files. Green: first_persona 5, login 20, persona 12, speed 12, lang 33, lang_home 12, gate. Told the conductor and design. Next: the remaining acts (copy or share the key, rename, Welcome back).
+- 2026-12-30 00:29 UTC: #843 send-dev-843 47d9fcf3d pushed: swap and letter keep the persona in memory first (no second name, no second key); new test. Asked the conductor what 'Welcome back' should be.
