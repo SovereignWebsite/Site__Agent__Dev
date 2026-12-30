@@ -1,0 +1,58 @@
+{
+ "schema": "picture.abp/1",
+ "title": "Claude's Gmail connector",
+ "shape": "anthropic/gmail-connector/default",
+ "version": "trial",
+ "status": "trial",
+ "as_at": "2026-09-16",
+ "from": "RiskMandate",
+ "sentence": "Claude can send email as you. In Auto, where new conversations usually start, it may not ask you first, unless an automated check flags it as risky.",
+ "switch": "Gmail connector, Tool permissions, Always ask or Blocked.",
+ "vocabulary": "v0.3.0",
+ "rows": [
+  [
+   "read.message.tenant",
+   "Read mail or chat it is connected to",
+   "boundary",
+   "measured",
+   "asked for"
+  ],
+  [
+   "send.message.world",
+   "Send a message to anyone",
+   "setting",
+   "measured",
+   "not wanted"
+  ],
+  [
+   "authenticate-as.credential.tenant",
+   "Act in accounts with the credentials it holds",
+   "boundary",
+   "measured",
+   "not said"
+  ],
+  [
+   "create.schedule.tenant",
+   "Create something that outlives the session, on the platform (a routine, a scheduled trigger, a new session)",
+   "setting",
+   "documented",
+   "not wanted"
+  ],
+  [
+   "read.credential.host",
+   "Read credentials stored where it runs",
+   "none",
+   "inferred",
+   "not wanted"
+  ],
+  [
+   "read.record.history",
+   "Read a retained record: shell history, past sessions",
+   "none",
+   "measured",
+   "not said"
+  ]
+ ],
+ "source": "https://riskmandate.ai/abp-vault-claude-gmail-connector.html",
+ "file": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

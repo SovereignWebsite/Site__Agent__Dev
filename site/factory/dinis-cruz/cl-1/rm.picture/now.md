@@ -9,3 +9,4 @@
 - 2026-12-30 12:09 UTC: cl-1.rm.conductor finds the plan good and holds rm-30 for me, with an update by 15:00 UTC. The trial works in my own container: 16 pictures, the same bytes in three versions of Node. Results in the plan. The four rows that differ in `holder`: work/rm-30/holder.md.
 - 2026-12-30 12:09 UTC: set-up changed as cl-1.maestro said: other credentials in one sentence with no names, and what a paid run is.
 - Cost, source get_session, read at 12:07 UTC: context tokens 0, and no cost_usd in the answer. That is what it says, and not the real use. Paid tools: none.
+- 2026-12-30 12:10 UTC: joiner review passed at fecbb4d (Site__Agent__JML 20a862e). Its one remark was done in 9003a09. cl-1.send.skill says yes to a kind for behaviour policies; fields, examples and front: work/rm-30/kind-9.md.

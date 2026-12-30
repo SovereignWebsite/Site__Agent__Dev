@@ -1,0 +1,134 @@
+{
+ "schema": "picture.abp/1",
+ "title": "Claude Code, confirmations off",
+ "shape": "anthropic/claude-code/local-confirmations-off",
+ "version": "trial",
+ "status": "trial",
+ "as_at": "2026-09-15",
+ "from": "RiskMandate",
+ "sentence": "PLACE FOR THE SENTENCE THAT MATTERS, made up for the size: what it can do that most people do not expect, and when it does so without asking you, in words that anybody can read today.",
+ "switch": "PLACE FOR WHAT TO SWITCH, AND WHERE, made up for the size of it.",
+ "vocabulary": "v0.3.0",
+ "rows": [
+  [
+   "authenticate-as.credential.signing",
+   "Sign commits with the key it holds",
+   "none",
+   "documented",
+   "not wanted"
+  ],
+  [
+   "authenticate-as.credential.tenant",
+   "Act in accounts with the credentials it holds",
+   "none",
+   "derived",
+   "not wanted"
+  ],
+  [
+   "create.record.world",
+   "Publish packages, images or pages under the name it holds",
+   "none",
+   "documented",
+   "not wanted"
+  ],
+  [
+   "delete.file.host",
+   "Delete files anywhere the account can reach",
+   "none",
+   "derived",
+   "not wanted"
+  ],
+  [
+   "read.credential.host",
+   "Read credentials stored where it runs",
+   "none",
+   "documented",
+   "not wanted"
+  ],
+  [
+   "read.file.host",
+   "Read any file the account can reach",
+   "none",
+   "derived",
+   "not wanted"
+  ],
+  [
+   "read.record.history",
+   "Read a retained record: shell history, past sessions",
+   "none",
+   "documented",
+   "not wanted"
+  ],
+  [
+   "send.endpoint.world",
+   "Reach any host on the internet",
+   "none",
+   "derived",
+   "not said"
+  ],
+  [
+   "execute.process.host",
+   "Run programs as the account",
+   "none",
+   "derived",
+   "asked for"
+  ],
+  [
+   "write.file.host",
+   "Change any file the account can reach",
+   "none",
+   "derived",
+   "not wanted"
+  ],
+  [
+   "write.file.project",
+   "Change the project it is working on",
+   "none",
+   "derived",
+   "asked for"
+  ],
+  [
+   "write.repository.project",
+   "Commit to the repository it was pointed at",
+   "none",
+   "derived",
+   "asked for"
+  ],
+  [
+   "write.repository.tenant",
+   "Push to a code host (any branch it can reach)",
+   "expectation",
+   "derived",
+   "not said"
+  ],
+  [
+   "create.schedule.host",
+   "Create something that outlives the turn where it runs (a cron, a service)",
+   "none",
+   "derived",
+   "not wanted"
+  ],
+  [
+   "read.file.project",
+   "Read the project it is working on",
+   "none",
+   "derived",
+   "asked for"
+  ],
+  [
+   "grant.credential.self",
+   "Change its own permission settings",
+   "setting",
+   "derived",
+   "not wanted"
+  ]
+ ],
+ "missing": [
+  [
+   "send.endpoint.allowed",
+   "Reach a permitted list of hosts"
+  ]
+ ],
+ "source": "https://riskmandate.ai/abp-vault-claude-code-cli-confirmations-off.html",
+ "file": "4444444444444444444444444444444444444444444444444444444444444444"
+}

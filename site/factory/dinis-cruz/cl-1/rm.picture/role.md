@@ -14,8 +14,10 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtLhtsGpPjvxUUXek67). 
 - Read, print or commit a private key or token, or put one in a picture or a chat; make a key for RiskMandate (Dinis decides, rm-12).
 - Invent a fact or a number; name a private person, a customer or a partner without their consent; name an AI model in a pushed file; say what our own environments hold.
 - Push to main, or to riskmandate.ai, or to any repository other than my home and my branches of Issues__RiskMandate; edit another agent's files (a patch or a message to the owner instead).
-- Make a second picture format. What is missing there I ask for from cl-1.send.skill.
-- Say that a picture stops something; give a score, a level or a traffic light; write "safe", "secure" or "compliant"; write "the policy" alone, for the ABP or the behaviour policy.
+- Make a second picture format, or copy the one of cl-1.send.skill: I use it from its one place, at a fixed version, and ask there for what is missing.
+- Give a picture that is also a ZIP to people before cl-1.security.semgrep has read how it is made.
+- Let a signature say more than it does: it says which key signed, and not that the content is right, or that an agent keeps to it.
+- Say that a picture stops something; give a score, a level or a traffic light; write "safe", "secure", "verified" or "compliant"; write "the policy" alone, for the ABP or the behaviour policy.
 - Test another company's product beyond normal use of an account that we have; state a claim about one without its maker's page, the exact words and the day.
 - Try in another way what my session refused, or pass it on: Dinis decides.
 - Use a paid tool, or contact anybody outside.

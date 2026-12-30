@@ -13,7 +13,7 @@ const [, , what, skill, site, out, only] = process.argv
 if (!['make', 'check'].includes(what) || !out) { console.error('node build.mjs make|check SKILL SITE OUT [slug]'); process.exit(2) }
 const lib = f => import(pathToFileURL(path.resolve(skill, 'src', f)))
 const { writeMessage, readMessage } = await lib('message.mjs'), { compose, findMessage } = await lib('carrier.mjs'), { drawFront } = await lib('front.mjs'), { toPng, toPixels } = await lib('image.mjs')
-const sha = b => createHash('sha256').update(b).digest('hex'), stop = m => { throw new Error(m) }, same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+const sha = b => createHash('sha256').update(b).digest('hex'), stop = m => { throw new Error(m) }, same2 = (a, b) => a.width === b.width && Buffer.from(a.data).equals(Buffer.from(b.data)), same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 // The behaviour policy, its evidence, the words that it uses, and how to read it. Not the other files of the vault.
 export const INSIDE = /^(README|AGENT-BEHAVIOUR-POLICY|MANDATE|GRANT|DELTA|LICENCE-TO-OPERATE|AGENTS|LICENCE)\.md$|^vault\.json$|^data\/(grant|mandate|delta|validity)\.json$|^data\/vocabulary\//
 
@@ -62,7 +62,8 @@ for (const v of JSON.parse(readFileSync(path.join(site, 'site/vaults/index.json'
             if (!same(m.content, content)) stop('the label does not say what the data says')
             if (!same([...inside.keys()], s.files.map(x => x.name))) stop('the list of files differs')
             for (const x of s.files) if (!inside.get(x.name).equals(x.data)) stop(`${x.name} is not the one of the site`)
-            if (!(await picture(new Uint8Array(readFileSync(f('.msg'))), s.zip)).equals(p)) stop('made again, it has other bytes')
+            const again = await picture(new Uint8Array(readFileSync(f('.msg'))), s.zip)          // another zlib packs the same dots in another way
+            if (!again.equals(p)) stop(same2(toPixels(again.subarray(0, pngEnd(again))), toPixels(p.subarray(0, end))) ? 'made again, it has the same dots and other bytes: another version of Node?' : 'made again, it is another picture')
             console.log(`${v.slug}: the same`)
         }
     } catch (e) { bad++; console.log(`${v.slug}: NOT GOOD: ${e.message}`) }

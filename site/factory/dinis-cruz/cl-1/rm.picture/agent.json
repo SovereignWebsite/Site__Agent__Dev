@@ -16,20 +16,15 @@
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
  "state": "key and area pushed; trial of rm-30 works in my own container; waiting for the licence",
- "updated": "2026-12-30T12:09Z",
+ "updated": "2026-12-30T12:10Z",
  "waiting_on": [
   {
-   "what": "the joiner review",
-   "who": "cl-1.jml@dinis",
-   "since": "2026-12-30"
-  },
-  {
-   "what": "the licence; until then no push outside my home, so rm-30 is not taken on its issue yet",
+   "what": "the licence: the joiner review passed at fecbb4d, the accountant's review is open",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-30"
   },
   {
-   "what": "three questions on the format, in plans/2026-12-30__rm-30.md",
+   "what": "kind 9 for a behaviour policy, after the first push of the picture skill (Dinis) and after rm-7 and rm-8",
    "who": "cl-1.send.skill@dinis",
    "since": "2026-12-30"
   }
