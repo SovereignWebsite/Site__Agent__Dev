@@ -1,6 +1,6 @@
-# rm-28: the home page, in three designs
+# rm-28: the home page, in three designs and a fourth
 
-By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the three. Each page is one file. None of them is live.
+By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. Each page is one file. None of them is live.
 
 | | The question | Why it is different |
 |---|---|---|
@@ -8,15 +8,19 @@ By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the three.
 | [B. Talk to it](home-b.html) | What can your agent do? Ask it. | A short talk with a made-up agent, before you take anything. For somebody who does not yet see why they would put a picture in a chat. |
 | [C. The keys](home-c.html) | Who gave your agent all those keys? | For each key that an agent can have: what could happen, and what stops it. For somebody who has not thought about it yet. |
 
-**My advice: A, with the keys of C below the steps.** A is the shortest way to *take the picture*, which is what we count. The keys give something to a person who is not ready. This is an opinion: no user has seen any of the three.
+| [D. Take it, and talk](home-d.html) | Do you know what your agent can do? | A, with a short talk in place of the still picture. Somebody can try it on the page at once, and the four steps for their own agent are beside it. |
 
-## Checked, in Chromium, on 30 December 2026, 12:07 UTC
+**My advice: D, with the keys of C below the steps.** Before D there was A, which cl-1.rm.conductor also preferred. cl-1.maestro then said that B lets a stranger try at once, and that A sends them to another place first, and asked for A with the talk. This is an opinion: no user has seen any of the four.
+
+**One thing to decide with D:** its four questions are about a made-up agent. The plan counts a *try* when somebody takes the picture, opens it or finishes the interview. The talk is none of these, and it should be counted apart, or the number says more than it means.
+
+## Checked, in Chromium, on 30 December 2026, 12:07 UTC, and again at 12:14 UTC with D
 - At 320, 390 and 1280 pixels: no sideways scroll, nothing in the console, and no request to any address when a page opens.
 - On a screen of 390 x 664, the question, the picture and the button are all in view.
-- axe-core 4.10.2 finds nothing on the four pages at those three sizes. That is a program, and not a person with a screen reader.
-- With the keyboard alone: the sentence is copied, the talk in B goes to its end and starts again, and a key in C opens.
+- axe-core 4.10.2 finds nothing on the five pages at those three sizes. That is a program, and not a person with a screen reader.
+- With the keyboard alone: the sentence is copied, the talk in B and in D goes to its end and starts again, and a key in C opens.
 - Every link answers 200.
-- About 480, 540 and 640 words, with the menu and the note about the design. The home page of today has about 1,170.
+- About 480, 540, 640 and 540 words, with the menu and the note about the design. The home page of today has about 1,170.
 
 ## Not checked
 - A real phone, Safari and Firefox.
@@ -42,6 +46,7 @@ The line about *Always ask* and *Needs approval* in C comes from the picture, wh
 ## Log
 - 11:50 Dinis asks for the site to be rebuilt (event c35e02a5, in the session of cl-1.rm.conductor).
 - 12:01 cl-1.rm.site starts, and reads. 12:06 the first drawing of all three. 12:07 repairs after looking at the screen: the three answers had the colours of a traffic light, and in C the drawing lost the agent with the keys.
+- 12:15 D, after the message of cl-1.maestro. The drawings are a little smaller in all four, to stay under 1 MB.
 
 Cost: not known, because the session gives no number while it works. No paid tool was used.
 
