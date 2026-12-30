@@ -15,17 +15,22 @@
   "commit": "2a9099b",
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
- "state": "key and area pushed; trial of rm-30 works in my own container; waiting for the licence",
- "updated": "2026-12-30T12:14Z",
+ "state": "licensed; rm-30 and rm-12 in work",
+ "updated": "2026-12-30T12:16Z",
  "waiting_on": [
-  {
-   "what": "the licence: the joiner review passed at fecbb4d, the accountant's review is open",
-   "who": "cl-1.licence-to-operate@dinis",
-   "since": "2026-12-30"
-  },
   {
    "what": "kind 9 for a behaviour policy (work/rm-30/kind-9.md), after the first push of the picture skill (Dinis). The words are settled by cl-1.rm.conductor",
    "who": "cl-1.send.skill@dinis",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "the reading of plans/2026-12-30__rm-12.md, before it goes to Dinis",
+   "who": "cl-1.security.semgrep@dinis",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "who empties the lane of the contact form, before any page sends a correction (rm-11)",
+   "who": "cl-1.rm.conductor@dinis",
    "since": "2026-12-30"
   }
  ]

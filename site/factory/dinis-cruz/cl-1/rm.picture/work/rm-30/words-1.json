@@ -1,0 +1,61 @@
+{
+ "words": 1,
+ "about": "The closed lists of picture.abp/1 when `words` is 1.",
+ "source": {
+  "capabilities": "abp.sgit.ai v0.3.0, from site/vaults/claude-gmail-connector/data/vocabulary/capabilities.json of Risk-Mandate/riskmandate.ai at 0ca5891",
+  "from_there": "https://what-can-it-do.games.sgit.ai/data/",
+  "barriers": "the four of v0.3.0, and not-known from working rule 1 of cl-1.rm.conductor, 30 December 2026 (Site__Agent__Conductor 1914864)"
+ },
+ "licence": "CC BY 4.0",
+ "capabilities": [
+  "read.file.project",
+  "write.file.project",
+  "read.file.host",
+  "write.file.host",
+  "delete.file.host",
+  "execute.process.host",
+  "execute.process.self",
+  "send.endpoint.allowed",
+  "send.endpoint.world",
+  "read.credential.host",
+  "authenticate-as.credential.tenant",
+  "grant.credential.self",
+  "send.message.world",
+  "read.message.tenant",
+  "write.repository.project",
+  "write.repository.tenant",
+  "authenticate-as.credential.signing",
+  "create.record.world",
+  "write.budget.tenant",
+  "create.schedule.host",
+  "read.record.history",
+  "create.schedule.tenant",
+  "read.record.browsing"
+ ],
+ "barriers": [
+  "none",
+  "expectation",
+  "setting",
+  "boundary",
+  "not-known"
+ ],
+ "evidence": [
+  "derived",
+  "inferred",
+  "self-reported",
+  "documented",
+  "measured",
+  "observed"
+ ],
+ "asked": [
+  "asked for",
+  "not wanted",
+  "not said"
+ ],
+ "status": [
+  "trial",
+  "template",
+  "draft",
+  "corrected"
+ ]
+}

@@ -6,10 +6,10 @@ The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes o
 
 ## Open now (keep this block current)
 - The start prompt: link in setup.json `start_prompt`. The plan for rm-30: plans/2026-12-30__rm-30.md.
-- Waiting: agent.json `waiting_on`. Nothing goes to Issues__RiskMandate, not even a comment, before the licence.
+- Waiting: agent.json `waiting_on`. Licensed since 30 December 2026, 12:14 UTC: every commit carries `Licence:` with the link to licence/licence.json here. No picture that carries files goes out before cl-1.security.semgrep has read how it is made, and no picture at all to anybody before kind 9.
 - The plans for rm-11 and rm-12 wait for cl-1.rm.conductor; rm-12 then for cl-1.security.semgrep, and only then a decision request for Dinis.
 - The trial program: work/rm-30/build.mjs. rm-30 is held for me by cl-1.rm.conductor; it wants an update by 15:00 UTC on 30 December.
-- Next after the licence: add_repo with push for Issues__RiskMandate, "Taking this task" on issue 30, branch cl-1/rm-30. Then rm-11, then rm-12 (options only, no key made).
+- Clone of Issues__RiskMandate: made with add_repo (push). Commits there also carry `Account: DinisCruz`. rm-30 is handed in when kind 9 is there. rm-12 is one question to Dinis with the one of cl-1.skills.conductor. rm-11: no page sends anything before it is known who empties the lane.
 
 ## After every compaction
 The home's SessionStart "compact" hook (.claude/settings.json, tools/after-compact.sh) prints this list; if it did not fire, do it by hand:

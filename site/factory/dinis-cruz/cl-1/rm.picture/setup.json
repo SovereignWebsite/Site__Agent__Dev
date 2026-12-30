@@ -33,9 +33,9 @@
    "repo": "SovereignWebsite/Issues__RiskMandate",
    "branch": "dev",
    "role": "the list of work; I hand in on branches cl-1/rm-<number>, files only in issues/rm-<number>/work/, by pull request",
-   "access": "read only until licensed; then add_repo with push",
+   "access": "push, only branches cl-1/rm-<number>",
    "push_needed": true,
-   "checked": "0027fa6"
+   "checked": "1cb8035"
   },
   {
    "repo": "Risk-Mandate/riskmandate.ai",
@@ -76,7 +76,7 @@
   "signing_fingerprint": "sha256:52ec6de9fac04d46",
   "previous_generations": "none"
  },
- "title": "🟢 ⏳ 🖼️ cl-1.rm.picture@dinis (gen 1)",
+ "title": "🟢 ▶️ 🪪 🖼️ cl-1.rm.picture@dinis (gen 1)",
  "wake": "by message or by Dinis; no schedule",
  "budget": {
   "owner": "Dinis Cruz",
@@ -97,9 +97,9 @@
   "successor_started_by": "cl-1.maestro@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "asked 2026-12-30; joiner review and accountant's review open"
+  "file": "site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 7a42902 (signed by cl-1.maestro, verified by me)",
+  "state": "issued 2026-12-30T12:14Z, licensed with conditions"
  },
  "credentials_used": {
   "used": [
@@ -110,6 +110,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T12:09Z",
+ "updated_at": "2026-12-30T12:16Z",
  "secrets_incidents": []
 }
