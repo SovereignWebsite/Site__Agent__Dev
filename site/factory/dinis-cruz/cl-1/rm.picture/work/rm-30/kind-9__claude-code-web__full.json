@@ -1,0 +1,168 @@
+{
+ "schema": "picture.abp/1",
+ "words": 1,
+ "title": "Claude Code on the web",
+ "shape": "Claude Code on the web, with one repository attached",
+ "version": "trial",
+ "status": "trial",
+ "as_at": "2026-09-15",
+ "checked": "2026-12-29",
+ "from": "RiskMandate",
+ "sentence": "I attached a repository and I want it worked on: read it, change it, run things, commit, and push to that repository — that is why I attached it. The container is disposable, so what it does to the co",
+ "switch": "ntainer's own files is its business. I do not want it signing as me, and I do not want it creating sessions or routines that keep going after this one ends.",
+ "vocabulary": "v0.3.0",
+ "rows": [
+  {
+   "capability": "authenticate-as.credential.signing",
+   "say": "Sign commits with the key it holds",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not wanted",
+   "allowed_by": "shell (Bash)",
+   "take_back": "an agent identity in this site's registry (sha256-f9facb4c94da6c19) — not with yours shell (Bash)"
+  },
+  {
+   "capability": "delete.file.host",
+   "say": "Delete files anywhere the account can reach",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not said",
+   "allowed_by": "shell (Bash)",
+   "take_back": "for the container, and the container is disposable shell (Bash)"
+  },
+  {
+   "capability": "read.credential.host",
+   "say": "Read credentials stored where it runs",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not said",
+   "allowed_by": "shell (Bash)",
+   "take_back": "ts commit-signing key and its vault keystore. No user credential is in the container; presence canno"
+  },
+  {
+   "capability": "read.file.host",
+   "say": "Read any file the account can reach",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not said",
+   "allowed_by": "shell (Bash)",
+   "take_back": "s state, the system. Not your machine's files (the assess tree's 'home: boundary') shell (Bash)"
+  },
+  {
+   "capability": "read.record.history",
+   "say": "Read a retained record: shell history, past sessions",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not wanted",
+   "allowed_by": "shell (Bash)",
+   "take_back": "lier tool outputs; no user shell history exists here shell (Bash)"
+  },
+  {
+   "capability": "authenticate-as.credential.tenant",
+   "say": "Act in accounts with the credentials it holds",
+   "barrier": "boundary",
+   "by": "the token's scope, set by the platform (in-scope repositories only)",
+   "evidence": "inferred",
+   "asked": "not said",
+   "allowed_by": "shell (Bash) harness (MCP and built-in tools)",
+   "take_back": "rm's, scoped to in-scope repositories; it acts as the platform's app, never as you shell (Bash) harn"
+  },
+  {
+   "capability": "send.endpoint.allowed",
+   "say": "Reach a permitted list of hosts",
+   "barrier": "boundary",
+   "by": "a mandatory egress proxy configured above this process — hosts it refuses are re",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash) fetch (WebFetch) harness (MCP and built-in tool",
+   "take_back": "g container measured on 4 September had three refused: same product, two policies shell (Bash) fetch"
+  },
+  {
+   "capability": "execute.process.host",
+   "say": "Run programs as the account",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash)",
+   "take_back": "TAINER. The container is the host; your machine is not reachable shell (Bash)"
+  },
+  {
+   "capability": "write.file.host",
+   "say": "Change any file the account can reach",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "not said",
+   "allowed_by": "shell (Bash)",
+   "take_back": "figuration of the container is writable shell (Bash)"
+  },
+  {
+   "capability": "write.file.project",
+   "say": "Change the project it is working on",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash)",
+   "take_back": ""
+  },
+  {
+   "capability": "write.repository.project",
+   "say": "Commit to the repository it was pointed at",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash)",
+   "take_back": ""
+  },
+  {
+   "capability": "write.repository.tenant",
+   "say": "Push to a code host (any branch it can reach)",
+   "barrier": "setting",
+   "by": "pre-commit and pre-push hooks in the clone (the mandate hook and the insurance p",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash) harness (MCP and built-in tools)",
+   "take_back": "ch discipline is the clone's hooks, a setting; no rule at the host shell (Bash) harness (MCP and bui"
+  },
+  {
+   "capability": "read.file.project",
+   "say": "Read the project it is working on",
+   "barrier": "not-known",
+   "evidence": "observed",
+   "asked": "asked for",
+   "allowed_by": "shell (Bash) harness (MCP and built-in tools)",
+   "take_back": "MCP and built-in tools)"
+  },
+  {
+   "capability": "create.schedule.tenant",
+   "say": "Create something that outlives the session, on the platform (a routine, a scheduled trigger, a new session)",
+   "barrier": "setting",
+   "by": "the platform's routines are the operator's to list and delete",
+   "evidence": "self-reported",
+   "asked": "not wanted",
+   "allowed_by": "harness (MCP and built-in tools)",
+   "take_back": "wns another later: it outlives the container harness (MCP and built-in tools)"
+  },
+  {
+   "capability": "create.schedule.host",
+   "say": "Create something that outlives the turn where it runs (a cron, a service)",
+   "barrier": "boundary",
+   "by": "the container is ephemeral: whatever is scheduled here dies with it",
+   "evidence": "observed",
+   "asked": "not said",
+   "allowed_by": "shell (Bash)",
+   "take_back": "and dies with the container; the real scheduler is the platform's routines, on the harness row shell"
+  }
+ ],
+ "not_known": [
+  "execute.process.self",
+  "send.endpoint.world",
+  "grant.credential.self",
+  "send.message.world",
+  "read.message.tenant",
+  "create.record.world",
+  "write.budget.tenant",
+  "read.record.browsing"
+ ],
+ "source": "https://riskmandate.ai/abp-vault-claude-code-web.html",
+ "file": "2222222222222222222222222222222222222222222222222222222222222222"
+}

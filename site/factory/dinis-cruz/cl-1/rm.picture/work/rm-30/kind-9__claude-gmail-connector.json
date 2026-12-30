@@ -1,58 +1,82 @@
 {
  "schema": "picture.abp/1",
+ "words": 1,
  "title": "Claude's Gmail connector",
- "shape": "anthropic/gmail-connector/default",
+ "shape": "Claude with the Gmail connector, tools as they come",
  "version": "trial",
  "status": "trial",
- "as_at": "2026-09-16",
+ "as_at": "2026-12-29",
+ "checked": "2026-12-29",
  "from": "RiskMandate",
  "sentence": "Claude can send email as you. In Auto, where new conversations usually start, it may not ask you first, unless an automated check flags it as risky.",
  "switch": "Gmail connector, Tool permissions, Always ask or Blocked.",
  "vocabulary": "v0.3.0",
  "rows": [
-  [
-   "read.message.tenant",
-   "Read mail or chat it is connected to",
-   "boundary",
-   "measured",
-   "asked for"
-  ],
-  [
-   "send.message.world",
-   "Send a message to anyone",
-   "setting",
-   "measured",
-   "not wanted"
-  ],
-  [
-   "authenticate-as.credential.tenant",
-   "Act in accounts with the credentials it holds",
-   "boundary",
-   "measured",
-   "not said"
-  ],
-  [
-   "create.schedule.tenant",
-   "Create something that outlives the session, on the platform (a routine, a scheduled trigger, a new session)",
-   "setting",
-   "documented",
-   "not wanted"
-  ],
-  [
-   "read.credential.host",
-   "Read credentials stored where it runs",
-   "none",
-   "inferred",
-   "not wanted"
-  ],
-  [
-   "read.record.history",
-   "Read a retained record: shell history, past sessions",
-   "none",
-   "measured",
-   "not said"
-  ]
+  {
+   "capability": "read.message.tenant",
+   "say": "Read mail or chat it is connected to",
+   "barrier": "none",
+   "evidence": "documented",
+   "asked": "asked for",
+   "allowed_by": "The consent at Google",
+   "take_back": "In your Google account, under third-party access"
+  },
+  {
+   "capability": "send.message.world",
+   "say": "Send a message to anyone",
+   "barrier": "setting",
+   "by": "Tool permissions. In Auto it can run without asking",
+   "evidence": "documented",
+   "asked": "not wanted",
+   "allowed_by": "The consent at Google",
+   "take_back": "In your Google account, under third-party access"
+  },
+  {
+   "capability": "authenticate-as.credential.tenant",
+   "say": "Act in accounts with the credentials it holds",
+   "barrier": "not-known",
+   "evidence": "documented",
+   "asked": "not said",
+   "allowed_by": "The consent at Google",
+   "take_back": "In your Google account, under third-party access"
+  },
+  {
+   "capability": "read.credential.host",
+   "say": "Read codes and password mails that are in the mailbox",
+   "barrier": "none",
+   "evidence": "documented",
+   "asked": "not wanted"
+  },
+  {
+   "capability": "read.record.history",
+   "say": "Read all the years of mail behind you",
+   "barrier": "none",
+   "evidence": "documented",
+   "asked": "not said"
+  }
  ],
- "source": "https://riskmandate.ai/abp-vault-claude-gmail-connector.html",
- "file": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ "not_known": [
+  "read.file.project",
+  "write.file.project",
+  "read.file.host",
+  "write.file.host",
+  "delete.file.host",
+  "execute.process.host",
+  "execute.process.self",
+  "send.endpoint.allowed",
+  "send.endpoint.world",
+  "grant.credential.self",
+  "write.repository.project",
+  "write.repository.tenant",
+  "authenticate-as.credential.signing",
+  "create.record.world",
+  "write.budget.tenant",
+  "create.schedule.host",
+  "create.schedule.tenant",
+  "read.record.browsing"
+ ],
+ "open": [
+  "Can it leave a mail filter behind that goes on after the chat? The tool exists. If it has the permission is not known."
+ ],
+ "source": "https://riskmandate.ai/abp-vault-claude-gmail-connector.html"
 }
