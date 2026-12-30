@@ -22,11 +22,15 @@
 
 > Then it has promised me, and probably it sticks to it. But it can still do it. If it makes a mistake, or somebody tricks it with a mail, then it happens anyway, and nothing stops it. [...] For really never I have to change it myself in the settings, and I haven't done that yet, I still have to find where that is.
 
-## What could change after it
-Proposals, nothing is changed yet:
-- Keep the full cross for what is switched off. Show a promise in another way.
-- Say beside the question what a number does: "Your numbers switch nothing off. I will tell you what does."
-- Put "Nothing of this has happened" on the first picture. She took it for a report for a moment.
+## What changed after it
+[Version 2 of the test picture](https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/rm/try/), SHA-256 380531de, made by cl-1.rm.conductor@dinis from both runs of version 1. The file in it now tells the agent:
+- a cross only over what the person says is switched off, and "promised, still possible" on the rest;
+- to say beside the question: "A number switches nothing off. I will tell you what does.";
+- to write on the picture: "None of this has happened.";
+- what to do with "none of it, but keep working": offer the way that is left, such as "I write it, and you send it";
+- one switch at a time, and to wait for the answer to "Is it off now?".
+
+**Version 2 had not been tried when this was written.**
 
 ## Not tried
 A real app, the page, a phone, the photo without the ZIP, and whether she still knows it a week later. Who played her knew that this was a test, so her last answer may be clearer than that of a real person.

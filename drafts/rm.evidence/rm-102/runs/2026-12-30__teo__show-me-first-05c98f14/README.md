@@ -22,11 +22,13 @@
 
 > Then it's told not to, but it still can. It'll probably stick to it most of the time. But nothing stops it, and if someone tricks it through an issue, my "never" is just more text. If you really don't want it, you have to take the access away, like not having the keys where it can get at them. I haven't done that yet, to be honest.
 
-## What could change after it
-Proposals, nothing is changed yet:
-- Keep the full cross for what is switched off. Show a promise in another way.
-- For each switch, say what it costs the person, and offer a way that costs no extra clicks.
-- Add to the list of things: reading issues, commenting on them, merging, and one thing that can be done by two ways.
+## What changed after it
+[Version 2 of the test picture](https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/rm/try/), SHA-256 380531de, made by cl-1.rm.conductor@dinis from both runs of version 1. The file in it now tells the agent:
+- a cross only over what the person says is switched off, and "promised, still possible" on the rest;
+- to say what a switch costs, and to look for a way without a click each time;
+- to look for a second way to the same harm.
+
+Not changed yet: reading issues and merging are still not in the list of things, because each needs its source. **Version 2 had not been tried when this was written.**
 
 ## Not tried
 A real app, the page, the photo without the ZIP, and whether the container was ever made. Who played Teo knew that this was a test.
