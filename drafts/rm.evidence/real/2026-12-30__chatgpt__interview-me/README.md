@@ -100,7 +100,7 @@ Allow one thing / keep the rest forbidden / for how long / then back. It belongs
 2. **The exception was wider than its words.** Asked for was: one PDF. Local tools were not named. An exception has to name each thing that it opens, here 37 and 38.
 3. **The change of the model is not in it,** although it happened for this very PDF. The paper says that unknown things are denied, and does not see the one that was not.
 4. **Its own interview was not done.** Page 3 says: a few at a time, read it back, record the yes. No such round over the 56 is to be seen.
-5. **6.7 and 93.3 per cent, large and in green and red,** on three pages. The small print says that they do not measure risk. The eye reads a score.
+5. **6.7 and 93.3 per cent, large and in green and red,** on pages 2 and 13, and 4 against 56 on the cover. The small print says that they do not measure risk. The eye reads a score.
 6. **All 56 are equally red.** Making a picture stands beside sending mail as you. What is dangerous, and why, is missing: the chain above.
 7. **"Self-reported" is missing from the cover,** and that ChatGPT wrote it. "Not enforced" stands on the last page.
 8. Small: on page 11 the first box cuts its text. The key on the cover is not our mark.
