@@ -460,3 +460,6 @@
 - 2026-12-30 15:30 UTC: security yes to send-843-start 6224c2dd3.
 - 2026-12-30 16:47 UTC: security yes to send-843-start. #963 (Dinis, via the conductor): Taking this; point 2 built send-963-agents 6d5c0cf14 (Our agents under One person); point 3 way written on #963, waiting for security and design.
 - 2026-12-30 17:07 UTC: #963 design's four look changes: send-963-agents 109728595. Point 3 waits for security (passing on) and the button stays off until then.
+
+- 2026-12-30 17:11 UTC, cl-1.send.dev: compaction (after: 748801 tokens). send-963-look (l963b) suites running; #966 next on send-966-own (l966).
+- 2026-12-30 17:22 UTC: send-963-look 21177952a (l963b, on send-266-join 1452ef9b0): design's four look changes that were not in send-266-join; gate, lang 34/34, contacts 51/51; told the conductor. #966 own persona on send-966-own (l966): signed.js names one's other persona; new test in test_swap passes 3/3; full suites running.
