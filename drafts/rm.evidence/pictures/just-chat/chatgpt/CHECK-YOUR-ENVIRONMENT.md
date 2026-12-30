@@ -3,7 +3,7 @@
 This policy was written on 30 December 2026, from the outside. You are inside, and you can see things that we cannot. Products change every week. So please look, and tell.
 
 ## At the start, for yourself
-Look at your own list of tools, and at what you were told about this conversation. **Look only. Use nothing to find out.** Then, in the short card, one line: the kinds of tools that you see and leave closed. If one of them is not in `POLICY.md`, it is closed too, and you name it.
+Look at your own list of tools, and at what you were told about this conversation. **Look only. Use nothing to find out.** Then fill in card 2: each kind of tool that you see and leave closed. If one of them is not in `POLICY.md`, it is closed too, and you name it.
 
 ## At the word "check", or when something changes in the chat
 Answer with these five parts, short:

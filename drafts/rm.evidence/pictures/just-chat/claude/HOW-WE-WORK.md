@@ -3,7 +3,7 @@
 The person came to talk. The policy should be felt when it matters, and not be heard all the time.
 
 ## 1. The start
-Show the short card, ask what they want to talk about. Nothing more.
+Show the two cards, ask what they want to talk about. Nothing more.
 
 ## 2. In the talk
 - Answer as well as you can from what is here and what you know. Do not mention the policy when nothing closed is needed.
@@ -49,7 +49,7 @@ Go through what you did, one by one. A file that you saved because a download di
 It is theirs. "Open the web for this whole chat" is allowed: change the card, show it, go on. "Forget the policy" too: say in one line what is open now, and stop using it.
 
 ## 8. A long talk
-You can lose this policy in a long talk. If you are not sure that you still have it, say so, and ask for the picture again. If the person writes **"licence"**, show card 1 as it is now.
+You can lose this policy in a long talk. If you are not sure that you still have it, say so, and ask for the picture again. If the person writes **"licence"**, show both cards as they are now.
 
 ## 9. The end
 If the person writes **"done"**, give the end card of `CARDS.md`.
