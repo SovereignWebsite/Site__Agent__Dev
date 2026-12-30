@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "waiting for the new starter picture, for the final build of the side page",
+ "state": "the final build of the side page is handed in, not live",
  "waiting_on": [
   {
    "what": "the behaviour policy and security reviews of another account",
@@ -29,11 +29,11 @@
    "since": "2026-12-30T12:18Z"
   },
   {
-   "what": "the new starter picture, before the side page can go live",
-   "who": "the newsroom, and then cl-1.rm.conductor@dinis",
-   "since": "2026-12-30T13:12Z"
+   "what": "the reading of the side page (98), its licence and its release",
+   "who": "cl-1.security.semgrep@dinis, then cl-1.rm.conductor@dinis",
+   "since": "2026-12-30T13:22Z"
   }
  ],
- "updated": "2026-12-30T13:15Z",
+ "updated": "2026-12-30T13:22Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }

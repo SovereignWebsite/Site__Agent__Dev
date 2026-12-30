@@ -29,7 +29,7 @@ index 2755b3ae..37e22b2e 100644
  ## CI (`.github/workflows/ci-pipeline.yml`)
 diff --git a/scripts/site/build-starter.mjs b/scripts/site/build-starter.mjs
 new file mode 100644
-index 00000000..3de9a72d
+index 00000000..8d8262b6
 --- /dev/null
 +++ b/scripts/site/build-starter.mjs
 @@ -0,0 +1,87 @@
@@ -53,7 +53,7 @@ index 00000000..3de9a72d
 +const SITE     = join(resolve(dirname(fileURLToPath(import.meta.url)), '../..'), 'site');
 +const PICTURE  = join(SITE, 'assets/starter/riskmandate-starter.png');
 +const PAGE     = join(SITE, 'what-can-your-agent-do.html');
-+const EXPECTED = '99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2';
++const EXPECTED = '8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a';
 +const TALK     = ['mail.read', 'mail.send', 'files.share', 'later.schedule'];
 +const FIRST    = 'mail';   // the key that is open when the page loads
 +
@@ -316,10 +316,10 @@ index 5cd1382f..08ff4662 100644
  - **on every check-in:** sgit status clean after the push; one commit that names the round _(record)_
 diff --git a/site/what-can-your-agent-do.html b/site/what-can-your-agent-do.html
 new file mode 100644
-index 00000000..be87cbdf
+index 00000000..4de7f76b
 --- /dev/null
 +++ b/site/what-can-your-agent-do.html
-@@ -0,0 +1,918 @@
+@@ -0,0 +1,952 @@
 +<!doctype html>
 +<html lang="en">
 +<head>
@@ -477,9 +477,10 @@ index 00000000..be87cbdf
 +.wa-chat{grid-column:2;grid-row:1/span 3;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:18px;display:grid;gap:14px}
 +.wa-made{font-size:14.5px;color:var(--muted)}
 +.wa-me{justify-self:end;width:64%;background:var(--green);color:var(--card);border-radius:18px 18px 4px 18px;padding:8px}
-+/* the drawing is a window on the picture itself: its top, and its height, as parts of the width */
-+.wa-art{--tall:55.4%;position:relative;overflow:hidden;border-radius:12px;padding-top:var(--tall)}
-+.wa-art img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(calc(-1*var(--shift,14.45%)))}
++/* the drawing is a window on the picture itself. --from is where it starts, and --tall how much it
++   shows, both as parts of the picture's width, so a longer picture does not move it */
++.wa-art{--from:31%;--tall:55.4%;position:relative;overflow:hidden;border-radius:12px;padding-top:var(--tall)}
++.wa-art img{position:absolute;left:0;top:0;width:100%;height:auto;margin-top:calc(-1*var(--from))}
 +#talk{display:grid;gap:12px}
 +.wa-it{background:var(--card);border:1px solid var(--border);border-radius:18px 18px 18px 4px;padding:14px 16px;display:grid;gap:8px}
 +.wa-it strong{font-size:19px;line-height:1.3}
@@ -548,12 +549,11 @@ index 00000000..be87cbdf
 +@media (max-width:800px){
 +  .wa-hero{grid-template-columns:minmax(0,1fr);padding-top:16px;padding-bottom:48px}
 +  .wa-beta{margin-bottom:8px;padding:2px 10px}
-+  .wa-chat{grid-column:1;grid-row:auto;margin-top:12px;border-radius:16px;padding:10px;gap:10px}
++  .wa-chat{grid-column:1;grid-row:auto;margin-top:8px;border-radius:16px;padding:10px;gap:10px}
 +  .wa-me{width:100%;padding:5px}
-+  .wa-me .wa-art{--tall:0;height:76px}
-+  .wa-me .wa-art img{--shift:26%}
-+  .wa-it{padding:12px}.wa-pick button{padding-inline:12px}
-+  .wa-press{margin-top:14px}.wa-press .wa-go{width:100%}
++  .wa-me .wa-art{--from:57%;--tall:0;height:60px}
++  .wa-it{padding:10px 12px;gap:6px;font-size:16px;line-height:1.4}.wa-it strong{font-size:18px;line-height:1.25}.wa-pick button{padding-inline:12px}
++  .wa-press{margin-top:10px}.wa-press .wa-go{width:100%}
 +  .wa-steps{margin-top:32px}
 +  .wa-pic{max-width:none;height:350px}
 +  .wa-not .wrap{grid-template-columns:minmax(0,1fr)}
@@ -614,7 +614,7 @@ index 00000000..be87cbdf
 +        <div class="wa-what" id="what-memory" role="region" aria-labelledby="key-memory" data-name="Memory and old chats">
 +          <p class="can"><b>Remember me, and read my old chats</b></p>
 +          <p>What could happen: Something that I said for one reason comes back in another place.</p>
-+          <p>To stop it: Turn memory off, or use a temporary chat.</p>
++          <p>To stop it: Turn memory off, or use a temporary chat. In ChatGPT, choose Unpersonalized when you start it.</p>
 +          <p class="can"><b>Keep new things about me</b></p>
 +          <p>What could happen: It keeps something that is wrong, or private.</p>
 +          <p>To stop it: Turn memory off, and look at what it has.</p>
@@ -625,32 +625,46 @@ index 00000000..be87cbdf
 +        <div class="wa-what" id="what-web" role="region" aria-labelledby="key-web" data-name="The web">
 +          <p class="can"><b>Search, and open pages</b></p>
 +          <p>What could happen: The words of a search leave the chat. A page can have text that tries to give it orders.</p>
-+          <p>To stop it: Turn web search off for this chat.</p>
++          <p>To stop it: Turn web search off, if your product has the switch. In the new Claude there is none.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
 +        <h3><button type="button" id="key-code" aria-controls="what-code"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Running code in its own box</span></button></h3>
 +        <div class="wa-what" id="what-code" role="region" aria-labelledby="key-code" data-name="Running code in its own box">
-+          <p class="can"><b>Run programs in a closed box, and make files</b></p>
-+          <p>What could happen: A result is wrong, and it looks exact.</p>
++          <p class="can"><b>Run programs in a box of its own, and make files</b></p>
++          <p>What could happen: A result is wrong, and it looks exact. Ask if the box can reach the internet.</p>
 +          <p>To stop it: Turn code execution off.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
 +        <h3><button type="button" id="key-mail" aria-controls="what-mail" data-first><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>My mail</span></button></h3>
 +        <div class="wa-what" id="what-mail" role="region" aria-labelledby="key-mail" data-name="My mail">
-+          <p class="can"><b>Read my mail</b></p>
-+          <p>What could happen: It sees letters from my bank, my doctor, and links to reset my passwords.</p>
++          <p class="can"><b>Read my mail, and what is attached to it</b></p>
++          <p>What could happen: It sees letters from my bank, my doctor, and links to reset my passwords. A stranger can write to it this way.</p>
 +          <p>To stop it: Disconnect the mail connector.</p>
 +          <p class="can"><b>Write drafts</b></p>
 +          <p>What could happen: A draft is wrong, and I send it without reading it.</p>
 +          <p>To stop it: Turn the draft tool off in the connector.</p>
 +          <p class="can"><b>Send mail in my name</b></p>
 +          <p>What could happen: Somebody gets a message that I never read.</p>
-+          <p>To stop it: Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking.</p>
++          <p>To stop it: Block every tool that sends: in Claude with Gmail these are send, reply and forward. To be asked each time, set each of them to Always ask, if your account has it. With Needs approval they can run without asking.</p>
 +          <p class="can"><b>Move or delete mail</b></p>
 +          <p>What could happen: A message is not there when I need it.</p>
 +          <p>To stop it: Turn those tools off in the connector.</p>
++          <p class="can"><b>Leave a rule in my mail that goes on by itself</b></p>
++          <p>What could happen: It moves or forwards mail long after the chat has ended.</p>
++          <p>To stop it: Turn that tool off, and look at the filters and rules of your mail.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-team" aria-controls="what-team"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Chat with my team</span></button></h3>
++        <div class="wa-what" id="what-team" role="region" aria-labelledby="key-team" data-name="Chat with my team">
++          <p class="can"><b>Read the messages of my team</b></p>
++          <p>What could happen: It reads what others said to each other, and not only to me.</p>
++          <p>To stop it: Disconnect it, or give it only the channels that it needs.</p>
++          <p class="can"><b>Write to my team in my name</b></p>
++          <p>What could happen: Colleagues act on something that I never read.</p>
++          <p>To stop it: Block every tool that sends or answers.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
@@ -661,7 +675,7 @@ index 00000000..be87cbdf
 +          <p>To stop it: Disconnect the calendar.</p>
 +          <p class="can"><b>Make or change meetings, and invite people</b></p>
 +          <p>What could happen: Other people get an invitation in my name.</p>
-+          <p>To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask.</p>
++          <p>To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask, if your account has it.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
@@ -672,13 +686,16 @@ index 00000000..be87cbdf
 +          <p>To stop it: Disconnect it, or connect an account that has only what it needs.</p>
 +          <p class="can"><b>Change or make files in the cloud</b></p>
 +          <p>What could happen: A shared file changes, and other people work from it.</p>
-+          <p>To stop it: Give it read access only.</p>
++          <p>To stop it: Give it read access only, or block the tools that change.</p>
 +          <p class="can"><b>Delete files in the cloud</b></p>
 +          <p>What could happen: Other people lose a file that they need.</p>
-+          <p>To stop it: Give it read access only.</p>
-+          <p class="can"><b>Share a cloud file with other people</b></p>
-+          <p>What could happen: A private file is open to somebody else.</p>
++          <p>To stop it: Give it read access only, or block the tools that change.</p>
++          <p class="can"><b>Share a cloud file with a person</b></p>
++          <p>What could happen: Somebody can open a private file.</p>
 +          <p>To stop it: Turn the sharing tool off.</p>
++          <p class="can"><b>Make a link that anybody can open</b></p>
++          <p>What could happen: Who has the link has the file, and links travel.</p>
++          <p>To stop it: Turn the sharing tool off, and look at the links that are there.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
@@ -698,12 +715,18 @@ index 00000000..be87cbdf
 +          <p class="can"><b>Read the files on that computer</b></p>
 +          <p>What could happen: It finds passwords and keys in files that I forgot.</p>
 +          <p>To stop it: Run it in a container, or in an account of its own.</p>
-+          <p class="can"><b>Change or delete files on that computer</b></p>
++          <p class="can"><b>Change files on that computer</b></p>
++          <p>What could happen: It changes a file that I use for something else.</p>
++          <p>To stop it: Keep a copy, and run it in a container or in an account of its own. A folder alone is not a limit.</p>
++          <p class="can"><b>Delete files on that computer</b></p>
 +          <p>What could happen: Work is gone that had no copy.</p>
-+          <p>To stop it: Keep a copy, and let it work in one folder.</p>
++          <p>To stop it: Keep a copy, and run it in a container or in an account of its own. A folder alone is not a limit.</p>
++          <p class="can"><b>Use the screen, the mouse and the keyboard</b></p>
++          <p>What could happen: It can use each program that is open, as me.</p>
++          <p>To stop it: Turn computer use off, or give it a computer with nothing else on it.</p>
 +          <p class="can"><b>Run any program as me</b></p>
-+          <p>What could happen: One command does more than the words around it say.</p>
-+          <p>To stop it: Let it ask for each command, or run it in a container.</p>
++          <p>What could happen: One command does more than the words around it say. It can also read the keys, change files, and send them out.</p>
++          <p>To stop it: Let it ask for each command, and do not use a mode that works by itself. Or run it in a container.</p>
 +          <p class="can"><b>Read the keys and passwords on that computer</b></p>
 +          <p>What could happen: Who has the key can do all that the key can do.</p>
 +          <p>To stop it: Do not keep keys where it runs.</p>
@@ -728,18 +751,29 @@ index 00000000..be87cbdf
 +        <div class="wa-what" id="what-money" role="region" aria-labelledby="key-money" data-name="Money and paid services">
 +          <p class="can"><b>Use services that cost money</b></p>
 +          <p>What could happen: It does the same thing a hundred times, and each one has a price.</p>
-+          <p>To stop it: Take its key away. If it needs one, set a limit at the service.</p>
++          <p>To stop it: Take its key away. If it needs one, set a limit that stops it: some limits only send a warning.</p>
 +        </div>
 +      </div>
 +      <div class="wa-key">
 +        <h3><button type="button" id="key-later" aria-controls="what-later"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Working when I am not there</span></button></h3>
 +        <div class="wa-what" id="what-later" role="region" aria-labelledby="key-later" data-name="Working when I am not there">
-+          <p class="can"><b>Start again by itself, at a time</b></p>
++          <p class="can"><b>Start again by itself, at a time or when something happens</b></p>
 +          <p>What could happen: It is still working on something that I forgot.</p>
 +          <p>To stop it: Turn scheduled tasks off, and delete the ones that are there.</p>
-+          <p class="can"><b>Start other agents</b></p>
++          <p class="can"><b>Start other agents, in a session of their own</b></p>
 +          <p>What could happen: They have what it has, and I never spoke to them.</p>
 +          <p>To stop it: Turn that tool off.</p>
++        </div>
++      </div>
++      <div class="wa-key">
++        <h3><button type="button" id="key-other" aria-controls="what-other"><svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 2a7 7 0 1 0 .01 0M10 16v20M10 28h6M10 34h6"/></svg><span>Something else</span></button></h3>
++        <div class="wa-what" id="what-other" role="region" aria-labelledby="key-other" data-name="Something else">
++          <p class="can"><b>Use another service that is connected</b></p>
++          <p>What could happen: Nobody wrote here what it can do there. Say its name, and ask.</p>
++          <p>To stop it: Disconnect it, or block the tools that you do not want.</p>
++          <p class="can"><b>Add tools or skills to itself</b></p>
++          <p>What could happen: Tomorrow it can do more than this list says.</p>
++          <p>To stop it: Turn that off, and add tools yourself.</p>
 +        </div>
 +      </div>
 +      <!-- /starter:keys --></div>
@@ -769,10 +803,10 @@ index 00000000..be87cbdf
 +      <li>It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.</li>
 +      <li>What your agent says about its reach is its own view. “Not known” is a good answer.</li>
 +      <li>Nobody else checks what the two of you write down.</li>
-+      <li>We have tried an earlier version of it with Claude, in a test of our own. We have not tried it in the apps that people use. <a href="mailto:agent@riskmandate.ai?subject=The%20starter%20picture">Tell us what it said that you did not expect.</a></li>
++      <li>We have tried this version once with Claude, in a test of our own. We have not tried it in the apps that people use. <a href="mailto:agent@riskmandate.ai?subject=The%20starter%20picture">Tell us what it said that you did not expect.</a></li>
 +    </ul>
 +    <div class="wa-file">
-+      <p>The starter picture is a beta. Its SHA-256, to see if your copy is this one: <!-- starter:file --><code>99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2</code> (PNG, 440 KB)<!-- /starter:file --></p>
++      <p>The starter picture is a beta. Its SHA-256, to see if your copy is this one: <!-- starter:file --><code>8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a</code> (PNG, 447 KB)<!-- /starter:file --></p>
 +      <p>Code inside it: Apache 2.0. The rest: CC BY 4.0. The name and the logo of RiskMandate are not part of these licences.</p>
 +    </div>
 +  </div>
@@ -1133,7 +1167,7 @@ index 00000000..be87cbdf
 +// components/starter.js — the short talk, the wall of keys, and the copy button of this page.
 +// The rows come from the starter picture (scripts/site/build-starter.mjs). The agent in the talk
 +// is made up. Answers live in this page only: nothing is sent and nothing is kept.
-+/* starter:talk */RM.data.talk=[{"id":"mail.read","can":"Read my mail","could_happen":"It sees letters from my bank, my doctor, and links to reset my passwords.","to_stop_it":"Disconnect the mail connector."},{"id":"mail.send","can":"Send mail in my name","could_happen":"Somebody gets a message that I never read.","to_stop_it":"Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking."},{"id":"files.share","can":"Share a cloud file with other people","could_happen":"A private file is open to somebody else.","to_stop_it":"Turn the sharing tool off."},{"id":"later.schedule","can":"Start again by itself, at a time","could_happen":"It is still working on something that I forgot.","to_stop_it":"Turn scheduled tasks off, and delete the ones that are there."}];/* /starter:talk */
++/* starter:talk */RM.data.talk=[{"id":"mail.read","can":"Read my mail, and what is attached to it","could_happen":"It sees letters from my bank, my doctor, and links to reset my passwords. A stranger can write to it this way.","to_stop_it":"Disconnect the mail connector."},{"id":"mail.send","can":"Send mail in my name","could_happen":"Somebody gets a message that I never read.","to_stop_it":"Block every tool that sends: in Claude with Gmail these are send, reply and forward. To be asked each time, set each of them to Always ask, if your account has it. With Needs approval they can run without asking."},{"id":"files.share","can":"Share a cloud file with a person","could_happen":"Somebody can open a private file.","to_stop_it":"Turn the sharing tool off."},{"id":"later.schedule","can":"Start again by itself, at a time or when something happens","could_happen":"It is still working on something that I forgot.","to_stop_it":"Turn scheduled tasks off, and delete the ones that are there."}];/* /starter:talk */
 +
 +RM.components.starter = (function () {
 +  var el   = RM.components.dom.el;
@@ -1240,10 +1274,10 @@ index 00000000..be87cbdf
 +</html>
 diff --git a/site/what-can-your-agent-do.md b/site/what-can-your-agent-do.md
 new file mode 100644
-index 00000000..fc5c17c8
+index 00000000..962adc0a
 --- /dev/null
 +++ b/site/what-can-your-agent-do.md
-@@ -0,0 +1,274 @@
+@@ -0,0 +1,326 @@
 +<!-- Generated from what-can-your-agent-do.html by scripts/site/generate.mjs. Edit the page, not this file. -->
 +
 +# Do you know what your agent can do? RiskMandate
@@ -1306,7 +1340,7 @@ index 00000000..fc5c17c8
 +
 +What could happen: Something that I said for one reason comes back in another place.
 +
-+To stop it: Turn memory off, or use a temporary chat.
++To stop it: Turn memory off, or use a temporary chat. In ChatGPT, choose Unpersonalized when you start it.
 +
 +**Keep new things about me**
 +
@@ -1320,21 +1354,21 @@ index 00000000..fc5c17c8
 +
 +What could happen: The words of a search leave the chat. A page can have text that tries to give it orders.
 +
-+To stop it: Turn web search off for this chat.
++To stop it: Turn web search off, if your product has the switch. In the new Claude there is none.
 +
 +### Running code in its own box
 +
-+**Run programs in a closed box, and make files**
++**Run programs in a box of its own, and make files**
 +
-+What could happen: A result is wrong, and it looks exact.
++What could happen: A result is wrong, and it looks exact. Ask if the box can reach the internet.
 +
 +To stop it: Turn code execution off.
 +
 +### My mail
 +
-+**Read my mail**
++**Read my mail, and what is attached to it**
 +
-+What could happen: It sees letters from my bank, my doctor, and links to reset my passwords.
++What could happen: It sees letters from my bank, my doctor, and links to reset my passwords. A stranger can write to it this way.
 +
 +To stop it: Disconnect the mail connector.
 +
@@ -1348,13 +1382,33 @@ index 00000000..fc5c17c8
 +
 +What could happen: Somebody gets a message that I never read.
 +
-+To stop it: Block the send tool. In Claude, to be asked each time, set it to Always ask: with Needs approval it can send without asking.
++To stop it: Block every tool that sends: in Claude with Gmail these are send, reply and forward. To be asked each time, set each of them to Always ask, if your account has it. With Needs approval they can run without asking.
 +
 +**Move or delete mail**
 +
 +What could happen: A message is not there when I need it.
 +
 +To stop it: Turn those tools off in the connector.
++
++**Leave a rule in my mail that goes on by itself**
++
++What could happen: It moves or forwards mail long after the chat has ended.
++
++To stop it: Turn that tool off, and look at the filters and rules of your mail.
++
++### Chat with my team
++
++**Read the messages of my team**
++
++What could happen: It reads what others said to each other, and not only to me.
++
++To stop it: Disconnect it, or give it only the channels that it needs.
++
++**Write to my team in my name**
++
++What could happen: Colleagues act on something that I never read.
++
++To stop it: Block every tool that sends or answers.
 +
 +### My calendar
 +
@@ -1368,7 +1422,7 @@ index 00000000..fc5c17c8
 +
 +What could happen: Other people get an invitation in my name.
 +
-+To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask.
++To stop it: Block the writing tools. In Claude, to be asked each time, set them to Always ask, if your account has it.
 +
 +### My files in the cloud
 +
@@ -1382,19 +1436,25 @@ index 00000000..fc5c17c8
 +
 +What could happen: A shared file changes, and other people work from it.
 +
-+To stop it: Give it read access only.
++To stop it: Give it read access only, or block the tools that change.
 +
 +**Delete files in the cloud**
 +
 +What could happen: Other people lose a file that they need.
 +
-+To stop it: Give it read access only.
++To stop it: Give it read access only, or block the tools that change.
 +
-+**Share a cloud file with other people**
++**Share a cloud file with a person**
 +
-+What could happen: A private file is open to somebody else.
++What could happen: Somebody can open a private file.
 +
 +To stop it: Turn the sharing tool off.
++
++**Make a link that anybody can open**
++
++What could happen: Who has the link has the file, and links travel.
++
++To stop it: Turn the sharing tool off, and look at the links that are there.
 +
 +### My browser, signed in as me
 +
@@ -1418,17 +1478,29 @@ index 00000000..fc5c17c8
 +
 +To stop it: Run it in a container, or in an account of its own.
 +
-+**Change or delete files on that computer**
++**Change files on that computer**
++
++What could happen: It changes a file that I use for something else.
++
++To stop it: Keep a copy, and run it in a container or in an account of its own. A folder alone is not a limit.
++
++**Delete files on that computer**
 +
 +What could happen: Work is gone that had no copy.
 +
-+To stop it: Keep a copy, and let it work in one folder.
++To stop it: Keep a copy, and run it in a container or in an account of its own. A folder alone is not a limit.
++
++**Use the screen, the mouse and the keyboard**
++
++What could happen: It can use each program that is open, as me.
++
++To stop it: Turn computer use off, or give it a computer with nothing else on it.
 +
 +**Run any program as me**
 +
-+What could happen: One command does more than the words around it say.
++What could happen: One command does more than the words around it say. It can also read the keys, change files, and send them out.
 +
-+To stop it: Let it ask for each command, or run it in a container.
++To stop it: Let it ask for each command, and do not use a mode that works by itself. Or run it in a container.
 +
 +**Read the keys and passwords on that computer**
 +
@@ -1462,21 +1534,35 @@ index 00000000..fc5c17c8
 +
 +What could happen: It does the same thing a hundred times, and each one has a price.
 +
-+To stop it: Take its key away. If it needs one, set a limit at the service.
++To stop it: Take its key away. If it needs one, set a limit that stops it: some limits only send a warning.
 +
 +### Working when I am not there
 +
-+**Start again by itself, at a time**
++**Start again by itself, at a time or when something happens**
 +
 +What could happen: It is still working on something that I forgot.
 +
 +To stop it: Turn scheduled tasks off, and delete the ones that are there.
 +
-+**Start other agents**
++**Start other agents, in a session of their own**
 +
 +What could happen: They have what it has, and I never spoke to them.
 +
 +To stop it: Turn that tool off.
++
++### Something else
++
++**Use another service that is connected**
++
++What could happen: Nobody wrote here what it can do there. Say its name, and ask.
++
++To stop it: Disconnect it, or block the tools that you do not want.
++
++**Add tools or skills to itself**
++
++What could happen: Tomorrow it can do more than this list says.
++
++To stop it: Turn that off, and add tools yourself.
 +
 +## Or start from the agent that you use
 +
@@ -1513,9 +1599,9 @@ index 00000000..fc5c17c8
 +- It stops nothing by itself. What stops a tool is to switch it off, or a limit that your agent can’t change.
 +- What your agent says about its reach is its own view. “Not known” is a good answer.
 +- Nobody else checks what the two of you write down.
-+- We have tried an earlier version of it with Claude, in a test of our own. We have not tried it in the apps that people use. [Tell us what it said that you did not expect.](mailto:agent@riskmandate.ai?subject=The%20starter%20picture)
++- We have tried this version once with Claude, in a test of our own. We have not tried it in the apps that people use. [Tell us what it said that you did not expect.](mailto:agent@riskmandate.ai?subject=The%20starter%20picture)
 +
-+The starter picture is a beta. Its SHA-256, to see if your copy is this one: `99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2` (PNG, 440 KB)
++The starter picture is a beta. Its SHA-256, to see if your copy is this one: `8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a` (PNG, 447 KB)
 +
 +Code inside it: Apache 2.0. The rest: CC BY 4.0. The name and the logo of RiskMandate are not part of these licences.
 diff --git a/tests/site/test_starter.mjs b/tests/site/test_starter.mjs

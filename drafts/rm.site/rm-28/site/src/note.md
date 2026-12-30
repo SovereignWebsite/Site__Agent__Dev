@@ -14,8 +14,8 @@
   A test holds its script to that.
 
 What was not done. The page is not in the menu, and the home page does not name it: it stands beside the site for now.
-The picture stops nothing by itself, and the page says so. We have tried an earlier version
-of the picture with Claude, in a test of our own. We have not tried it in the apps that people use.
+The picture stops nothing by itself, and the page says so. We have tried this version
+of the picture once with Claude, in a test of our own. We have not tried it in the apps that people use.
 Nobody has tried the page on a real phone, in Safari or in Firefox, or with a screen reader. The six behaviour policies
 that it points to are from September, and are being checked again. No other page changed in its words, apart from the
 number of tests on the pages about the team.

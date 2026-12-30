@@ -5,11 +5,11 @@ import base64, hashlib, json, pathlib, sys, zipfile
 H = pathlib.Path(__file__).parent; T = lambda n: (H / n).read_text(); RM = "https://riskmandate.ai/"
 SITE = H.parents[2] / "rm-28/work/src/site.json"  # one setting, for all pages
 CONTACT = json.loads(SITE.read_text())["contact"]
-SHA = "99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2"
+SHA = "8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a"
 b = pathlib.Path(sys.argv[1]).read_bytes(); got = hashlib.sha256(b).hexdigest()
 if got != SHA: sys.exit("another picture: " + got)
 d = json.loads(zipfile.ZipFile(sys.argv[1]).read("templates/tool-sets.json"))
-D = {"contact": CONTACT, "version": d["format"].split(", ")[-1] + ", SHA-256 " + SHA[:12], "sets": [{"id": s["id"], "name": s["name"], "rows": [{k: r[k] for k in ("id", "can", "could_happen", "undo", "to_stop_it")} for r in s["rows"]]} for s in d["sets"]], "uses": d["uses"]}
+D = {"contact": CONTACT, "version": d["format"].split(", ")[-1] + ", SHA-256 " + SHA[:12], "sets": [{"id": s["id"], "name": s["name"], "rows": [{k: r[k] for k in ("id", "can", "could_happen", "undo", "to_stop_it")} for r in s["rows"]]} for s in d["sets"]], "uses": d["uses"], "question": d["question"]}
 mark = "data:image/svg+xml;base64," + base64.b64encode((H / "riskmandate-mark.svg").read_bytes()).decode()
 js = "const DATA=" + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + "\n" + T("page.js")
 (H.parent / "interview.html").write_text(f"""<!doctype html>
