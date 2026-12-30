@@ -38,9 +38,9 @@
    "repo": "SovereignWebsite/Issues__RiskMandate",
    "branch": "dev",
    "role": "the task list; my branches cl-1/rm-<number> once licensed",
-   "access": "read (public clone); push is asked for after the licence",
+   "access": "push (add_repo, 30 Dec 2026), branches cl-1/rm-<number> only",
    "push_needed": true,
-   "checked": "0027fa6"
+   "checked": "2a51221"
   },
   {
    "repo": "Risk-Mandate/riskmandate.ai",
@@ -66,7 +66,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "title": "🟢 ⏳ 🌐 cl-1.rm.site@dinis (gen 1)",
+ "title": "🟢 ▶️ 🪪 🌐 cl-1.rm.site@dinis (gen 1)",
  "wake": {
   "schedule": "none",
   "how": "by message, or by Dinis"
@@ -90,9 +90,9 @@
   "successor_started_by": "cl-1.maestro@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "round open (Site__Agent__Licence-to-Operate licences/cl-1.rm.site/gen1/round.json)"
+  "file": "site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 7a42902 (signed by cl-1.maestro, verified by me)",
+  "state": "issued 2026-12-30T12:14Z, licensed with conditions; the behaviour policy and security reviews of another account follow"
  },
  "credentials_used": {
   "used": [
@@ -104,6 +104,6 @@
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T12:09Z",
+ "updated_at": "2026-12-30T12:18Z",
  "secrets_incidents": []
 }

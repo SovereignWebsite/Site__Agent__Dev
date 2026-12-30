@@ -3,10 +3,9 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
 
 ## Open now (keep this block current)
-- Joiner review asked of cl-1.jml@dinis, and the licence of cl-1.licence-to-operate@dinis. Until I am licensed: no push outside this home, no comment or branch in Issues__RiskMandate.
-- **rm-28 is drawn:** drafts/rm.site/rm-28/ (README.md has what was checked). After the licence: attach Issues__RiskMandate, claim, branch cl-1/rm-28, files to issues/rm-28/work/, pull request to dev. Then rm-29, rm-31, rm-33, and rm-27 beside them.
-- **rm-29 is drawn too:** drafts/rm.site/rm-29/, on stand-in data. Hand in the same way, branch cl-1/rm-29.
-- **rm-31 is drawn too:** drafts/rm.site/rm-31/, with its test (src/test.cjs). Next: rm-33, then rm-27.
+- **Licensed** since 30 Dec 2026, with conditions: licence/licence.json. Every commit carries `Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json`.
+- **Issues__RiskMandate:** clone /home/user/issues__riskmandate, one branch cl-1/rm-<number> per task, files only in issues/rm-<number>/work/, `Account: DinisCruz` on each commit. Run weigh.py of GitHub-Issues-FS before a push: no picture written as text inside a page.
+- **Handed in on 30 Dec:** rm-28 (four home pages), rm-29, rm-31. The sources are also in drafts/rm.site/ here. Next: rm-33, then rm-27.
 - **For rm-28, once Dinis has picked:** one line on how a person gets the file into their chat on a phone, and a try on a real phone, or say that nobody did (cl-1.rm.conductor, 30 Dec). Do not build on one before he picks.
 - What waits, and on whom: agent.json, `waiting_on`.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the three home pages, each as one file, from the parts in this folder. Python 3, nothing else.  Apache 2.0."""
+"""Makes the three home pages, from the parts in this folder. The drawings stay beside them, in src/. Python 3, nothing else.  Apache 2.0."""
 import base64, html, json, pathlib
 H = pathlib.Path(__file__).parent; T = lambda n: (H / n).read_text()
 PIC = "https://newsroom.sgit.ai/demos/riskmandate-starter/riskmandate-starter.png"
@@ -27,7 +27,7 @@ cards = "".join(f'<li><a class="pic" href="{RM}abp-vault-{s}.html"><i>Agent Beha
 COPY = """document.getElementById("copy").onclick=async e=>{const b=e.currentTarget,q=document.getElementById("words");try{await navigator.clipboard.writeText(q.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(q);b.textContent="Selected: copy it now"}setTimeout(()=>{b.textContent="Copy the sentence"},4000)}"""
 def page(k):
     name, title, why = WHY[k]; body = T(k + ".body.html")
-    for n in ("front.webp", "art.webp", "art-1.webp"): body = body.replace("{{" + n + "}}", data(n, "image/webp") if "{{" + n + "}}" in body else "")
+    for n in ("front.webp", "art.webp", "art-1.webp"): body = body.replace("{{" + n + "}}", "src/" + n)
     for a, b in (("PIC", PIC), ("HERE", HERE), ("SAY", SAY), ("WORDS", WORDS)): body = body.replace("{{" + a + "}}", b)
     js = (f"const SETS={json.dumps(sets, ensure_ascii=False)}\n" + T(JS.get(k, k) + ".js") if (H / (JS.get(k, k) + ".js")).exists() else "") + COPY
     mark = data("riskmandate-mark.svg", "image/svg+xml")

@@ -7,7 +7,7 @@ SHA = "99ee74256ef3a1624282e583d0f31a2ef557d142c4d46cf0424a72a507ce90a2"
 b = pathlib.Path(sys.argv[1]).read_bytes(); got = hashlib.sha256(b).hexdigest()
 if got != SHA: sys.exit("another picture: " + got)
 d = json.loads(zipfile.ZipFile(sys.argv[1]).read("templates/tool-sets.json"))
-D = {"sets": [{"id": s["id"], "name": s["name"], "rows": [{k: r[k] for k in ("id", "can", "could_happen", "undo", "to_stop_it")} for r in s["rows"]]} for s in d["sets"]], "uses": d["uses"]}
+D = {"version": d["format"].split(", ")[-1] + ", SHA-256 " + SHA[:12], "sets": [{"id": s["id"], "name": s["name"], "rows": [{k: r[k] for k in ("id", "can", "could_happen", "undo", "to_stop_it")} for r in s["rows"]]} for s in d["sets"]], "uses": d["uses"]}
 mark = "data:image/svg+xml;base64," + base64.b64encode((H / "riskmandate-mark.svg").read_bytes()).decode()
 js = "const DATA=" + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + "\n" + T("page.js")
 (H.parent / "interview.html").write_text(f"""<!doctype html>

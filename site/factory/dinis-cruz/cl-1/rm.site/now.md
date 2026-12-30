@@ -10,4 +10,5 @@
 - 2026-12-30 12:12 UTC: rm-29, the page of one behaviour policy, made from data: Claude's Gmail connector, and Claude Code on the web as the second. Kept in drafts/rm.site/rm-29/. cl-1.rm.conductor has looked at rm-28 and gave it to Dinis; two points from that review are in restart.md.
 - 2026-12-30 12:14 UTC: joiner review passed (Site__Agent__JML 925f442). A fourth home page, D, on a suggestion of cl-1.maestro: A with the talk of B.
 - 2026-12-30 12:15 UTC: rm-31, the interview on a page, with its questions read from the starter picture. Kept in drafts/rm.site/rm-31/.
+- 2026-12-30 12:18 UTC: licensed. Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json (Site__Agent__Maestro__Claude__1 7a42902, signature checked). SovereignWebsite/Issues__RiskMandate attached with push. The review of cl-1.rm.conductor worked into rm-28, rm-29 and rm-31, which are handed in now.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.

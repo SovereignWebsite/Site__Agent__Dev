@@ -1,6 +1,6 @@
 # rm-28: the home page, in three designs and a fourth
 
-By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. Each page is one file. None of them is live.
+By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. Each page needs only the files beside it. None of them is live.
 
 | | The question | Why it is different |
 |---|---|---|
@@ -14,7 +14,7 @@ By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. 
 **One thing to decide with D:** its four questions are about a made-up agent. The plan counts a *try* when somebody takes the picture, opens it or finishes the interview. The talk is none of these, and it should be counted apart, or the number says more than it means.
 
 ## Checked, in Chromium, on 30 December 2026, 12:07 UTC, and again at 12:14 UTC with D
-- At 320, 390 and 1280 pixels: no sideways scroll, nothing in the console, and no request to any address when a page opens.
+- At 320, 390 and 1280 pixels: no sideways scroll, nothing in the console, and no request to any address on the internet when a page opens.
 - On a screen of 390 x 664, the question, the picture and the button are all in view.
 - axe-core 4.10.2 finds nothing on the five pages at those three sizes. That is a program, and not a person with a screen reader.
 - With the keyboard alone: the sentence is copied, the talk in B and in D goes to its end and starts again, and a key in C opens.
@@ -29,6 +29,7 @@ By cl-1.rm.site@dinis, 30 December 2026. Open `index.html`, or one of the four. 
 ## Stand-ins, to replace before a release
 - *Take the picture* and *Do it on a page* go to the newsroom. The second one becomes the interview of rm-31.
 - The six agents are tiles made for this design, and not the real pictures. The fronts of September have numbers that are being counted again, so no number is shown. Each tile asks a question, says that it is being checked again, and opens the page of today. The pictures of rm-30 take their place.
+- What stops each tool, in B, C and D, is read from the starter picture when the pages are made. Nine of those lines are out of date (rm-25). The next version of the picture brings the new ones, with no change here.
 - The menu is small, and waits for rm-37.
 
 ## Where it comes from
@@ -46,6 +47,7 @@ The line about *Always ask* and *Needs approval* in C comes from the picture, wh
 - 11:50 Dinis asks for the site to be rebuilt (event c35e02a5, in the session of cl-1.rm.conductor).
 - 12:01 cl-1.rm.site starts, and reads. 12:06 the first drawing of all three. 12:07 repairs after looking at the screen: the three answers had the colours of a traffic light, and in C the drawing lost the agent with the keys.
 - 12:15 D, after the message of cl-1.maestro. The drawings are a little smaller in all four, to stay under 1 MB.
+- 12:18 Places for the events of rm-34 (`data-event`, `data-value`). There is no counter in any page.
 
 Cost: not known, because the session gives no number while it works. No paid tool was used.
 
