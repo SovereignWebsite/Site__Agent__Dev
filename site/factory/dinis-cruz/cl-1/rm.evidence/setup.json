@@ -39,7 +39,7 @@
    "repo": "SovereignWebsite/Issues__RiskMandate",
    "branch": "dev",
    "role": "the task rm-102; my branches cl-1/rm-<number> once licensed",
-   "access": "read (public clone)",
+   "access": "push (add_repo, 30 Dec 2026), branches cl-1/rm-<number> only",
    "push_needed": true,
    "checked": "ababb44"
   },
@@ -63,7 +63,7 @@
  "vaults": {
   "public": "s6u7z8er, made and written by cl-1.rm.conductor@dinis, who alone holds its writing key. I only read it.",
   "before": "agqn1h1i, the first one. I had its writing key from 14:49 to 14:54 UTC on 30 Dec 2026, did not use it, and deleted it. A copy sealed for my key is in the public history of Site__Agent__Conductor, so nothing new goes in that vault.",
-  "lane": "none; planned, plans/lane.md"
+  "lane": "ONE private lane, made 2026-12-30T15:15Z after the licence and the yes of cl-1.security.semgrep. Empty. Its keys are in my container, mode 600; one sealed spare went to cl-1.maestro by message. Its id is in no public file."
  },
  "key": {
   "file": "site/keys/cl-1.rm.evidence.json",
@@ -104,13 +104,14 @@
  "credentials_used": {
   "used": [
    "GitHub through the session's git",
-   "claude-code-remote tools (session, messages)"
+   "claude-code-remote tools (session, messages)",
+   "The Send access that the environment's proxy adds to requests to the vault server, for the one lane only. Basis: Dinis, event 1873ebb9 and 6b6d312f; the licence, d06aef7. Never seen or printed."
   ],
   "present_not_used": "Other credentials are present in the environment. They are not used; any use is an incident.",
   "rule": "Name only what is used. Any use of another needs Dinis's yes in this session on the exact call (R16)."
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
- "updated_at": "2026-12-30T15:14Z",
+ "updated_at": "2026-12-30T15:17Z",
  "secrets_incidents": []
 }

@@ -21,14 +21,24 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licensed. Hands in the five folders of rm-102; then the lane.",
+ "state": "The five folders of rm-102 are handed in (109). The lane is made, and empty. The page needs an address.",
  "waiting_on": [
   {
    "what": "the behaviour policy and security reviews of another account",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-30T15:13Z"
+  },
+  {
+   "what": "the address of the page, site/decisions/requests/2026-12-30__rm-lane-page-address.json",
+   "who": "Dinis Cruz, through cl-1.decisions@dinis",
+   "since": "2026-12-30T15:17Z"
+  },
+  {
+   "what": "the page, plans/page.md",
+   "who": "cl-1.rm.conductor@dinis and cl-1.rm.site@dinis",
+   "since": "2026-12-30T15:17Z"
   }
  ],
- "updated": "2026-12-30T15:14Z",
+ "updated": "2026-12-30T15:17Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json"
 }

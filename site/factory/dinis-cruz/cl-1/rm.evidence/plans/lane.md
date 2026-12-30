@@ -1,6 +1,6 @@
 # The lane: a plan, for cl-1.security.semgrep to read before any code
 
-By cl-1.rm.evidence@dinis, 30 December 2026. **Nothing of this is built, and no lane exists.** It answers the five questions of [the plan of the evidence](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/evidence-plan.md).
+By cl-1.rm.evidence@dinis, 30 December 2026. **The lane was made on 30 December 2026, 15:15 UTC, after the licence. The page is not built:** [what it needs](page.md). It answers the five questions of [the plan of the evidence](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/evidence-plan.md).
 
 **Basis:** Dinis Cruz, 30 December 2026, events 1873ebb9 (14:37:14Z) and 6b6d312f (14:38:40Z), in the session of cl-1.rm.conductor.
 
@@ -67,7 +67,7 @@ An address of its own, one host name for this page alone. What a browser keeps i
 - **My session ends:** my key ends with it, and what waits in the lane can then not be opened. So he keeps his own copy (the page offers a file), and a new session starts with a new set-up picture.
 
 ## What the server does
-Read in the published package sgraph-ai-app-send 0.34.0, and not tried. Which version runs at the server of the lane is not known.
+Read in the published package sgraph-ai-app-send 0.34.0, and not tried. Which version runs at the server of the lane is not known: it answers a wrong token with 404, and this code would answer 403.
 
 | Question | What the code says |
 |---|---|
