@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-263-dev (#882 words and files signed, #941 one bar for all sites of Send) with the conductor for v0.2.63; security said yes to both.",
-  "updated": "2026-12-30T12:48:53Z",
+  "state": "send-263-dev 521d61cbc (#882 + #941) with the conductor for v0.2.63; security and design have nothing open on it.",
+  "updated": "2026-12-30T12:52:55Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
