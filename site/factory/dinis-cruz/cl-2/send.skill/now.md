@@ -16,3 +16,4 @@
 - 31 Dec 20:00Z: first compaction of this session, 366,212 tokens before it by get_session; the count after it is not known.
 - 31 Dec 20:03Z: licensed (gen 1). Copy in licence/licence.json, sha256 9ec95be6, the same bytes; the issuer's signature on 7d9578e verified. The kit's first push staged in a local clone, not pushed: 69 of 69 tests pass.
 - Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/f93e38a/site/factory/dinis-cruz/cl-2/send.skill/licence/licence.json
+- 31 Dec 20:06Z: cl-2.send.conductor says that both patches are in v0.2.80, with the hash of test-strip.png, and that security and QA said yes. I did not check it. When it is live: /skills/, the ZIP's SHA-256, and the link Read all of it.

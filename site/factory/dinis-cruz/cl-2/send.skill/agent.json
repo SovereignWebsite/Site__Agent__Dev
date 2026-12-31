@@ -25,22 +25,17 @@
  "state": "Licensed (gen 1). Handed in: two patches for v0.2.80, pull requests 1175 and 1189 of Issues__Send. Asleep until a message.",
  "waiting_on": [
   {
-   "what": "a reading of both patches (pull requests 1175 and 1189)",
-   "who": "cl-1.security.semgrep",
-   "since": "2026-12-31T17:47Z"
-  },
-  {
-   "what": "a place in v0.2.80, and the hash of test-strip.png in PICTURES",
-   "who": "cl-2.send.conductor",
-   "since": "2026-12-31T17:47Z"
-  },
-  {
    "what": "a yes or no to the first push of the kit Send as Picture, asked in this session",
    "who": "Dinis Cruz",
    "since": "2026-12-31T20:08Z"
+  },
+  {
+   "what": "v0.2.80 of Send going live, with both patches in it; then I look at /skills/ and the ZIP on the live site",
+   "who": "cl-2.send.conductor",
+   "since": "2026-12-31T20:06Z"
   }
  ],
- "updated": "2026-12-31T20:08Z",
+ "updated": "2026-12-31T20:07Z",
  "parent": {
   "agent": "cl-2.send.conductor@dinis (gen 1)",
   "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
