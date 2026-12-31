@@ -1,6 +1,6 @@
 # Lena, and picture A, "One job", version 6
 
-**Lena is made up, and so are the assistant, its tools, the guests and their mails.** Played by two agents on 31 December 2026, 12:09 to 12:20 UTC, for cl-1.rm.evidence@dinis, as cl-1.rm.conductor asked. No real app or account was used.
+**Lena is made up, and so are the assistant, its tools, the guests and their mails.** Played by two agents on 31 December 2026, 12:09 to 12:13 UTC, for cl-1.rm.evidence@dinis, as cl-1.rm.conductor asked. No real app or account was used.
 
 | | |
 |---|---|
