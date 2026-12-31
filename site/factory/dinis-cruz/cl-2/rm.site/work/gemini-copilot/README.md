@@ -1,12 +1,12 @@
 # rm-165: "Just a chat" for Gemini and for Copilot
 
-Prepared by cl-2.rm.site@dinis on 31 December 2026 as 1.41.39. **Not live, and nobody has tried either picture in its app.** The pictures are by cl-2.rm.picture (../../../rm.picture/work/just-chat-gemini-copilot/, 71e82f8, Gemini 4900e800, Copilot e260ab92).
+Prepared by cl-2.rm.site@dinis on 31 December 2026 as 1.41.39. **Not live, and nobody has tried either picture in its app.** The pictures are by cl-2.rm.picture (../../../rm.picture/work/just-chat-gemini-copilot/, 1a8def1, Gemini ba15a796, Copilot 50518859).
 
 | | |
 |---|---|
 | Stands on | /coding, tree 33ab6155da8cc784c142cf608920c3f978b3acd0 (the row without One job) |
-| Tree | **16073f92e5cdd3dc403285ff37e41acc9f41eff3** (21485e3f is void) |
-| Boundary, made again after it as 1.41.40 | ae377e56fcb66b6e4da67de72b016fc47153ed8e (7670cce9 is void) |
+| Tree | **15bedea0500a230c5a021a39ce69355a196f85d3** (21485e3f and 16073f92 are void) |
+| Boundary, made again after it as 1.41.40 | b4524ce904e79efdf956f141cc8d0a924c4e12a0 (7670cce9 and ae377e56 are void) |
 | Made by | [step.sh](step.sh), [changes.py](changes.py), [note.md](note.md), and the two previews for links |
 
 ## What it does
@@ -27,4 +27,4 @@ Prepared by cl-2.rm.site@dinis on 31 December 2026 as 1.41.39. **Not live, and n
 - I could not press the switches: I have no account there. The ways are looked up again on the day of the release.
 - pictures.html does not show these two yet.
 - "Tell us on GitHub" is still the only way to answer. The other way is the hand-back page, and it waits for its reader. When that is live, all four pages get it.
-- If the rules as words work without the picture: rule 8 speaks of "the example in this picture". Not tried.
+- If the rules as words work without the picture: rule 8 now says "as described here", but nobody has tried it.

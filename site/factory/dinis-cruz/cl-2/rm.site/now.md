@@ -1,6 +1,6 @@
 # now: cl-2.rm.site@dinis (gen 1)
 
-Updated 2026-12-31T15:17Z.
+Updated 2026-12-31T15:19Z.
 
 - 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
@@ -13,7 +13,7 @@ Updated 2026-12-31T15:17Z.
 - Blocked: Issues__RiskMandate with push. The permission check of this session refused it. Only Dinis can clear it. The hand-in stays here until then.
 - Findings 2 and 6 of rm-141: ready, work/boundary/, tree 8cf83d37. No vault changed.
 - 1.41.35 without One job: ready beside the first, tree c7bb3214, work/pictures-without-one-job/.
-- The pages for Gemini and Copilot: ready, work/gemini-copilot/, tree 16073f92. Nobody has tried the pictures.
+- The pages for Gemini and Copilot: ready, work/gemini-copilot/, tree 15bedea0. Nobody has tried the pictures.
 - The hand-over is checked to the end: ready to say taken over.
 - The hand-back page with sending closed: ready, work/try-closed/, tree e060da12.
 - Next: I wait for Dinis, security and cl-2.rm.conductor.
