@@ -1,0 +1,196 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 31 Dec 2026 15:17:13 +0000
+Subject: [PATCH 2/2] Sending is closed until the new reader and lane are
+ there: one switch in config.mjs
+
+Agent: cl-2.rm.site@dinis
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR
+---
+ site/app/config.mjs      |  2 ++
+ site/app/lane.mjs        |  3 ++-
+ site/app/page.mjs        | 28 +++++++++++++++-------------
+ site/index.html          |  2 +-
+ tests/browser/closed.cjs | 38 ++++++++++++++++++++++++++++++++++++++
+ tests/browser/lane.cjs   | 10 ++++++----
+ tests/page.test.mjs      |  4 ++--
+ 7 files changed, 66 insertions(+), 21 deletions(-)
+ create mode 100644 tests/browser/closed.cjs
+
+diff --git a/site/app/config.mjs b/site/app/config.mjs
+index 3155d22..b7c716e 100644
+--- a/site/app/config.mjs
++++ b/site/app/config.mjs
+@@ -4,2 +4,4 @@ export const VERSION = 'trial 1'
+ export const HOST = 'riskmandate-try.tool.sovereignweb.site'
++/** false: this page makes no key and sends nothing. The rule for the browser in index.html says the same (connect-src 'none'), and tests/page.test.mjs holds the two together. */
++export const OPEN = false
+ /** From site/keys/cl-1.rm.evidence.json in SovereignWebsite/Site__Agent__Dev: the SHA-256 of each public key (SPKI, DER), whole. The short form is for the screen only. */
+diff --git a/site/app/lane.mjs b/site/app/lane.mjs
+index 1878a4e..6d48ee0 100644
+--- a/site/app/lane.mjs
++++ b/site/app/lane.mjs
+@@ -7,3 +7,3 @@ import drawn from '../assets/secret/kinds/drawn.mjs'
+ import { loadPicture } from '../assets/secret/picture.mjs'
+-import { ADD, LANE, READER, VERSION } from './config.mjs'
++import { ADD, LANE, OPEN, READER, VERSION } from './config.mjs'
+ import { ON, sha256 } from './parts.mjs'
+@@ -27,2 +27,3 @@ export const setupFrom = kept => U.read(U.MARK + kept)
+ export async function add({ setup, sign, id, at, text, file = null }) {
++    if (!OPEN) throw new LaneError('Sending is closed for now.', false)
+     const record = E.record({ on: ON, version: VERSION, w: 0, h: 0, text, image: file && { type: file.type, bytes: file.bytes }, id, now: at })
+diff --git a/site/app/page.mjs b/site/app/page.mjs
+index 610a67c..fb2b72c 100644
+--- a/site/app/page.mjs
++++ b/site/app/page.mjs
+@@ -25,3 +25,3 @@ const b64url = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(
+ let keys = await K.keys().catch(() => null), setup = null, list = await K.sent().catch(() => [])
+-if (keys && !keys.over) { const s = await K.getSetup().catch(() => null); if (s) setup = await L.setupFrom(s).catch(() => null) }
++if (F.OPEN && keys && !keys.over) { const s = await K.getSetup().catch(() => null); if (s) setup = await L.setupFrom(s).catch(() => null) }
+ const EMPTY = () => ({ picture: F.PICTURES[0].id, app: '', model: '', switched: false, chat: F.CHATS[0], device: F.DEVICES[0], how: F.WAYS[0], far: '', own: '', change: '', debrief: '', files: [], out: null })
+@@ -30,3 +30,3 @@ if (!F.PICTURES.some(x => x.id === D.picture)) D.picture = F.PICTURES[0].id
+ const keep = () => { clearTimeout(soon); if (K.atHome()) { D.saved = Date.now(); drawUntil(); return K.saveDraft(D).catch(() => say(formSays, 'This browser could not keep what you wrote. Use "Keep a copy" before you leave.', true)) } }
+-const until = k(''), drawUntil = () => { until.textContent = `What you write waits in this browser until you send it, encrypted with a key that stays here too. Whoever has the files of this browser can still open it.${D.saved && anything() ? ` If you do not, this page deletes it when it is opened after ${day(D.saved + F.MOST.draftDays * 86400e3)}.` : ` After ${F.MOST.draftDays} days without a change, this page deletes it.`}` }
++const until = k(''), drawUntil = () => { until.textContent = `What you write waits in this browser${F.OPEN ? ' until you send it' : ''}, encrypted with a key that stays here too. Whoever has the files of this browser can still open it.${D.saved && anything() ? ` If you do not, this page deletes it when it is opened after ${day(D.saved + F.MOST.draftDays * 86400e3)}.` : ` After ${F.MOST.draftDays} days without a change, this page deletes it.`}` }
+ const later = () => { clearTimeout(soon); soon = setTimeout(keep, 500) }
+@@ -41,2 +41,3 @@ let card = null
+ async function drawSetup() {
++    if (!F.OPEN) return fill(setBox, p(el('b', {}, 'Sending is closed for now. '), 'This page gets a new reader. Until that is ready, it makes no key, and nothing that you write leaves this browser. You can fill in the sheet, and keep a copy as a file on this device.'), keys ? k('The key that you made here before is still in this browser. It is not used now.') : null)
+     if (!K.atHome()) return fill(setBox, p('This page makes a key only at its own address, ', el('b', {}, F.HOST), '. Here you can fill in the sheet and keep a copy.'))
+@@ -99,3 +100,3 @@ async function takeOne(file, whole = null) {
+     const name = P.cleanName(file.name), raster = /^image\/(png|jpeg|webp|gif)$/.test(file.type); let f = null
+-    const large = () => say(formSays, `${name} is ${kb(file.size)}, and the most is ${kb(F.MOST.file)}. It was not added. Give it to ${F.READER.name} in its session.`, true)
++    const large = () => say(formSays, `${name} is ${kb(file.size)}, and the most is ${kb(F.MOST.file)}. It was not added. ${F.OPEN ? `Give it to ${F.READER.name} in its session.` : 'Keep it beside your copy.'}`, true)
+     if (raster) {
+@@ -123,3 +124,3 @@ const texts = () => [['app', 'Agent or app'], ['model', 'Model'], ['far', 'How f
+         D.files.map(f => ({ id: 'name ' + f.id, label: 'The name of a file', text: f.name, set: t => { f.name = P.cleanName(t.replace('[taken out]', 'taken-out')); drawFiles() } })).filter(x => look(x.text).length)).filter(x => x.text)
+-const toCheck = btn('Read it before it goes', () => { if (!anything()) return say(sendSays, 'There is nothing in the sheet yet.', true); if (new TextEncoder().encode(D.debrief).length > F.MOST.file) return say(sendSays, `The debrief is longer than ${kb(F.MOST.file)}. Cut it, please.`, true); if (record([...D.files, debriefFile('0'.repeat(32))]).length > 19_000) return say(sendSays, 'Your own words are too long for one message. Make them shorter, or put a part in a text file.', true); say(sendSays, ''); read = false; checkBox.hidden = false; toCheck.hidden = true; drawCheck(); checkBox.querySelector('h3').focus() }, 'b')
++const toCheck = btn(F.OPEN ? 'Read it before it goes' : 'Read it, and keep a copy', () => { if (!anything()) return say(sendSays, 'There is nothing in the sheet yet.', true); if (new TextEncoder().encode(D.debrief).length > F.MOST.file) return say(sendSays, `The debrief is longer than ${kb(F.MOST.file)}. Cut it, please.`, true); if (record([...D.files, debriefFile('0'.repeat(32))]).length > 19_000) return say(sendSays, 'Your own words are too long for one message. Make them shorter, or put a part in a text file.', true); say(sendSays, ''); read = false; checkBox.hidden = false; toCheck.hidden = true; drawCheck(); checkBox.querySelector('h3').focus() }, 'b')
+ function drawCheck() {
+@@ -132,3 +133,3 @@ function drawCheck() {
+     const tick = el('input', { type: 'checkbox', id: 'read', checked: read, onchange: e => { read = e.target.checked; drawSend() } })
+-    fill(checkBox, el('h3', { tabindex: -1 }, 'Read it before it goes'), p('This was written by an agent that may have read your mail and your files. Read it before you send it.'),
++    fill(checkBox, el('h3', { tabindex: -1 }, F.OPEN ? 'Read it before it goes' : 'Read it, and keep a copy'), p(`This was written by an agent that may have read your mail and your files. Read it before you ${F.OPEN ? 'send it' : 'give it to anybody'}.`),
+         found.length ? el('ul', { 'aria-label': 'What we marked' }, found.slice(0, 60).map(f => el('li', {}, p('This looks like ', el('b', {}, f.what), ': ', el('code', {}, f.words.length > 60 ? f.words.slice(0, 40) + ' ... ' + f.words.slice(-10) : f.words)), btn('Take it out', async () => { await f.x.set(f.x.text.slice(0, f.at) + '[taken out]' + f.x.text.slice(f.end)); read = false; await keep(); drawCheck(); focusNext() }), btn(f.key ? 'It is no key' : 'Leave it in', () => { fine.add(f.words); drawCheck(); focusNext() })))) : p('We marked nothing.'),
+@@ -145,4 +146,5 @@ function drawSend() {
+     if (D.out) { const n = all().length + 1, done = D.out.done.length; checkBox.hidden = false; toCheck.hidden = true
+-        fill(checkBox, el('h3', { tabindex: -1 }, sending ? 'On its way' : 'Not all of it is there yet'), p(`${done} of ${n}`), el('progress', { max: n, value: done, 'aria-label': 'How much is there' }), sending ? null : [btn('Send the rest', post, 'b', { disabled: !setup }), btn('Stop this one', () => { D.out = null; fine.clear(); for (const f of D.files) f.id = P.newId(); checkBox.hidden = true; toCheck.hidden = false; drawFiles(); keep(); lock(); say(sendSays, 'Stopped. What is there already is not read, because the record comes last.') })]); return lock() }
++        fill(checkBox, el('h3', { tabindex: -1 }, sending ? 'On its way' : 'Not all of it is there yet'), p(`${done} of ${n}`), el('progress', { max: n, value: done, 'aria-label': 'How much is there' }), F.OPEN ? null : p('Sending is closed for now. Stop this one, and then you can keep a copy.'), sending ? null : [F.OPEN ? btn('Send the rest', post, 'b', { disabled: !setup }) : null, btn('Stop this one', () => { D.out = null; fine.clear(); for (const f of D.files) f.id = P.newId(); checkBox.hidden = true; toCheck.hidden = false; drawFiles(); keep(); lock(); say(sendSays, 'Stopped. What is there already is not read, because the record comes last.') })]); return lock() }
+     const stop = checkBox.dataset.stop === 'true'
++    if (!F.OPEN) return fill(sendBox, k('Sending is closed for now. A copy on this device is not encrypted.'), btn('Keep a copy: a plain ZIP on this device', copyAll, 'b'))
+     fill(sendBox, stop ? el('p', { class: 'stop' }, 'Something looks like a key. Take it out, or say that it is none.') : null, setup ? '' : k('To send, set up this browser first: at the top of this page.'), btn('Send', start, 'b', { id: 'send', disabled: !setup || !read || stop }), btn('Keep a copy: a plain ZIP on this device', copyAll))
+@@ -174,3 +176,3 @@ const forgetBox = el('div'), drawForget = sure => fill(forgetBox, sure ? p('This
+ // ---------- the page ----------
+-const over = (id, on) => document.getElementById(id)?.classList.toggle('over', on), zone = e => !setup && keys && !keys.over && e.target.closest?.('#setup-drop') ? 'setup' : 'files'
++const over = (id, on) => document.getElementById(id)?.classList.toggle('over', on), zone = e => F.OPEN && !setup && keys && !keys.over && e.target.closest?.('#setup-drop') ? 'setup' : 'files'
+ addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); over('setup-drop', zone(e) === 'setup'); over('files-drop', zone(e) === 'files') } })
+@@ -178,10 +180,10 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) { over('setup-drop',
+ addEventListener('drop', e => { over('setup-drop', false); over('files-drop', false); const l = [...e.dataTransfer.files]; if (!l.length) return; e.preventDefault(); zone(e) === 'setup' ? takeSetup(l[0]) : take(l) })
+-addEventListener('paste', e => { const l = [...e.clipboardData.files]; if (!l.length) return; e.preventDefault(); const waits = !setup && keys && !keys.over && !document.activeElement?.closest?.('#sheet'); waits ? takeSetup(l[0]) : take(l) })
++addEventListener('paste', e => { const l = [...e.clipboardData.files]; if (!l.length) return; e.preventDefault(); const waits = F.OPEN && !setup && keys && !keys.over && !document.activeElement?.closest?.('#sheet'); waits ? takeSetup(l[0]) : take(l) })
+ addEventListener('beforeunload', e => { if (sending) e.preventDefault() })
+ const deb = el('blockquote', {}, F.DEBRIEF), debSays = el('p', { class: 'say', role: 'status' })
+-document.querySelector('main').replaceWith(el('main', {}, el('h1', {}, 'Hand back a try'), p('You try a picture in an agent, and bring back what happened. This browser encrypts it before it goes, and then only ', F.READER.name, ' can open it.'),
+-    el('p', { class: 'trial' }, el('b', {}, 'This is a trial. '), 'Your key is only in this browser. When the data of this site is cleared, it is gone. Then you make a new one, and give it to the reader again. If the reader loses its own key, it can not open what it has not read yet. So keep a copy of a try that matters to you.'),
+-    el('h2', {}, 'Set up this browser, once'), setBox, el('h2', {}, '1. Take a picture, and give it to an agent'), F.PICTURES.filter(x => !x.old).map(pictureOf), picSays, el('h2', {}, '2. At the end, ask for the debrief'), el('section', { 'aria-label': 'The question for the debrief' }, p('Paste this in the same chat.'), deb, btn('Copy the question', () => copyText(F.DEBRIEF, debSays), 'b'), debSays),
+-    el('h2', {}, '3. Hand it back'), el('section', { id: 'sheet', 'aria-label': 'The sheet' }, until, form, formSays), el('p', {}, toCheck), checkBox, sendSays,
+-    el('h2', {}, 'What this browser sent'), el('section', { 'aria-label': 'The list' }, k('Only the number, the time, the app and how many files. Your words are not kept here after they went.'), listBox, listSays, forgetBox), el('footer', { class: 'k' }, p(`This is ${F.VERSION}. It counts nobody. It calls one address only, and only when you send. Pictures and words CC BY 4.0, code Apache 2.0.`))))
++document.querySelector('main').replaceWith(el('main', {}, el('h1', {}, 'Hand back a try'), F.OPEN ? p('You try a picture in an agent, and bring back what happened. This browser encrypts it before it goes, and then only ', F.READER.name, ' can open it.') : p('You try a picture in an agent, and write down what happened. ', el('b', {}, 'Sending is closed for now.'), ' You can keep a copy as a file.'),
++    el('p', { class: 'trial' }, el('b', {}, 'This is a trial. '), !F.OPEN ? 'What you write stays in this browser. When the data of this site is cleared, it is gone. So keep a copy of a try that matters to you.' : 'Your key is only in this browser. When the data of this site is cleared, it is gone. Then you make a new one, and give it to the reader again. If the reader loses its own key, it can not open what it has not read yet. So keep a copy of a try that matters to you.'),
++    el('h2', {}, F.OPEN ? 'Set up this browser, once' : 'Sending is closed'), setBox, el('h2', {}, '1. Take a picture, and give it to an agent'), F.PICTURES.filter(x => !x.old).map(pictureOf), picSays, el('h2', {}, '2. At the end, ask for the debrief'), el('section', { 'aria-label': 'The question for the debrief' }, p('Paste this in the same chat.'), deb, btn('Copy the question', () => copyText(F.DEBRIEF, debSays), 'b'), debSays),
++    el('h2', {}, F.OPEN ? '3. Hand it back' : '3. Write it down, and keep a copy'), el('section', { id: 'sheet', 'aria-label': 'The sheet' }, until, form, formSays), el('p', {}, toCheck), checkBox, sendSays,
++    el('h2', {}, 'What this browser sent'), el('section', { 'aria-label': 'The list' }, k('Only the number, the time, the app and how many files. Your words are not kept here after they went.'), listBox, listSays, forgetBox), el('footer', { class: 'k' }, p(`This is ${F.VERSION}. It counts nobody. ${F.OPEN ? 'It calls one address only, and only when you send.' : 'It sends nothing to anybody.'} Pictures and words CC BY 4.0, code Apache 2.0.`))))
+ drawUntil(); drawForm(); drawList(); drawForget(false); if (D.out) drawSend(); await drawSetup(); document.documentElement.dataset.ready = 'yes'
+diff --git a/site/index.html b/site/index.html
+index 6c7111d..41fb5d9 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -4,3 +4,3 @@
+ <meta charset="utf-8">
+-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://dev.send.sgraph.ai/api/vault/append/write/hj9n1vh7; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+diff --git a/tests/browser/closed.cjs b/tests/browser/closed.cjs
+new file mode 100644
+index 0000000..78dd725
+--- /dev/null
++++ b/tests/browser/closed.cjs
+@@ -0,0 +1,38 @@
++// node tests/browser/closed.cjs [folder for pictures of the screen]: the page as this release has it, with sending closed. Nothing goes to the lane: not from a new browser, and not
++// from one that has a key, a set-up and a half-sent try. SITE=_site tests what the build made. AXE=<axe.min.js> adds the check for accessibility. Apache 2.0.
++const L = require('./lane.cjs'), fs = require('fs'), path = require('path'), shots = process.argv[2]
++let bad = 0; const ok = (what, yes, more = '') => { if (!yes) bad++; console.log(yes ? 'ok  ' : 'FAIL', what, yes ? '' : more) }
++const has = (page, t) => page.getByText(t, { exact: false }).first().isVisible().catch(() => false), waitFor = (page, t) => page.getByText(t, { exact: false }).first().waitFor({ timeout: 60000 })
++const press = (page, name) => page.getByRole('button', { name, exact: true }).click(), count = (page, name) => page.getByRole('button', { name, exact: true }).count()
++const shot = async (page, name) => { if (shots) await page.screenshot({ path: path.join(shots, name + '.png'), fullPage: true }) }
++async function axe(page, what) { if (!process.env.AXE) return; await page.evaluate(fs.readFileSync(process.env.AXE, 'utf8')); const v = await page.evaluate(() => axe.run().then(r => r.violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 120)))); ok(`${what}: axe finds nothing`, !v.length, v.join(' | ')) }
++const flat = async (page, what) => { for (const w of [320, 390, 768, 1280]) { await page.setViewportSize({ width: w, height: 844 }); const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(`${what}: nothing is too wide at ${w}`, o <= 0, o) } }
++const none = async (page, what) => ok(`${what}: no button makes a key or sends`, !await count(page, 'Make my key') && !await count(page, 'Copy my key') && !await count(page, 'Send') && !await count(page, 'Send the rest') && !await page.locator('#setup-file').count())
++const copy = async page => { const [d] = await Promise.all([page.waitForEvent('download'), press(page, 'Keep a copy: a plain ZIP on this device')]); return fs.readFileSync(await d.path()).toString('latin1') }
++
++;(async () => {
++    console.log('--- a new browser')
++    const reader = await L.reader('made-up'), a = await L.start({ reader, open: false }), { page } = a
++    await a.open(); ok('it says that sending is closed', await has(page, 'Sending is closed for now.')); await none(page, 'start'); await flat(page, 'start'); await axe(page, 'start'); await shot(page, 'closed-1280'); await page.setViewportSize({ width: 390, height: 844 }); await shot(page, 'closed-390')
++    ok('it names no reader, and asks for no visit to a session', !await has(page, 'rm.evidence') && !await page.locator('a[href*="claude.ai"]').count())
++    await page.locator('#own').fill('My own made-up words'); await page.locator('#debrief').fill('A made-up debrief'); await page.locator('#files').setInputFiles({ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('made-up file') }); await waitFor(page, 'a.txt is added.')
++    await press(page, 'Read it, and keep a copy'); await none(page, 'the sheet'); await axe(page, 'sheet'); await flat(page, 'sheet'); await shot(page, 'closed-sheet-1280')
++    const zip = await copy(page); ok('the copy has the words, the debrief and the file', ['My own made-up words', 'A made-up debrief', 'made-up file'].every(t => zip.includes(t)))
++    await page.reload(); await page.waitForSelector('html[data-ready=yes]'); ok('what was written is still there after a reload', await page.locator('#own').inputValue() === 'My own made-up words')
++    ok('nothing was asked of any other address', !a.calls() && !a.other.length && !a.errors.length, [a.calls(), ...a.other, ...a.errors].join()); await a.browser.close()
++
++    console.log('--- a browser with a key, a set-up, and a try that is half sent')
++    let calls = 0; const b = await L.start({ reader, answer: () => ++calls === 1 ? 200 : 403 }), q = b.page; await b.open(); await press(q, 'Make my key'); await waitFor(q, 'give your key to the reader'); await press(q, 'Copy my key'); await waitFor(q, 'Copied. Now paste it in the session.')
++    const card = Buffer.from(await q.evaluate(async () => { const [i] = await navigator.clipboard.read(), b = new Uint8Array(await (await i.getType('image/png')).arrayBuffer()); let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s) }), 'base64')
++    const picture = await L.setupPicture(q, card, reader.bundle); await q.locator('#setup-file').setInputFiles({ name: 'setup.png', mimeType: 'image/png', buffer: picture }); await waitFor(q, 'Ready.')
++    await q.locator('#own').fill('Half sent words'); await q.locator('#files').setInputFiles({ name: 'b.txt', mimeType: 'text/plain', buffer: Buffer.from('half sent file') }); await waitFor(q, 'b.txt is added.'); await press(q, 'Read it before it goes'); await q.locator('#read').check(); await q.locator('#send').click(); await waitFor(q, 'does not know this set-up any more')
++    const before = b.calls(); ok('while it was open, it did send', before > 0 && b.lane.length === 1, before); b.quiet(); b.opened(false); await q.reload(); await q.waitForSelector('html[data-ready=yes]')
++    await none(q, 'half sent'); ok('it says how to go on', await has(q, 'Stop this one, and then you can keep a copy.')); await axe(q, 'half sent'); await shot(q, 'closed-half-sent')
++    await q.evaluate(([bytes]) => { const d = new DataTransfer(); d.items.add(new File([Uint8Array.from(atob(bytes), c => c.charCodeAt(0))], 'setup.png', { type: 'image/png' })); document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })) }, [picture.toString('base64')]); ok('a set-up picture, pasted, sets up nothing', !await has(q, 'Ready.'))
++    await press(q, 'Read it, and keep a copy'); await press(q, 'Stop this one'); await press(q, 'Read it, and keep a copy'); const half = await copy(q); ok('stopped: the copy has all of it', half.includes('Half sent words') && half.includes('half sent file'))
++    ok('the one function that sends says no', await q.evaluate(async () => { try { await (await import('/app/lane.mjs')).add({ setup: { to: {}, token: 'x' }, id: '0'.repeat(32), at: Date.now(), text: 'x' }); return 'sent' } catch (e) { return e.message } }) === 'Sending is closed for now.')
++    ok('and the browser itself stops a call to the old lane', await q.evaluate(url => fetch(url, { method: 'POST', body: '{}' }).then(() => false, () => true), L.ADD)); ok('it was the rule of the page that stopped it', b.quiet().some(e => /Content Security Policy/i.test(e)))
++    ok('nothing went to the old lane after it closed', b.calls() === before && !b.other.length, [b.calls(), before, ...b.other].join())
++    b.opened(true); await q.reload(); await q.waitForSelector('html[data-ready=yes]'); ok('open again: the key and the set-up are still there', await has(q, 'Ready.')); await b.browser.close()
++    console.log(bad ? `${bad} FAILED` : 'all ok'); process.exit(bad ? 1 : 0)
++})().catch(e => { console.error('FAIL', e); process.exit(1) })
+diff --git a/tests/browser/lane.cjs b/tests/browser/lane.cjs
+index 7988f92..1741074 100644
+--- a/tests/browser/lane.cjs
++++ b/tests/browser/lane.cjs
+@@ -13,9 +13,11 @@ exports.reader = async label => {
+ }
+-/** answer(n, body): the status that the made-up lane gives to call number n. */
+-exports.start = async ({ reader, host = exports.HOST, answer = () => 200, ...how }) => {
++/** The page as it is when sending is open, or as this release has it: opened(true) and opened(false) switch it for the next load, in the same browser.
++ *  answer(n, body): the status that the made-up lane gives to call number n. */
++exports.start = async ({ reader, host = exports.HOST, answer = () => 200, open: wide = true, ...how }) => {
+     const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'], ...how }), lane = [], other = [], errors = []; let n = 0
+     const real = fs.readFileSync(path.join(WWW, 'app/config.mjs'), 'utf8').replace(/encrypt: '[0-9a-f]{64}'/, `encrypt: '${reader.encrypt}'`).replace(/sign: '[0-9a-f]{64}'/, `sign: '${reader.sign}'`)
++    const swap = (s, re, to) => { if (!re.test(s)) throw new Error(`the page has no ${re}`); return s.replace(re, to) }, config = () => wide ? swap(real, /OPEN = (true|false)/, 'OPEN = true') : real, index = b => wide ? swap(b.toString(), /connect-src [^;]*;/, `connect-src ${exports.ADD};`) : b
+     await ctx.route('**/*', async route => {
+         const q = route.request(), u = new URL(q.url())
+-        if (u.origin === host && q.method() === 'GET') { const p = u.pathname === '/' ? '/index.html' : decodeURIComponent(u.pathname), f = path.join(WWW, p); if (!f.startsWith(WWW) || !fs.existsSync(f)) { other.push(q.url()); return route.fulfill({ status: 404 }) } return route.fulfill({ contentType: T[path.extname(f)], body: p === '/app/config.mjs' ? real : fs.readFileSync(f) }) }
++        if (u.origin === host && q.method() === 'GET') { const p = u.pathname === '/' ? '/index.html' : decodeURIComponent(u.pathname), f = path.join(WWW, p); if (!f.startsWith(WWW) || !fs.existsSync(f)) { other.push(q.url()); return route.fulfill({ status: 404 }) } return route.fulfill({ contentType: T[path.extname(f)], body: p === '/app/config.mjs' ? config() : p === '/index.html' ? index(fs.readFileSync(f)) : fs.readFileSync(f) }) }
+         const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' }
+@@ -27,3 +29,3 @@ exports.start = async ({ reader, host = exports.HOST, answer = () => 200, ...how
+     const page = await ctx.newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => ['error', 'warning'].includes(m.type()) && errors.push(m.text()))
+-    return { browser, ctx, page, lane, other, errors, open: async () => { await page.goto(host + '/'); await page.waitForSelector('html[data-ready=yes]') }, quiet: () => errors.splice(0) }
++    return { browser, ctx, page, lane, other, errors, calls: () => n, opened: yes => { wide = yes }, open: async () => { await page.goto(host + '/'); await page.waitForSelector('html[data-ready=yes]') }, quiet: () => errors.splice(0) }
+ }
+diff --git a/tests/page.test.mjs b/tests/page.test.mjs
+index 96010e7..e05598d 100644
+--- a/tests/page.test.mjs
++++ b/tests/page.test.mjs
+@@ -18,5 +18,5 @@ test('the copies of SGit Send are the copies', () => { assert.match(execFileSync
+ test('the policy for the browser is this one, word for word', () => {
+-    const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://dev.send.sgraph.ai/api/vault/append/write/hj9n1vh7; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
++    const out = F.OPEN ? F.ADD : "'none'", csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src " + out + "; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+     const h = read('index.html'); assert.equal(h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)[1], csp); assert.equal(h.match(/http-equiv/g).length, 1)
+-    assert.ok(h.indexOf('Content-Security-Policy') < h.indexOf('<link')); assert.ok(csp.includes(`connect-src ${F.ADD};`)); assert.deepEqual(h.match(/<script[^>]*>/g), ['<script type="module" src="app/page.mjs">'])
++    assert.ok(h.indexOf('Content-Security-Policy') < h.indexOf('<link')); assert.deepEqual(h.match(/<script[^>]*>/g), ['<script type="module" src="app/page.mjs">'])
+ })
+-- 
+2.43.0
+
