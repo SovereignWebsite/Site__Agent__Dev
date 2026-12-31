@@ -25,6 +25,11 @@
  "state": "Set up. Not draining: cl-1.observability still holds the job.",
  "waiting_on": [
   {
+   "what": "a yes in this session to use this account's access to the vault server for the counting vaults of the three sites and the shared report page",
+   "who": "Dinis Cruz",
+   "since": "2026-12-31T14:14Z"
+  },
+  {
    "what": "the keeper credentials of the three sites and of the shared report page, sealed to my key",
    "who": "cl-1.observability, through b.maestro",
    "since": "2026-12-31T13:48Z"
@@ -40,5 +45,5 @@
    "since": "2026-12-31T13:48Z"
   }
  ],
- "updated": "2026-12-31T13:49Z"
+ "updated": "2026-12-31T14:14Z"
 }

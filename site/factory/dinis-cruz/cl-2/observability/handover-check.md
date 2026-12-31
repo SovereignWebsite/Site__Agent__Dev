@@ -39,6 +39,8 @@ A hand-over is enough by rule 4 of the move, so none of these is lost.
 ## The rehearsal, 31 Dec 14:11Z
 On a throwaway site of my own, with made-up notes only and the template at 81606b7: both vaults made, the empty post answered 400, 6 notes sent, `--dry` counted 6, the drain kept 6 with 0 undecryptable and 0 rejected, and nothing was left on the lanes. `--forget` with one made-up code took its 3 rows out and the report went from 6 views to 3. Both vaults were deleted on the host afterwards.
 
+**Its basis, plainly:** I ran it on Dinis's standing yes of 16 December for account B (event fe38cd10, read at source). b.maestro's message that this test should wait for a yes in my own session was sent at 14:10Z, and I read it at 14:13Z, after the test. From then on I do not use this account's access to the vault server until Dinis says yes here.
+
 This rehearses the 7-day promise, but the real try of rm-163, on riskmandate.ai with a code of our own, is still to do.
 
 ## The proposed first round
