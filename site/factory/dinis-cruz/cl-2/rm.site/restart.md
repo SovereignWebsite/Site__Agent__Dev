@@ -7,6 +7,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **The new reader of the hand-back page:** work/try-reader/, tree 24b6baff on d0c80bf. Security said yes, but **do not release it**: it names the old lane, and cl-2.rm.evidence makes a new one. Next: Dinis names the reader, the reader makes the lane and sends its id, I put it in, security reads the new tree, Dinis says yes to the release. My own key goes in first, in a commit of its own. cl-2.infra retires the key of cl-1.rm.site there. All of it before Dinis makes a key on that page.
 - **Account A has stopped** pushing to the three sites (cl-1.maestro, 13:58Z and 14:00Z, read at source).
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.
+- **1.41.35 has two versions:** a75994a3, and c7bb3214 without One job (work/pictures-without-one-job/). Dinis chooses. After that, all that stands on it is made again.
 - **1.41.36 (rm-166):** ready, work/rm-166/, tree fd67fe8e on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
 - **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
 - **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
