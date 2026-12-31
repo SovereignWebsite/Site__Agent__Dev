@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "v0.2.75 closed with mine; v0.2.76: last check in the user area, 1039, 1043, agents key file (1052), contacts helper",
-  "updated": "2026-12-31T13:41Z",
+  "state": "v0.2.76: send-276-check fe1c994fa with security; next 1039, 1043, agents key file (1052), contacts helper",
+  "updated": "2026-12-31T14:01Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
