@@ -16,6 +16,9 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Findings 2 and 6:** ready, work/boundary/, tree 8cf83d37 on /coding. Its README lists what would have to change in the vaults. No vault is changed.
 - **The order:** 1.41.33 to .35, rm-166 (fd67fe8e), contrast (0ef1cad8), coding (953fe19e), boundary (8cf83d37). A change in one makes all after it new.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
+- **Security said yes to c7bb3214** (1.41.35 without One job), 31 Dec 15:06Z, Site__Agent__Security cl-1/semgrep/now.md. The three releases wait for Dinis and my licence.
+- **Coming:** cl-2.rm.picture changes both pictures once more (the foot, and RULES.txt without a picture). When the hashes come: new pictures, work/gemini-copilot/step.sh on 33ab6155, then boundary, and the trees to cl-2.rm.conductor.
+- **Taken over** is written, and cl-1.rm.site is archived (cl-2.rm.conductor, 15:11Z).
 - **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence is still to come, and names drafts/rm.site.
 - **At midnight UTC:** what is not live is made again, all, with the new date.
 
