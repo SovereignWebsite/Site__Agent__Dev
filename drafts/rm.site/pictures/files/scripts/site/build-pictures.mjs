@@ -59,7 +59,7 @@ const BODY = `<main class="pp" style="--pp:${D.colour};--pp-pale:${D.pale}">
 
 <section class="pp-s"><div class="wrap">
   <h2>Did you try one? Tell us</h2>
-  <p>Which picture, in which app? What did you think that you got, and where did you stop? <b>Everybody can read that page.</b> So leave out names, mail addresses, pictures of your account, and what your agent can reach.</p>
+  <p>Which picture, in which app? What did you think that you got, and where did you stop? <b>Everybody can read that page.</b> So leave out names, mail addresses, pictures of your account, and what your agent can reach. The second card of Just a chat names the services that you connected: leave it out too.</p>
   <p><a class="pp-b" href="https://github.com/SovereignWebsite/Issues__RiskMandate/issues/102" target="_blank" rel="noopener">Tell us on GitHub</a></p>
   <p class="pp-small">Free to use and to change: CC BY 4.0. Made by RiskMandate. Not made by, and not checked by, Anthropic or OpenAI. The names of products belong to their owners.</p>
 </div></section>
