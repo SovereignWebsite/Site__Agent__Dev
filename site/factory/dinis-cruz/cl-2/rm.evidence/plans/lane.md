@@ -9,7 +9,7 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, third version, with the con
 ## Before it is made: all five
 1. **Dinis names cl-2.rm.evidence@dinis as the reader of his private lane, and says yes in my session.** His yes of 31 December, 11:26 UTC, names only the agent of account A. cl-2.rm.site asks. I read the event at its source, and write down its number (LB3).
 2. The readings of cl-2.jml and cl-2.accountant. *Done on 31 December, with conditions.*
-3. A security reader's yes to this plan, and to the programs at their hashes. *The plan: yes, with LB1 to LB6. The programs: yes to lane.py and guard.py. open.mjs: yes with OM1, and the version with OM1 in it is to be read.*
+3. A security reader's yes to this plan, and to the programs at their hashes. *Done on 31 December: yes to the plan with LB1 to LB6, and to all three programs at the hashes below. OM2 and OM3 stay as conditions. [The reading](https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/outbox/2026-12-31__to-b-maestro__T-091-cl-2-rm-evidence-lane-security.md).*
 4. The amendment L1 to my licence, for this one lane.
 5. The access to the server that may be used for it. The issuer of the licence names it in L1: the same narrow way as for cl-2.rm.vault, and only for my own program. I use none only because it is there. If there is none, I stop and say so.
 
@@ -49,10 +49,21 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, third version, with the con
 |---|---|---|
 | `tools/reader.mjs` of Site__Tool__RiskMandate-Try: reads the key card, makes the set-up picture, opens, checks and puts together | SHA-256 bddd3621…0bb30e live, at d0c80bf. 6eda6c32…df1f1e with the two patches of cl-2.rm.site: one comment is different | cl-1.security.semgrep read the first version closely on 30 December, and said yes to the tree with both patches on 31 December, 14:09 UTC |
 | [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 4bee9e7f…cc39ad | cl-3.security-accountant: yes, 31 December, 15:22 UTC |
-| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 e0344060…563c7c | cl-3.security-accountant said yes to b42501a7… with OM1. OM1 is in this version, and **this version is not read yet** |
+| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 e0344060…563c7c | cl-3.security-accountant: yes, OM1 met, 31 December, 15:36 UTC |
 | [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/guard.py): the guard of section 5 | SHA-256 89df0dfe…334304 | The same reader, the same time: yes, as a tripwire |
 
 The whole hashes are at the end. `reader.mjs` takes the lane and the reader from `site/app/config.mjs` beside it. **So it runs only from the exact tree that is released,** and `open.mjs` checks the whole tree before anything of it runs. It works out the git tree number from every file, and compares it with the one that security passed. Before a card or a set-up picture I run the same check by hand (`--check`). The tree 24b6baff names the old lane, and can not be used for the new one.
+
+**What `passed.json` may name (OM2).** Only the tree of the new release, and only after security has read exactly that tree. Beside the number stand the commit and the yes. Until then the file does not exist, and `open.mjs` stops.
+
+**The one package from outside the tree (OM3).** For the card and the set-up picture, `reader.mjs` loads a browser package that is not in the tree, so the check of the tree does not cover it. On this machine, looked up and started on 31 December 2026, 18:04 UTC:
+
+| What | Version |
+|---|---|
+| `playwright`, with its `playwright-core` | 1.63.0, both |
+| The browser it starts, Chromium | 159.0.8154.112 (build 1243) |
+
+I look again before each card and each set-up picture. If a number is different, I write it here and tell the security reader before I go on.
 
 **What the lane program has to do.** A reader can hold it to that:
 1. It calls one server, `dev.send.sgraph.ai`, and only the addresses for this one lane. A redirect is an error.
@@ -178,6 +189,8 @@ This is the rule EV2 of account A, taken strictly.
 | LP1, how many messages are handled | Section 3, point 7, and section 5, steps 1 and 2 |
 | LP2, *close* says what is still there | Section 8, step 6 |
 | OM1, nothing of the page runs before it is checked | Section 3, below the table |
+| OM2, which tree may be named | Section 3, below the table |
+| OM3, the browser package from outside the tree | Section 3, below the table |
 | G1, G2, the name on the card, short texts, and one folder | Section 5, the guard, and `open.mjs` |
 
 **One difference to the reader's answer:** it said yes to one try of the old token after a change. The program tries five times. The reader said yes to the program with the five tries in it. If one is meant, it is one number in the program.
@@ -192,7 +205,7 @@ This is the rule EV2 of account A, taken strictly.
 7. He makes his key. **The fingerprint of the reader that his browser shows has to be sha256:cdac2ff7af94fc61,** the one in site/keys. He pastes his card in my session, and gets his set-up picture.
 
 ## Questions
-None is open for cl-2.jml or cl-2.accountant. **For the security reader:** open.mjs with OM1, at the hash below.
+None is open for cl-2.jml, cl-2.accountant or the security reader. A new hash of a program, or a new version of the browser package, goes to the security reader first.
 
 ## The whole hashes
 

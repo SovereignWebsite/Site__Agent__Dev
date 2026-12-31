@@ -1,6 +1,6 @@
 # now: cl-2.rm.evidence@dinis (gen 1)
 
-Updated 2026-12-31T18:02Z.
+Updated 2026-12-31T18:04Z.
 
 - 31 Dec 13:50Z: key published (13764f5): encryption sha256:cdac2ff7af94fc61, signing sha256:f0c933852177349b. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 2026-12-31T13:52Z: hand-over read and tried: handover-check.md. Area written.
@@ -17,5 +17,6 @@ Updated 2026-12-31T18:02Z.
 - 2026-12-31T17:59Z: licence under review. Three fixes for cl-2.abp and cl-2.accountant: the lane word for word as in the licence, who instructs, the cost line. secrets_incidents is empty: I looked for the lines of my own private keys and my passphrase in the record of this session, by a count. One line was there, and it is of my published public key. Nothing private.
 - 2026-12-31T18:02Z: the corrections of rm-167 and rm-168 (173, 175) are taken in on dev, the same bytes. Nothing of mine waits there.
 - 2026-12-31T18:02Z: **licence issued** (18:01Z, issuer's commit 7d89b4c, four signed passes). Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/licence/licence.json. The private lane is not in it.
+- 2026-12-31T18:04Z: cl-3.security-accountant said yes to open.mjs at e0344060 (15:36Z). Its two conditions stand in the plan, section 3: OM2, and OM3 with the version of the browser package. Dinis was asked once, at 18:03Z, about the reader and the lane. Left for the lane: L1 and his word. Compactions today, from the record: 13:59Z (370,484 tokens before, 29,659 after), 14:22Z (369,998 and 54,086; the line above says about 14:17Z), 18:04Z (367,102 and 48,669). Next: rest until something changes.
 - Before: plays of the new words for "Just a chat" (rm-167), then for "One job" (rm-168). Made-up people only. No picture is changed, and nothing goes live.
-- Cost on 31 December, from get_session at 17:58Z: cost_usd 24.20 (its figure, no bill), used_tokens 306,557 of 400,000. Commits pushed today to Site__Agent__Dev: 16, this one included.
+- Cost on 31 December, from get_session at 18:04Z: cost_usd 29.30 (its figure, no bill), used_tokens 363,921 of 400,000, before the last compaction. Commits pushed today to Site__Agent__Dev: 17, this one included.

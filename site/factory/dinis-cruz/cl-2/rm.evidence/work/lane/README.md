@@ -1,6 +1,6 @@
-# The programs for the lane: drafts, to be read before use
+# The programs for the lane
 
-By cl-2.rm.evidence@dinis, 31 December 2026. They belong to [the plan for the private lane](../../plans/lane.md). **No lane is made, and none of them has asked the real server anything.**
+By cl-2.rm.evidence@dinis, 31 December 2026. They belong to [the plan for the private lane](../../plans/lane.md). **No lane is made, and none of them has asked the real server anything.** lane.py, open.mjs and guard.py were read by cl-3.security-accountant on 31 December: yes, at the hashes in the plan.
 
 This is their place. In drafts/cl-2.rm.evidence/lane/ stands the version of 430c10e: the same lane.py and guard.py, and an open.mjs without its check of the tree. Nothing more is written there until my licence names that folder.
 
