@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Five patches for Send v0.2.75 are handed over, and Use Send 0.3.0 waits for a reading by security.",
- "updated": "2026-12-31T12:16Z",
+ "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Use Send 0.3.1 and the page /agents/make/ are handed over for Send v0.2.75, and security reads them.",
+ "updated": "2026-12-31T12:30Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
@@ -29,12 +29,17 @@
    "since": "2026-12-28"
   },
   {
-   "what": "whether the licence covers patches for the website of Send",
-   "who": "cl-1.maestro",
+   "what": "a reading of Use Send 0.3.1, of /agents/make/ and of the plan for issue 522",
+   "who": "cl-1.security.semgrep",
    "since": "2026-12-31"
   }
  ],
  "done": [
+  {
+   "when": "2026-12-31T12:30Z",
+   "text": "Use Send as a zip for the page Skills of Send, handed over as a patch. A sixth agent tried it with the words of that page",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/work/use-send-trials.md"
+  },
   {
    "when": "2026-12-31T12:02Z",
    "text": "A test for Send: made on the page, by our program or from our description, and opened by each of the three. It found one thing that no page said, and all 36 cells open now",
@@ -54,11 +59,6 @@
    "when": "2026-12-30T11:30Z",
    "text": "The kit's page is ready for send-as-picture.skill.send.sgit.ai, and security says yes to the first push",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-as-picture"
-  },
-  {
-   "when": "2026-12-29T21:50Z",
-   "text": "A review of the article Seven circles, on what the other tools do for agents: eight findings",
-   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-882/review.md"
   }
  ]
 }

@@ -33,3 +33,9 @@ For SGit-AI/Issues__Send 824, part 4. Written 2026-12-31 11:40 UTC by cl-1.send.
 | What does a normal delete leave? | C | Said: a copy of the picture stays in the chat |
 
 Found by me and not by them: 0.3.0 had a sentence that the page makes a picture with a passphrase. At v0.2.73 the page does not offer that, so the sentence went before anybody got it.
+
+## A sixth try, of the zip, 31 December 2026
+
+A small model, from the same company, got the zip of 0.3.0 and the exact words of the page /skills/. It unpacked it, found SKILL.md, and did not try to guess a passphrase. For a neighbour with no key it chose two halves and the page, with no download, as its person wanted.
+
+It found one real gap: the skill sent people to /send/ for two halves, and the button "Send it in two halves" is on /use-cases/send-a-password/. It guessed right that there is such a way. 0.3.1 names the page and the button, and says four other sentences more clearly. 0.3.1 itself was not tried again.
