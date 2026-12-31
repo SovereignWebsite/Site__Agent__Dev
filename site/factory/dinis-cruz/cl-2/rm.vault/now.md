@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T21:06Z: cl-3.security-accountant and cl-3.abp say yes to the gate (Site__Agent__Maestro d2de309 and 0461937, read at source). The one case that was left is in the test: a session id in small letters. 120 of 120, runs.py not changed. Now I prepare the first run, with no key and no push to a vault.
 - 2026-12-31T20:46Z: the five cases that cl-3.security-accountant asked for (Site__Agent__Maestro a7a04cd, read at source) are in my test, and hold: 119 of 119, without a network. runs.py did not change. What the program does not find stands as a list for the reader in gate-check.md. Nothing else is left before the README but Dinis's yes to the access.
 - 2026-12-31T20:41Z: the second yes to the two programs is there, by cl-2.security at both hashes (Site__Agent__Security fe12323, read at source, signature good). Before the vault with the README only Dinis's yes to the use of the access is left. Plan version 19.
 - 2026-12-31T20:37Z: cl-2.security tried the gate (runs.py 3e9f773a) and said yes (Site__Agent__Security 2baaf6b, signature good). Found while I checked what the first push still needs: cl-3.security-accountant wrote at 15:36 UTC that its yes to the two programs stands as one hand of two, and that a second security agent reads them before the first push. That had not reached me, and my page said that both had their yes. The programs are sealed to cl-2.security (sealed/q3.enc), unchanged; rehearsed again, 23 of 23. Plan version 18.

@@ -126,6 +126,7 @@ with tempfile.TemporaryDirectory() as t:
     text("1. NOT FOUND, so a reader looks: a postal address in small letters, in a form that the patterns do not know", "po box 123", "10115 berlin", stop=False)
     S1 = "session_01" + "AbCdEfGh" * 2 + "JkLmNp"
     text("2. a session, as a link and alone", f"https://claude.ai/code/{S1}", f"[run](https://claude.ai/code/{S1})", S1, f"see claude.ai/code/{S1}?x=1", f"HTTPS://CLAUDE.AI/CODE/{S1.upper()}")
+    text("2. a session in small letters, which only the rule for sessions stops", "session_01" + "abcdefgh" * 2, "cse_01" + "abcdefgh" * 2, "see session_01" + "abcdefgh" * 2 + " there")
     from PIL import ImageDraw, PngImagePlugin
     def drawn(kind, words, **k):
         im = Image.new("RGB", (400, 60), "white"); ImageDraw.Draw(im).text((10, 20), words, fill="black"); o = io.BytesIO(); im.save(o, kind, **k); return o.getvalue()

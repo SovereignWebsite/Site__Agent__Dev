@@ -20,10 +20,10 @@ in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57
 in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
 2 taken in
 ok    both in, from the commit and not from the changed working copy
-index of 2 runs. The two files to be read: 9ee8912be0511a08527c4ec0a54489af1832ecb14678bdf2e73275a0f4646d27
+index of 2 runs. The two files to be read: 0d3354b3ba9ce8972333e2fc54c7ad12face1f70cc4cb0f40ac3f60c7ef40399
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
-the front page: 9ee8912be0511a08527c4ec0a54489af1832ecb14678bdf2e73275a0f4646d27, compared with nothing: give the hash that was read
+the front page: 0d3354b3ba9ce8972333e2fc54c7ad12face1f70cc4cb0f40ac3f60c7ef40399, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    check before the push
 ok    the record has every scan, good and bad
@@ -33,7 +33,7 @@ read key form: sgit_public_read_... (made up)
 ok    a stranger clones with the reading key
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
-the front page: 9ee8912be0511a08527c4ec0a54489af1832ecb14678bdf2e73275a0f4646d27, compared with nothing: give the hash that was read
+the front page: 0d3354b3ba9ce8972333e2fc54c7ad12face1f70cc4cb0f40ac3f60c7ef40399, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    and every run has its hash
 ok    the writing key is not in the stranger's clone
@@ -45,7 +45,7 @@ ok    the key is not readable in it
 ok    the holder opens it: the same key
 ok    a clone that writes, from the spare
 2 runs, 0 faults
-index of 1 runs. The two files to be read: 17be0e934ea8646bb54c62d08a8204dcce40cbbd04ee313938dc51a7ef773420
+index of 1 runs. The two files to be read: 15d2a2d8d5b33d2960bc9da2f2f371d79120ff50d230dc0ce063a19de0aed649
 ok    a run taken out
 ok    it is not in a new clone
 ok    every commit has a good signature (sgit check verify)
@@ -129,6 +129,7 @@ ok    a run that is gone, and named as gone: the rest is taken in
 ok    1. a postal address, also with capitals and a post code: found 
 ok    1. NOT FOUND, so a reader looks: a postal address in small letters, in a form that the patterns do not know: let in 
 ok    2. a session, as a link and alone: found 
+ok    2. a session in small letters, which only the rule for sessions stops: found 
 ok    3. a picture with an account name in its hidden data, as a program writes it: refused 
 ok    3. NOT FOUND, so a reader looks at each picture: an account name or an address bar drawn in it 
 ok    4. a group of three, the bad run at place 1: nothing of the group is copied 
