@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "v0.2.76: four branches with the conductor (check, contacts, patches, agent-keys); next #522 step 5",
-  "updated": "2026-12-31T15:00Z",
+  "state": "#522 step 5 on send-522-access: part 1 with security, part 2 (programs) being finished; v0.2.76 four branches with the conductor",
+  "updated": "2026-12-31T15:54Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
