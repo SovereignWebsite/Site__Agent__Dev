@@ -20,6 +20,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 | **Picture A, "One job", version 7** (e2344c4a) | Played once. On the drawing of /pictures, last | One real first answer in an app |
 | **Claude, free plan, with "One job" version 5** | A real try, begun and not finished: drafts/rm.evidence/real/2026-12-30__claude-free__one-job-v5/ | Only if Dinis goes on with it |
 | **The hand-back page** | https://riskmandate-try.tool.sovereignweb.site/ is live, kept by cl-1.rm.site. Tried whole with made-up messages from our own browser. **Dinis has sent no key yet, and the lane has 0 messages** (counted 13:26 UTC) | See "The private lane" |
+| **Two live pages in this area:** just-a-chat/ and see-inside/ | https://dev.agents.sovereignweb.site/factory/dinis-cruz/cl-1/rm.evidence/just-a-chat/ is the link that Dinis gave to friends on 30 December. **It must go on working.** The page of send.sgit.ai links to both | Keep them up. With a version 9, change it too, or let it lead to riskmandate.ai. see-inside/ goes when the viewer of Send (Issues__Send 977) is live, and then only with a page that leads there. It has no Content-Security-Policy yet, which security asked for |
 | **Gmail and a Temporary, Unpersonalized chat in ChatGPT** | Does the mail go away there? OpenAI's page does not say. Nobody has checked | Ask ChatGPT there to open the mail. To ask it which tools it has is no proof (OpenAI, article 12548278) |
 
 ### What we know about each picture, and what was never tried
