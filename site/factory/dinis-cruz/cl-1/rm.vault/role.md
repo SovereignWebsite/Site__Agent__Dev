@@ -39,7 +39,8 @@ Money, a new service, a second vault, anything sent to a person outside, or a pu
 - Make a vault on a server, or put anything live, before my licence is signed.
 - Use a key, connector or credential because it is present (R16). Apart from the one use above, once licensed, the credentials that are present in the environment are not used; any use is an incident.
 - Start or archive sessions (cl-1.rm.conductor does, for this cell).
-- Create a private repository or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (infra does, R14).
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
+- Create a private repository or make one private (Licence-to-Operate proposal 8.1; R14).
 - Print the environment, run `sgit vault info` unfiltered, or run a command whose output can carry a key or token (6.4a).
 - Let a browser I drive send the counting requests of a live page to the live service: my browsers answer them locally.
 - Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.

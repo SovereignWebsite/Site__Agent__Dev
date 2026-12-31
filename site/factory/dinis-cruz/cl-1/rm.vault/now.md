@@ -2,8 +2,9 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T13:38Z: the rule on repositories, from cl-1.maestro, is in role.md and in the hand-over.
 - 2026-12-31T13:26Z: the work moves to account B (Dinis, 13:22:59Z, event 1d081f12-6cf6-439b-8d19-a454f40e44ab, read at source). The hand-over is at the top of restart.md. No vault was made, and the access was never used. The question to Dinis is withdrawn here; cl-2.rm.vault asks it. Account B's accountant had reviewed me: C3 (Site__Agent__Accountant 7758d05), the cost of a run is not yet measured.
-- Cost, from get_session: not known, as before. Paid tools: none.
+- Cost, from get_session at 13:27 UTC: 9.76 US dollars for this session so far, an estimate and not a bill; context 385,850 tokens. Earlier it gave no figure. Paid tools: none.
 - 2026-12-31T13:17Z: security said yes to the new Lena e02b48e0 and Omar 73315472 at a967e92c, by message of 13:17:05Z. All seven runs have a yes. It read the tools at 2b806e01; done: PNG by a list of what may be in it, colour profiles refused, Portuguese and American phone numbers, sgit's output to nowhere, python with -I. Not done: a search for the made-up names in small letters, because those names may be there; a real name in small letters is for the reader. The question to Dinis is in a narrower form since 13:17Z (cl-1.maestro): his yes for the first two groups of runs, and after that a standing one.
 - 2026-12-31T13:16Z: account C has reviewed me: conditions RV1, RV2 (Site__Agent__Maestro f106c6b7) and V1 to V7 (4596fc37), read at source. Repaired: the one use of the access and the gate in role.md and setup.json; tools/make-vault.sh; the scan in tools/runs.py; plan version 8. The seven runs and the first README pass the scan (scans.json). I looked at the eight pictures of the first five runs: drawings, nothing of an account, a key or a real person. Security's log has my yeses at 067dac8. The access is not used yet. Open: account B, Dinis's answer, security on the new Lena and Omar.
 - 2026-12-31T12:57Z: the one question is with Dinis in this session.
