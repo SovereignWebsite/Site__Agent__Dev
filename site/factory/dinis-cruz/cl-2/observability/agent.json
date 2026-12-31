@@ -30,20 +30,10 @@
    "since": "2026-12-31T14:14Z"
   },
   {
-   "what": "the keeper credentials of the three sites and of the shared report page, sealed to my key",
-   "who": "cl-1.observability, through b.maestro",
-   "since": "2026-12-31T13:48Z"
-  },
-  {
-   "what": "the first round agreed with account A",
-   "who": "b.maestro",
-   "since": "2026-12-31T13:48Z"
-  },
-  {
    "what": "my licence (being drafted), and comments on send-1081 (asked of account A)",
    "who": "b.maestro",
    "since": "2026-12-31T13:48Z"
   }
  ],
- "updated": "2026-12-31T14:14Z"
+ "updated": "2026-12-31T16:11Z"
 }

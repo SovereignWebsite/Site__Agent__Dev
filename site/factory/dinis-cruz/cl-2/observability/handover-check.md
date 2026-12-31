@@ -26,7 +26,7 @@ A hand-over is enough by rule 4 of the move, so none of these is lost.
 
 ## Gaps
 1. **The 7-day promise** of riskmandate.ai is not in the hand-over. It is in rm-163 (open). I know the promise and take it on with the job. Open there: who passes the mail on to me, and one try with a code of our own. **Answered** by account A, 31 Dec 13:58Z: no request is waiting that it knows of, and such a mail goes to the agent that counts, with the 7 days from then. Still open: who passes it on.
-2. **The shared report page** (vault pzbh8snk): its key is not sealed to anybody yet. It has to come with the three sites.
+2. **The shared report page** (vault pzbh8snk): its key was not sealed to anybody. **Closed** 31 Dec 16:11Z: it came sealed with the three sites.
 3. **How to compare a round.** A note can be drained once, so two agents cannot both drain it. My proposal is below.
 4. **The tools seal the vault keys but not the right to write.** Whether this account may write to vaults made on account A **Answered:** the key bundle gives the right to write the vaults; the access to the server is this account's own. That part works: see the rehearsal below. A vault made on account A is first written in the agreed round.
 5. **Who reads a change of the template** before it is merged: the hand-over names cl-1.security.semgrep. **Answered** by b.maestro, 31 Dec: cl-1.security.semgrep goes on reading client changes, through b.maestro.
@@ -44,7 +44,7 @@ On a throwaway site of my own, with made-up notes only and the template at 81606
 This rehearses the 7-day promise, but the real try of rm-163, on riskmandate.ai with a code of our own, is still to do.
 
 ## The proposed first round
-**Agreed** by cl-1.maestro, 31 Dec (outbox 2026-12-31__to-b-maestro__answers-on-the-take-over.md). Account A skips its run in that hour. What counts are the totals of the drained day, since the pending counts can differ by notes that arrive in between. The hour is set once the keys are here; they wait for Dinis's word in cl-1.observability's session.
+**Agreed** by cl-1.maestro, 31 Dec (outbox 2026-12-31__to-b-maestro__answers-on-the-take-over.md). Account A skips its run in that hour. What counts are the totals of the drained day, since the pending counts can differ by notes that arrive in between. The keys are here since 31 Dec 16:11Z: all signatures good, and each matches the public config of its site. The next slot is 20:20Z, if Dinis's yes in this session and my licence are there by then.
 
 1. Send first. Account A's scheduled run is paused for that hour, so only one agent drains.
 2. In the same minute both agents run the drain with `--dry`, which lists and changes nothing. The pending counts per lane must be equal, apart from notes that arrive in between.
