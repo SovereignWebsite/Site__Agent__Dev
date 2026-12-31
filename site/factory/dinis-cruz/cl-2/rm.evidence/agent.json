@@ -11,8 +11,12 @@
   "agent": "cl-2.rm.conductor@dinis (gen 1)",
   "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
  },
+ "parent": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
  "follows": "cl-1.rm.evidence@dinis (gen 1)",
- "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
  "reports_to": "cl-2.rm.conductor@dinis",
  "key": {
   "file": "site/keys/cl-2.rm.evidence.json",
@@ -22,7 +26,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. rm-167 and rm-168 handed in (pull requests 170 and 172). Reads no private lane. cl-1.rm.evidence still holds the lane and the two live pages.",
+ "state": "Licence under review. rm-167 and rm-168 handed in, and their corrections (pull requests 173 and 175). The plan for Dinis's private lane and its programs are written (plans/lane.md, work/lane/); no lane is made, and I read none.",
  "waiting_on": [
   {
    "what": "the corrections of rm-167 and rm-168 taken in",
@@ -30,9 +34,19 @@
    "since": "2026-12-31T14:15Z"
   },
   {
-   "what": "my licence; the draft is licence/licence.draft.json",
-   "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T13:52Z"
+   "what": "my licence, text 72de85d",
+   "who": "cl-2.licence-to-operate",
+   "since": "2026-12-31T17:57Z"
+  },
+  {
+   "what": "the reading of open.mjs e0344060 (OM1)",
+   "who": "cl-3.security-accountant, through b.maestro",
+   "since": "2026-12-31T15:36Z"
+  },
+  {
+   "what": "the lane: Dinis's word that names its reader, his yes in my session, and the amendment L1",
+   "who": "Dinis; cl-2.rm.site asks for the first",
+   "since": "2026-12-31T14:18Z"
   },
   {
    "what": "the answers to the gaps in handover-check.md",
@@ -40,5 +54,5 @@
    "since": "2026-12-31T13:52Z"
   }
  ],
- "updated": "2026-12-31T14:15Z"
+ "updated": "2026-12-31T18:00Z"
 }

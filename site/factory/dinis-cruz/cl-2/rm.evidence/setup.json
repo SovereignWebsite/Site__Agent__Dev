@@ -2,6 +2,7 @@
  "schema": "agent.setup/1",
  "agent": "cl-2.rm.evidence@dinis",
  "session": "https://claude.ai/code/session_01Kw9UwC1D7bXApmcPU7XwFu",
+ "title": "🟢 ⏳ 🔎 cl-2.rm.evidence@dinis (gen 1)",
  "generation": 1,
  "account": "cl-2 (account B)",
  "parent": {
@@ -99,6 +100,7 @@
   "handover_file": "restart.md",
   "successor_started_by": "cl-2.rm.conductor@dinis"
  },
+ "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
  "licence": {
   "file": "",
   "commit": "",
@@ -114,6 +116,6 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T17:59Z",
+ "updated_at": "2026-12-31T18:00Z",
  "secrets_incidents": []
 }
