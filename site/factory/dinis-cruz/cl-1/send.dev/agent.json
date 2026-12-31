@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "accounts joined in v0.2.78; /check/ and #522 wait for the version after v0.2.79; next #508 code",
-  "updated": "2026-12-31T17:27Z",
+  "state": "paused: debrief written (debrief.md); handover to cl-2.send.conductor of /check/, #522 step 5 and agent keys, all read by security",
+  "updated": "2026-12-31T17:48Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {

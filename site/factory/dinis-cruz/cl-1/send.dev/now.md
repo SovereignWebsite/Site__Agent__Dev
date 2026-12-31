@@ -514,3 +514,4 @@
 - 2026-12-31 17:28 UTC: cl-1.maestro relayed Dinis's words (17:25:54Z, its session): finish the major piece, debrief, pause, move to cl-2. The brief it names (Site__Agent__Maestro d2825856) is not reachable from here. Wrote debrief.md. No new large piece begun; asking Dinis in this session about the pause.
 - 2026-12-31 17:41 UTC: security yes to send-522-access-2 9a7cba408 (with QA 0025). Security reads next: /check/ 4f7811292, agent keys 7e1a88b8e, #508 plan (now 363b1e7 with drive's choices).
 - 2026-12-31 17:42 UTC: security yes to /check/ 4f7811292 (condition: release message names SHA-256 of /r/<build>/files.json, told the conductor), agent keys 7e1a88b8e, #508 plan; contradiction on words fixed (e9d6295).
+- 2026-12-31 17:48 UTC: the conductor names v0.2.79 (send-279-join 56218c8e) as the last release from this account; /check/, #522 and agent keys go to cl-2.send.conductor. Debrief has the join and test section and the handover. PAUSED.

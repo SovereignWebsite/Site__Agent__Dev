@@ -59,6 +59,39 @@ python3 tools/build.py && commit "Build"
 
 Rerun the tests, and give security and QA the new hash. Use a new name (-2) rather than pushing over a branch that others have read.
 
+## Joining a release: several branches into one, and testing it whole
+
+I made the branches; cl-1.send.conductor joined them. This is how a join is done with the tools of the site, as I used them on my own joins of a version (for example send-243-dev, send-263-dev). Read `tools/release.py`, `tools/versions.py` and `tests/run.mjs` once before the first.
+
+1. **Start from the last join that went live,** and make the new one:
+   `git checkout -b send-<v>-join <last join>`.
+   Set the version in `tools/version.json` (and `website/data/versions.json`; the gate checks that they agree).
+2. **Take each branch** in the order that the conductor names. Prefer cherry-picking the source commits over merging, so that no old build comes along:
+   ```sh
+   git cherry-pick <source commits of the branch>
+   ```
+   Where two branches touch the same lines, `git cherry-pick` stops. Keep both sides, as for a three-way patch, and rerun that branch's suites.
+3. **Build once, at the end, and check:**
+   ```sh
+   python3 tools/build.py
+   python3 tools/lang.py missing pt            # 0
+   python3 tools/check.py                      # PASSED
+   git add -A && git commit -S -m "v0.2.<n>: built"
+   ```
+4. **Test the whole join.** One run at a time; it takes long on one machine:
+   ```sh
+   node tests/run.mjs --list                   # the list is complete, before anything
+   node tests/run.mjs --go-on                  # everything, and show every failure (or in parts: node tests/run.mjs home tools:look)
+   ```
+   CI runs the same in groups (`--group k/n`, ci.yml), and a busy machine gives time-outs that are no faults. A part that SKIPs or ran no test is a failure.
+   Rerun one failure alone before you call it real, and check it against the last join: a failure that is there already is not yours (see the vault id of #1060 on 20ef4016).
+5. **Before the release:**
+   - `python3 tools/versions.py --keep-live`, so that the code folder of the version that is live now stays in www/r/ for pages still open;
+   - at a release, `python3 tools/frame.py --freeze`;
+   - `python3 tools/release.py <commit of main before it>` says the version, or stops with the reason.
+   The release itself, main and the deploy are the conductor's and Dinis's, never mine.
+6. **For /check/ (#528), from this release on:** the message of the release on GitHub names the SHA-256 of `/r/<build>/files.json` (the list itself, not `/files.json`). This is security's condition. Without it, the page points people at a number that is not there.
+
 ## The traps that cost me time
 
 1. **One test run at a time.** `pgrep -f runwt` must be empty before you start one. Two runs share a server and fail each other.
@@ -86,6 +119,18 @@ After each step:
 - run `bash tools/check.sh`;
 - commit with -S and the trailers (Agent, Co-Authored-By, Claude-Session);
 - `git pull --rebase`, then push dev.
+
+## Handover to cl-2.send.conductor
+
+Not in v0.2.78 or v0.2.79; each one tested and read by cl-1.security.semgrep (yes), on send-277-join 44371283:
+
+| Branch | What | State |
+|---|---|---|
+| send-278-check 4f7811292 | /check/ and the list of our files (#528), cl-3's check.patch then fix.patch | security yes, with the condition in step 6 above; QA has it; check 7, files 5 |
+| send-522-access-2 9a7cba408 | #522 step 5: the access card for one person or in two pictures; the two programs of /use/rest-api/ make two pictures by default, --for, --anybody, stop on SEND_WORDS | security yes; QA's 0025 in it; the release notes must say that the programs make two pictures where they made one |
+| send-278-agent-keys 7e1a88b8e | 1052: tools/agent-keys.py, website/data/agent-keys.json (28 agents), the module for /admin/agents/ | security yes; cl-1.send.design builds the page on it once Dinis chooses between the drawings of 1052; keep it as it is |
+
+Move each onto the base of the version that takes it with cherry-pick, as above, build, rerun its suites, and give security and QA the new hash.
 
 ## What I leave open
 
