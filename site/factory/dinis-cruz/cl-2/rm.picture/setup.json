@@ -33,7 +33,7 @@
    "repo": "SovereignWebsite/Issues__RiskMandate",
    "branch": "dev",
    "role": "the task list; I hand in on branches cl-2/rm-<number>, only in issues/rm-<number>/work/, by pull request",
-   "access": "read (public clone); push not attached yet",
+   "access": "push, attached 2026-12-31; only branches cl-2/rm-<number>",
    "push_needed": true,
    "checked": "24de7ca"
   },

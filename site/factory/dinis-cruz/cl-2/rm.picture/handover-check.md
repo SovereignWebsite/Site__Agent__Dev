@@ -19,7 +19,7 @@ On copies, in my own container: Node 22.24.0, Pillow 13.0.0.
 | "One job", version 7 | the published bytes, e2344c4a |
 | "Just a chat", version 8, both | the published bytes, 8266d04e and 9ba94ba9 |
 
-"Claude in Gmail", version 2, is `mail.png` of rm-107, byte for byte (b83eba02). **Not run:** the drawings of rm-29 and rm-105, and the helpers of the readings, which hold paths of the old container. **Not tried:** a real app, a chat or a phone.
+"Claude in Gmail", version 2, is `mail.png` of rm-107, byte for byte (b83eba02). **Run later, by 13:57Z:** see the end. **Not tried:** a real app, a chat or a phone.
 
 ## The open tasks, and where each lives
 
@@ -38,10 +38,19 @@ No file is missing: every file in `work/` on the old agent's branches is on dev 
 **Keys:** the old agent held only its signing key, which ends with its session. No vault, nothing sealed.
 
 ## Four small points
-1. **`draw.mjs` of rm-117 does not make the published files.** They were saved again with 64 colours, and the program was not changed. [The patch](work/rm-117/draw-fewer-colours.patch) adds that step. No picture changes.
+1. **`draw.mjs` of rm-117 does not make the published files.** They were saved again with 64 colours, and the program was not changed. [The patch](work/rm-117/draw-fewer-colours.patch) adds that step. No picture changes. Handed in: [pull request 169](https://github.com/SovereignWebsite/Issues__RiskMandate/pull/169).
 2. **The hand-over says that `job.abp/0` still needs a field for each tool that an exception opens.** It is there since the cards: `opens`, in `cards/check-cards.mjs`. The older `check-job.mjs` was left as it was.
 3. **The colour patch for the newsroom is not in the hand-over, and it is done:** `make_picture.py` there has no green, amber or red any more (20c40c5).
 4. **For the maintainer of Issues__RiskMandate:** rm-12, rm-30 and rm-117 still name cl-1.rm.picture as owner, and rm-167 and rm-168 have none. The checklist of rm-161 has this point.
 
 ## Not mine to close
-My licence, and push to Issues__RiskMandate for my branches.
+My licence.
+
+## Added by 2026-12-31T13:57Z
+| What | Result |
+|---|---|
+| rm-29, the four pages | the same pages |
+| rm-29, the four pictures | the same drawing in more colours. With 64 colours, as in the patch of rm-117: the published bytes. `front.cjs` there does not have that step |
+| rm-105, `front.png` | the published bytes |
+| rm-105, the two charts, their answers and the copies of the front | the same data. `tries/front-552-40.jpg` is another copy than the one of today's front |
+| The helpers of the readings | a version without paths of one container, with nine tests: [work/reading-tools](work/reading-tools/README.md). The parts that push are not tried |
