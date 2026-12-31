@@ -1437,7 +1437,7 @@ index 000000000..686ad5896
 +  except (KeyboardInterrupt, MemoryError): sys.exit(1)
 +  except Exception as e: print(f'It did not work: {type(e).__name__}. Open the picture at send.sgit.ai/open/', file=sys.stderr); sys.exit(1)      # never more: an error can hold a piece of a secret
 diff --git a/tests/parts.json b/tests/parts.json
-index 8f995d22f..2e1ba74a9 100644
+index 70a4f9c37..7b6540ebc 100644
 --- a/tests/parts.json
 +++ b/tests/parts.json
 @@ -83,6 +83,7 @@
@@ -1552,7 +1552,7 @@ index e53294a4f..43cd654d7 100644
 + "with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs": "com cinco agentes, todos da mesma empresa, e mudámos aquilo em que tropeçaram. Precisa de um agente que consiga correr programas"
  }
 diff --git a/website/pages/skills/index.md b/website/pages/skills/index.md
-index f45b68ead..5798c178c 100644
+index f45b68ead..78cc4f5fc 100644
 --- a/website/pages/skills/index.md
 +++ b/website/pages/skills/index.md
 @@ -28,11 +28,34 @@ First give your agent the picture of your public key, from [Keys](/keys/).
@@ -1575,7 +1575,7 @@ index f45b68ead..5798c178c 100644
 +- **It sends nothing.** Your agent makes a picture, and you send it
 +- **We tried the version before this one** with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs
 +
-+[Read all of it](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/v0.2.75/skills/use-send) before you give it to your agent. That is a good habit with every skill.
++[Read all of it](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/v0.2.76/skills/use-send) before you give it to your agent. That is a good habit with every skill.
 +
 +**Is it the zip that we made?** Its SHA-256 is:
 +
