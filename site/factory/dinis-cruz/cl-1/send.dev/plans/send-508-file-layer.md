@@ -30,7 +30,7 @@ place.can()       facts, asked before a press is offered:
   notices         'refuses-older' | 'none'      (can it refuse a write over a newer one)
   readers         'this browser' | 'you and Google' | 'whoever has the vault key'
   key             'persona' | 'vault key' | null
-  words           { most: bytes per entry, entries }     (Drive: 124 and 30)
+  (no words at a place: they live in the encrypted list of files)
   room            { used, free } | null
   largest         bytes
 place.list({ folder, signal })          → pages of entries, never content
@@ -39,12 +39,12 @@ place.write(meta, blob, { from, signal, progress }) → entry, always a new id
 place.rename(id, name, { if })          → { entry, undo }
 place.move(id, folder, { if })          → { entry, undo }
 place.bin(id) → { undo }     place.remove(id) → {}     (bin only where can().bin)
-place.words(id, change, { if })         → entry
+(place.words: none; see "After the first reads")
 ```
 
 **An entry:** `{ id, place, name, kind, size, made, changed, folder, version, words }`.
 - `version` is the place's own token. `if: version` changes nothing when the file changed elsewhere, and answers ECHANGED.
-- `words` is a small map that the place can read: what it is, where it came from (`from`: the id of the file it came from), for whom, the model and the price (cl-1.send.openrouter). Nothing private goes in it.
+- `words` (what it is, where it came from, for whom, the model and the price, for cl-1.send.openrouter) lives only in the persona's encrypted list, at the level of `files`; a place never reads it. At a place an entry is `{ id, size, made, changed, version }` and `from` (an id). See "After the first reads" below, which this line follows.
 - What a place does not know is missing, never guessed.
 
 **Errors, with a code each:** ENOTFOUND, ECHANGED, ESIGNEDOUT, EOFFLINE, ENOKEY, EROOM, ETOOLARGE, ECANNOT (can() said no), EABORT.
@@ -81,7 +81,7 @@ place.words(id, change, { if })         → entry
 
 ## What security reads
 
-- A place sees only sealed bytes, and words that name nothing private.
+- A place sees only sealed bytes, ids, sizes and times; no name, folder or words.
 - No call takes or gives a key.
 - `carry` compares before it removes.
 - The journal holds ids and steps only.
