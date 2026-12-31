@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T18:02Z: Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/7d89b4c/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.vault/gen1/licence.json. Issued at 18:01 UTC by cl-2.licence-to-operate gen 16, after four signed passes. Signature good; lane, scope and conditions are the same as in the text at 72de85d that was reviewed. Still open before a vault is made: Dinis's yes in this session to the use of the access, and the test of the gate.
 - 2026-12-31T18:01Z: the gate is tested before anything is pushed to a vault, the README too. Plan version 17. Licence: cl-2.security has passed it (read at source); cl-2.accountant and the issuer tell me that cl-2.accountant and cl-2.abp have too; cl-2.jml has my fix. I rest until the licence is issued.
 - 2026-12-31T18:00Z: the two conditions of cl-2.jml that were left: compact_hook is a key of its own in setup.json, and agent.json names the parent. cl-2.licence-to-operate keeps the text of the licence, confirms my stricter reading of RB1 (a push only after Dinis's yes here, after the gate, and within the yes for that README or group), and notes two slips at the issue. Commit 28 of today.
 - **Cost, 2026-12-31T17:59Z:** get_session says 17.91 USD (an estimate), 183,841 tokens in the context at 17:58 UTC. Pushed commits today, this one included: 27. No paid tool, no use of the access.

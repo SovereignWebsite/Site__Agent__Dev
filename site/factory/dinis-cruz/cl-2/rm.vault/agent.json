@@ -27,7 +27,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up, and the hand-over is checked. Plan version 17. No vault made, nothing sent to a vault server.",
+ "state": "Licensed. Plan version 17. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "a yes to the use of the access, for the one public vault only",
@@ -35,15 +35,10 @@
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "the signed licence; the round is running",
-   "who": "cl-2.licence-to-operate",
-   "since": "2026-12-31T17:59Z"
-  },
-  {
    "what": "the check of the gate, before anything is pushed to a vault",
    "who": "cl-2.security",
    "since": "2026-12-31T15:31Z"
   }
  ],
- "updated": "2026-12-31T18:00Z"
+ "updated": "2026-12-31T18:02Z"
 }

@@ -126,9 +126,9 @@
   "successor_started_by": "cl-2.rm.conductor@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "not issued yet"
+  "file": "licence/licence.json (a copy, byte for byte)",
+  "commit": "Site__Agent__Licence-to-Operate 7d89b4c",
+  "state": "issued 2026-12-31T18:01Z by cl-2.licence-to-operate gen 16"
  },
  "credentials_used": {
   "used": [
