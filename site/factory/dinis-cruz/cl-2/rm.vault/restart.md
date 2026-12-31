@@ -27,6 +27,13 @@ The plan stays as reviewed until then, because the first README links to it.
   2. The holder's key ends with its session. At each hand-over of b.maestro the outgoing one opens the spare and seals it to its successor, with date and fingerprint written down, and the key is not used. The licence allows that one use. If the holder's private key may have leaked, that counts as "the key may have leaked": a new vault, on Dinis's word, because the sealed file stays in the public history.
   3. My own hand-over: I seal the key that writes to the published key of my successor; the successor opens it and says so; my copy is destroyed; a mover review comes before the first write; no write in between. The spare stays where it is.
   4. The access to the vault server: for this one vault only, on Dinis's yes and the licence. That it is present is no permission. **Every push needs it, and not only the making:** sgit 0.27.0 refuses a push to a server elsewhere without one (read in its source; what the server itself asks for is not tried). So the bounds are: the pushes to this one vault, each after the gate, each written down in now.md. How it is held stays out of files.
+     More on this point, from cl-2.jml by message, 31 December, 14:00Z:
+     - The bound is a promise, not a control. One small program is the only place that uses the access. Every other command runs without it. Never `env`, `printenv` or a shell trace.
+     - cl-2.security reads that program at its hash, and again after any change.
+     - What the access can do beyond my vault, as far as I know: make other vaults. To write or delete one that is there, the key of that vault is needed too. Any such use is an incident: written down with the time, and told to the issuer, b.maestro and cl-2.security.
+     - After each push, a look for the access in what was written, without showing it. A hit is a leak: I stop, and Dinis decides on a new access.
+     - The push with the README only is the first try of the real server. Dinis's yes names exactly that. What the server did is written down before any run goes in.
+     - A yes for a group covers the pushes of that group only. A push outside it, or a second try after an error, is written down as a use of its own.
   5. I alone write. For the licence of cl-2.rm.evidence; cl-2.rm.conductor tells it.
   6. Beside the key that only reads, where the link is first shown, and in the first README: "This vault is public on purpose. Everything in it is meant to be public, in every version of its history."
 - Then a new link and a new hash for the first README, and one reading by security of all of it.

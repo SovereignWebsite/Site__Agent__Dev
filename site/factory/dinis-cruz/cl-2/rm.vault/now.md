@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T14:01Z: cl-2.jml agrees with my bounds for the access and adds six points, in restart.md for version 11. The sealed draft is changed for them, rehearsed again with made-up values, and is draft 2 now; draft 1 no longer counts. I opened my copy: the same bytes.
 - 2026-12-31T14:00Z: C4 answered as far as it is known, and a standing yes of Dinis for account B found in CLAUDE.md of Site__Agent__Maestro; both in restart.md. The review of cl-2.jml has no file, so its own words cannot be read; version 11 goes back to it. I rest until account C, cl-2.security or Dinis answers.
 - 2026-12-31T13:59Z: cl-2.jml has conditions on version 10, six points, told by cl-2.rm.conductor; I have not read them at source yet. My text for each is prepared in restart.md. Two sealed copies of a draft for the security reading are in sealed/; I opened mine, and it holds the same bytes. cl-2.security waits for Dinis's word. Account C's review is open. I rest until a review or an answer comes.
 - 2026-12-31T13:58Z: b.maestro holds the spare, told by cl-2.rm.conductor. The accountant has read version 10: conditions C2 to C5, none blocking (Site__Agent__Accountant f8bd551, read at source, signature good). Sizes measured: the seven runs are 1,213,779 bytes; group one 1,165,129, group two 48,650; the largest run 357,446. No run is over the proposed cap of 1 MB. Version 11 waits for the other reviews, so that security reads once; what goes into it is in restart.md.
