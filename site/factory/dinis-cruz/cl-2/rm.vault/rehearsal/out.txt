@@ -1,0 +1,70 @@
+routes out: 0
+no network: yes
+ok    a README with another hash: no vault is made
+ok    vault made, first version without a run
+ok    the key file is mode 600
+ok    the command never showed the key that writes
+ok    a second vault: refused
+stopped: refused, nothing copied. Found:
+  bo/2026-12-31__b/the folder:0 another hash than the one that was read, 0000000000000000000000000000000000000000000000000000000000000000
+ok    one wrong hash of two: refused
+ok    and nothing was copied
+ok    one run of two fails the scan: the whole group is refused
+ok    and nothing was copied
+ok    it finds the mail address, the phone number, the session and the name
+ok    and shows none of the words
+in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 taken in
+ok    both in, from the commit and not from the changed working copy
+index of 2 runs. The two files to be read: cc05c053cdae12521965816401ede66f966cf093f1cd9f844c2a56139cab74d4
+the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 runs, 0 faults
+ok    check before the push
+ok    the record has every scan, good and bad
+ok    commit
+ok    push
+read key form: sgit_public_read_... (made up)
+ok    a stranger clones with the reading key
+the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 runs, 0 faults
+ok    and every run has its hash
+ok    the writing key is not in the stranger's clone
+  commit in the read-only clone: 1
+ok    a stranger cannot write
+ok    public key of the holder taken in
+ok    spare sealed
+ok    the key is not readable in it
+ok    the holder opens it: the same key
+ok    a clone that writes, from the spare
+2 runs, 0 faults
+index of 1 runs. The two files to be read: ac929385efc18f78383525501f56618f5d155635c867c6810954496b1055cd31
+ok    a run taken out
+ok    it is not in a new clone
+ok    every commit has a good signature (sgit check verify)
+ok    the history that a stranger gets still holds the run that is gone: 1
+ok    the whole vault deleted on the server
+ok    nobody can clone it any more
+ok    a plain PNG passes 
+ok    PNG part tEXt refused 
+ok    PNG part iTXt refused 
+ok    PNG part eXIf refused 
+ok    PNG part caBX refused 
+ok    PNG part tIME refused 
+ok    PNG part iCCP refused 
+ok    PNG part prVt refused 
+ok    bytes after a PNG refused 
+ok    a plain WebP passes 
+ok    WebP part EXIF refused 
+ok    WebP part XMP refused 
+ok    WebP part ICCP refused 
+ok    phone number 1 found 
+ok    phone number 2 found 
+ok    phone number 3 found 
+ok    phone number 4 found 
+ok    phone number 5 found 
+ok    phone number 6 found 
+ok    a date, a time and a version are no phone number 
+server log:       1 DELETE destroy 200 write=True;     10 GET list 200 write=False;      8 GET read 200 write=False;      2 GET read 404 write=False;     14 POST batch 200 write=False;      7 POST batch 200 write=True;      1 POST batch 403 write=False;
