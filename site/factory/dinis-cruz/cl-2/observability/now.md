@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T17:33Z.
+Updated 2026-12-31T17:40Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -12,5 +12,9 @@ Updated 2026-12-31T17:33Z.
 - 31 Dec, by 16:12Z: first-round.md and compare_day.py are ready. A second rehearsal on a throwaway site was blocked by a permission check before it ran, so I tried the program on made-up local files instead, without the server.
 - 31 Dec 17:10Z: hourly wake. No licence and no answer of Dinis yet. The template is at e87e8f1 (steps counted per day, job steps); tests pass, sheet updated.
 - 31 Dec 17:32Z: Dinis's yes to the drains, in this session (event 866b99fc). 17:33Z: read-only check of the three sites good (first-round.md). Only the licence is missing for 20:20Z.
+- 31 Dec 17:36Z: compaction. get_session still showed 362,381 used tokens just after it, so the figure after is not known yet.
+- 31 Dec 17:40Z: the licence text is with its four reviewers (d4a8fc2). Two questions to Dinis here: the four-hourly wake with its cost, and how long the counting notes are kept. Until the answers: no scheduled wake, and nothing deleted by age.
+- Retention, what is on record: Dinis's yes to the eight licence points (31 Dec 17:32:06Z, event 057cbe42, b.maestro's session, read at source) covers 400 days at most, by the licence's account of point 6. The hand-over records "while the site runs" for all three sites (28 and 30 December, not read at source), and riskmandate.ai's privacy page says "for as long as this site runs". The oldest notes are from December 2026, so 400 days removes nothing before January 2028.
 - Waiting on: see agent.json.
-- Cost: get_session gave an estimate of USD 2.93 for this session at 14:13Z.
+- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 at 17:36Z. Commits pushed today: 11 with this one.
+- Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
