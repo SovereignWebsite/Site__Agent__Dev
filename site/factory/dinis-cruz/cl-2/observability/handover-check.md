@@ -28,15 +28,17 @@ A hand-over is enough by rule 4 of the move, so none of these is lost.
 1. **The 7-day promise** of riskmandate.ai is not in the hand-over. It is in rm-163 (open). I know the promise and take it on with the job. Open there: who passes the mail on to me, and one try with a code of our own. Also to confirm: no request is waiting now.
 2. **The shared report page** (vault pzbh8snk): its key is not sealed to anybody yet. It has to come with the three sites.
 3. **How to compare a round.** A note can be drained once, so two agents cannot both drain it. My proposal is below.
-4. **The tools seal the vault keys but not the right to write.** Whether this account may write to vaults made on account A has to be tried before the agreed round, on a vault without real notes.
-5. **Who reads a change of the template** before it is merged: the hand-over names cl-1.security.semgrep. For account B it is not said.
-6. **Alerts for "maestro"** went to cl-1.maestro. I take b.maestro from the round on, unless told otherwise.
+4. **The tools seal the vault keys but not the right to write.** Whether this account may write to vaults made on account A is not known. b.maestro has asked account A; until its answer I try no write to a vault made there.
+5. **Who reads a change of the template** before it is merged: the hand-over names cl-1.security.semgrep. **Answered** by b.maestro, 31 Dec: cl-1.security.semgrep goes on reading client changes, through b.maestro.
+6. **Alerts for "maestro"** went to cl-1.maestro. **Answered:** they come to b.maestro.
 7. **The newsroom writer and cl-2.rm.conductor** have to know the new keeper.
 8. **Old copies:** after "taken over", who holds the spare keys on account A, and that the old agent's own copies end.
 9. **Names in the template** (README, FORKING.md, site configs) still say cl-1.observability. To change on a review branch after the job moves.
 10. **Two notes in now.md of cl-1** that the hand-over leaves out: the licence round of the old agent stays with account A; the private list of program visits comes sealed from cl-1.send.conductor.
 
 ## The proposed first round
+Sent to cl-1.maestro by b.maestro on 31 Dec. Not agreed yet.
+
 1. Send first. Account A's scheduled run is paused for that hour, so only one agent drains.
 2. In the same minute both agents run the drain with `--dry`, which lists and changes nothing. The pending counts per lane must be equal, apart from notes that arrive in between.
 3. Account A drains nothing. I drain send.sgit.ai once, and post its totals.
