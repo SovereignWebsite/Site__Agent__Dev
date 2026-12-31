@@ -1,0 +1,129 @@
+From 5b7fee838834ae6396b060ea970d3ebf2b2db594 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 31 Dec 2026 13:54:16 +0000
+Subject: [PATCH 2/2] The reader is cl-2.rm.evidence, and a kept set-up is used
+ only for the reader that the page names
+
+The RiskMandate cell moves from account A to account B (Dinis Cruz, 31 December 2026, 13:41:37 UTC, event 1d22b373-390b-4541-84d2-ac9a6a956868, session of b.maestro). Both keys are the SHA-256 of the public keys in site/keys/cl-2.rm.evidence.json, Site__Agent__Dev 13764f5. Not released: it waits for the yes of cl-1.security.semgrep to this commit, and for Dinis's yes in the session of cl-2.rm.site.
+
+Agent: cl-2.rm.site@dinis
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR
+---
+ README.md              |  4 ++--
+ site/app/config.mjs    | 10 +++++-----
+ site/app/lane.mjs      | 14 +++++++++-----
+ tests/browser/lane.cjs |  4 ++--
+ tests/browser/test.cjs |  6 ++++--
+ tests/page.test.mjs    |  2 +-
+ tools/reader.mjs       |  2 +-
+ 7 files changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/README.md b/README.md
+index f46e6fd..1a3ef4c 100644
+--- a/README.md
++++ b/README.md
+@@ -4,3 +4,3 @@ https://riskmandate-try.tool.sovereignweb.site : **hand back a try.** A person t
+ 
+-Two hands: cl-1.rm.site@dinis keeps the page, and can read nothing that is sent. cl-1.rm.evidence@dinis reads the lane, and does not change the page. The owner is Dinis Cruz.
++Two hands: cl-2.rm.site@dinis keeps the page, and can read nothing that is sent. cl-2.rm.evidence@dinis reads the lane, and does not change the page. The owner is Dinis Cruz.
+ 
+@@ -45,3 +45,3 @@ The build adds a bar at the top, a chip at the end, and `?v=` to the imports. Al
+ - **`tools/reader.mjs` handles the key of the reader and the token of the lane.** cl-1.security.semgrep@dinis reads each change to it before it goes in, also when nothing on the page changes and the policy allows the change.
+-- **A new key of the reader, or a new lane, is a new release,** and the person sets up again.
++- **A new key of the reader, or a new lane, is a new release,** and the person sets up again: the page does not use a set-up that it kept for another reader or lane.
+ 
+diff --git a/site/app/config.mjs b/site/app/config.mjs
+index 3155d22..f394f85 100644
+--- a/site/app/config.mjs
++++ b/site/app/config.mjs
+@@ -4,8 +4,8 @@ export const VERSION = 'trial 1'
+ export const HOST = 'riskmandate-try.tool.sovereignweb.site'
+-/** From site/keys/cl-1.rm.evidence.json in SovereignWebsite/Site__Agent__Dev: the SHA-256 of each public key (SPKI, DER), whole. The short form is for the screen only. */
++/** From site/keys/cl-2.rm.evidence.json in SovereignWebsite/Site__Agent__Dev: the SHA-256 of each public key (SPKI, DER), whole. The short form is for the screen only. */
+ export const READER = {
+-    name: 'cl-1.rm.evidence@dinis',
+-    session: 'https://claude.ai/code/session_018yvwtQ5HK8pnnyHcChCJPG',
+-    encrypt: '3b8d1c79e89e44da880be956fb054af8115d888f3127e5c85d664de87dc67d84',
+-    sign: 'f035cc98408c1838fdf43e147bf16096bf09339514cb67407e0dd5e3fe5996e8',
++    name: 'cl-2.rm.evidence@dinis',
++    session: 'https://claude.ai/code/session_01Kw9UwC1D7bXApmcPU7XwFu',
++    encrypt: 'cdac2ff7af94fc61ee745310b5c53dae7fdfa26aa3ea2016cea9dbfeaf38f3a9',
++    sign: 'f0c933852177349b77fa201eeb58ae0b6fb150fab450fe8f3efca5a4f9121470',
+ }
+diff --git a/site/app/lane.mjs b/site/app/lane.mjs
+index 1878a4e..91c1824 100644
+--- a/site/app/lane.mjs
++++ b/site/app/lane.mjs
+@@ -18,8 +18,12 @@ export async function readSetup(file, privateKey) {
+     let text; try { ({ text } = await S.open(found[0], { privateKey })) } catch { throw new Error('This picture is not for the key of this browser. Paste your key in the session again, and ask for a new one.') }
+-    const s = await U.read(text), spki = async k => sha256(new Uint8Array(await crypto.subtle.exportKey('spki', k)))
+-    if (await spki(s.to.encryptKey) !== READER.encrypt || await spki(s.to.signKey) !== READER.sign) throw new Error('This picture names another reader. Nothing was kept. Tell cl-1.rm.conductor.')
+-    if (s.endpoint !== LANE.endpoint || s.vault !== LANE.vault) throw new Error('This picture names another lane. Nothing was kept. Tell cl-1.rm.conductor.')
+-    return U.kept(s)
++    return U.kept(await ours(await U.read(text)))
+ }
+-export const setupFrom = kept => U.read(U.MARK + kept)
++/** Only the reader and the lane that config.mjs names. Asked of a new picture, and of the set-up that this browser kept: after a release with a new reader, the old one is not used any more. */
++async function ours(s) {
++    const spki = async k => sha256(new Uint8Array(await crypto.subtle.exportKey('spki', k)))
++    if (await spki(s.to.encryptKey) !== READER.encrypt || await spki(s.to.signKey) !== READER.sign) throw new Error('This picture names another reader. Nothing was kept. Tell cl-2.rm.conductor.')
++    if (s.endpoint !== LANE.endpoint || s.vault !== LANE.vault) throw new Error('This picture names another lane. Nothing was kept. Tell cl-2.rm.conductor.')
++    return s
++}
++export const setupFrom = async kept => ours(await U.read(U.MARK + kept))
+ 
+diff --git a/tests/browser/lane.cjs b/tests/browser/lane.cjs
+index 7988f92..daae70e 100644
+--- a/tests/browser/lane.cjs
++++ b/tests/browser/lane.cjs
+@@ -16,3 +16,3 @@ exports.start = async ({ reader, host = exports.HOST, answer = () => 200, ...how
+     const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'], ...how }), lane = [], other = [], errors = []; let n = 0
+-    const real = fs.readFileSync(path.join(WWW, 'app/config.mjs'), 'utf8').replace(/encrypt: '[0-9a-f]{64}'/, `encrypt: '${reader.encrypt}'`).replace(/sign: '[0-9a-f]{64}'/, `sign: '${reader.sign}'`)
++    const named = r => fs.readFileSync(path.join(WWW, 'app/config.mjs'), 'utf8').replace(/encrypt: '[0-9a-f]{64}'/, `encrypt: '${r.encrypt}'`).replace(/sign: '[0-9a-f]{64}'/, `sign: '${r.sign}'`); let real = named(reader)
+     await ctx.route('**/*', async route => {
+@@ -27,3 +27,3 @@ exports.start = async ({ reader, host = exports.HOST, answer = () => 200, ...how
+     const page = await ctx.newPage(); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => ['error', 'warning'].includes(m.type()) && errors.push(m.text()))
+-    return { browser, ctx, page, lane, other, errors, open: async () => { await page.goto(host + '/'); await page.waitForSelector('html[data-ready=yes]') }, quiet: () => errors.splice(0) }
++    return { browser, ctx, page, lane, other, errors, open: async () => { await page.goto(host + '/'); await page.waitForSelector('html[data-ready=yes]') }, quiet: () => errors.splice(0), names: r => { real = named(r) } }
+ }
+diff --git a/tests/browser/test.cjs b/tests/browser/test.cjs
+index dcfcf5d..21131bd 100644
+--- a/tests/browser/test.cjs
++++ b/tests/browser/test.cjs
+@@ -14,3 +14,3 @@ const flat = async (page, what) => { for (const w of [320, 390, 1280]) { await p
+ ;(async () => {
+-    const reader = await L.reader('cl-1.rm.evidence@dinis'), thief = await L.reader('cl-1.rm.evidence@dinis')
++    const reader = await L.reader('cl-2.rm.evidence@dinis'), thief = await L.reader('cl-2.rm.evidence@dinis')
+     let fail = () => 200; const s = await L.start({ reader, answer: (n, b) => fail(n, b) }), { page } = s
+@@ -37,2 +37,4 @@ const flat = async (page, what) => { for (const w of [320, 390, 1280]) { await p
+     await page.reload(); await page.waitForSelector('html[data-ready=yes]'); ok('it stays after a reload', await has(page, 'Ready.'))
++    for (const [what, r] of [['another reader', thief], ['only another key to sign', { ...reader, sign: thief.sign }]]) { s.names(r); await page.reload(); await page.waitForSelector('html[data-ready=yes]'); ok(`the page names ${what} now: the kept set-up is not used, and the key stays`, !await has(page, 'Ready.') && await has(page, 'give your key to the reader')) }
++    s.names(reader); await page.reload(); await page.waitForSelector('html[data-ready=yes]'); ok('the reader of the set-up is back: ready again', await has(page, 'Ready.'))
+ 
+@@ -50,3 +52,3 @@ const flat = async (page, what) => { for (const w of [320, 390, 1280]) { await p
+     const big = crypto.randomBytes(1_900_000), zip = Buffer.concat([Buffer.from('PK\x03\x04'), crypto.randomBytes(1000), Buffer.from([0x50, 0x4b, 5, 6]), Buffer.alloc(18)]), files = page.locator('#files')
+-    await files.setInputFiles({ name: 'too-large.bin', mimeType: 'application/octet-stream', buffer: big }); await waitFor(page, 'It was not added. Give it to cl-1.rm.evidence@dinis in its session.'); ok('too large: said, and not taken', await page.locator('[aria-label="Your files"] li').count() === 0)
++    await files.setInputFiles({ name: 'too-large.bin', mimeType: 'application/octet-stream', buffer: big }); await waitFor(page, 'It was not added. Give it to cl-2.rm.evidence@dinis in its session.'); ok('too large: said, and not taken', await page.locator('[aria-label="Your files"] li').count() === 0)
+     await files.setInputFiles([{ name: 'run.zip', mimeType: 'application/zip', buffer: zip }, { name: '../notes.md', mimeType: '', buffer: Buffer.from('# Notes\npassword: hunter2hunter2\n') }]); await waitFor(page, '_notes.md is added.')
+diff --git a/tests/page.test.mjs b/tests/page.test.mjs
+index 96010e7..3fa12ed 100644
+--- a/tests/page.test.mjs
++++ b/tests/page.test.mjs
+@@ -53,3 +53,3 @@ test('a file with a secret is read as it is, and not when others can read it', a
+ test('the set-up picture is made for the reader of the page only, and not for an old key', async () => {
+-    const pem = (t, o) => generateKeyPairSync(t, o).publicKey.export({ type: 'spki', format: 'pem' }), bundle = { label: 'cl-1.rm.evidence@dinis', encrypt: pem('rsa', { modulusLength: 4096 }), sign: pem('ec', { namedCurve: 'P-256' }) }
++    const pem = (t, o) => generateKeyPairSync(t, o).publicKey.export({ type: 'spki', format: 'pem' }), bundle = { label: 'cl-2.rm.evidence@dinis', encrypt: pem('rsa', { modulusLength: 4096 }), sign: pem('ec', { namedCurve: 'P-256' }) }
+     await assert.rejects(R.setupPicture({ pinned: { made: Date.now() }, token: 'made-up-token-0123456789', bundle }), /not the reader/); await assert.rejects(R.setupPicture({ pinned: { made: Date.now() - 91 * 86400e3 }, token: 'made-up-token-0123456789', bundle, reader: () => {} }), /older than 90 days/)
+diff --git a/tools/reader.mjs b/tools/reader.mjs
+index f5b1722..aa38a52 100644
+--- a/tools/reader.mjs
++++ b/tools/reader.mjs
+@@ -1,3 +1,3 @@
+ #!/usr/bin/env node
+-/* reader.mjs: the tools of the one who reads the lane of this page (cl-1.rm.evidence@dinis). It asks no server, holds no key and no token: they come from files that you name.
++/* reader.mjs: the tools of the one who reads the lane of this page (cl-2.rm.evidence@dinis). It asks no server, holds no key and no token: they come from files that you name.
+  * It never prints a token, a key, a name of a file or a word of a try. Those are material, and stand in the folder that it writes.
+-- 
+2.43.0
+
