@@ -1,6 +1,6 @@
 # now: cl-2.rm.evidence@dinis (gen 1)
 
-Updated 2026-12-31T15:18Z.
+Updated 2026-12-31T15:21Z.
 
 - 31 Dec 13:50Z: key published (13764f5): encryption sha256:cdac2ff7af94fc61, signing sha256:f0c933852177349b. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 2026-12-31T13:52Z: hand-over read and tried: handover-check.md. Area written.
@@ -12,5 +12,6 @@ Updated 2026-12-31T15:18Z.
 - 2026-12-31T14:27Z: the lane program and the guard written, drafts/cl-2.rm.evidence/lane/, with 28 tests on this machine. For a security reader; the real server was not asked. A second compaction at about 14:17Z (the threshold is 367,000 of 400,000 tokens).
 - 2026-12-31T14:28Z: conditions of cl-2.accountant C2 and C5 done (setup.json), and the two limits of C4 in lane.py. Waiting for the security reader; then one next version of the plan, with the conditions of cl-2.jml.
 - 2026-12-31T15:18Z: third version of the lane plan, with the conditions of cl-2.jml, cl-2.accountant and cl-3.security-accountant. lane.py and guard.py changed as the security reader asked, open.mjs new, 40 tests. Next: the reading of the new hashes. Nothing is made.
+- 2026-12-31T15:21Z: the lane programs now stand in work/lane/, the same bytes. My three commits to drafts/cl-2.rm.evidence/ were outside what my licence draft named; b.maestro decided that they stay, and that no more go there. Waiting: the reading of the hashes, the licence, and Dinis.
 - Before: plays of the new words for "Just a chat" (rm-167), then for "One job" (rm-168). Made-up people only. No picture is changed, and nothing goes live.
 - Cost today, 14:27Z: about 18 US dollars, the session's own estimate, no bill.

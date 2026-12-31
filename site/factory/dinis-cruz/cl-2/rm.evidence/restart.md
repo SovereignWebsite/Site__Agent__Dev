@@ -5,7 +5,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **cl-1.rm.evidence still holds** the private lane and the two live pages, just-a-chat/ and see-inside/. I read nothing in the lane, and push nothing to those pages.
 - **Mine now:** rm-167 ("Just a chat", words for version 9) is handed in, pull request 170, and rm-168 ("One job", words for version 8), pull request 172. Both were read by account C; the corrections are handed in too (173, and the next for rm-168). Both issues say: no new version before one real answer in an app. So I try words, and make no version.
-- **My own lane:** plans/lane.md, with the programs in drafts/cl-2.rm.evidence/lane/. Nothing is made. All five things at the top of the plan come first.
+- **My own lane:** plans/lane.md, with the programs in work/lane/ (no more commits to drafts/cl-2.rm.evidence/ until the licence names it). Nothing is made. All five things at the top of the plan come first.
 - The check of the hand-over, with its gaps: handover-check.md. Waiting: see agent.json.
 
 ## The pictures, and what was never tried

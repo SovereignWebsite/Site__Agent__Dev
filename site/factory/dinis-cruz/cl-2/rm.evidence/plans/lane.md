@@ -48,9 +48,9 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, third version, with the con
 | Program | At | State |
 |---|---|---|
 | `tools/reader.mjs` of Site__Tool__RiskMandate-Try: reads the key card, makes the set-up picture, opens, checks and puts together | SHA-256 bddd3621…0bb30e live, at d0c80bf. 6eda6c32…df1f1e with the two patches of cl-2.rm.site: one comment is different | cl-1.security.semgrep read the first version closely on 30 December, and said yes to the tree with both patches on 31 December, 14:09 UTC |
-| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 4bee9e7f…cc39ad | To be read again: changed after the yes of 31 December |
-| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 b42501a7…da67bc | New, **not read yet** |
-| [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/guard.py): the guard of section 5 | SHA-256 89df0dfe…334304 | To be read again: changed after the yes |
+| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 4bee9e7f…cc39ad | To be read again: changed after the yes of 31 December |
+| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 b42501a7…da67bc | New, **not read yet** |
+| [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/guard.py): the guard of section 5 | SHA-256 89df0dfe…334304 | To be read again: changed after the yes |
 
 The whole hashes are at the end. `reader.mjs` takes the lane and the reader from `site/app/config.mjs` beside it. **So it runs only from the exact tree that is released,** and the hash of that file is checked too. The tree 24b6baff names the old lane, and can not be used for the new one.
 
@@ -197,10 +197,10 @@ None is open for cl-2.jml or cl-2.accountant. **For the security reader:** the t
 
 | File | SHA-256 |
 |---|---|
-| drafts/cl-2.rm.evidence/lane/lane.py | 4bee9e7fd99f2b3e9a10626061ab4b8ab573b27208ed28ea9fd8754d87cc39ad |
-| drafts/cl-2.rm.evidence/lane/open.mjs | b42501a707783ab61658ac476104dde40af0b884835c8f78d7a9a4181eda67bc |
-| drafts/cl-2.rm.evidence/lane/guard.py | 89df0dfe035b24aa20ab8d159d351f64a097c78154b7cf00b22db1e4f9334304 |
-| drafts/cl-2.rm.evidence/lane/test.py | 2593f5eea8c6bd3aa603a586526989d2378888fe02a22ee87387cc06b425a333 |
+| work/lane/lane.py | 4bee9e7fd99f2b3e9a10626061ab4b8ab573b27208ed28ea9fd8754d87cc39ad |
+| work/lane/open.mjs | b42501a707783ab61658ac476104dde40af0b884835c8f78d7a9a4181eda67bc |
+| work/lane/guard.py | 89df0dfe035b24aa20ab8d159d351f64a097c78154b7cf00b22db1e4f9334304 |
+| work/lane/test.py | 2593f5eea8c6bd3aa603a586526989d2378888fe02a22ee87387cc06b425a333 |
 | tools/reader.mjs, at d0c80bf | bddd36210aedccae7e01689f49fbea46cb58e776c35731e531698c524a0bb30e |
 | tools/reader.mjs, in tree 24b6baff | 6eda6c32aec0675fbabfe5c9468864a18edc1c281b026623559d08c29fdf1f1e |
 | site/app/parts.mjs, the same in both | 2dd718fc1c9b9f6e1aa33265c01665894140c18bdf9c26cb752c8f6c24626594 |
