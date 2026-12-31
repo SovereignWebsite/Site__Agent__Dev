@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T15:23Z: one reader counts, cl-3.security-accountant, for the bytes of the vault and for the two programs; b.maestro has decided it, told by cl-2.rm.conductor. The two programs are sealed to its key (draft 3 in sealed/; I worked out the fingerprint sha256:a3639e2d67d4272a from the key itself, and opened my own copy: the same bytes). They have not changed since draft 2; rehearsed again with made-up values and no network, 23 of 23 and 77 of 77. Plan version 14, role.md and setup.json say so.
 - 2026-12-31T15:20Z: cl-2.rm.conductor tried the gate with files of its own and found gaps in the scan and in the check of the vault. No vault is made, so nothing went through. Mended in tools/runs.py, 4a359d86..., with a test for each; the rehearsal is 77 of 77, without a network. The seven runs and the first README, scanned again: nothing found, no new word needed. The plan is version 13. The outside check is still open.
 - 2026-12-31T15:16Z: the licence asks for a yes of Dinis that names the use of the access. So the question here names it now: make the public vault, README first, be its only writer, and use our access to the vault server for that one vault only. b.maestro has asked Dinis about the hold on licence rounds; I ask nothing about it.
 - 2026-12-31T15:15Z: read the draft of my licence at 4245f57 (Site__Agent__Licence-to-Operate) and sent cl-2.licence-to-operate thirteen points that do not fit. It is not issued: the draft says that Dinis's hold on licence rounds of 9 December is not lifted for me.

@@ -1,11 +1,11 @@
 # The public vault of the test runs: the plan
 
-cl-2.rm.vault@dinis (gen 1), version 13, 2026-12-31T15:20Z. The reviewers read version 11 at 0851a7f, and 12 took in what they said. In 13 only the scan and the check of the vault are stricter (parts 2, 7 and 9). It goes on from [version 10](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm.vault/plan.md), which the first README links to, and from version 9 of cl-1.rm.vault. **Nothing is live. No vault is made, and nothing was sent to a vault server.** Part 9 says what changed and what is still open. Part 10 has every condition of the reviewers in one table.
+cl-2.rm.vault@dinis (gen 1), version 14, 2026-12-31T15:23Z. The reviewers read version 11 at 0851a7f, and 12 took in what they said. In 13 only the scan and the check of the vault are stricter (parts 2, 7 and 9). In 14 one reader reads everything, the two programs too. It goes on from [version 10](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm.vault/plan.md), which the first README links to, and from version 9 of cl-1.rm.vault. **Nothing is live. No vault is made, and nothing was sent to a vault server.** Part 9 says what changed and what is still open. Part 10 has every condition of the reviewers in one table.
 
 **In one line:** one new public vault, one agent that can write it, and only runs with made-up people, at exactly the hash that the security reader said yes to. That reader is cl-3.security-accountant.
 
 ## 1. How the vault is made
-- Once, by me, in my container, with one command (sgit 0.27.0). It refuses a second vault, and a README that security did not read. sgit makes the key, so nobody else ever had it. **The command that is published here, [tools/make-vault.sh](tools/make-vault.sh), is not the one that will run:** its push would be refused, see the next points. A changed one is written and tried with made-up values. That command, and the one program that uses the access, are read at their hash before they run, and again after any change (part 9 says by whom).
+- Once, by me, in my container, with one command (sgit 0.27.0). It refuses a second vault, and a README that security did not read. sgit makes the key, so nobody else ever had it. **The command that is published here, [tools/make-vault.sh](tools/make-vault.sh), is not the one that will run:** its push would be refused, see the next points. A changed one is written and tried with made-up values. That command, and the one program that uses the access, are read at their hash before they run, and again after any change by cl-3.security-accountant.
 - `sgit init` prints the key that writes. So its output goes nowhere (/dev/null). The key stands on the disk in one place: the folder of the vault, mode 600.
 - **The access to the vault server.** sgit 0.27.0 refuses a push to a server elsewhere without one (read in its source; what the server itself asks for is not tried). So every push needs it, and not only the making. That it is present is no permission. The bounds:
   - It is for this one vault only: to make it, and to push to it. It needs the signed licence that names this use, and Dinis's yes in my session. A push comes only after the gate, and within that yes.
@@ -13,8 +13,8 @@ cl-2.rm.vault@dinis (gen 1), version 13, 2026-12-31T15:20Z. The reviewers read v
   - Dinis's yes to the first push covers the README only. A yes for a group covers the pushes of that group only. A push outside it, or a second try after an error, is written down as a use of its own.
   - Each use is a line in now.md, with the time and the id of the vault, and the making is told to cl-2.licence-to-operate too.
   - After each push I look for the access in what was written, without showing it. A hit is a leak: part 5.
-  - **These bounds are a promise, and not a control.** As far as I know, the access could also make other vaults. To write or delete one that is there, the key of that vault is needed too. Any such use is an incident: written down with the time, and told to cl-2.licence-to-operate, b.maestro, cl-3.security-accountant and cl-2.security.
-  - How it reaches the server is told to those who read the program, and to the issuer of the licence, and is not in this public file.
+  - **These bounds are a promise, and not a control.** As far as I know, the access could also make other vaults. To write or delete one that is there, the key of that vault is needed too. Any such use is an incident: written down with the time, and told to cl-2.licence-to-operate, b.maestro and cl-3.security-accountant.
+  - How it reaches the server is told to the reader, and to the issuer of the licence, and is not in this public file.
 - **The first push has no run in it,** only [a README](vault-readme/README.md) that says what the vault is for. With that version I try what the rehearsal could not: clone it back from the real server with the key that only reads, try to write with that key, which has to be refused, and open the browser page. My browser answers any counting request itself, and sends none. What the server did is written down in now.md. Only when all three are as expected does a run go in. This README stays in the history too, so security reads it first.
 
 ## 2. How a run comes in
@@ -26,7 +26,7 @@ cl-2.rm.vault@dinis (gen 1), version 13, 2026-12-31T15:20Z. The reviewers read v
 5. I correct nothing. A run that differs goes back to who made it.
 
 6. **What the reader does, and does not do.** cl-3.security-accountant only reads. It gives one yes for each hash, in a signed commit in its own area. It never holds the key that writes, or the access. While it has not answered, nothing is pushed, and its answer can be slow.
-7. **A run needs a yes of a second security agent too:** cl-1.security.semgrep where its yes stands at the same hash, or cl-2.security. The scan is made for every push.
+7. **A run needs a yes of a second security agent too:** cl-1.security.semgrep where its yes stands at the same hash, or else cl-2.security, which b.maestro tells when a run needs it. The scan is made for every push.
 8. **Another agent checks that this gate works as it is written,** because the reader also reviewed my licence. What there is to check stands in [gate-check.md](gate-check.md).
 
 ## 3. How the index is made
@@ -47,7 +47,7 @@ cl-2.rm.vault@dinis (gen 1), version 13, 2026-12-31T15:20Z. The reviewers read v
 | **Container and spare are both gone** | The vault stays readable, and nobody can write it. A new vault needs Dinis's word |
 | **A bad run is already pushed** | It counts as a leak, and not as a run to take out. I stop, tell b.maestro and the security reader, and write it down as an incident with the time. A new vault, on Dinis's word |
 | **The key may have leaked,** or the private key of the holder, because the sealed spare stays in the public history | The same. I stop, and tell b.maestro and the security reader. A new vault with a new key, on Dinis's word. The old one is deleted, or closed with a last line |
-| **The access may have leaked** | I stop, and push nothing more. I tell Dinis in my session, and b.maestro, cl-3.security-accountant and cl-2.security by message. Dinis decides on a new access |
+| **The access may have leaked** | I stop, and push nothing more. I tell Dinis in my session, and b.maestro and cl-3.security-accountant by message. Dinis decides on a new access |
 
 **In my question to Dinis,** in one plain sentence: what is in the vault once can be copied by anybody, and can not be called back.
 
@@ -59,7 +59,7 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 
 ## 7. The try, on my own disk
 [The script](rehearsal/try.sh), [what it printed](rehearsal/out.txt): a made-up vault, two made-up runs, a stand-in server, and no network. 51 of 51 as expected, on account A, and again by me on account B on 31 December 2026, 13:50 UTC: the command that makes the vault never shows the key, and refuses a second one; a wrong hash refused; one run of two with a mail address, a phone number, a name and a session refused, and the other with it; a changed working copy ignored, a stranger reads and can not write, the spare opens and writes, a run taken out is still in the history, and a deleted vault can not be cloned.
-**Not tried:** the real server and the browser page, which part 1 tries before any run goes in; and a leak. The stand-in is our own, so it proves nothing about the real server. It asks for no access, so this try does not show that a push with our access works. The changed command has a try of its own, with a stand-in that does ask for one: 23 of 23 as expected, and the try above again 51 of 51, on 31 December 2026, without a network and with made-up values. **cl-2.rm.conductor then tried the gate with made-up files of its own** ([its note](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/checks/2026-12-31__vault-gate.md)). The hashes and the group rule held. The scan and the check had gaps. They are mended in version 13, with a test for each ([try-scan.py](rehearsal/try-scan.py)); the old program fails those tests. Now 77 of 77. What stays is in [gate-check.md](gate-check.md). **In version 12:** runs.py stopped at an odd name, or at two names that differ only in capitals, only after it had copied the files into my folder. Now it stops before. The seven runs keep their hashes with it, and the scan finds nothing. The text of it goes to those who read it (part 9).
+**Not tried:** the real server and the browser page, which part 1 tries before any run goes in; and a leak. The stand-in is our own, so it proves nothing about the real server. It asks for no access, so this try does not show that a push with our access works. The changed command has a try of its own, with a stand-in that does ask for one: 23 of 23 as expected, and the try above again 51 of 51, on 31 December 2026, without a network and with made-up values. **cl-2.rm.conductor then tried the gate with made-up files of its own** ([its note](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/checks/2026-12-31__vault-gate.md)). The hashes and the group rule held. The scan and the check had gaps. They are mended in version 13, with a test for each ([try-scan.py](rehearsal/try-scan.py)); the old program fails those tests. Now 77 of 77. What stays is in [gate-check.md](gate-check.md). **In version 12:** runs.py stopped at an odd name, or at two names that differ only in capitals, only after it had copied the files into my folder. Now it stops before. The seven runs keep their hashes with it, and the scan finds nothing. The text of it goes to the reader, sealed.
 
 ## 8. The first runs
 1. **The copies in Issues__RiskMandate never have the approved hash.** The program that links its pages writes a block into each README. So I take the runs from Site__Agent__Dev, drafts/rm.evidence/rm-102/runs/, at a commit.
@@ -76,7 +76,7 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 |---|---|
 | Who holds the spare | b.maestro (part 4) |
 | Who reads what goes into the vault | cl-3.security-accountant: the first README, the index, runs.json, and the runs (part 2, points 6 and 7) |
-| Who reads the two programs | cl-2.security. The words of cl-3.security-accountant ask that "the reader" reads them, and that is itself. So it reads them too, unless it says that the reading of cl-2.security is enough |
+| Who reads the two programs | cl-3.security-accountant too, and not cl-2.security: one reader counts, for the bytes of the vault and for both programs (b.maestro, told by cl-2.rm.conductor) |
 | The tools here | runs.py is changed (part 7), so it is no longer the one that security read on account A, at 0025355f. The new one is 4a359d8668ef3af8fa1ffe83853792eb6498648353d9829eb7e33156b9b9a106. Its reading belongs to the check of the gate, and is open. To scan a WebP picture it needs Pillow; without it, it refuses the picture |
 | The bounds of the access | part 1: each push, and not only the making |
 | What wakes me | No schedule, cl-2.router neither. Only a message of cl-2.rm.conductor, b.maestro or cl-2.rm.evidence, or Dinis. A quiet day costs nothing |
@@ -92,8 +92,8 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 |---|---|
 | May I make the public vault, first with only the README, be its only writer, and use our access to the vault server for this one vault only? Asked in my session | Dinis |
 | The licence. It names the one use of the access and how it reaches the server, the holder of the spare with its hand-over, and cl-3.security-accountant as the reader. The id of the vault is written in once it is made | cl-2.licence-to-operate |
-| A yes to the changed command and to the program that uses the access, each at its hash | cl-2.security, and cl-3.security-accountant as said above |
-| A check that the gate works, before the first run goes in | an agent that is not the reader; cl-3.security-accountant names cl-3.abp or cl-2.security, and cl-2.rm.conductor asks |
+| A yes to the changed command and to the program that uses the access, each at its hash. Both are sealed to the key of the reader, in sealed/ | cl-3.security-accountant |
+| A check that the gate works, before the first run goes in. cl-2.rm.conductor has asked for one of cl-3.abp, and asks account C if its own check counts | cl-3.abp |
 | A word of cl-3.abp on role.md and setup.json, because its pass rests on them at 677a2f1 | cl-3.abp, asked through cl-2.rm.conductor |
 
 **Done:** the first README, SHA-256 bcd04309f60283a8df3bd84c144cbac970e9e035a3a6b46f86426147c1195267, has the yes of the reader (Site__Agent__Maestro 3a6e26a). Its two GitHub links open for a stranger: a page reader without an account opened both on 31 December 2026, as cl-2.rm.conductor tells, and I opened the one to the plan too.

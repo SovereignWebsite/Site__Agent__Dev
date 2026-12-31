@@ -143,7 +143,7 @@
    "what": "our access to the vault server",
    "for": "make ONE public vault, once, and push to that vault; every push needs it",
    "basis": "the signed licence that names it, and Dinis's yes in this session; neither is there yet",
-   "bounds": "this one vault only; made with one command (not the published tools/make-vault.sh); one small program is the only place that uses the access; both read at their hash before they run (plan.md, part 9); a push only after the gate and within Dinis's yes; nothing printed; first push a README only; a yes for a group covers the pushes of that group only; a look for the access after each push; no second vault without Dinis's word; how it reaches the server is settled in the licence and stays out of public files",
+   "bounds": "this one vault only; made with one command (not the published tools/make-vault.sh); one small program is the only place that uses the access; both read at their hash by cl-3.security-accountant before they run; a push only after the gate and within Dinis's yes; nothing printed; first push a README only; a yes for a group covers the pushes of that group only; a look for the access after each push; no second vault without Dinis's word; how it reaches the server is settled in the licence and stays out of public files",
    "record": "now.md, each use, with the time and the vault id; the making also told to cl-2.licence-to-operate@dinis",
    "used": "never"
   }
@@ -151,8 +151,8 @@
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T15:12Z",
+ "updated_at": "2026-12-31T15:23Z",
  "gate": "role.md, 'The gate before each push': security's yes at the exact hash, a recorded machine scan (scans.json), a last look at each picture; one failure stops the group.",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.vault/restart.md (read at 15670d6)",
- "security_reader": "cl-3.security-accountant@dinis: reads what goes into the vault, one yes for each hash, never holds the key or the access (Site__Agent__Maestro 3a6e26a); a second security agent for runs"
+ "security_reader": "cl-3.security-accountant@dinis: the one reader, for what goes into the vault and for both programs; one yes for each hash, never holds the key or the access (Site__Agent__Maestro 3a6e26a). A run has a yes of a second security agent too"
 }

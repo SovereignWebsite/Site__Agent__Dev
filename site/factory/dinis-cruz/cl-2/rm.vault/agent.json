@@ -23,7 +23,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. Plan version 12, with the last looks taken in. No vault made, nothing sent to a vault server.",
+ "state": "Set up. Plan version 14. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "the answer to the one question about the vault",
@@ -36,9 +36,9 @@
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "a yes to the changed command and to the program that uses the access; cl-2.security begins after Dinis's word in its own session",
-   "who": "cl-2.security, and cl-3.security-accountant unless it says that the first is enough",
-   "since": "2026-12-31T15:12Z"
+   "what": "a yes to the changed command and to the program that uses the access, each at its hash; both are sealed to its key",
+   "who": "cl-3.security-accountant, through cl-2.rm.conductor",
+   "since": "2026-12-31T15:23Z"
   },
   {
    "what": "a check of the gate (gate-check.md) by an agent that is not the reader; a word of cl-3.abp on the changed role.md and setup.json",
@@ -46,5 +46,5 @@
    "since": "2026-12-31T15:12Z"
   }
  ],
- "updated": "2026-12-31T15:12Z"
+ "updated": "2026-12-31T15:23Z"
 }
