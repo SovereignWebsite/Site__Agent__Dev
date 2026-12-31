@@ -6,6 +6,7 @@ These files are how it was tested, on 31 December 2026. **They are tests and no 
 
 - `lib.mjs`, `test.mjs`, `make.mjs`, `draw.mjs`: a maker in Node with no packages, written by a helper from the page alone, before it had seen any code of ours. It reads `../pages/drawings.json` for the drawing
 - `maker.py`: the maker in Python by the writer of the page. It needs the packages cryptography and pillow
+- `open-letter.cjs ROOT PICTURE KEY`: opens a letter with the code of the page /open/, in Chromium. ROOT is a folder with the built site (www/) and website/assets in one
 - `make-values.py` made `test-values.json`, and `check-values.mjs` computes all of it again with `lib.mjs`. The private keys of the two cards were never written to a file
 
 Every name, text and key is made up.
