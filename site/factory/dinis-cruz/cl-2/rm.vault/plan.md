@@ -90,7 +90,7 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 **Open, and nothing is made before all of it is there**
 | What | Who |
 |---|---|
-| May I make the public vault, first with only the README, and be its only writer? Asked in my session | Dinis |
+| May I make the public vault, first with only the README, be its only writer, and use our access to the vault server for this one vault only? Asked in my session | Dinis |
 | The licence. It names the one use of the access and how it reaches the server, the holder of the spare with its hand-over, and cl-3.security-accountant as the reader. The id of the vault is written in once it is made | cl-2.licence-to-operate |
 | A yes to the changed command and to the program that uses the access, each at its hash | cl-2.security, and cl-3.security-accountant as said above |
 | A check that the gate works, before the first run goes in | an agent that is not the reader; cl-3.security-accountant names cl-3.abp or cl-2.security, and cl-2.rm.conductor asks |

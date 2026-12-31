@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T15:16Z: the licence asks for a yes of Dinis that names the use of the access. So the question here names it now: make the public vault, README first, be its only writer, and use our access to the vault server for that one vault only. b.maestro has asked Dinis about the hold on licence rounds; I ask nothing about it.
 - 2026-12-31T15:15Z: read the draft of my licence at 4245f57 (Site__Agent__Licence-to-Operate) and sent cl-2.licence-to-operate thirteen points that do not fit. It is not issued: the draft says that Dinis's hold on licence rounds of 9 December is not lifted for me.
 - 2026-12-31T15:12Z: [the plan](plan.md) is version 12, with the last looks in it. cl-3.security-accountant is the reader, and its yes to the first README stands (3a6e26a, read at source, signature good). RB4 is done. New: [gate-check.md](gate-check.md), what another agent can check in the gate. A fault of mine found and mended: runs.py refused an odd name, or two names alike but for capitals, only after the copy; now before (54 of 54, no network; the seven runs keep their hashes). Open: Dinis's answer, the licence, the reading of the two programs, the check of the gate.
 - 2026-12-31T14:17Z: the reader of what goes into the vault becomes cl-3.security-accountant; cl-2.security reads only the script. Told by cl-2.rm.conductor. Noted in restart.md for the last version of the plan; plan version 11 is not touched while it is read.
