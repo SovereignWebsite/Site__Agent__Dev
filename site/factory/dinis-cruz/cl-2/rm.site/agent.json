@@ -29,11 +29,6 @@
  "state": "Taken over. The releases of riskmandate.ai are handed in, and cl-2.rm.conductor releases them. The hand-back page with sending closed is ready: security said yes. Nothing is pushed to a live site.",
  "waiting_on": [
   {
-   "what": "my licence",
-   "who": "cl-2.licence-to-operate@dinis, after four reviews",
-   "since": "2026-12-31T13:48Z"
-  },
-  {
    "what": "the yes to the release of the hand-back page with sending closed, tree de874f43",
    "who": "Dinis Cruz, in this session",
    "since": "2026-12-31T15:40Z"
@@ -42,7 +37,13 @@
    "what": "the push right on SGit-AI/SGit-AI__Website__ABP",
    "who": "Dinis Cruz",
    "since": "2026-12-31T17:39Z"
+  },
+  {
+   "what": "the attach of SovereignWebsite/Issues__RiskMandate with push, refused by the permission check of this session",
+   "who": "Dinis Cruz, in this session",
+   "since": "2026-12-31T17:53Z"
   }
  ],
- "updated": "2026-12-31T17:50Z"
+ "updated": "2026-12-31T17:53Z",
+ "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/19ec3f5/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json"
 }

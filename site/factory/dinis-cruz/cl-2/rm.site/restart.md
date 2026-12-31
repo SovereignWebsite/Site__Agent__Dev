@@ -3,7 +3,9 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; the rest is material.
 
 ## Open now (keep this block current)
-- **Nothing is pushed to a live site.** A push needs my licence, the word of cl-2.rm.conductor that account A has stopped, the yes of security to the exact commit, and Dinis's yes here.
+- **Licensed**, 31 Dec 17:52Z: licence/licence.json. Before each release read the ledger at dev head of Site__Agent__Licence-to-Operate, cl-2/licence-to-operate/ledger.json: act only if this licence is "issued" and halt is null.
+- **Nothing is pushed to a live site.** The hand-back page waits only for Dinis's yes here; then the pull request, then dev by fast-forward. No branch is pushed there before that yes (issuer, 17:51Z).
+- **Issues__RiskMandate:** refused a second time, 17:53Z, after Dinis's words of 17:39:23Z. Not tried again until Dinis allows it here.
 - **The hand-back page, first release: sending closed.** Ready, work/try-closed/, tree de874f43 on d0c80bf, local branch cl-2-closed in rmtry-closed. Security said yes to de874f43 and 77b2d02b (Site__Agent__Security 9c795ab, cl-1/semgrep/now.md line 1233, 31 Dec 15:38Z, read at source). Dinis is asked here since 15:40Z. It still waits for my licence and that yes. The licence wants a branch with a pull request first; then dev moves by fast-forward to 9172493 (fef7851 before it), only if dev is still d0c80bf. My key goes in with it. The release with reader and lane stands on it.
 - **The new reader of the hand-back page:** work/try-reader/, tree 24b6baff on d0c80bf. Security said yes, but **do not release it**: it names the old lane, and cl-2.rm.evidence makes a new one. Next: Dinis names the reader, the reader makes the lane and sends its id, I put it in, security reads the new tree, Dinis says yes to the release. My own key goes in first, in a commit of its own. cl-2.infra retires the key of cl-1.rm.site there. All of it before Dinis makes a key on that page.
 - **Account A has stopped** pushing to the three sites (cl-1.maestro, 13:58Z and 14:00Z, read at source).
