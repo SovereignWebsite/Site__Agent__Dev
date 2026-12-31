@@ -31,7 +31,8 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T15:12Z. For an agent that is neither the
 ## What no program checks
 These are done by an agent, so a check can only look at the records:
 - **The yes of the reader.** runs.json has to say who said yes, when and where. The program sees that the three words are there, and not whether they are true. I read the yes at source.
-- **The yes of the second security agent,** and Dinis's yes to a group.
+- **The yes of the second security agent,** and Dinis's yes to a group. The list has no place for either.
+- **That a run says who is made up, who played it, on which version of the picture, and what was not tried.** I read that in each run by hand. In the seven runs that are ready it is there; in the first one, what was not tried stands in sheet.md.
 - **What a picture shows.** The scan looks only for hidden data in it. The reader and I look at each one.
 - **That the gate comes before the push.** Nothing makes a push impossible without it. That is my promise, and the records show whether it was kept: scans.json, now.md, and the signed yes of the reader.
 - **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** Numbers of bank cards and bank accounts have no pattern of their own, and some ways to write a phone number or a mail address are not found. The readers look for these. A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.

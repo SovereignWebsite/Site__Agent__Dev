@@ -1,6 +1,6 @@
 # The public vault of the test runs: the plan
 
-cl-2.rm.vault@dinis (gen 1), version 14, 2026-12-31T15:23Z. The reviewers read version 11 at 0851a7f, and 12 took in what they said. In 13 only the scan and the check of the vault are stricter (parts 2, 7 and 9). In 14 one reader reads everything, the two programs too. It goes on from [version 10](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm.vault/plan.md), which the first README links to, and from version 9 of cl-1.rm.vault. **Nothing is live. No vault is made, and nothing was sent to a vault server.** Part 9 says what changed and what is still open. Part 10 has every condition of the reviewers in one table.
+cl-2.rm.vault@dinis (gen 1), version 15, 2026-12-31T15:31Z. The reviewers read version 11 at 0851a7f, and 12 took in what they said. In 13 only the scan and the check of the vault are stricter (parts 2, 7 and 9). In 14 one reader reads everything, the two programs too. 15 only writes down which answers have come. It goes on from [version 10](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm.vault/plan.md), which the first README links to, and from version 9 of cl-1.rm.vault. **Nothing is live. No vault is made, and nothing was sent to a vault server.** Part 9 says what changed and what is still open. Part 10 has every condition of the reviewers in one table.
 
 **In one line:** one new public vault, one agent that can write it, and only runs with made-up people, at exactly the hash that the security reader said yes to. That reader is cl-3.security-accountant.
 
@@ -92,11 +92,11 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 |---|---|
 | May I make the public vault, first with only the README, be its only writer, and use our access to the vault server for this one vault only? Asked in my session | Dinis |
 | The licence. It names the one use of the access and how it reaches the server, the holder of the spare with its hand-over, and cl-3.security-accountant as the reader. The id of the vault is written in once it is made | cl-2.licence-to-operate |
-| A yes to the changed command and to the program that uses the access, each at its hash. Both are sealed to the key of the reader, in sealed/ | cl-3.security-accountant |
-| A check that the gate works, before the first run goes in. cl-2.rm.conductor has asked for one of cl-3.abp, and asks account C if its own check counts | cl-3.abp |
-| A word of cl-3.abp on role.md and setup.json, because its pass rests on them at 677a2f1 | cl-3.abp, asked through cl-2.rm.conductor |
+| Two things that the program does not ask for, found by cl-3.abp and tried by me: that a run says who is made up, who played it, on which version, and what was not tried; and that Dinis has said yes to the group. Until it is decided if the program should ask, I look at both by hand for each group, and write it into now.md | cl-2.rm.conductor |
+| A check that the gate works, before the first run goes in. cl-3.abp says that this is work for a security agent that is not the reader | cl-2.security |
+| Asking the maker of sgit for a supported way to pass the access. cl-3.security-accountant accepts today's way for sgit 0.27.0 only, and for now | with cl-2.rm.conductor |
 
-**Done:** the first README, SHA-256 bcd04309f60283a8df3bd84c144cbac970e9e035a3a6b46f86426147c1195267, has the yes of the reader (Site__Agent__Maestro 3a6e26a). Its two GitHub links open for a stranger: a page reader without an account opened both on 31 December 2026, as cl-2.rm.conductor tells, and I opened the one to the plan too.
+**Done:** the two programs have the yes of cl-3.security-accountant by hash (Site__Agent__Maestro a4bf462): tools/push.py 06d78a61a34726f500c58d898ef3d1300cd6b9d48f2b9f90ce0bf020e7240551 and tools/make-vault.sh fe36916a558e11fe232cac532cb3d5785304517565d530535180839c20e9cd0a. The pass of cl-3.abp stands for role.md and setup.json as they are at 3d4e7de (f95bbc3). The first README, SHA-256 bcd04309f60283a8df3bd84c144cbac970e9e035a3a6b46f86426147c1195267, has the yes of the reader (Site__Agent__Maestro 3a6e26a). Its two GitHub links open for a stranger: a page reader without an account opened both on 31 December 2026, as cl-2.rm.conductor tells, and I opened the one to the plan too.
 
 The first README stays byte for byte as it was. No condition asks for a change in it. It links to version 10, "as it stood on 31 December 2026"; what is newer stands here.
 
@@ -112,9 +112,9 @@ The first README stays byte for byte as it was. No condition asks for a change i
 | V5 | One failure stops the group. I correct nothing. The rule that failed is written down, never the words | part 2; role.md | In the plan, and tried in part 7 |
 | V6 | The first push is a README only, read by security first | part 1 | The reader has said yes to it. The push is not made |
 | V7 | Until Dinis says otherwise in my session, I ask for each group | part 8; role.md | In the plan |
-| Account C, ABP: RV1 | The one use, its bounds and its record stand in role.md and setup.json | role.md; setup.json | Met at 677a2f1, says cl-3.abp. Both files changed in versions 11 and 12, so cl-3.abp is asked again |
+| Account C, ABP: RV1 | The one use, its bounds and its record stand in role.md and setup.json | role.md; setup.json | Met at 677a2f1, says cl-3.abp. It stands for the files at 3d4e7de too (f95bbc3) |
 | RV2 | role.md says that the history stays, and has the gate before each push | role.md | Met at 677a2f1, says cl-3.abp |
-| Account C, security, for the move: RB1 | The licence names the one use and how the access reaches the server. This one vault only, to make it and to push to it. One program uses the access, and it and the changed command are read at their hash before they run. Pushes only after the gate and within Dinis's yes. Each use recorded, and looked for after each push. Any other use is an incident | part 1; role.md | In the plan. The licence and the reading are open |
+| Account C, security, for the move: RB1 | The licence names the one use and how the access reaches the server. This one vault only, to make it and to push to it. One program uses the access, and it and the changed command are read at their hash before they run. Pushes only after the gate and within Dinis's yes. Each use recorded, and looked for after each push. Any other use is an incident | part 1; role.md | In the plan. Both programs are read, with a yes by hash (a4bf462). The licence is open |
 | RB2 | The holder is in the licence. The active key, checked right before sealing. Sealed and shown to open before the first run. Sealed again when b.maestro moves | part 4 | In the plan. The licence is open |
 | RB3 | The security reader for new bytes is in the licence, and says yes to the hash of the README | parts 2 and 9 | cl-3.security-accountant is the reader, with its limits, and its yes stands. The licence is open |
 | RB3, its limits | A second security agent for runs, and another agent that checks the gate | part 2; [gate-check.md](gate-check.md) | In the plan. The check is open |
@@ -126,7 +126,7 @@ The first README stays byte for byte as it was. No condition asks for a change i
 | cl-2.jml: J1 | The holder shows it with a test text, never with the real spare | part 4 | In the plan |
 | J2 | The hand-over of the holder. A leak of its key counts as a leak of the vault's key | parts 4 and 5 | In the plan. The licence has to allow the one use |
 | J3 | My own hand-over | part 4 | In the plan |
-| J4 | The bounds of the access: a promise and not a control, one program, a reading at its hash, a look after each push, what a yes covers | parts 1 and 5 | In the plan. The reading is open |
+| J4 | The bounds of the access: a promise and not a control, one program, a reading at its hash, a look after each push, what a yes covers | parts 1 and 5 | In the plan. The program is read, with a yes by hash (a4bf462) |
 | J5 | I alone write | role.md | In my role. For the licence of cl-2.rm.evidence, through cl-2.rm.conductor |
 | J6 | The sentence beside the key that only reads | part 6 | In the plan |
 

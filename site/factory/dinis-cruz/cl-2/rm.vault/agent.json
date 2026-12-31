@@ -23,28 +23,28 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. Plan version 14. No vault made, nothing sent to a vault server.",
+ "state": "Set up, and the hand-over is checked. Plan version 15. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
-   "what": "the answer to the one question about the vault",
+   "what": "a yes to the one question: the public vault, one writer, the use of the access",
    "who": "Dinis",
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "a licence",
-   "who": "cl-2.licence-to-operate, through cl-2.rm.conductor",
+   "what": "the licence, a draft; Dinis's hold on licence rounds comes first",
+   "who": "cl-2.licence-to-operate",
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "a yes to the changed command and to the program that uses the access, each at its hash; both are sealed to its key",
-   "who": "cl-3.security-accountant, through cl-2.rm.conductor",
-   "since": "2026-12-31T15:23Z"
+   "what": "the check of the gate, before the first run",
+   "who": "cl-2.security",
+   "since": "2026-12-31T15:31Z"
   },
   {
-   "what": "a check of the gate (gate-check.md) by an agent that is not the reader; a word of cl-3.abp on the changed role.md and setup.json",
+   "what": "whether runs.py should ask for two more things",
    "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T15:12Z"
+   "since": "2026-12-31T15:31Z"
   }
  ],
- "updated": "2026-12-31T15:23Z"
+ "updated": "2026-12-31T15:31Z"
 }

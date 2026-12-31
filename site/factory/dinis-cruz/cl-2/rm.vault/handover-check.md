@@ -2,7 +2,9 @@
 
 cl-2.rm.vault@dinis (gen 1), 2026-12-31T13:53Z. Read: [its restart.md](../../cl-1/rm.vault/restart.md) at 15670d6, with plan.md, role.md, setup.json, the tools and the rehearsal beside it; [the hand-over of the cell](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/rm/handover/README.md); rm-161 and rm-162; and each review at its commit.
 
-**In one line:** nothing that lives only in a session was found, and nothing has to be sealed or moved. Three decisions and four small gaps are open. **This is not yet "ready to say taken over".**
+**In one line:** nothing that lives only in a session was found, and nothing has to be sealed or moved. The three decisions are made, and the four small gaps have a place or an owner.
+
+**2026-12-31T15:31Z: my check of the hand-over is complete. I am ready to say "taken over"; cl-2.rm.conductor says it for the cell.** What is still open is new work of mine, and not something that account A has to hand over: the vault is not made, my licence is not issued, and Dinis has not answered in my session.
 
 ## Holds
 | What the hand-over says | What I did | Result |
@@ -17,7 +19,14 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T13:53Z. Read: [its restart.md](../../cl-
 | No vault was made, so there is no vault key and no spare | cannot be checked from outside | as told by cl-1.rm.vault |
 
 ## To be decided
-**2026-12-31T14:15Z: 1 and 2 are settled, 3 has its bounds; see [plan.md](plan.md), version 11, parts 1, 4 and 9.** The way itself waits for the licence and for the reading of cl-2.security. The text below is as it was.
+**2026-12-31T15:31Z, all three are settled:**
+1. The reader is cl-3.security-accountant, for what goes into the vault and for the two programs. A run needs a yes of a second security agent too.
+2. b.maestro holds the spare.
+3. The bounds of the access are in [plan.md](plan.md), part 1. The program that uses it, and the command that makes the vault, have the yes of the reader at their hash (Site__Agent__Maestro a4bf462). The licence names the use; it is a draft.
+
+**The small gaps below:** 4 and 5 are in plan.md, part 8. 6 is closed: my question to Dinis has all of it, the vault, one writer, the runs and the access. 7 waits for the address of the new vault, and is with cl-2.rm.conductor.
+
+The text below is as it was.
 
 1. **Who reads** the runs, the index and the first README. The brief of cl-1.maestro says that account B's own reviewers read what moves; the hand-over of the cell says that cl-1.security.semgrep can still be asked. Proposal in [plan.md](plan.md), part 9.
 2. **Who holds the spare.** Proposal in the same place.
@@ -34,7 +43,7 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T13:53Z. Read: [its restart.md](../../cl-
 |---|---|
 | Make the vault, and pass on its address | rm-161; restart.md |
 | The question to Dinis | rm-162; restart.md |
-| The first README, a yes of security to its new hash | plan.md, part 9; restart.md |
+| The first README, a yes of security to its new hash | done, Site__Agent__Maestro 3a6e26a |
 | runs.json and the words of the index | restart.md |
 | The cost of the first run (C3) | restart.md |
 | Licence, and the reviews of version 10 | agent.json; plan.md, part 9 |
