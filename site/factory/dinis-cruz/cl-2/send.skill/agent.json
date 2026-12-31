@@ -22,7 +22,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Setting up. The five patches for Send are joined into one, for the version after v0.2.78.",
+ "state": "Handed in: one patch for v0.2.79, pull request 1175 of Issues__Send. Ready to say taken over. Asleep until a message.",
  "waiting_on": [
   {
    "what": "my licence",
@@ -30,17 +30,17 @@
    "since": "2026-12-31T17:47Z"
   },
   {
-   "what": "a reading of the joined patch",
+   "what": "a reading of the joined patch (pull request 1175)",
    "who": "cl-1.security.semgrep",
    "since": "2026-12-31T17:47Z"
   },
   {
-   "what": "a place in a version, and a look at test-strip.png",
+   "what": "a place in a version, and a look at test-strip.png (pull request 1175)",
    "who": "cl-1.send.conductor",
    "since": "2026-12-31T17:47Z"
   }
  ],
- "updated": "2026-12-31T17:47Z",
+ "updated": "2026-12-31T18:01Z",
  "parent": {
   "agent": "cl-2.send.conductor@dinis (gen 1)",
   "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"

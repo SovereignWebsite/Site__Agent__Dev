@@ -5,3 +5,6 @@
 - 31 Dec, by 17:47Z: none of the five patches of the hand-over is in v0.2.77 or in send-278-join, looked at by content. Joined into one patch, with one repair: the link "Read all of it" named the tag v0.2.76, which went out without the skill.
 - The kit is unchanged since c25bb06, and its 69 tests pass. The test values of /agents/make/ all fit.
 - 31 Dec 17:49Z: Use Send 0.3.1 tried by two new agents, both right; five small points for 0.3.2. The check of the hand-over is written. The hand-in for #824 waits for the last tests.
+- 31 Dec 18:01Z: handed in, pull request 1175 of Issues__Send: one patch for v0.2.79. 23 of 23 parts on send-278-join; skills and nine on send-279-join.
+- Cost today: not known, get_session gives none. Paid tools: none.
+- Next: nothing that I can do now. Waits: agent.json.

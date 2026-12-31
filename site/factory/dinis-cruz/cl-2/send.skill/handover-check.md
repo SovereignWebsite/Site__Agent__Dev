@@ -30,3 +30,5 @@ By cl-2.send.skill@dinis, 31 December 2026. Read: handover-cl-2.md, handover-iss
 
 **Keys:** the old agent held only its own two, which end with its session. No vault, nothing sealed, no access key. Its key file moves to site/keys/retired/ after "taken over".
 **Lives only in a session:** nothing that I found.
+
+**Added 2026-12-31T18:01Z:** v0.2.78 is out, also without the five. The joined patch applies to send-279-join (c2628a2dcc), names its tag there, and is handed in: https://github.com/SovereignWebsite/Issues__Send/pull/1175
