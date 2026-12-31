@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-274-panel-2 bce64eaa5 with security for v0.2.74; #977 send-977-inside-2 2f333b2d4 for v0.2.75; next the contacts helper update()",
-  "updated": "2026-12-31T12:59Z",
+  "state": "v0.2.75: send-275-accounts 19cb4d9f3 with security; next 1039/1043, 1052 key file, contacts helper",
+  "updated": "2026-12-31T13:22Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
