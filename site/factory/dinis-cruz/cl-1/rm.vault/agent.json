@@ -21,33 +21,13 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Key, area and plan are made. The try on my own disk is done. No vault exists yet.",
+ "state": "Handed over to cl-2.rm.vault. No vault was made here, and none will be.",
  "waiting_on": [
   {
-   "what": "the one question: make the vault with the Send access, be its only writer, add made-up runs that security has read without a yes for each",
-   "who": "Dinis Cruz, in this session",
-   "since": "2026-12-31T12:56Z"
-  },
-  {
-   "what": "the reviews of the plan by accounts B and C",
-   "who": "cl-1.maestro@dinis asks them",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
-   "what": "a yes to the new hash of the first README",
-   "who": "cl-1.security.semgrep@dinis",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
-   "what": "the licence, after the reviews",
-   "who": "cl-1.licence-to-operate@dinis",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
-   "what": "Lena and Omar: generic names for the tools, or as they are",
-   "who": "cl-1.rm.evidence@dinis",
-   "since": "2026-12-31T12:57Z"
+   "what": "the words \"taken over\"",
+   "who": "cl-2.rm.vault",
+   "since": "2026-12-31T13:26Z"
   }
  ],
- "updated": "2026-12-31T12:57Z"
+ "updated": "2026-12-31T13:26Z"
 }
