@@ -485,3 +485,4 @@
 - 2026-12-30 23:17 UTC: cl-2 built #991/#995 (send-270-join 1a8a9c6f). Compared with security's terms; missing parts on send-270-cards c75f33b9d (l270): byte-for-byte key check in ourAgent, 'signing' passed, Open words. Green. Sent to the conductor and security.
 - 2026-12-30 23:21 UTC: security yes on send-270-cards; small point done: ea834cc2a (signing required). Ready to join.
 - 2026-12-30 23:21 UTC: security yes on send-270-cards ea834cc2a.
+- 2026-12-31 10:55 UTC: #977 is mine (Dinis's yes relayed by the conductor, event 3578b43f). Viewer v0.2.0 fetched, five files match files.json. Plan: plans/send-977-see-inside.md; worktree l977 on send-274-join 7f5b17462.

@@ -15,12 +15,12 @@ def data(app, change):
 def one(l, t): x = [b for b in l if b['title'] == t]; assert len(x) == 1, t; l.remove(x[0]); return x[0]
 def chatgpt(j):
     x = one(j['best'], 'For one chat: Temporary, then Unpersonalized')
-    j['first'] = {'title': 'Open a new chat, and choose Temporary', 'how': 'Then choose Unpersonalized, if you see it. Do it before your first message.', 'does': 'That is the real switch, for this one chat.', 'quote': x['quote'], 'page': x['page']}
+    j['first'] = {'title': 'Open a new chat, and choose Temporary', 'how': 'Then choose Unpersonalized, if you see it. Do it before your first message.', 'does': 'That is the real switch for memory, your instructions and plugins, in this one chat. The web can still be on.', 'quote': x['quote'], 'page': x['page']}
     ask = [b for b in j['best'] if b['title'] == 'Then ask what it sees'][0]; ask['title'] = 'Ask what it sees'
     assert j['stays']['text'].endswith('So the web stays closed by words only.'); j['stays']['text'] = j['stays']['text'].replace('So the web stays closed by words only.', 'So only words ask it to leave the web alone.')
 def claude(j):
     x = one(j['best'], 'Turn off each connector')
-    j['first'] = {'title': 'Open a new chat, and press + in the message box', 'how': 'Do you see your mail, your files or another account there? Turn off the switch of each one.', 'does': 'That is the real switch, for this one chat.', 'quote': x['quote'], 'page': x['page']}
+    j['first'] = {'title': 'Open a new chat, and press + in the message box', 'how': 'Do you see your mail, your files or another account there? Turn off the switch of each one.', 'does': 'That is the real switch for each account, in this one chat. Turn off web search there too, if you see it.', 'quote': x['quote'], 'page': x['page']}
     assert j['stays']['text'].endswith('So the web stays closed by words only.'); j['stays']['text'] = j['stays']['text'].replace('So the web stays closed by words only.', 'So only words ask it to leave the web alone.')
 data('chatgpt', chatgpt); data('claude', claude)
 B = 'scripts/site/build-app-pages.mjs'; s = (W / B).read_text()
