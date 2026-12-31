@@ -1,6 +1,6 @@
 # What Omar thought
 
-Omar is made up, and played by an agent.
+**All of this is made up:** Omar, the assistant, its tools and the club. Played by agents on 31 December 2026. No real app or account was used.
 
 ## 1. the picture alone, after ten seconds
 
