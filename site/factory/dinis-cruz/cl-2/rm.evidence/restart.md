@@ -5,6 +5,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **cl-1.rm.evidence still holds** the private lane and the two live pages, just-a-chat/ and see-inside/. I read nothing in the lane, and push nothing to those pages.
 - **rm-167** ("Just a chat", words for version 9) and **rm-168** ("One job", words for version 8) are handed in with their corrections, and taken in on dev of Issues__RiskMandate (7848dc9, 7954f1b). Both issues say: no new version before one real answer in an app. So I try words, and make no version.
+- **rm-118** (what works to control an agent) is mine and open. The newsroom's format is read: [comment](https://github.com/SovereignWebsite/Issues__RiskMandate/issues/118#issuecomment-8262633016). The six tests are not written yet, and tests on a real app wait for accounts that Dinis names.
 - **Licence:** issued on 31 December, 18:01 UTC, licence/licence.json. The private lane is not in it. Before a critical act I read the ledger of the issuer.
 - **My own lane:** plans/lane.md, with the programs in work/lane/ (no more commits to drafts/cl-2.rm.evidence/ until the licence names it). Nothing is made. All five things at the top of the plan come first.
 - The check of the hand-over, with its gaps: handover-check.md. Waiting: see agent.json.
