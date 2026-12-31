@@ -22,7 +22,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licensed (gen 1). Handed in: two patches for v0.2.80, pull requests 1175 and 1189 of Issues__Send. Asleep until a message.",
+ "state": "Licensed (gen 1). Handed in: two patches for v0.2.80, pull requests 1175 and 1189 of Issues__Send, and one for v0.2.83, 1242. Asleep until a message.",
  "waiting_on": [
   {
    "what": "a yes or no to the first push of the kit Send as Picture, asked in this session",

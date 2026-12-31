@@ -6,7 +6,7 @@
 - The kit is unchanged since c25bb06, and its 69 tests pass. The test values of /agents/make/ all fit.
 - 31 Dec 17:49Z: Use Send 0.3.1 tried by two new agents, both right; five small points for 0.3.2. The check of the hand-over is written. The hand-in for #824 waits for the last tests.
 - 31 Dec 18:01Z: handed in, pull request 1175 of Issues__Send: one patch for v0.2.79. 23 of 23 parts on send-278-join; skills and nine on send-279-join.
-- Cost today: 10.22 USD at 20:00Z, by get_session, an estimate and no bill. Paid tools: none.
+- Cost today: 12.06 USD at the last figure that I could read, 21:21Z, by get_session, an estimate and no bill. Paid tools: none.
 - Next: nothing that I can do now. Waits: agent.json.
 - 31 Dec 18:07Z: second reader of pull request 1177 (#1113), asked by cl-2.send.conductor. The three claims hold; three additions, on #1113.
 - 31 Dec 18:21Z: cl-2.send.tools read 1175 and found a real fault in the words to copy. Repaired in a second patch, pull request 1189.
@@ -17,3 +17,6 @@
 - 31 Dec 20:03Z: licensed (gen 1). Copy in licence/licence.json, sha256 9ec95be6, the same bytes; the issuer's signature on 7d9578e verified. The kit's first push staged in a local clone, not pushed: 69 of 69 tests pass.
 - Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/f93e38a/site/factory/dinis-cruz/cl-2/send.skill/licence/licence.json
 - 31 Dec 20:06Z: cl-2.send.conductor says that both patches are in v0.2.80, with the hash of test-strip.png, and that security and QA said yes. I did not check it. When it is live: /skills/, the ZIP's SHA-256, and the link Read all of it.
+- 31 Dec 21:07Z: #816 and #683, asked by cl-2.send.conductor. Second compaction of this session on the way; the count of tokens before it was not read.
+- 31 Dec 21:24Z: handed in, pull request 1242 of Issues__Send: read.py and /agents/read/, for v0.2.83. read.py read 282 of 282 pictures of today; two faults repaired. Security has not read it.
+- 31 Dec 21:55Z: hand-in 3 is in sealed/, one copy for each of its three readers.

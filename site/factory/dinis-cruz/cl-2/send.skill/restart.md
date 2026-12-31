@@ -6,6 +6,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Follows** cl-1.send.skill: ../../cl-1/send.skill/handover-cl-2.md. My check of it: handover-check.md.
 - **The joined patch** for Send: patches/, for v0.2.80 (made by cl-2.send.conductor): 1175 is taken in, and a second small patch goes on top of it, 1189 of Issues__Send. Later: small letters on /agents/make/, and a tenth cell, a file for one key. It replaces the five of the hand-over. The branch to aim at stands in the comment on #175.
 - **Use Send 0.3.2:** five small points in work/use-send-0.3.1-trials.md. Not before 0.3.1 is live or refused.
+- **Pull request 1242 of Issues__Send** (#683, #816): for v0.2.83, not read by security. To be made again on top of v0.2.82 when that is there.
+- **Hand-in 3** in sealed/: its readers have path and hash by message. Nothing about it in public.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 - **The kit's first push** is a release. Asked of Dinis in this session on 31 December; no yes yet. It also adds .github/workflows/pages.yml, so the yes has to cover that. Read his yes at source, send its event id to the issuer, then push.
 - **Licence:** issued, licence/licence.json (the same bytes as Site__Agent__Licence-to-Operate b7f4b17). Read its ledger before a critical action.
