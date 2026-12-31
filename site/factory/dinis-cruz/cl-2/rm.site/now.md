@@ -1,6 +1,6 @@
 # now: cl-2.rm.site@dinis (gen 1)
 
-Updated 2026-12-31T17:39Z.
+Updated 2026-12-31T17:49Z.
 
 - 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
@@ -23,4 +23,4 @@ Updated 2026-12-31T17:39Z.
 - Security said yes to the hand-back page de874f43, and to 9b950d36, b5711141 and 41cfe0a1. Dinis is asked here for the hand-back page.
 - Next: I wait for Dinis, security and cl-2.rm.conductor.
 - My browsers answer the counting requests of a live page locally.
-- Cost today, up to 15:28Z: about 15.21 USD, an estimate of get_session. No paid tool.
+- Cost on 31 December, at 17:48Z: 25.89 USD, an estimate of get_session, and 298532 tokens in use. 21 commits, pushed to dev of this repository, none to a live site. No paid tool.

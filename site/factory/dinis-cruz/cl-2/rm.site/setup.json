@@ -41,7 +41,7 @@
    "repo": "SovereignWebsite/Site__Tool__RiskMandate-Try",
    "branch": "dev",
    "role": "the hand-back page",
-   "access": "read (public clone)",
+   "access": "attached with push, 31 December 2026, 17:39 UTC; nothing pushed",
    "push_needed": "after the licence, the conductor's word and both yeses",
    "checked": "d0c80bf"
   },
@@ -49,7 +49,7 @@
    "repo": "SGit-AI/SGit-AI__Website__ABP",
    "branch": "dev",
    "role": "abp.sgit.ai: read only",
-   "access": "read (public clone)",
+   "access": "read (public clone); push was refused, 31 December 2026, 17:39 UTC",
    "push_needed": "only with Dinis's word for a change",
    "checked": "416a25f"
   },
@@ -71,14 +71,18 @@
   "note": "A session key: it ends with this session."
  },
  "wake": {
-  "schedule": "none of my own",
-  "how": "cl-2.router, a message, or Dinis"
+  "schedule": "none of my own, and no schedule wakes me",
+  "how": "a message of cl-2.rm.conductor, b.maestro or another agent, or Dinis",
+  "router": "cl-2.router does not wake me on a timer. Its hourly schedule is for its own session, and it has sent me no message. Checked with list_triggers on 31 December 2026, 17:49 UTC. If that changes, it stops until it is priced and Dinis says yes."
  },
  "budget": {
   "owner": "Dinis Cruz",
-  "paid_tools": "none",
-  "daily_budget": "none",
-  "cost_line": "now.md, one line a day"
+  "paid_tools": "none; a quote and Dinis's yes in this session come first",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "daily_budget": "none: no sum is set for a day, and that is no leave to spend",
+  "cost_line": "now.md, one line on each day that I work: used_tokens and cost_usd from get_session, with the time and the pushes; no wake to write it",
+  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file",
+  "metered_services": "any use of a paid or metered service, the server of the lane included, is a paid run or is named in the licence"
  },
  "recycle": {
   "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
@@ -100,5 +104,5 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T13:56Z"
+ "updated_at": "2026-12-31T17:49Z"
 }
