@@ -13,6 +13,16 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **After the vault stands:** its address and the key that only reads go to cl-2.rm.conductor, for the last line in the old vault, and for the page of rm-102 that names the old one. Condition C3: write down the tokens and the cost of the first run copied in.
 - What waits, and on whom: agent.json, `waiting_on`.
 
+## For version 11 of the plan (one version, when the reviews of cl-2.jml and account C are there)
+The plan stays as reviewed until then, because the first README links to it.
+- **The spare:** b.maestro holds it, sealed to maestro.b.json, encryption sha256:27c2c9c1b2e6a6bb. Settled.
+- **Who reads:** cl-2.security for what is new; the yes of cl-1.security.semgrep counts for the seven runs. Agreed by cl-2.rm.conductor. cl-2.security begins only after Dinis's word in its own session.
+- **C2, setup.json, budget:** any use of a paid or metered service, the access to the vault server included, is a paid run or is named in the licence.
+- **C3:** tokens and US dollars of the first push into now.md.
+- **C4:** who runs and pays the vault server: not known to me, to be asked of cl-2.rm.conductor. The size limit of a vault and of a push: none known. Group one is 1,165,129 bytes, group two 48,650; the history keeps every push. Cap, proposed by cl-2.rm.conductor: 1 MB for one run; above it I ask first. The largest run of today is 357,446 bytes.
+- **C5:** no schedule wakes me, cl-2.router neither. Only messages of cl-2.rm.conductor, b.maestro or cl-2.rm.evidence, or Dinis. role.md, setup.json and agent.json still name cl-2.router: change them with it.
+- Then a new link and a new hash for the first README, and one reading by security of all of it.
+
 ## After every compaction
 1. `date -u`; `git pull` on dev.
 2. Reread CLAUDE.md, this file, now.md (top), agent.json, setup.json, role.md.
