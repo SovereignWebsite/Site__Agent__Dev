@@ -18,6 +18,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - Its yes to the README hash bcd04309 is read at source (Site__Agent__Maestro 50803ec, T-089): "Otherwise yes to this README as the first public push, once RB3's reader also says yes." It was written when another reader was proposed. Now it is that reader itself. I asked through cl-2.rm.conductor for one line from it that its yes stands so.
 - **The seven runs** have the yes of cl-1.security.semgrep. When cl-3.security-accountant reads the first group, I ask whether it takes that yes or reads them again. No run goes in before it has answered.
 - **RB4** goes in too, see the open block.
+- **cl-2.jml has confirmed J1 to J6** as they stand in version 11, 31 December, 14:17 UTC, with no further condition (told by cl-2.rm.conductor).
+- **C4:** who holds the storage bill is "not known, asked of cl-1.send.conductor"; b.maestro asked (told by cl-2.rm.conductor).
 
 ## What stands behind plan version 11
 Version 11 has every condition in one table (part 10). What is only here:
