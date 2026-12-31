@@ -1,0 +1,54 @@
+{
+ "agent": "cl-2.rm.picture@dinis",
+ "name": "cl-2.rm.picture",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "The pictures of the RiskMandate cell, and the programs that make them",
+ "session": "https://claude.ai/code/session_01Kw9UwFYPC39S4RxMTqY4Vo",
+ "started": "2026-12-31T13:48Z",
+ "started_by": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "follows": "cl-1.rm.picture@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.rm.conductor@dinis",
+ "key": {
+  "file": "site/keys/cl-2.rm.picture.json",
+  "commit": "22f0ba5",
+  "fingerprint": "sha256:622cb24493a1c41b",
+  "signing_fingerprint": "sha256:3391d210f1df5d41",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Set up. The hand-over is checked line by line: handover-check.md. Nothing goes to a live site from here.",
+ "waiting_on": [
+  {
+   "what": "my licence",
+   "who": "b.maestro, through cl-2.rm.conductor",
+   "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "kind 9 of the picture skill, for the first real picture (rm-30)",
+   "who": "cl-1.send.skill, after Dinis's yes to the first push of that skill",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "a first real answer in an app, before any picture is changed (rm-117, rm-167, rm-168)",
+   "who": "cl-2.rm.evidence",
+   "since": "2026-12-31"
+  },
+  {
+   "what": "which key signs, and who holds it (rm-12)",
+   "who": "Dinis Cruz, with the question of the skills",
+   "since": "2026-12-30"
+  },
+  {
+   "what": "who reads what comes in through the contact form (rm-11, asked in rm-162)",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30"
+  }
+ ],
+ "updated": "2026-12-31T13:54Z"
+}

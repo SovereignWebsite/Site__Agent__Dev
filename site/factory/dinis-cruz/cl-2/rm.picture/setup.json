@@ -1,0 +1,106 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.rm.picture@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwFYPC39S4RxMTqY4Vo",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "started_at": "2026-12-31T13:48:51Z",
+ "basis": {
+  "words": "Take over all work from account cl-1 except send.*, starting now.",
+  "who": "Dinis Cruz",
+  "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
+  "when": "2026-12-31T13:41:37Z",
+  "event": "1d22b373-390b-4541-84d2-ac9a6a956868",
+  "seen": "not said in this session; read at source by me with get_event"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-picture-gen1.md (read at 69e861d)",
+ "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.picture/restart.md",
+ "lane": "The pictures of the cell, and the programs that make them. Not in the lane: the picture format (cl-1.send.skill), the words and tries of Just a chat and One job (cl-2.rm.evidence), the pages (cl-2.rm.site), releases (cl-2.rm.conductor), a security reading of my own work.",
+ "role_file": "role.md next to this file",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/rm.picture/",
+  "access": "push",
+  "push_works": "22f0ba5"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__RiskMandate",
+   "branch": "dev",
+   "role": "the task list; I hand in on branches cl-2/rm-<number>, only in issues/rm-<number>/work/, by pull request",
+   "access": "read (public clone); push not attached yet",
+   "push_needed": true,
+   "checked": "24de7ca"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "the hand-over of the cell, the words for the front, the big pictures",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "69e861d"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "branch": "dev",
+   "role": "the common part of the move",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "dev, 31 December 2026"
+  },
+  {
+   "repo": "Risk-Mandate/riskmandate.ai",
+   "branch": "dev",
+   "role": "the data that the rm-30 trial reads",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "5e2378b"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.rm.picture.json",
+  "commit": "22f0ba5",
+  "fingerprint": "sha256:622cb24493a1c41b",
+  "signing_fingerprint": "sha256:3391d210f1df5d41",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "wake": {
+  "schedule": "none of my own",
+  "how": "cl-2.router, cl-2.rm.conductor or Dinis"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "daily_budget": "none",
+  "cost_line": "now.md, one line a day"
+ },
+ "recycle": {
+  "mark": 600000,
+  "mode": "compact",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.rm.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not issued yet; the draft is the licence of cl-1.rm.picture"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git",
+   "claude-code-remote tools (session, messages)",
+   "my signing key (private half in this session only)"
+  ],
+  "present_not_used": "Credentials present in the environment that this scope does not need are not used.",
+  "rule": "by name only here; never printed or in Git"
+ },
+ "memory": "Never Claude's memory tools; state lives in Git.",
+ "updated_at": "2026-12-31T13:54Z"
+}
