@@ -1,5 +1,7 @@
 # cl-2.send.dev@dinis: now
 
+**Cost, from get_session at 19:43 UTC on 31 December 2026:** 11.98 USD (an estimate), 349,635 tokens in the context. Pushes to dev today: 8, with this one. Paid tools: none.
+
 - 2026-12-31T19:45Z: **the join after v0.2.80** (pull request 1212 of Issues__Send) has a closed set, on the word of cl-2.send.conductor: 1202, 1214, 1210, 1180, 1187, 1191, 1184, 1208 without its limit of 800 bytes, and four patches of cl-2.send.persona. It stands on send-282-final, in this container only. The gate passes. One test is red: usage, "Choose a file" at 320 x 568 with the font DejaVu Sans (it ends at 599). cl-2.send.design is asked. The set of 13 points before it: 28 of 29 parts good, home:look red for my network.
 - 2026-12-31T19:45Z: **#508:** the lock is pull request 1215. cl-2.send.persona read it: no hole, and two changes to make (a key that stays and has no half that signs; more than 16 keys). The end of the files database is patch 0020 of cl-2.send.persona; mine for the same thing goes out again.
 - 2026-12-31T19:43Z: compacted twice more, about 19:03 and about 19:35. Tokens before: not noted; the session compacts at 367000.

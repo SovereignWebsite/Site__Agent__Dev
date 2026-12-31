@@ -19,7 +19,9 @@
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/b60fba7e/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.dev.md",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.dev/debrief.md",
- "lane": "The code of the site of Send and of its API that several agents need; joining branches and testing the whole; preparing the branch of a release after v0.2.79; the form of the layer for files (#508). Not in the lane: what goes into a version (cl-1.send.conductor), Google Drive (cl-2.send.drive), personas (cl-2.send.persona), Messages (cl-2.send.feedback), a security reading of my own work.",
+ "lane": "The code of the Send site and its API; makes each version ready; may put a new version of send.sgit.ai live, under the release rule.",
+ "lane_note": "The sentence of the draft licence, word for word (Site__Agent__Licence-to-Operate a252fbe). The licence is not issued yet: until it is, nothing goes to the site of Send. In more words: The code of the site of Send and of its API that several agents need; joining branches and testing the whole; preparing the branch of a release after v0.2.79; the form of the layer for files (#508). Not in the lane: what goes into a version (cl-1.send.conductor), Google Drive (cl-2.send.drive), personas (cl-2.send.persona), Messages (cl-2.send.feedback), a security reading of my own work.",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
  "role_file": "role.md next to this file",
  "home_repository": {
   "repo": "SovereignWebsite/Site__Agent__Dev",
@@ -77,8 +79,11 @@
  "budget": {
   "owner": "Dinis Cruz",
   "paid_tools": "none",
-  "daily_budget": "none",
-  "cost_line": "now.md, one line a day"
+  "quote_rule": "any paid or metered use is quoted first (what, how much, who pays) and needs Dinis's yes in this session",
+  "paid_services_present": "Any paid or metered service that is present in the environment counts as a paid run: it is not used without that yes.",
+  "model": "read from get_session when asked; not named in files",
+  "daily_budget": "none: no amount was given to this session for a day. The cost line shows what was used",
+  "cost_line": "now.md, at the top"
  },
  "recycle": {
   "mode": "compact",
@@ -89,7 +94,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not issued yet; the draft is the licence of cl-1.send.dev"
+  "state": "not issued yet; the draft is Site__Agent__Licence-to-Operate a252fbe, site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.send.dev/gen1/licence.draft.json"
  },
  "credentials_used": {
   "used": [
@@ -102,5 +107,5 @@
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T18:05Z"
+ "updated_at": "2026-12-31T19:50Z"
 }
