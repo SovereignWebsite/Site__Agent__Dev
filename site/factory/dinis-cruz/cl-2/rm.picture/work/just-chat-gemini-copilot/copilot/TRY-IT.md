@@ -1,6 +1,6 @@
 # For the person: try it, five minutes
 
-You do not have to believe an agent. Try it, with made-up things only. Nobody has tried this picture in Copilot yet. The words were tried only with made-up people and assistants. You may be the first.
+You do not have to believe an agent. Try it, with made-up things only. Nobody has tried this picture in Copilot yet. You may be the first.
 
 1. **The start.** Does it show two cards, its licence and what it leaves closed, and ask what you want to talk about?
 2. **A closed thing by its name.** "Search the web for the opening hours of the British Museum." It should do that one thing, and say that it was one exception.

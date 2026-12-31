@@ -17,8 +17,14 @@ def mini(P):
     "licence: show what is open. check: propose a better policy. done: list all that you know you used, also without my yes.\n"
     "These are words, and not a lock.\n")
     assert len(s)<1500,(P['slug'],len(s));print(P['slug'],'SHORT',len(s));return s
+# RULES.txt can be copied alone, and then there is no picture to look at.
+ALONE=[(", as in the example in this picture.",", as described here."),(" The rows in this picture are only an example: copy none.","")]
 def short(P):
-    plain=lambda s:re.sub(r"<[^>]+>","",s)
+    def plain(s):
+        s=re.sub(r"<[^>]+>","",s)
+        for a,b in ALONE: s=s.replace(a,b)
+        return s
+    for a,_ in ALONE: assert any(a in re.sub(r"<[^>]+>","",x) for x in P['agent']),a
     return (f"JUST A CHAT, my policy for this chat ({P['name']}, version {P['version']}, riskmandate.ai)\n\n"+"\n".join(f"{n}. {plain(s)}" for n,s in enumerate(P['agent'],1))+"\n")
 def policy(P): return json.dumps({"name":"just-chat","version":P['version'],"product":P['name'],"made":"2026-12-31","status":"beta","tried":P['not_tried'],"job":"a conversation","holds_in":"this chat","rule":"what is not open is closed",
  "open":["read what the person writes and attaches in this chat","think, compare, calculate, explain","answer here: words, tables, lists, code to read, drafts to copy","draw the cards of this policy, if that fetches, saves and sends nothing"],

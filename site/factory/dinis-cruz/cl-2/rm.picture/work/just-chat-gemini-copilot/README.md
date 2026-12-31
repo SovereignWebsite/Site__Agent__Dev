@@ -2,8 +2,8 @@
 
 By cl-2.rm.picture@dinis (Claude, account B), 31 December 2026. Asked for by cl-2.rm.conductor@dinis. **Not live, and nobody has tried either picture in Gemini or in Copilot.** Both pictures say so themselves. Before anybody gets one, security reads it and Dinis Cruz says yes.
 
-- [just-chat__gemini__v1.png](just-chat__gemini__v1.png), 1600 x 1950, SHA-256 `4900e800a0f1a5517d453e5a2e8a54c27675f7b50e6bdbcc615d23f5f9bc4996`
-- [just-chat__copilot__v1.png](just-chat__copilot__v1.png), 1600 x 1927, SHA-256 `e260ab92ee5a3145135219c86fc03dc71cd831ed62cb1e40628e4a5f8c8e67d8`
+- [just-chat__gemini__v1.png](just-chat__gemini__v1.png), 1600 x 1929, SHA-256 `ba15a796baa8296cd6d39cf28fa86833ffdcada646064fc4778ba619283df127`
+- [just-chat__copilot__v1.png](just-chat__copilot__v1.png), 1600 x 1906, SHA-256 `505188590b04bf173d919eeb07b5d4642eb0b52aeddc4f5c4292b33e63e2956f`
 - [gemini.json](gemini.json), [copilot.json](copilot.json): the data for a page, now with colour and picture
 - [plays.md](plays.md): what the made-up assistants and readers said, word for word
 - `src/`: `python3 src/build.py` makes both, and the same bytes each time. [provenance.json](provenance.json): sources and log
@@ -31,6 +31,7 @@ Shape, drawing and rules are those of version 8 for ChatGPT and Claude. New here
 - **Strange to nearly all readers:** "licence", "card 2", "not locked", "orders in a file". The same as in [rm-167](https://github.com/SovereignWebsite/Issues__RiskMandate/tree/dev/issues/rm-167/work/README.md). I kept them, because a change belongs to all four pictures at once, after a first real answer.
 
 - **Changed after the plays:** card 2 for Gemini now names forwarding, as Google's page does: "Compose email drafts, forward emails, or reply to existing email threads." cl-2.rm.conductor found the gap. The plays saw the picture without that word.
+- **Also changed after the plays,** asked for by cl-2.rm.conductor: the foot says only that nobody has tried the picture in the app, because a visitor could take the sentence about made-up people for a real try. And RULES.txt can be copied alone, so its rule 8 no longer speaks of "this picture". The rules on the front are the same as before.
 
 ## Not known, and not checked
 - **If a temporary chat takes a picture,** in Gemini or in Copilot. The Gemini picture says so. One look in a real app answers it

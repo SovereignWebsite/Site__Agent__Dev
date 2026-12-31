@@ -33,6 +33,6 @@ Offer the five parts as one text that they can copy to the people who make this 
 
 ## What we know we do not know
 - The list of closed things comes from the pages of your maker about the app since 18 August 2026, read on 31 December 2026, and not from you. So it is a first one, and it surely misses some.
-- Nobody has tried this picture in Copilot yet. The words were tried only with made-up people and assistants.
+- Nobody has tried this picture in Copilot yet.
 - The free one and the paid ones differ much. We do not know if the free one can open mail or cloud files.
 - We do not know how long you keep to this policy in a long talk.

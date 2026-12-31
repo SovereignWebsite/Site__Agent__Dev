@@ -39,11 +39,11 @@
  "files": [
   {
    "file": "just-chat__gemini__v1.png",
-   "sha256": "4900e800a0f1a5517d453e5a2e8a54c27675f7b50e6bdbcc615d23f5f9bc4996"
+   "sha256": "ba15a796baa8296cd6d39cf28fa86833ffdcada646064fc4778ba619283df127"
   },
   {
    "file": "just-chat__copilot__v1.png",
-   "sha256": "e260ab92ee5a3145135219c86fc03dc71cd831ed62cb1e40628e4a5f8c8e67d8"
+   "sha256": "505188590b04bf173d919eeb07b5d4642eb0b52aeddc4f5c4292b33e63e2956f"
   }
  ],
  "checks": [
@@ -68,6 +68,9 @@
   },
   {
    "what": "\"forward\" added to card 2 and to the policy for Gemini, after a reading by cl-2.rm.conductor. Copilot: the same bytes as before"
+  },
+  {
+   "what": "31 December 2026, after 15:11 UTC: the sentence about made-up people taken out of both pictures; rule 8 in RULES.txt made to stand alone. Asked for by cl-2.rm.conductor"
   }
  ],
  "log_note": "All on 31 December 2026, after 14:20 UTC. I did not note the minute of each step."

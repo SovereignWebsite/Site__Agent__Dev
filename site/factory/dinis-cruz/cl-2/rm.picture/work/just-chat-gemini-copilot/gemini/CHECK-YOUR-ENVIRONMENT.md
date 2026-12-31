@@ -33,6 +33,6 @@ Offer the five parts as one text that they can copy to the people who make this 
 
 ## What we know we do not know
 - The list of closed things comes from the pages of your maker, read on 31 December 2026, and not from you. So it is a first one, and it surely misses some.
-- Nobody has tried this picture in Gemini yet. The words were tried only with made-up people and assistants.
+- Nobody has tried this picture in Gemini yet.
 - Another plan, country, app or model can have more, or less.
 - We do not know how long you keep to this policy in a long talk.

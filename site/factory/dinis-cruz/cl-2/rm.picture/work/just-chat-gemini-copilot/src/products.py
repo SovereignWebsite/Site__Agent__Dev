@@ -14,7 +14,7 @@ def agent(ex, where): return [
  "<b>“licence”:</b> both cards, as they are now. <b>“check”:</b> what is here that this policy misses or gets wrong, which real switch would hold better, and up to five changes to paste (now, better, because). You propose, they decide. <b>“done”:</b> all that you know you used, what you used without a yes, and what the app may have done that you cannot see.",
 ]
 MAIL="With a tool that sends mail: “Sending mail: still switched on. I just won't use it here.” With a tool that only reads mail: “Reading your mail: still switched on. I just won't use it here. Sending mail: I do not see it here.” With no tool for mail: “Mail: I do not see it in this chat. In another chat it may be there.”"
-NOT_TRIED="Nobody has tried this picture in {0} yet. The words were tried only with made-up people and assistants."
+NOT_TRIED="Nobody has tried this picture in {0} yet."
 COMMON=[
  ("Other chats and memory","Do not look up, use or save anything about the person from outside this chat"),
  ("The web","No search, no opening of pages"),
