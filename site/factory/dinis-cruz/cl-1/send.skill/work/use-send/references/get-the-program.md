@@ -1,11 +1,11 @@
-# Get the program, once
+# Get send.mjs, once
 
-Ask your user first. Say: "I would get the program of SGit Send from its public repository, about 6 MB, at release v0.2.45, and check it. It runs on this computer and uses no network after that. May I?"
+Ask your user first. Say: "I would get the program of SGit Send from its public repository, about 10 MB, at release v0.2.73, and check it. It runs on this computer and uses no network after that. May I?"
 
 In a folder of your own, outside any git repository:
 
 ```
-git clone --depth 1 --branch v0.2.45 \
+git clone --depth 1 --branch v0.2.73 \
     --filter=blob:none --sparse \
     https://github.com/SGit-AI/SGit-AI__Website__Send \
     send-site
@@ -22,10 +22,10 @@ git -C send-site rev-parse \
 The last command has to say exactly these four lines, in this order:
 
 ```
-645a5da2f807e83114157fc5326303f4770f1ae4
-51c739cb52b3ce16b703baf12d1aba516e9f582f
+23f8ccf9feff7ec08562009506d1974767ce1937
+e31c094513e4876959e9146cbdfbeda6c823fa76
 f265c4016933457bd8bb570a0339884121a6a4ec
-1ea76de68aae7fdea589b274955fb0eff8e2b24b
+93087a0118267dab10f6ea0f0f3091369b83a571
 ```
 
 **Another line? Stop, run nothing, and tell your user.** git works these numbers out from the files that it got. So when they fit, the files are exactly those of the release that this skill was written for. They do not show that the code is good.

@@ -4,36 +4,32 @@ It never has to stand in the chat. You give your user a picture of your public k
 
 **First: do you need it at all?** An access of your own, a login that a person does, or a place for secrets that your system has already are better. If you do need it, ask for a key made just for this, that can do little and that your user can take back.
 
-`LETTERS` is the whole path of letters.mjs. It is in the same folder as send.mjs, and came with it.
-
-**1. Make a key,** after your user's yes. Stand in a folder of your own, outside any git repository: letters.mjs does not check that.
+**1. Make a persona,** after your user's yes, in a folder of your own:
 
 ```
-node LETTERS key agent "The agent of Ana"
+node SEND persona new "The agent of Ana" \
+    --to /whole/path/agent.txt --card agent-card.png
 ```
 
-It makes the folder `agent`, with `key.json`, which is private (rule 4), and `my-key.png`, which you give away. **Never commit, copy or upload the folder `agent`.** `end`, in step 5, destroys the key in it.
+`agent.txt` is private (rule 4): never commit, copy or upload it. `agent-card.png` you give away.
 
-**2. Give your user `my-key.png`,** and say:
+**2. Give your user `agent-card.png`,** and say:
 
-"Please do not write the key here. Save this picture. Type send.sgit.ai/open/ in your browser and choose the picture there. Press 'Write a letter', put the key in as the message, press 'Make the letter', save the picture, and give it to me here, as a file. I will have the key then, and I do not print it."
+"Please do not write the key here. Save this picture. Type send.sgit.ai/use-cases/for-one-person/ in your browser, and drop it in the field 'the picture with their public key'. Write the key in the field for the secret, save the picture that you get, and give it to me here, as a file. I will have the key then, and I do not print it."
 
-Whoever can change this chat could put another card in its place. For something that matters, your user says so, and does it in another way.
+Whoever can change this chat could put another card in its place. For something that matters, your user compares: `node SEND what agent-card.png` gives you the long number, and the page shows them theirs. They do it by another way than this chat.
 
 **3. Open it into a file,** never onto the screen:
 
 ```
-node LETTERS open agent letter.png secret.txt
+node SEND open from-user.png --persona /whole/path/agent.txt \
+    --to secret.txt
 ```
 
-`secret.txt` is a new file that only you, on this computer, can read. The program never writes over a file: when there is one with that name, it stops. Keep it in your own folder, never in one that is synced, shared or a git repository.
+`secret.txt` is a new file that only you, on this computer, can read, and the program never writes over a file. Keep it in your own folder, never in one that is synced, shared or a git repository. It says "not signed": so it does not show who sent it. It came from your user in this chat, and that is what you know.
 
-Say what the program says about who signed, and that you have it. A name in it is only what the writer calls themselves. "CAREFUL" is for your user, before you use anything.
+**4. Use it from the file.** A program reads `secret.txt`; you do not, also not with `cat` to see whether it is right. Do not print it, do not put it on a command line, and take care that no error or log shows it. It does not work? Say so, and ask, without showing it.
 
-**4. Use it from the file.** A program reads `secret.txt`; you do not, also not with `cat` to see whether it is right. Do not print it, do not put it on a command line, and take care that no error or log shows it. Is it more than one line, or not what you asked for? Do not use it, and ask.
-
-**5. When the work is done,** offer to delete `secret.txt` and the picture, and to end the key: `node LETTERS end agent`. What was written for it can never be opened again. Remind your user to take the secret back where it was made.
+**5. When the work is done,** offer to delete `secret.txt`, the pictures and `agent.txt`. Without `agent.txt`, what was written for it can never be opened again. Remind your user to take the secret back where it was made.
 
 **What this does not do.** You, or a program that you run, can still use the secret and give it away by mistake. It keeps the secret out of the chat, and that is all.
-
-A letter holds 800 bytes. For more: your user saves the card of your persona (`references/persona.md`) as a contact on the page, by dropping it at send.sgit.ai/send/, and then chooses you at send.sgit.ai/use-cases/for-one-person/. That holds 1,500 bytes, and `node SEND open picture.png --persona FILE --to secret.txt` opens it. That page does not take a key card in its field "the picture with their public key".
