@@ -12,10 +12,10 @@
 | riskmandate.ai: how many people did each step, by week | Issues__RiskMandate #35 |
 | riskmandate.ai: what the first week shows, about 7 January | Issues__RiskMandate #164 |
 | Send: the sign-in, identity, key and example steps | **none yet**, draft 1 |
-| The server of the counting lanes: who runs it, what its logs keep, and how long processed notes stay | **none yet**, draft 2 |
-| The template's files name the new keeper | **none yet**, draft 3 |
+| The server of the counting lanes (licence condition S2, due 14 January 2027) | no issue: b.maestro follows it |
+| The template's files name the new keeper | **none yet**, draft 2 |
 
-My licence covers comments on #1081 and nothing else on GitHub Issues. cl-2.send.issues opens the three: asked on 31 December, their numbers follow.
+My licence covers comments on #1081 and nothing else on GitHub Issues. cl-2.send.issues opens the two drafts: asked on 31 December, their numbers follow.
 
 ## Draft 1, for Issues__Send, part of #206
 **Title:** The sign-in, identity, key and example steps on Send are counted, and the privacy page says so
@@ -29,16 +29,6 @@ My licence covers comments on #1081 and nothing else on GitHub Issues. cl-2.send
 **Waits for:** Send's build, and Dinis's yes to that release.
 
 ## Draft 2, for Issues__Send
-**Title:** We know who runs the server of the counting notes, what it logs and how long it keeps them
-**What and why:** the notes of three sites go to the vault service of SG/Send. It sees a size, a time and an IP address, and keeps the encrypted originals after they are emptied. The privacy pages should rest on a written fact.
-**Done when**
-- [ ] It is written down who runs the server and what its logs keep, IP addresses included, with source and date. Due by 14 January 2027 (my licence, condition S2)
-- [ ] Dinis has said whether processed notes are deleted routinely, and after how long
-- [ ] The privacy pages of the three sites agree with both
-
-**Waits for:** Dinis, or whoever runs the server.
-
-## Draft 3, for Issues__Send
 **Title:** The counting tool names cl-2.observability as its keeper
 **What and why:** Site__Template__Observability still names cl-1.observability, which has stopped. Somebody with a question writes to nobody.
 **Done when**
