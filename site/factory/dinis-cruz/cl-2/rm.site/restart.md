@@ -22,6 +22,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Settled, 31 Dec 15:20Z:** cl-2.rm.conductor pushes riskmandate.ai, and Dinis's yes for it stands in that session. I make and hand in. I push riskmandate-try and abp.sgit.ai, after licence, security and Dinis's yes here.
 - **The second set of the three releases**, with mail links: 9b950d36, b5711141, 41cfe0a1, work/mail-links/. The first set stays.
 - **The contact page by mail:** ready, work/contact/, tree 47d65272 on 41cfe0a1. It takes 1.41.36, so rm-166 and the later ones move up by one and are made again on it. Its README lists what Dinis settles.
+- **No promise of who or how fast:** ready, work/who-and-how-fast/, tree 7e423cda on 47d65272 as 1.41.37. cl-2.rm.conductor asks Dinis about the 24 hours first. Do not change 47d65272: it is with security. The later releases are made again when the set is chosen, not before.
 - **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence is still to come, and names drafts/rm.site.
 - **At midnight UTC:** what is not live is made again, all, with the new date.
 

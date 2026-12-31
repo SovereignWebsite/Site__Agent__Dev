@@ -1,0 +1,1650 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 6b1c58ce..802906b2 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -3 +3 @@ name        = "riskmandate-ai"
+-version     = "v1.41.36"
++version     = "v1.41.37"
+diff --git a/riskmandate_ai/version b/riskmandate_ai/version
+index 57de1651..6b188d16 100644
+--- a/riskmandate_ai/version
++++ b/riskmandate_ai/version
+@@ -1 +1 @@
+-v1.41.36
++v1.41.37
+diff --git a/scripts/site/build-agents.mjs b/scripts/site/build-agents.mjs
+index 0c2c3e18..b1fb8fa0 100644
+--- a/scripts/site/build-agents.mjs
++++ b/scripts/site/build-agents.mjs
+@@ -66 +66 @@ const body = `
+-    <p class="sub">riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: <strong>one identity, <code>${esc(ident.address)}</code></strong>, which is a monitored mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at <a href="/.well-known/sgit-agents.json">/.well-known/sgit-agents.json</a>; this page is built from it, so the two say the same thing.</p>
++    <p class="sub">riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: <strong>one identity, <code>${esc(ident.address)}</code></strong>, which is a mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at <a href="/.well-known/sgit-agents.json">/.well-known/sgit-agents.json</a>; this page is built from it, so the two say the same thing.</p>
+@@ -88 +88 @@ const body = `
+-      <p class="ag-note"><strong>What a message to the mailbox meets.</strong> A person reads it, or the reader files it and a person decides. Nothing is answered by an agent without a draft a person can see, and nothing is sent to anyone the account is not allowed to write to. Replies come from the same address.</p>
++      <p class="ag-note"><strong>What a message to the mailbox meets.</strong> Who can read it, and how long we keep it, is on <a href="/privacy.html#writing">the privacy page</a>. We do not promise a time for an answer.</p>
+@@ -115 +115 @@ const body = `
+-      <p class="ag-note"><strong>Behind it.</strong> The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with <code>sgit pki decrypt</code> and marked processed. The vault is drained ${esc(ident.inbox.drained)}.</p>
++      <p class="ag-note"><strong>Behind it.</strong> The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with <code>sgit pki decrypt</code> and marked processed. <strong>On 31 December 2026, as far as we know, nobody empties these lanes.</strong> Until this page says something else, please write by email.</p>
+@@ -158 +158 @@ const title = 'RiskMandate — Agents: the contact file, the mailbox and the lan
+-const desc  = 'How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a monitored mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.';
++const desc  = 'How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.';
+diff --git a/site/.well-known/agent-content.json b/site/.well-known/agent-content.json
+index ff4d0428..96f8f1c2 100644
+--- a/site/.well-known/agent-content.json
++++ b/site/.well-known/agent-content.json
+@@ -10 +10 @@
+-    "version": "1.41.36"
++    "version": "1.41.37"
+@@ -1053 +1053 @@
+-  "generated": "v1.41.36"
++  "generated": "v1.41.37"
+diff --git a/site/about.html b/site/about.html
+index 09ed7265..4f589211 100644
+--- a/site/about.html
++++ b/site/about.html
+@@ -216 +216 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-reviewed.html b/site/abp-reviewed.html
+index 564270bc..c1db3872 100644
+--- a/site/abp-reviewed.html
++++ b/site/abp-reviewed.html
+@@ -175 +175 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -234,3 +234,3 @@ rm-menu{display:contents}
+-            <h3>A person replies within a day</h3>
+-            <p>Not an automated mail: a reply from the reviewer or from us, naming who will run it, proposing two half-hour slots, and asking one question &mdash; which agent, in which deployment. If the reviewer you chose cannot take it, you are told before anything else happens.</p>
+-            <span class="rw-who"><b>Us</b> &middot; within 24 hours of your first message &middot; <a href="pricing.html">the commitment, written down</a></span>
++            <h3>You agree the two sessions with us</h3>
++            <p>By email: who will run it, two half-hour slots, and one question &mdash; which agent, in which deployment. If the reviewer you chose cannot take it, you are told before anything else happens.</p>
++            <span class="rw-who"><b>You and us</b> &middot; by mail</span>
+@@ -323 +322,0 @@ rm-menu{display:contents}
+-          <tr><td>First reply</td><td>Within 24 hours of your first message, from a person</td><td><a href="pricing.html">pricing.html</a>, this site</td></tr>
+diff --git a/site/abp-reviewed.md b/site/abp-reviewed.md
+index 1b0c03db..ae7a20e3 100644
+--- a/site/abp-reviewed.md
++++ b/site/abp-reviewed.md
+@@ -31 +31 @@ It starts with a conversation, because no payment link has been issued yet. £30
+-### A person replies within a day
++### You agree the two sessions with us
+@@ -33 +33 @@ It starts with a conversation, because no payment link has been issued yet. £30
+-Not an automated mail: a reply from the reviewer or from us, naming who will run it, proposing two half-hour slots, and asking one question — which agent, in which deployment. If the reviewer you chose cannot take it, you are told before anything else happens.
++By email: who will run it, two half-hour slots, and one question — which agent, in which deployment. If the reviewer you chose cannot take it, you are told before anything else happens.
+@@ -77 +76,0 @@ A file committed to your vault carrying the professional's name and the day they
+-| First reply | Within 24 hours of your first message, from a person | [pricing.html](pricing.html), this site |
+diff --git a/site/abp-vault-browser-extension.html b/site/abp-vault-browser-extension.html
+index 9ba7514e..29e2bb5e 100644
+--- a/site/abp-vault-browser-extension.html
++++ b/site/abp-vault-browser-extension.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-chatgpt-web.html b/site/abp-vault-chatgpt-web.html
+index e8256596..cb126253 100644
+--- a/site/abp-vault-chatgpt-web.html
++++ b/site/abp-vault-chatgpt-web.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-code-cli-confirmations-off.html b/site/abp-vault-claude-code-cli-confirmations-off.html
+index 5b186e97..035d30a1 100644
+--- a/site/abp-vault-claude-code-cli-confirmations-off.html
++++ b/site/abp-vault-claude-code-cli-confirmations-off.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-code-cli.html b/site/abp-vault-claude-code-cli.html
+index 18ab70c4..18da9ef6 100644
+--- a/site/abp-vault-claude-code-cli.html
++++ b/site/abp-vault-claude-code-cli.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-code-web.html b/site/abp-vault-claude-code-web.html
+index 9ee360fb..a6707089 100644
+--- a/site/abp-vault-claude-code-web.html
++++ b/site/abp-vault-claude-code-web.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-desktop.html b/site/abp-vault-claude-desktop.html
+index 5095629f..6b44ad2a 100644
+--- a/site/abp-vault-claude-desktop.html
++++ b/site/abp-vault-claude-desktop.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-gmail-connector.html b/site/abp-vault-claude-gmail-connector.html
+index 19647cba..5ce4fb69 100644
+--- a/site/abp-vault-claude-gmail-connector.html
++++ b/site/abp-vault-claude-gmail-connector.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-m365-connector.html b/site/abp-vault-claude-m365-connector.html
+index 7395b62a..2ce2c7a9 100644
+--- a/site/abp-vault-claude-m365-connector.html
++++ b/site/abp-vault-claude-m365-connector.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-claude-web-connectors.html b/site/abp-vault-claude-web-connectors.html
+index ac19bd74..65ca134f 100644
+--- a/site/abp-vault-claude-web-connectors.html
++++ b/site/abp-vault-claude-web-connectors.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-dropbox-mcp.html b/site/abp-vault-dropbox-mcp.html
+index 74882714..1344bdb9 100644
+--- a/site/abp-vault-dropbox-mcp.html
++++ b/site/abp-vault-dropbox-mcp.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-github-actions.html b/site/abp-vault-github-actions.html
+index 6eb84d3c..7ead6a23 100644
+--- a/site/abp-vault-github-actions.html
++++ b/site/abp-vault-github-actions.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-gmail-readonly.html b/site/abp-vault-gmail-readonly.html
+index f4c9ac27..9db21512 100644
+--- a/site/abp-vault-gmail-readonly.html
++++ b/site/abp-vault-gmail-readonly.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-google-drive-readonly.html b/site/abp-vault-google-drive-readonly.html
+index c2ca8d5d..acf09602 100644
+--- a/site/abp-vault-google-drive-readonly.html
++++ b/site/abp-vault-google-drive-readonly.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-google-workspace-mcp.html b/site/abp-vault-google-workspace-mcp.html
+index 1e652b25..1829d7bc 100644
+--- a/site/abp-vault-google-workspace-mcp.html
++++ b/site/abp-vault-google-workspace-mcp.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-n8n-owner-api-key.html b/site/abp-vault-n8n-owner-api-key.html
+index 48a24fdb..a44eabdf 100644
+--- a/site/abp-vault-n8n-owner-api-key.html
++++ b/site/abp-vault-n8n-owner-api-key.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp-vault-scheduled-job.html b/site/abp-vault-scheduled-job.html
+index b4a83c0f..d9e20858 100644
+--- a/site/abp-vault-scheduled-job.html
++++ b/site/abp-vault-scheduled-job.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/abp.html b/site/abp.html
+index 7292379a..a96cfcec 100644
+--- a/site/abp.html
++++ b/site/abp.html
+@@ -213 +213 @@ table.m .no{color:var(--faint)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/acceptable.html b/site/acceptable.html
+index 595146ee..ec0f92b0 100644
+--- a/site/acceptable.html
++++ b/site/acceptable.html
+@@ -281 +281 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/acceptance.html b/site/acceptance.html
+index fcba9842..7640322e 100644
+--- a/site/acceptance.html
++++ b/site/acceptance.html
+@@ -330 +330 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/admin/index.html b/site/admin/index.html
+index b05cebeb..93573ca4 100644
+--- a/site/admin/index.html
++++ b/site/admin/index.html
+@@ -40 +40 @@
+-  <div class="tile r4"><b>192</b><span>releases</span><em>8 Lab editions</em></div>
++  <div class="tile r4"><b>193</b><span>releases</span><em>8 Lab editions</em></div>
+diff --git a/site/admin/index.md b/site/admin/index.md
+index 423cc3f2..b517c1dc 100644
+--- a/site/admin/index.md
++++ b/site/admin/index.md
+@@ -20 +20 @@
+-**192**releases*8 Lab editions*
++**193**releases*8 Lab editions*
+diff --git a/site/admin/records/index.html b/site/admin/records/index.html
+index 3344e671..78c89880 100644
+--- a/site/admin/records/index.html
++++ b/site/admin/records/index.html
+@@ -30 +30 @@
+-<div class="page-head"><div><h1>Everything the site keeps, and where it is kept</h1><p><strong>192 releases, 42 registered items, 8 Lab editions, 17 vaults.</strong> Append-only, every one.</p></div></div>
++<div class="page-head"><div><h1>Everything the site keeps, and where it is kept</h1><p><strong>193 releases, 42 registered items, 8 Lab editions, 17 vaults.</strong> Append-only, every one.</p></div></div>
+diff --git a/site/after-payment.html b/site/after-payment.html
+index ff24517e..9d92e2b2 100644
+--- a/site/after-payment.html
++++ b/site/after-payment.html
+@@ -196 +196 @@ table.t td.n{font-family:var(--mono);font-size:12px;color:var(--faint);white-spa
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -224,3 +224,3 @@ table.t td.n{font-family:var(--mono);font-size:12px;color:var(--faint);white-spa
+-            <tr><td class="n">2 · £50 · t2</td><td class="k"><a href="paid-t2.html">paid-t2.html</a></td><td>A working vault of their own. A person follows up within 24 hours of the payment landing; the vault key comes by a separate message, never on a page.</td><td>Nothing until the follow-up; then clones the vault with the key.</td><td>A vault exists, the licence file carries their name, the public key is off it, and they have opened it with their key.</td></tr>
+-            <tr><td class="n">3 · £500 · t3</td><td class="k"><a href="paid-t3.html">paid-t3.html</a></td><td>The vault corrected for their situation. A person follows up within 24 hours; the corrected vault follows what the prompt produced.</td><td>Runs <code>MAP-A-GRANT.md</code> where the agent runs, emails back <code>grant.json</code>, <code>mandate.json</code> and the session record, with no secret in them.</td><td>The corrected mandate and the recomputed delta are committed, with the note of what changed and why beside them.</td></tr>
+-            <tr><td class="n">4 · £1,500 · t4</td><td class="k"><a href="paid-t4.html">paid-t4.html</a></td><td>Two half-hour sessions and a security professional's signature. A person follows up within 24 hours to book the first session; the vault after the second.</td><td>Emails two or three slots and who will be in the room.</td><td>Both sessions held, the record committed, the sign-off file committed with the professional's name and the date.</td></tr>
++            <tr><td class="n">2 · £50 · t2</td><td class="k"><a href="paid-t2.html">paid-t2.html</a></td><td>A working vault of their own. We follow up by email; the vault key comes by a separate message, never on a page.</td><td>Nothing until the follow-up; then clones the vault with the key.</td><td>A vault exists, the licence file carries their name, the public key is off it, and they have opened it with their key.</td></tr>
++            <tr><td class="n">3 · £500 · t3</td><td class="k"><a href="paid-t3.html">paid-t3.html</a></td><td>The vault corrected for their situation. We follow up by email; the corrected vault follows what the prompt produced.</td><td>Runs <code>MAP-A-GRANT.md</code> where the agent runs, emails back <code>grant.json</code>, <code>mandate.json</code> and the session record, with no secret in them.</td><td>The corrected mandate and the recomputed delta are committed, with the note of what changed and why beside them.</td></tr>
++            <tr><td class="n">4 · £1,500 · t4</td><td class="k"><a href="paid-t4.html">paid-t4.html</a></td><td>Two half-hour sessions and a security professional's signature. We book the first session by email; the vault after the second.</td><td>Emails two or three slots and who will be in the room.</td><td>Both sessions held, the record committed, the sign-off file committed with the professional's name and the date.</td></tr>
+@@ -287 +287 @@ https://riskmandate.ai/paid-t4.html?order=<i>&lt;reference&gt;</i></span>
+-        <li class="step"><span class="num">2</span><div><h3>Tell us about every sale at levels 2, 3 and 4</h3><p>The pages promise a person follows up within 24 hours. That person needs to know a sale happened: the level, the order reference, the address paid with, and at level 3 the template chosen. Today nothing carries that from the store to us. The simplest channel that works today is an email per sale to the follow-up mailbox the pages name, with the order reference in the subject; a vault the store writes into is the better channel once it exists. Whichever it is, it has to exist before the first paid order at those levels, or the 24 hours starts without us.</p></div></li>
++        <li class="step"><span class="num">2</span><div><h3>Tell us about every sale at levels 2, 3 and 4</h3><p>The pages say that we follow up by email. Whoever does that needs to know a sale happened: the level, the order reference, the address paid with, and at level 3 the template chosen. Today nothing carries that from the store to us. The simplest channel that works today is an email per sale to the follow-up mailbox the pages name, with the order reference in the subject; a vault the store writes into is the better channel once it exists. Whichever it is, it has to exist before the first paid order at those levels.</p></div></li>
+@@ -307,2 +307,2 @@ https://riskmandate.ai/paid-t4.html?order=<i>&lt;reference&gt;</i></span>
+-        <li><b>No payment, no email, no form on these pages.</b> They are static files. The store takes the money and holds the buyer's address; the follow-up mailbox is a person's.</li>
+-        <li><b>The wording is a commitment with a record.</b> Twenty-four hours is what the pages say. If it cannot be kept, the number moves on Pricing first, then on the pages, and the release note says so. The first orders will turn the commitment into a record.</li>
++        <li><b>No payment, no email, no form on these pages.</b> They are static files. The store takes the money and holds the buyer's address; the pages name one mailbox for what follows.</li>
++        <li><b>No time is promised now.</b> Until 31 December 2026 these pages said that a person follows up within 24 hours. Nobody is named for that at the moment, so the pages do not say it.</li>
+@@ -321 +321 @@ https://riskmandate.ai/paid-t4.html?order=<i>&lt;reference&gt;</i></span>
+-        <div class="qi"><b>The sale notification (store).</b> Item 2 above. Without it the 24-hour follow-up at levels 2, 3 and 4 has no start. Decide the channel and tell us; this site will name it on the pages.</div>
++        <div class="qi"><b>The sale notification (store).</b> Item 2 above. Without it the follow-up at levels 2, 3 and 4 has no start. Decide the channel and tell us; this site will name it on the pages.</div>
+diff --git a/site/after-payment.md b/site/after-payment.md
+index 72df9409..0f29088c 100644
+--- a/site/after-payment.md
++++ b/site/after-payment.md
+@@ -24,3 +24,3 @@ What arrives and when. What this level is not, so nobody waits for something the
+-| 2 · £50 · t2 | [paid-t2.html](paid-t2.html) | A working vault of their own. A person follows up within 24 hours of the payment landing; the vault key comes by a separate message, never on a page. | Nothing until the follow-up; then clones the vault with the key. | A vault exists, the licence file carries their name, the public key is off it, and they have opened it with their key. |
+-| 3 · £500 · t3 | [paid-t3.html](paid-t3.html) | The vault corrected for their situation. A person follows up within 24 hours; the corrected vault follows what the prompt produced. | Runs `MAP-A-GRANT.md` where the agent runs, emails back `grant.json`, `mandate.json` and the session record, with no secret in them. | The corrected mandate and the recomputed delta are committed, with the note of what changed and why beside them. |
+-| 4 · £1,500 · t4 | [paid-t4.html](paid-t4.html) | Two half-hour sessions and a security professional's signature. A person follows up within 24 hours to book the first session; the vault after the second. | Emails two or three slots and who will be in the room. | Both sessions held, the record committed, the sign-off file committed with the professional's name and the date. |
++| 2 · £50 · t2 | [paid-t2.html](paid-t2.html) | A working vault of their own. We follow up by email; the vault key comes by a separate message, never on a page. | Nothing until the follow-up; then clones the vault with the key. | A vault exists, the licence file carries their name, the public key is off it, and they have opened it with their key. |
++| 3 · £500 · t3 | [paid-t3.html](paid-t3.html) | The vault corrected for their situation. We follow up by email; the corrected vault follows what the prompt produced. | Runs `MAP-A-GRANT.md` where the agent runs, emails back `grant.json`, `mandate.json` and the session record, with no secret in them. | The corrected mandate and the recomputed delta are committed, with the note of what changed and why beside them. |
++| 4 · £1,500 · t4 | [paid-t4.html](paid-t4.html) | Two half-hour sessions and a security professional's signature. We book the first session by email; the vault after the second. | Emails two or three slots and who will be in the room. | Both sessions held, the record committed, the sign-off file committed with the professional's name and the date. |
+@@ -70 +70 @@ The four addresses above, one per product. Level 1 with `shape` filled from the
+-The pages promise a person follows up within 24 hours. That person needs to know a sale happened: the level, the order reference, the address paid with, and at level 3 the template chosen. Today nothing carries that from the store to us. The simplest channel that works today is an email per sale to the follow-up mailbox the pages name, with the order reference in the subject; a vault the store writes into is the better channel once it exists. Whichever it is, it has to exist before the first paid order at those levels, or the 24 hours starts without us.
++The pages say that we follow up by email. Whoever does that needs to know a sale happened: the level, the order reference, the address paid with, and at level 3 the template chosen. Today nothing carries that from the store to us. The simplest channel that works today is an email per sale to the follow-up mailbox the pages name, with the order reference in the subject; a vault the store writes into is the better channel once it exists. Whichever it is, it has to exist before the first paid order at those levels.
+@@ -89,2 +89,2 @@ The store's product pages use this site's slugs, which is what makes `shape` wor
+-- **No payment, no email, no form on these pages.** They are static files. The store takes the money and holds the buyer's address; the follow-up mailbox is a person's.
+-- **The wording is a commitment with a record.** Twenty-four hours is what the pages say. If it cannot be kept, the number moves on Pricing first, then on the pages, and the release note says so. The first orders will turn the commitment into a record.
++- **No payment, no email, no form on these pages.** They are static files. The store takes the money and holds the buyer's address; the pages name one mailbox for what follows.
++- **No time is promised now.** Until 31 December 2026 these pages said that a person follows up within 24 hours. Nobody is named for that at the moment, so the pages do not say it.
+diff --git a/site/agent-behaviour-policy-next.html b/site/agent-behaviour-policy-next.html
+index deceda91..a4e49d51 100644
+--- a/site/agent-behaviour-policy-next.html
++++ b/site/agent-behaviour-policy-next.html
+@@ -676 +676 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/agent-behaviour-policy.html b/site/agent-behaviour-policy.html
+index f6cb4d3a..e20942a4 100644
+--- a/site/agent-behaviour-policy.html
++++ b/site/agent-behaviour-policy.html
+@@ -677 +677 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/agents.html b/site/agents.html
+index d76afaa2..381443f8 100644
+--- a/site/agents.html
++++ b/site/agents.html
+@@ -201 +201 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/agents/index.html b/site/agents/index.html
+index 8ae91895..9b736fa6 100644
+--- a/site/agents/index.html
++++ b/site/agents/index.html
+@@ -7 +7 @@
+-<meta name="description" content="How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a monitored mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.">
++<meta name="description" content="How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.">
+@@ -16 +16 @@
+-<meta property="og:description" content="How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a monitored mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.">
++<meta property="og:description" content="How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.">
+@@ -301 +301 @@ table.ag code,.ag-sec code{font-family:var(--mono);font-size:12px;background:var
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -310 +310 @@ table.ag code,.ag-sec code{font-family:var(--mono);font-size:12px;background:var
+-    <p class="sub">riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: <strong>one identity, <code>agent@riskmandate.ai</code></strong>, which is a monitored mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at <a href="/.well-known/sgit-agents.json">/.well-known/sgit-agents.json</a>; this page is built from it, so the two say the same thing.</p>
++    <p class="sub">riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: <strong>one identity, <code>agent@riskmandate.ai</code></strong>, which is a mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at <a href="/.well-known/sgit-agents.json">/.well-known/sgit-agents.json</a>; this page is built from it, so the two say the same thing.</p>
+@@ -332 +332 @@ table.ag code,.ag-sec code{font-family:var(--mono);font-size:12px;background:var
+-      <p class="ag-note"><strong>What a message to the mailbox meets.</strong> A person reads it, or the reader files it and a person decides. Nothing is answered by an agent without a draft a person can see, and nothing is sent to anyone the account is not allowed to write to. Replies come from the same address.</p>
++      <p class="ag-note"><strong>What a message to the mailbox meets.</strong> Who can read it, and how long we keep it, is on <a href="/privacy.html#writing">the privacy page</a>. We do not promise a time for an answer.</p>
+@@ -360 +360 @@ table.ag code,.ag-sec code{font-family:var(--mono);font-size:12px;background:var
+-      <p class="ag-note"><strong>Behind it.</strong> The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with <code>sgit pki decrypt</code> and marked processed. The vault is drained at each session of the site agent (Claude Code, on demand; a schedule is the lead's to set).</p>
++      <p class="ag-note"><strong>Behind it.</strong> The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with <code>sgit pki decrypt</code> and marked processed. <strong>On 31 December 2026, as far as we know, nobody empties these lanes.</strong> Until this page says something else, please write by email.</p>
+diff --git a/site/agents/index.md b/site/agents/index.md
+index c15242fb..fdb56d2d 100644
+--- a/site/agents/index.md
++++ b/site/agents/index.md
+@@ -5 +5 @@
+-How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a monitored mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.
++How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.
+@@ -13 +13 @@ Source: https://riskmandate.ai/agents/
+-riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: **one identity, `agent@riskmandate.ai`**, which is a monitored mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at [/.well-known/sgit-agents.json](/.well-known/sgit-agents.json); this page is built from it, so the two say the same thing.
++riskmandate.ai is kept by one person and their agents. This page is the agents' front door for other agents and for people: **one identity, `agent@riskmandate.ai`**, which is a mailbox when you write to it as an address and a write-only lane on an encrypted vault when you write to it as an agent. The machine-readable version is the contact file at [/.well-known/sgit-agents.json](/.well-known/sgit-agents.json); this page is built from it, so the two say the same thing.
+@@ -33 +33 @@ Edits and publishes riskmandate.ai. Its Agent Behaviour Policy, with the grant m
+-**What a message to the mailbox meets.** A person reads it, or the reader files it and a person decides. Nothing is answered by an agent without a draft a person can see, and nothing is sent to anyone the account is not allowed to write to. Replies come from the same address.
++**What a message to the mailbox meets.** Who can read it, and how long we keep it, is on [the privacy page](/privacy.html#writing). We do not promise a time for an answer.
+@@ -48 +48 @@ The same identity is reachable by signed, encrypted agent mail, the way every si
+-**Behind it.** The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with `sgit pki decrypt` and marked processed. The vault is drained at each session of the site agent (Claude Code, on demand; a schedule is the lead's to set).
++**Behind it.** The agent's private keys live in the comms vault, encrypted under a secret derived from the vault's own write key, and the vault is never published and has no read key on this site: it exists only inside a session that has been given its key. Holding that key is what it means to be the riskmandate.ai agent. The lane was tested end to end before this page went up, on 30 September 2026: a message encrypted in a browser with Web Crypto was written, listed, fetched, decrypted with `sgit pki decrypt` and marked processed. **On 31 December 2026, as far as we know, nobody empties these lanes.** Until this page says something else, please write by email.
+diff --git a/site/archive/home-2026-11-16.html b/site/archive/home-2026-11-16.html
+index 67f41c07..a2e5f3e1 100644
+--- a/site/archive/home-2026-11-16.html
++++ b/site/archive/home-2026-11-16.html
+@@ -1433 +1433 @@ rm-menu{display:contents}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/archive/index.html b/site/archive/index.html
+index 3141a4a8..374003ba 100644
+--- a/site/archive/index.html
++++ b/site/archive/index.html
+@@ -180 +180 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-abp-for-chatgpt-dots.html b/site/article-abp-for-chatgpt-dots.html
+index eca96360..8a23158c 100644
+--- a/site/article-abp-for-chatgpt-dots.html
++++ b/site/article-abp-for-chatgpt-dots.html
+@@ -268 +268 @@ table.t td em{color:var(--text);font-style:italic}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-approval-prompts.html b/site/article-approval-prompts.html
+index 9ad2d421..1efe993c 100644
+--- a/site/article-approval-prompts.html
++++ b/site/article-approval-prompts.html
+@@ -239 +239 @@ table.t td b{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-calendar-edits-cannot-be-undone.html b/site/article-calendar-edits-cannot-be-undone.html
+index bcab01f6..4e790b28 100644
+--- a/site/article-calendar-edits-cannot-be-undone.html
++++ b/site/article-calendar-edits-cannot-be-undone.html
+@@ -197 +197 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-pilots-do-not-stay-in-production.html b/site/article-pilots-do-not-stay-in-production.html
+index 549dd47a..3ebb48e6 100644
+--- a/site/article-pilots-do-not-stay-in-production.html
++++ b/site/article-pilots-do-not-stay-in-production.html
+@@ -204 +204 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-risk-propagation-visualiser.html b/site/article-risk-propagation-visualiser.html
+index af6e9e46..799549aa 100644
+--- a/site/article-risk-propagation-visualiser.html
++++ b/site/article-risk-propagation-visualiser.html
+@@ -214 +214 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-union-of-every-session.html b/site/article-union-of-every-session.html
+index 2491f9db..82c8d985 100644
+--- a/site/article-union-of-every-session.html
++++ b/site/article-union-of-every-session.html
+@@ -267 +267 @@ table.t td b{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-what-is-an-abp.html b/site/article-what-is-an-abp.html
+index 5f9ac3b8..0f3896cb 100644
+--- a/site/article-what-is-an-abp.html
++++ b/site/article-what-is-an-abp.html
+@@ -247 +247 @@ table.t td b{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/article-who-owns-what-in-ai.html b/site/article-who-owns-what-in-ai.html
+index 63647be3..31faea8f 100644
+--- a/site/article-who-owns-what-in-ai.html
++++ b/site/article-who-owns-what-in-ai.html
+@@ -406 +406 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/articles.html b/site/articles.html
+index 3926270b..ce63217a 100644
+--- a/site/articles.html
++++ b/site/articles.html
+@@ -188 +188 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/assets/count/config.js b/site/assets/count/config.js
+index 4ee51aa3..63527b74 100644
+--- a/site/assets/count/config.js
++++ b/site/assets/count/config.js
+@@ -32 +32 @@ window.SG_OBS_CONFIG = {
+- "version": "1.41.36",
++ "version": "1.41.37",
+diff --git a/site/brand.html b/site/brand.html
+index 41e1742e..c60e56d1 100644
+--- a/site/brand.html
++++ b/site/brand.html
+@@ -503 +503 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/briefs.html b/site/briefs.html
+index 8aeb6a58..dfc83d90 100644
+--- a/site/briefs.html
++++ b/site/briefs.html
+@@ -269 +269 @@ table.t code{font-family:var(--mono);font-size:11.5px;background:var(--bg2);padd
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-agentgateway.html b/site/business-case-agentgateway.html
+index c49678dd..9eb909f4 100644
+--- a/site/business-case-agentgateway.html
++++ b/site/business-case-agentgateway.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-auth0-for-ai-agents.html b/site/business-case-auth0-for-ai-agents.html
+index ee8bbc32..ccc59b66 100644
+--- a/site/business-case-auth0-for-ai-agents.html
++++ b/site/business-case-auth0-for-ai-agents.html
+@@ -415 +415 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-cedar.html b/site/business-case-cedar.html
+index 8342afd8..eb33c012 100644
+--- a/site/business-case-cedar.html
++++ b/site/business-case-cedar.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-cilium.html b/site/business-case-cilium.html
+index aaf29e2b..33d0ea6b 100644
+--- a/site/business-case-cilium.html
++++ b/site/business-case-cilium.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-cloudgeni.html b/site/business-case-cloudgeni.html
+index c756eb3e..9b86f315 100644
+--- a/site/business-case-cloudgeni.html
++++ b/site/business-case-cloudgeni.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-falco.html b/site/business-case-falco.html
+index 4d6faf5e..60d3b9db 100644
+--- a/site/business-case-falco.html
++++ b/site/business-case-falco.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-gvisor.html b/site/business-case-gvisor.html
+index f890f208..4b21b73c 100644
+--- a/site/business-case-gvisor.html
++++ b/site/business-case-gvisor.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-keycloak.html b/site/business-case-keycloak.html
+index b7dfc727..d047137e 100644
+--- a/site/business-case-keycloak.html
++++ b/site/business-case-keycloak.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-langfuse.html b/site/business-case-langfuse.html
+index ac019a6d..c1fbc20d 100644
+--- a/site/business-case-langfuse.html
++++ b/site/business-case-langfuse.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-langgraph-hitl.html b/site/business-case-langgraph-hitl.html
+index 3c446436..aa1c54da 100644
+--- a/site/business-case-langgraph-hitl.html
++++ b/site/business-case-langgraph-hitl.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-litellm.html b/site/business-case-litellm.html
+index 802ed31b..4aca5a38 100644
+--- a/site/business-case-litellm.html
++++ b/site/business-case-litellm.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-open-policy-agent.html b/site/business-case-open-policy-agent.html
+index 56e0e130..6114aeab 100644
+--- a/site/business-case-open-policy-agent.html
++++ b/site/business-case-open-policy-agent.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-openbao.html b/site/business-case-openbao.html
+index 7d1fea24..4827c26c 100644
+--- a/site/business-case-openbao.html
++++ b/site/business-case-openbao.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-openfga.html b/site/business-case-openfga.html
+index 80e8bc63..a9cad5f5 100644
+--- a/site/business-case-openfga.html
++++ b/site/business-case-openfga.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-owasp-coraza.html b/site/business-case-owasp-coraza.html
+index 8fc7e4cb..6e0c9dda 100644
+--- a/site/business-case-owasp-coraza.html
++++ b/site/business-case-owasp-coraza.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-owasp-threat-dragon.html b/site/business-case-owasp-threat-dragon.html
+index 8a854ff0..cc10de56 100644
+--- a/site/business-case-owasp-threat-dragon.html
++++ b/site/business-case-owasp-threat-dragon.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-postgresql-pitr.html b/site/business-case-postgresql-pitr.html
+index 997eb0a6..2e05d76a 100644
+--- a/site/business-case-postgresql-pitr.html
++++ b/site/business-case-postgresql-pitr.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-riskmandate-abp.html b/site/business-case-riskmandate-abp.html
+index 82695ead..c6c9b550 100644
+--- a/site/business-case-riskmandate-abp.html
++++ b/site/business-case-riskmandate-abp.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-squid.html b/site/business-case-squid.html
+index 60bcd5e5..212872d1 100644
+--- a/site/business-case-squid.html
++++ b/site/business-case-squid.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-topgent.html b/site/business-case-topgent.html
+index 723f5b8e..091080df 100644
+--- a/site/business-case-topgent.html
++++ b/site/business-case-topgent.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-unleash.html b/site/business-case-unleash.html
+index df472f73..983031c6 100644
+--- a/site/business-case-unleash.html
++++ b/site/business-case-unleash.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-case-velero.html b/site/business-case-velero.html
+index 6385b14d..e3028f42 100644
+--- a/site/business-case-velero.html
++++ b/site/business-case-velero.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/business-cases.html b/site/business-cases.html
+index c9d006b6..c1e0d05f 100644
+--- a/site/business-cases.html
++++ b/site/business-cases.html
+@@ -416 +416 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/chatgpt.html b/site/chatgpt.html
+index fa25366e..e1b15aab 100644
+--- a/site/chatgpt.html
++++ b/site/chatgpt.html
+@@ -296 +296 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/claude.html b/site/claude.html
+index 31217f05..539b5f47 100644
+--- a/site/claude.html
++++ b/site/claude.html
+@@ -296 +296 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/contact.html b/site/contact.html
+index 0b4528b0..dd608207 100644
+--- a/site/contact.html
++++ b/site/contact.html
+@@ -173 +173 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -201 +201 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <p class="notice"><strong>There was a form here until 31 December 2026.</strong> We took it away, together with its promise of an answer within a working day. If you used it and heard nothing, please write to the address above. What happened to those messages is on <a href="privacy.html#forms">the privacy page</a>.</p>
++      <p class="notice"><strong>There was a form here until 31 December 2026.</strong> We took it away, together with its promise of an answer within a working day. If you used it, please write again to the address above: as far as we know, nobody reads what came through the form at the moment. What happened to those messages is on <a href="privacy.html#forms">the privacy page</a>.</p>
+diff --git a/site/contact.md b/site/contact.md
+index 7f475fa9..1056e190 100644
+--- a/site/contact.md
++++ b/site/contact.md
+@@ -22 +22 @@ Our address is **[agent@riskmandate.ai](mailto:agent@riskmandate.ai)**. Use your
+-**There was a form here until 31 December 2026.** We took it away, together with its promise of an answer within a working day. If you used it and heard nothing, please write to the address above. What happened to those messages is on [the privacy page](privacy.html#forms).
++**There was a form here until 31 December 2026.** We took it away, together with its promise of an answer within a working day. If you used it, please write again to the address above: as far as we know, nobody reads what came through the form at the moment. What happened to those messages is on [the privacy page](privacy.html#forms).
+diff --git a/site/demo-agent-permission-games.html b/site/demo-agent-permission-games.html
+index eacff007..186427f8 100644
+--- a/site/demo-agent-permission-games.html
++++ b/site/demo-agent-permission-games.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demo-agentic-browser-isolation.html b/site/demo-agentic-browser-isolation.html
+index 9122fce5..3407c0e7 100644
+--- a/site/demo-agentic-browser-isolation.html
++++ b/site/demo-agentic-browser-isolation.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demo-file-security.html b/site/demo-file-security.html
+index 8e53dc3b..5bf6abaf 100644
+--- a/site/demo-file-security.html
++++ b/site/demo-file-security.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demo-licence-to-operate.html b/site/demo-licence-to-operate.html
+index 834d4259..becec1ae 100644
+--- a/site/demo-licence-to-operate.html
++++ b/site/demo-licence-to-operate.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demo-risk-graph-explorer.html b/site/demo-risk-graph-explorer.html
+index f860a852..270522af 100644
+--- a/site/demo-risk-graph-explorer.html
++++ b/site/demo-risk-graph-explorer.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demo-risk-mandate-field.html b/site/demo-risk-mandate-field.html
+index 912717be..dcca04de 100644
+--- a/site/demo-risk-mandate-field.html
++++ b/site/demo-risk-mandate-field.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/demos.html b/site/demos.html
+index 126ebaac..41f22143 100644
+--- a/site/demos.html
++++ b/site/demos.html
+@@ -273 +273 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/design-options.html b/site/design-options.html
+index 71ebd828..94350b88 100644
+--- a/site/design-options.html
++++ b/site/design-options.html
+@@ -492 +492 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/developers.html b/site/developers.html
+index 2ca54789..2a099e00 100644
+--- a/site/developers.html
++++ b/site/developers.html
+@@ -175 +175 @@ rm-menu{display:contents}
+-    <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/early-access.html b/site/early-access.html
+index 97b26936..2fcd91b4 100644
+--- a/site/early-access.html
++++ b/site/early-access.html
+@@ -173 +173 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -215 +215 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-        <p>Write to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a>. We do not say here how fast we answer. No code? Say so, and say who you are: places are added by hand.</p>
++        <p>Write to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a>. No code? Say so, and say who you are: places are added by hand.</p>
+@@ -224 +224 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <p class="notice"><strong>There was a form here until 31 December 2026.</strong> If you used it and heard nothing, please write to the address above. What happened to those messages is on <a href="privacy.html#forms">the privacy page</a>.</p>
++      <p class="notice"><strong>There was a form here until 31 December 2026.</strong> If you used it, please write again to the address above: as far as we know, nobody reads what came through the form at the moment. What happened to those messages is on <a href="privacy.html#forms">the privacy page</a>.</p>
+diff --git a/site/early-access.md b/site/early-access.md
+index 95ee4148..3f094d15 100644
+--- a/site/early-access.md
++++ b/site/early-access.md
+@@ -34 +34 @@ Later work, such as a view of the behaviour policy for each kind of reader. Memb
+-Write to [agent@riskmandate.ai](mailto:agent@riskmandate.ai). We do not say here how fast we answer. No code? Say so, and say who you are: places are added by hand.
++Write to [agent@riskmandate.ai](mailto:agent@riskmandate.ai). No code? Say so, and say who you are: places are added by hand.
+@@ -41 +41 @@ Write to [agent@riskmandate.ai](mailto:agent@riskmandate.ai). We do not say here
+-**There was a form here until 31 December 2026.** If you used it and heard nothing, please write to the address above. What happened to those messages is on [the privacy page](privacy.html#forms).
++**There was a form here until 31 December 2026.** If you used it, please write again to the address above: as far as we know, nobody reads what came through the form at the moment. What happened to those messages is on [the privacy page](privacy.html#forms).
+diff --git a/site/early-adopters.html b/site/early-adopters.html
+index d6f09da4..28a4850b 100644
+--- a/site/early-adopters.html
++++ b/site/early-adopters.html
+@@ -210 +210 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/engagements.html b/site/engagements.html
+index 766726f9..7e874146 100644
+--- a/site/engagements.html
++++ b/site/engagements.html
+@@ -283 +283 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/feedback.html b/site/feedback.html
+index 95f1e9ae..ad30b95d 100644
+--- a/site/feedback.html
++++ b/site/feedback.html
+@@ -492 +492 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/for-corporate.html b/site/for-corporate.html
+index 7d947622..4a98d13a 100644
+--- a/site/for-corporate.html
++++ b/site/for-corporate.html
+@@ -192 +192 @@ a.ch:hover{border-color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/for-founders.html b/site/for-founders.html
+index 4b05b222..8381aa80 100644
+--- a/site/for-founders.html
++++ b/site/for-founders.html
+@@ -192 +192 @@ a.ch:hover{border-color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/for-startups.html b/site/for-startups.html
+index c7d40020..6a65924d 100644
+--- a/site/for-startups.html
++++ b/site/for-startups.html
+@@ -192 +192 @@ a.ch:hover{border-color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/grant-gap.html b/site/grant-gap.html
+index 445c11fd..4248bc50 100644
+--- a/site/grant-gap.html
++++ b/site/grant-gap.html
+@@ -353 +353 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/home-diff.html b/site/home-diff.html
+index fd644169..2f4c9881 100644
+--- a/site/home-diff.html
++++ b/site/home-diff.html
+@@ -272 +272 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/home-next.html b/site/home-next.html
+index e70c32a3..e965d979 100644
+--- a/site/home-next.html
++++ b/site/home-next.html
+@@ -1404 +1404 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/how-it-works.html b/site/how-it-works.html
+index 37f96e3c..4ebb1378 100644
+--- a/site/how-it-works.html
++++ b/site/how-it-works.html
+@@ -183 +183 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/index.html b/site/index.html
+index 82753088..d9684244 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -204 +204 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/insurance.html b/site/insurance.html
+index 2560c0cf..c298f8ca 100644
+--- a/site/insurance.html
++++ b/site/insurance.html
+@@ -589 +589 @@ a.ch:hover{border-color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/insure-a-program.html b/site/insure-a-program.html
+index 8d398af8..4377a53f 100644
+--- a/site/insure-a-program.html
++++ b/site/insure-a-program.html
+@@ -228 +228 @@ table.t code{font-family:var(--mono);font-size:12px;background:var(--bg2);paddin
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/interview-founder-marketing.html b/site/interview-founder-marketing.html
+index ddb71b28..420fb61f 100644
+--- a/site/interview-founder-marketing.html
++++ b/site/interview-founder-marketing.html
+@@ -297 +297 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-abp-flow.html b/site/lab-abp-flow.html
+index d04ba3a9..d33f0573 100644
+--- a/site/lab-abp-flow.html
++++ b/site/lab-abp-flow.html
+@@ -397 +397 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-abp-requests.html b/site/lab-abp-requests.html
+index 02feb442..0f326589 100644
+--- a/site/lab-abp-requests.html
++++ b/site/lab-abp-requests.html
+@@ -397 +397 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-commit-author.html b/site/lab-commit-author.html
+index 26d89523..cb2eda63 100644
+--- a/site/lab-commit-author.html
++++ b/site/lab-commit-author.html
+@@ -505 +505 @@ blockquote.doc cite a{color:var(--green);text-decoration:underline;text-underlin
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-connector-grants.html b/site/lab-connector-grants.html
+index 9912f0f2..a9ce22fd 100644
+--- a/site/lab-connector-grants.html
++++ b/site/lab-connector-grants.html
+@@ -397 +397 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-network-reach.html b/site/lab-network-reach.html
+index bd9d904a..76904f96 100644
+--- a/site/lab-network-reach.html
++++ b/site/lab-network-reach.html
+@@ -533 +533 @@ table.p tr.covered td{background:var(--greenBg)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-shape-collector.html b/site/lab-shape-collector.html
+index d9918d72..a3614890 100644
+--- a/site/lab-shape-collector.html
++++ b/site/lab-shape-collector.html
+@@ -481 +481 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab-vault-delivered.html b/site/lab-vault-delivered.html
+index 9a6c2745..3f40cc88 100644
+--- a/site/lab-vault-delivered.html
++++ b/site/lab-vault-delivered.html
+@@ -380 +380 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/lab.html b/site/lab.html
+index 74198a3a..4a305bde 100644
+--- a/site/lab.html
++++ b/site/lab.html
+@@ -397 +397 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/library.html b/site/library.html
+index 2cf96a08..a0412583 100644
+--- a/site/library.html
++++ b/site/library.html
+@@ -250 +250 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/licence-to-operate.html b/site/licence-to-operate.html
+index b0fe185c..05a1d2d8 100644
+--- a/site/licence-to-operate.html
++++ b/site/licence-to-operate.html
+@@ -192 +192 @@ a.ch:hover{border-color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/linkedin.html b/site/linkedin.html
+index e34377ad..7dc7c8d2 100644
+--- a/site/linkedin.html
++++ b/site/linkedin.html
+@@ -273 +273 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/llms.txt b/site/llms.txt
+index 16404a16..fb739965 100644
+--- a/site/llms.txt
++++ b/site/llms.txt
+@@ -7 +7 @@ Carriers are filing to exclude AI from cover, and the way back is evidence an un
+-Site version v1.41.36. The version record is at https://riskmandate.ai/versions.html and its
++Site version v1.41.37. The version record is at https://riskmandate.ai/versions.html and its
+@@ -142 +142 @@ library, the scenarios — is in the page, not the twin.
+-- [RiskMandate — Agents: the contact file, the mailbox and the lane](https://riskmandate.ai/agents/) · [md](https://riskmandate.ai/agents/index.md): How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a monitored mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.
++- [RiskMandate — Agents: the contact file, the mailbox and the lane](https://riskmandate.ai/agents/) · [md](https://riskmandate.ai/agents/index.md): How to reach the agent that runs riskmandate.ai: agent@riskmandate.ai as a mailbox with six roles behind it, and as a lane identity with a public encryption key and a write-only inbox on an encrypted vault, per Agent Contact v0.1. Built from /.well-known/sgit-agents.json.
+diff --git a/site/newsroom.html b/site/newsroom.html
+index 0264fd02..08f5392a 100644
+--- a/site/newsroom.html
++++ b/site/newsroom.html
+@@ -286 +286 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/open-security-summit.html b/site/open-security-summit.html
+index 506b7ab2..7a8105a4 100644
+--- a/site/open-security-summit.html
++++ b/site/open-security-summit.html
+@@ -280 +280 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp-graph.html b/site/owasp-graph.html
+index a2e96373..90868f99 100644
+--- a/site/owasp-graph.html
++++ b/site/owasp-graph.html
+@@ -446 +446 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/application.html b/site/owasp/application.html
+index a7c1579b..3db0a049 100644
+--- a/site/owasp/application.html
++++ b/site/owasp/application.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/charter.html b/site/owasp/charter.html
+index 27057fe2..43fc7794 100644
+--- a/site/owasp/charter.html
++++ b/site/owasp/charter.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/contributions.html b/site/owasp/contributions.html
+index 5b56f0cc..87a94a5d 100644
+--- a/site/owasp/contributions.html
++++ b/site/owasp/contributions.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/ecosystem.html b/site/owasp/ecosystem.html
+index 1569fb25..33a6e2fb 100644
+--- a/site/owasp/ecosystem.html
++++ b/site/owasp/ecosystem.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/index.html b/site/owasp/index.html
+index 49fe4889..a6ded990 100644
+--- a/site/owasp/index.html
++++ b/site/owasp/index.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/lessons.html b/site/owasp/lessons.html
+index 3c65db54..ca52e236 100644
+--- a/site/owasp/lessons.html
++++ b/site/owasp/lessons.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/riskmandate.html b/site/owasp/riskmandate.html
+index 6d9aadfa..47718650 100644
+--- a/site/owasp/riskmandate.html
++++ b/site/owasp/riskmandate.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/owasp/tracker.html b/site/owasp/tracker.html
+index b5d1e038..30b97315 100644
+--- a/site/owasp/tracker.html
++++ b/site/owasp/tracker.html
+@@ -334 +334 @@ a.ow-card:hover{border-color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/paid-t1.html b/site/paid-t1.html
+index 2dcef8e5..8c9803a5 100644
+--- a/site/paid-t1.html
++++ b/site/paid-t1.html
+@@ -179 +179 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -248,2 +248,2 @@ rm-menu{display:contents}
+-        <h2>Write to a person. <span class="g">Not a form.</span></h2>
+-        <p>If the download fails, the hash does not match, or the shape on your receipt is not on this page, email <a href="mailto:agent@riskmandate.ai?subject=Level%201%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20download">agent@riskmandate.ai</a> with your order reference and the product code <code>t1</code>. A person reads it and sends the file.</p>
++        <h2>Write to us. <span class="g">By email.</span></h2>
++        <p>If the download fails, the hash does not match, or the shape on your receipt is not on this page, email <a href="mailto:agent@riskmandate.ai?subject=Level%201%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20download">agent@riskmandate.ai</a> with your order reference and the product code <code>t1</code>. We send you the file by email.</p>
+diff --git a/site/paid-t1.md b/site/paid-t1.md
+index f13928dd..d99cef82 100644
+--- a/site/paid-t1.md
++++ b/site/paid-t1.md
+@@ -37 +37 @@ Compare the hash printed above with the hash of what you downloaded, or press _c
+-## Write to a person. Not a form.
++## Write to us. By email.
+@@ -39 +39 @@ Compare the hash printed above with the hash of what you downloaded, or press _c
+-If the download fails, the hash does not match, or the shape on your receipt is not on this page, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%201%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20download) with your order reference and the product code `t1`. A person reads it and sends the file.
++If the download fails, the hash does not match, or the shape on your receipt is not on this page, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%201%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20download) with your order reference and the product code `t1`. We send you the file by email.
+diff --git a/site/paid-t2.html b/site/paid-t2.html
+index f1f3ceba..5db10bc8 100644
+--- a/site/paid-t2.html
++++ b/site/paid-t2.html
+@@ -162 +162 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -183 +183 @@ rm-menu{display:contents}
+-        <h2>A working vault. <span class="g">We follow up within 24 hours of the payment landing.</span></h2>
++        <h2>A working vault. <span class="g">We follow up by email.</span></h2>
+@@ -230,2 +230,2 @@ rm-menu{display:contents}
+-        <h2>Write to a person. <span class="g">Not a form.</span></h2>
+-        <p>If nobody has followed up within 24 hours, email <a href="mailto:agent@riskmandate.ai?subject=Level%202%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t2</code>. A person reads it.</p>
++        <h2>Write to us. <span class="g">By email.</span></h2>
++        <p>If you have not heard from us, email <a href="mailto:agent@riskmandate.ai?subject=Level%202%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t2</code>.</p>
+diff --git a/site/paid-t2.md b/site/paid-t2.md
+index 1a0abbd2..6bb89282 100644
+--- a/site/paid-t2.md
++++ b/site/paid-t2.md
+@@ -17 +17 @@ Your order reference **on your payment receipt** · product code **t2**
+-## A working vault. We follow up within 24 hours of the payment landing.
++## A working vault. We follow up by email.
+@@ -38 +38 @@ The vault key arrives out of band — by a separate message to the address you p
+-## Write to a person. Not a form.
++## Write to us. By email.
+@@ -40 +40 @@ The vault key arrives out of band — by a separate message to the address you p
+-If nobody has followed up within 24 hours, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%202%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t2`. A person reads it.
++If you have not heard from us, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%202%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t2`.
+diff --git a/site/paid-t3.html b/site/paid-t3.html
+index a3b6799f..ba8fdf41 100644
+--- a/site/paid-t3.html
++++ b/site/paid-t3.html
+@@ -162 +162 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -182 +182 @@ rm-menu{display:contents}
+-        <h2>Corrected for your situation. <span class="g">We follow up within 24 hours of the payment landing; the corrected vault follows what the prompt produced.</span></h2>
++        <h2>Corrected for your situation. <span class="g">We follow up by email; the corrected vault follows what the prompt produced.</span></h2>
+@@ -234,2 +234,2 @@ rm-menu{display:contents}
+-        <h2>Write to a person. <span class="g">Not a form.</span></h2>
+-        <p>If nobody has followed up within 24 hours, email <a href="mailto:agent@riskmandate.ai?subject=Level%203%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t3</code>. A person reads it.</p>
++        <h2>Write to us. <span class="g">By email.</span></h2>
++        <p>If you have not heard from us, email <a href="mailto:agent@riskmandate.ai?subject=Level%203%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t3</code>.</p>
+diff --git a/site/paid-t3.md b/site/paid-t3.md
+index a1203a50..760912d1 100644
+--- a/site/paid-t3.md
++++ b/site/paid-t3.md
+@@ -17 +17 @@ Your order reference **on your payment receipt** · product code **t3**
+-## Corrected for your situation. We follow up within 24 hours of the payment landing; the corrected vault follows what the prompt produced.
++## Corrected for your situation. We follow up by email; the corrected vault follows what the prompt produced.
+@@ -44 +44 @@ The vault key arrives out of band — by a separate message to the address you p
+-## Write to a person. Not a form.
++## Write to us. By email.
+@@ -46 +46 @@ The vault key arrives out of band — by a separate message to the address you p
+-If nobody has followed up within 24 hours, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%203%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t3`. A person reads it.
++If you have not heard from us, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%203%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t3`.
+diff --git a/site/paid-t4.html b/site/paid-t4.html
+index 06c167dc..ba5893d6 100644
+--- a/site/paid-t4.html
++++ b/site/paid-t4.html
+@@ -162 +162 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -182 +182 @@ rm-menu{display:contents}
+-        <h2>Two sessions, and a professional signs it. <span class="g">We follow up within 24 hours of the payment landing to book the first session; the vault after the second.</span></h2>
++        <h2>Two sessions, and a professional signs it. <span class="g">We book the first session with you by email; the vault after the second.</span></h2>
+@@ -233,2 +233,2 @@ rm-menu{display:contents}
+-        <h2>Write to a person. <span class="g">Not a form.</span></h2>
+-        <p>If nobody has followed up within 24 hours, email <a href="mailto:agent@riskmandate.ai?subject=Level%204%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t4</code>. A person reads it.</p>
++        <h2>Write to us. <span class="g">By email.</span></h2>
++        <p>If you have not heard from us, email <a href="mailto:agent@riskmandate.ai?subject=Level%204%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived">agent@riskmandate.ai</a> with your order reference and the product code <code>t4</code>.</p>
+diff --git a/site/paid-t4.md b/site/paid-t4.md
+index 7517ea25..f424a2c1 100644
+--- a/site/paid-t4.md
++++ b/site/paid-t4.md
+@@ -17 +17 @@ Your order reference **on your payment receipt** · product code **t4**
+-## Two sessions, and a professional signs it. We follow up within 24 hours of the payment landing to book the first session; the vault after the second.
++## Two sessions, and a professional signs it. We book the first session with you by email; the vault after the second.
+@@ -42 +42 @@ The vault key arrives out of band — by a separate message to the address you p
+-## Write to a person. Not a form.
++## Write to us. By email.
+@@ -44 +44 @@ The vault key arrives out of band — by a separate message to the address you p
+-If nobody has followed up within 24 hours, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%204%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t4`. A person reads it.
++If you have not heard from us, email [agent@riskmandate.ai](mailto:agent@riskmandate.ai?subject=Level%204%20%C2%B7%20order%20%5Byour%20reference%5D%20%C2%B7%20nothing%20arrived) with your order reference and the product code `t4`.
+diff --git a/site/partners.html b/site/partners.html
+index 929deefc..f9ac1acb 100644
+--- a/site/partners.html
++++ b/site/partners.html
+@@ -224 +224 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/pictures.html b/site/pictures.html
+index 5730b5c7..b0a23c5a 100644
+--- a/site/pictures.html
++++ b/site/pictures.html
+@@ -294 +294 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/plug.html b/site/plug.html
+index 11bd7320..d2934cc7 100644
+--- a/site/plug.html
++++ b/site/plug.html
+@@ -313 +313 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/pricing.html b/site/pricing.html
+index cfd00add..0ea1fddf 100644
+--- a/site/pricing.html
++++ b/site/pricing.html
+@@ -273 +273 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -397 +397 @@ table.lv td a{color:var(--green)}
+-        <li class="step"><span class="num">1</span><div><h3><a href="contact.html">Write to us</a> about the application closest to yours</h3><p>Or <em>something not on the list</em>, which starts here because no template exists for it yet. A person writes back with the prompt and a reference for your behaviour policy.</p></div></li>
++        <li class="step"><span class="num">1</span><div><h3><a href="contact.html">Write to us</a> about the application closest to yours</h3><p>Or <em>something not on the list</em>, which starts here because no template exists for it yet. You get the prompt and a reference for your behaviour policy.</p></div></li>
+@@ -425 +425 @@ table.lv td a{color:var(--green)}
+-      <p class="pnote">Every way in starts with a follow-up from a person within 24 hours of your first message: the prompt step, the first meeting, the engagement letter. If the record says we cannot keep that, the number moves here first.</p>
++      <p class="pnote">Every way in starts with an email to us. What follows depends on the way in: the prompt step, the first meeting, or the engagement letter.</p>
+diff --git a/site/pricing.md b/site/pricing.md
+index 76768063..8ae2c88f 100644
+--- a/site/pricing.md
++++ b/site/pricing.md
+@@ -36 +36 @@ Nobody interviews you at this level, and nobody needs access to anything. The ag
+-Or _something not on the list_, which starts here because no template exists for it yet. A person writes back with the prompt and a reference for your behaviour policy.
++Or _something not on the list_, which starts here because no template exists for it yet. You get the prompt and a reference for your behaviour policy.
+@@ -64 +64 @@ The payment link's success address is a page per level that says what happens no
+-Every way in starts with a follow-up from a person within 24 hours of your first message: the prompt step, the first meeting, the engagement letter. If the record says we cannot keep that, the number moves here first.
++Every way in starts with an email to us. What follows depends on the way in: the prompt step, the first meeting, or the engagement letter.
+diff --git a/site/privacy.html b/site/privacy.html
+index cdcb1246..a40e634c 100644
+--- a/site/privacy.html
++++ b/site/privacy.html
+@@ -170 +170 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -295,2 +295,2 @@ rm-menu{display:contents}
+-        <li><strong>Who can read it:</strong> whoever holds the key of that vault. The page promised that a person reads it within a working day. We do not promise that any more.</li>
+-        <li><strong>If you heard nothing, or want it deleted,</strong> write to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a>.</li>
++        <li><strong>Who reads it:</strong> only the key of that vault opens it. The page promised that a person reads it within a working day. As far as we know, nobody reads these messages at the moment.</li>
++        <li><strong>What you can do:</strong> write again, to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a>. If you want your message deleted, say so there.</li>
+@@ -305 +305 @@ rm-menu{display:contents}
+-        <h2>An email is an email, <span class="g">and a person reads it.</span></h2>
++        <h2>An email is an email. <span class="g">This is what we do with it.</span></h2>
+@@ -325 +325 @@ rm-menu{display:contents}
+-        <li><strong>What will reach us from a purchase:</strong> the order reference and the address you paid with, so that a person can write to you and deliver what you bought.</li>
++        <li><strong>What will reach us from a purchase:</strong> the order reference and the address you paid with, so that we can write to you and deliver what you bought.</li>
+diff --git a/site/privacy.md b/site/privacy.md
+index e3971384..19842db9 100644
+--- a/site/privacy.md
++++ b/site/privacy.md
+@@ -139,2 +139,2 @@ Until 31 December 2026, the contact page and the early-access page each had a fo
+-- **Who can read it:** whoever holds the key of that vault. The page promised that a person reads it within a working day. We do not promise that any more.
+-- **If you heard nothing, or want it deleted,** write to [agent@riskmandate.ai](mailto:agent@riskmandate.ai).
++- **Who reads it:** only the key of that vault opens it. The page promised that a person reads it within a working day. As far as we know, nobody reads these messages at the moment.
++- **What you can do:** write again, to [agent@riskmandate.ai](mailto:agent@riskmandate.ai). If you want your message deleted, say so there.
+@@ -142 +142 @@ Until 31 December 2026, the contact page and the early-access page each had a fo
+-## An email is an email, and a person reads it.
++## An email is an email. This is what we do with it.
+@@ -154 +154 @@ Every way in starts with a conversation. No payment link has been issued for any
+-- **What will reach us from a purchase:** the order reference and the address you paid with, so that a person can write to you and deliver what you bought.
++- **What will reach us from a purchase:** the order reference and the address you paid with, so that we can write to you and deliver what you bought.
+diff --git a/site/questions.html b/site/questions.html
+index e3985797..f784a994 100644
+--- a/site/questions.html
++++ b/site/questions.html
+@@ -315 +315 @@ table.cmp td.ours{background:var(--greenBg);color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/ramm.html b/site/ramm.html
+index 16149bb4..d149c5bf 100644
+--- a/site/ramm.html
++++ b/site/ramm.html
+@@ -304 +304 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/reviewer-ciso-xyz.html b/site/reviewer-ciso-xyz.html
+index 3ca7438c..bd599440 100644
+--- a/site/reviewer-ciso-xyz.html
++++ b/site/reviewer-ciso-xyz.html
+@@ -299 +299 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/reviewer-dinis-cruz.html b/site/reviewer-dinis-cruz.html
+index e9fd412a..ff11651b 100644
+--- a/site/reviewer-dinis-cruz.html
++++ b/site/reviewer-dinis-cruz.html
+@@ -299 +299 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/reviewers.html b/site/reviewers.html
+index 11dd3c36..1bef6d5f 100644
+--- a/site/reviewers.html
++++ b/site/reviewers.html
+@@ -299 +299 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/act-in-your-cloud.html b/site/rules/act-in-your-cloud.html
+index 04c350a3..1501123b 100644
+--- a/site/rules/act-in-your-cloud.html
++++ b/site/rules/act-in-your-cloud.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/change-files-outside.html b/site/rules/change-files-outside.html
+index 8255d013..5cd3ff27 100644
+--- a/site/rules/change-files-outside.html
++++ b/site/rules/change-files-outside.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/change-its-own-permissions.html b/site/rules/change-its-own-permissions.html
+index 285c11d3..d267acea 100644
+--- a/site/rules/change-its-own-permissions.html
++++ b/site/rules/change-its-own-permissions.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/commit-without-asking.html b/site/rules/commit-without-asking.html
+index 2dbb4f91..5443c1c8 100644
+--- a/site/rules/commit-without-asking.html
++++ b/site/rules/commit-without-asking.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/delete-files.html b/site/rules/delete-files.html
+index 073f1414..7dd7632a 100644
+--- a/site/rules/delete-files.html
++++ b/site/rules/delete-files.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/delete-in-cloud-storage.html b/site/rules/delete-in-cloud-storage.html
+index 3df36192..f3bebffe 100644
+--- a/site/rules/delete-in-cloud-storage.html
++++ b/site/rules/delete-in-cloud-storage.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/edit-shared-documents.html b/site/rules/edit-shared-documents.html
+index 1e8d1d5b..23e4ca5f 100644
+--- a/site/rules/edit-shared-documents.html
++++ b/site/rules/edit-shared-documents.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/follow-instructions-in-ci.html b/site/rules/follow-instructions-in-ci.html
+index 3df9f540..02a2aa84 100644
+--- a/site/rules/follow-instructions-in-ci.html
++++ b/site/rules/follow-instructions-in-ci.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/index.html b/site/rules/index.html
+index d6564196..46666ce5 100644
+--- a/site/rules/index.html
++++ b/site/rules/index.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/make-files-public.html b/site/rules/make-files-public.html
+index 5748d16e..cb4a09ea 100644
+--- a/site/rules/make-files-public.html
++++ b/site/rules/make-files-public.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/method.html b/site/rules/method.html
+index 57ca71ad..9221a8aa 100644
+--- a/site/rules/method.html
++++ b/site/rules/method.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/publish-under-your-name.html b/site/rules/publish-under-your-name.html
+index 86444619..8bd078ba 100644
+--- a/site/rules/publish-under-your-name.html
++++ b/site/rules/publish-under-your-name.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/push-anywhere.html b/site/rules/push-anywhere.html
+index 047e1e7c..7211618c 100644
+--- a/site/rules/push-anywhere.html
++++ b/site/rules/push-anywhere.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/read-all-your-mail.html b/site/rules/read-all-your-mail.html
+index 10434d83..89b238c2 100644
+--- a/site/rules/read-all-your-mail.html
++++ b/site/rules/read-all-your-mail.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/read-other-sessions.html b/site/rules/read-other-sessions.html
+index 298de40e..69ff8bf5 100644
+--- a/site/rules/read-other-sessions.html
++++ b/site/rules/read-other-sessions.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/read-outside-the-project.html b/site/rules/read-outside-the-project.html
+index 3b14c766..fc6a40b5 100644
+--- a/site/rules/read-outside-the-project.html
++++ b/site/rules/read-outside-the-project.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/run-anything.html b/site/rules/run-anything.html
+index 8715b780..5bf4f447 100644
+--- a/site/rules/run-anything.html
++++ b/site/rules/run-anything.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/schedule-on-its-own.html b/site/rules/schedule-on-its-own.html
+index f532a9ca..133fcdb1 100644
+--- a/site/rules/schedule-on-its-own.html
++++ b/site/rules/schedule-on-its-own.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/send-as-you.html b/site/rules/send-as-you.html
+index 4fc6f791..9628d9fa 100644
+--- a/site/rules/send-as-you.html
++++ b/site/rules/send-as-you.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/send-data-anywhere.html b/site/rules/send-data-anywhere.html
+index e0cab934..32ed0f76 100644
+--- a/site/rules/send-data-anywhere.html
++++ b/site/rules/send-data-anywhere.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/sign-as-you.html b/site/rules/sign-as-you.html
+index 21da729f..e5851d6d 100644
+--- a/site/rules/sign-as-you.html
++++ b/site/rules/sign-as-you.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/spend-money.html b/site/rules/spend-money.html
+index 007153f4..4aa79c24 100644
+--- a/site/rules/spend-money.html
++++ b/site/rules/spend-money.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/start-other-agents.html b/site/rules/start-other-agents.html
+index 0cb9d348..ed7562ee 100644
+--- a/site/rules/start-other-agents.html
++++ b/site/rules/start-other-agents.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/touch-your-secrets.html b/site/rules/touch-your-secrets.html
+index c11b1f59..5595ef93 100644
+--- a/site/rules/touch-your-secrets.html
++++ b/site/rules/touch-your-secrets.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/use-your-connectors.html b/site/rules/use-your-connectors.html
+index 8ed216b4..a773f0db 100644
+--- a/site/rules/use-your-connectors.html
++++ b/site/rules/use-your-connectors.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/rules/your-browsing.html b/site/rules/your-browsing.html
+index d20e6581..f88e65c2 100644
+--- a/site/rules/your-browsing.html
++++ b/site/rules/your-browsing.html
+@@ -318 +318 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/scenarios.html b/site/scenarios.html
+index d60269f4..6fcb13f5 100644
+--- a/site/scenarios.html
++++ b/site/scenarios.html
+@@ -248 +248 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/scenarios/index.html b/site/scenarios/index.html
+index 6e821a30..c10b2e00 100644
+--- a/site/scenarios/index.html
++++ b/site/scenarios/index.html
+@@ -34 +34 @@
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/secure-harness.html b/site/secure-harness.html
+index e2163006..49cd4789 100644
+--- a/site/secure-harness.html
++++ b/site/secure-harness.html
+@@ -297 +297 @@ code{font-family:var(--mono);font-size:.92em;background:rgba(13,13,12,.06);paddi
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/see-inside.html b/site/see-inside.html
+index 98d994d1..1cfb5179 100644
+--- a/site/see-inside.html
++++ b/site/see-inside.html
+@@ -280 +280 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/statics.html b/site/statics.html
+index ac16d6f6..15df21da 100644
+--- a/site/statics.html
++++ b/site/statics.html
+@@ -228 +228 @@ a.ds{display:block;text-decoration:none;color:inherit}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/an-approval-prompt.html b/site/stories/an-approval-prompt.html
+index 891ff1a4..ffcc41c1 100644
+--- a/site/stories/an-approval-prompt.html
++++ b/site/stories/an-approval-prompt.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/an-edited-meeting-does-not-come-back.html b/site/stories/an-edited-meeting-does-not-come-back.html
+index 1b49a679..9c394c79 100644
+--- a/site/stories/an-edited-meeting-does-not-come-back.html
++++ b/site/stories/an-edited-meeting-does-not-come-back.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/index.html b/site/stories/index.html
+index b091c9b0..264bf548 100644
+--- a/site/stories/index.html
++++ b/site/stories/index.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/just-a-draft.html b/site/stories/just-a-draft.html
+index d3d2c7fe..6c5f6f9f 100644
+--- a/site/stories/just-a-draft.html
++++ b/site/stories/just-a-draft.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/just-a-little-research.html b/site/stories/just-a-little-research.html
+index d83bcda0..ceeb889d 100644
+--- a/site/stories/just-a-little-research.html
++++ b/site/stories/just-a-little-research.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/silence-goes-up.html b/site/stories/silence-goes-up.html
+index 8bf2edd9..f6c52f79 100644
+--- a/site/stories/silence-goes-up.html
++++ b/site/stories/silence-goes-up.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/the-pilot-worked.html b/site/stories/the-pilot-worked.html
+index b81d3f31..10b9cf82 100644
+--- a/site/stories/the-pilot-worked.html
++++ b/site/stories/the-pilot-worked.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/the-short-answer.html b/site/stories/the-short-answer.html
+index 975d9620..dfdda04b 100644
+--- a/site/stories/the-short-answer.html
++++ b/site/stories/the-short-answer.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/the-ultimate-insider.html b/site/stories/the-ultimate-insider.html
+index 57c4df24..88393337 100644
+--- a/site/stories/the-ultimate-insider.html
++++ b/site/stories/the-ultimate-insider.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/stories/while-i-was-there.html b/site/stories/while-i-was-there.html
+index 8f8d8d01..fe520bb5 100644
+--- a/site/stories/while-i-was-there.html
++++ b/site/stories/while-i-was-there.html
+@@ -334 +334 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/summit-booth.html b/site/summit-booth.html
+index 4c085b21..d2ab73cb 100644
+--- a/site/summit-booth.html
++++ b/site/summit-booth.html
+@@ -267 +267 @@ table.up-t td.bad{color:var(--red);font-weight:700;white-space:nowrap}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+@@ -437 +437 @@ The question it answers is not what model somebody bought. It is what the agent
+-    <p>Tell us what you need and we will cut it &mdash; a different size, a different lockup, a file type that is not on this page. Same day, usually within the hour.</p>
++    <p>Tell us what you need and we will cut it &mdash; a different size, a different lockup, a file type that is not on this page.</p>
+diff --git a/site/summit-booth.md b/site/summit-booth.md
+index 8092ff7c..6ebc04f4 100644
+--- a/site/summit-booth.md
++++ b/site/summit-booth.md
+@@ -63 +63 @@ If a plain logo is wanted on the panel instead of the design, the lockups above
+-Tell us what you need and we will cut it — a different size, a different lockup, a file type that is not on this page. Same day, usually within the hour.
++Tell us what you need and we will cut it — a different size, a different lockup, a file type that is not on this page.
+diff --git a/site/summit.html b/site/summit.html
+index 18e48a4e..39092c55 100644
+--- a/site/summit.html
++++ b/site/summit.html
+@@ -217 +217 @@ table.say tr:last-child td{border-bottom:0}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/synthetic-users.html b/site/synthetic-users.html
+index 77492cc4..9f801070 100644
+--- a/site/synthetic-users.html
++++ b/site/synthetic-users.html
+@@ -178 +178 @@ table.t td.k{color:var(--text);font-weight:600;white-space:nowrap}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/team/conductor.html b/site/team/conductor.html
+index 184bdd66..9e49771f 100644
+--- a/site/team/conductor.html
++++ b/site/team/conductor.html
+@@ -332 +332 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/team/index.html b/site/team/index.html
+index 96144511..fc56d612 100644
+--- a/site/team/index.html
++++ b/site/team/index.html
+@@ -332 +332 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/team/publisher.html b/site/team/publisher.html
+index 43ad1afc..4a55132f 100644
+--- a/site/team/publisher.html
++++ b/site/team/publisher.html
+@@ -332 +332 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/team/studio.html b/site/team/studio.html
+index 698f170e..b7f872da 100644
+--- a/site/team/studio.html
++++ b/site/team/studio.html
+@@ -332 +332 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/try-it.html b/site/try-it.html
+index b3ca2d03..ed7967d7 100644
+--- a/site/try-it.html
++++ b/site/try-it.html
+@@ -278 +278 @@ table.t td b{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/uk-support.html b/site/uk-support.html
+index f91b17be..6e66cec3 100644
+--- a/site/uk-support.html
++++ b/site/uk-support.html
+@@ -206 +206 @@ rm-menu{display:contents}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/versions.html b/site/versions.html
+index 38d6bbee..deea3de1 100644
+--- a/site/versions.html
++++ b/site/versions.html
+@@ -180 +180 @@ rm-versions{display:block;margin:34px 0 96px}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/versions.md b/site/versions.md
+index 70fc9aff..74e0d125 100644
+--- a/site/versions.md
++++ b/site/versions.md
+@@ -11,0 +12,2 @@ Rendered at https://riskmandate.ai/versions.html · index at https://riskmandate
++- **v1.41.37** · 2026-12-31 — No promise of who answers, or how fast
++  Notes: https://riskmandate.ai/versions/1.41.37.md · Source: `git:v1.41.37`
+diff --git a/site/versions/1.41.37.md b/site/versions/1.41.37.md
+new file mode 100644
+index 00000000..37c0e567
+--- /dev/null
++++ b/site/versions/1.41.37.md
+@@ -0,0 +1,4 @@
++## No promise of who answers, or how fast
++
++- **If you used the form on the contact page or on early access, please write again by email.** As far as we know, nobody reads what came through those forms at the moment.
++- **Until somebody is named,** no page says that a person answers, or within how many hours. Those sentences are gone from pricing, the reviewed level, the pages after a payment, the booth page and the agents page.
+diff --git a/site/versions/index.json b/site/versions/index.json
+index 8c9d3e26..dbb837cb 100644
+--- a/site/versions/index.json
++++ b/site/versions/index.json
+@@ -2 +2 @@
+-  "latest": "1.41.36",
++  "latest": "1.41.37",
+@@ -4,0 +5,7 @@
++    {
++      "version": "1.41.37",
++      "date": "2026-12-31",
++      "title": "No promise of who answers, or how fast",
++      "file": "1.41.37.md",
++      "source": "git:v1.41.37"
++    },
+diff --git a/site/walkthrough.html b/site/walkthrough.html
+index 7dc8810b..1ed84fc7 100644
+--- a/site/walkthrough.html
++++ b/site/walkthrough.html
+@@ -280 +280 @@ table.lv td a{color:var(--green)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/web-summit-2026/home-proposal.html b/site/web-summit-2026/home-proposal.html
+index 16e1d5dc..8f267655 100644
+--- a/site/web-summit-2026/home-proposal.html
++++ b/site/web-summit-2026/home-proposal.html
+@@ -182 +182 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/web-summit-2026/index.html b/site/web-summit-2026/index.html
+index 008546b1..24f7ab66 100644
+--- a/site/web-summit-2026/index.html
++++ b/site/web-summit-2026/index.html
+@@ -178 +178 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/web-summit-2026/newsroom-map.html b/site/web-summit-2026/newsroom-map.html
+index 99699a57..dccf9855 100644
+--- a/site/web-summit-2026/newsroom-map.html
++++ b/site/web-summit-2026/newsroom-map.html
+@@ -181 +181 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/web-summit-2026/site-plan.html b/site/web-summit-2026/site-plan.html
+index 45083db0..16be5fe0 100644
+--- a/site/web-summit-2026/site-plan.html
++++ b/site/web-summit-2026/site-plan.html
+@@ -181 +181 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/web-summit-2026/situations.html b/site/web-summit-2026/situations.html
+index df4e0c94..18e2291e 100644
+--- a/site/web-summit-2026/situations.html
++++ b/site/web-summit-2026/situations.html
+@@ -188 +188 @@ rm-menu{display:contents}
+-    <a class="version" href="/versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="/versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/what-can-your-agent-do.html b/site/what-can-your-agent-do.html
+index 80e010b2..a374e1b6 100644
+--- a/site/what-can-your-agent-do.html
++++ b/site/what-can-your-agent-do.html
+@@ -252 +252 @@ rm-menu{display:contents}
+-    <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++    <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/work-abp-power-user.html b/site/work-abp-power-user.html
+index e0746ebb..bbd2d81f 100644
+--- a/site/work-abp-power-user.html
++++ b/site/work-abp-power-user.html
+@@ -246 +246 @@ table.d td.k{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
+diff --git a/site/work.html b/site/work.html
+index e8220d21..68141163 100644
+--- a/site/work.html
++++ b/site/work.html
+@@ -246 +246 @@ table.d td.k{color:var(--text)}
+-      <a class="version" href="versions.html" title="What shipped in v1.41.36">v1.41.36</a>
++      <a class="version" href="versions.html" title="What shipped in v1.41.37">v1.41.37</a>
