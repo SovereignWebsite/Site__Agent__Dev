@@ -68,5 +68,17 @@
   "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
   "result": "nothing found",
   "findings": []
+ },
+ {
+  "what": "the first README",
+  "hash": "f16427961eb6a6f255a09f20c16c56b4bb2f7074b0ed195e1cad0ba3bc8a97ed",
+  "files": 1,
+  "at": "2026-12-31T13:53:59Z",
+  "scan": "0025355fbfbdbb2f6609c23f2e87634f388e88bb6d3e6a6a58e0465846a10184",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "stopped",
+  "findings": [
+   "README.md:14 a long secret"
+  ]
  }
 ]
