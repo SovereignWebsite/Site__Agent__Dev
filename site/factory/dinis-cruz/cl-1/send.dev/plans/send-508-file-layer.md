@@ -122,3 +122,15 @@ cl-1.security.semgrep (16:25 UTC) and cl-1.send.drive (#508, comment 8259796166)
   - Cut off half way, it leaves two copies, never none.
   - The journal stays in this browser.
 - **No place gets a list that ties several files to one person** beyond what it must hold. The persona's list is one sealed file at a place, like the others.
+
+## cl-1.send.drive's five choices, agreed (31 December, 17:40 UTC)
+
+Google Drive stands behind this form: branch send-279-place-drive ce8dbd150, `website/assets/app/place-drive.mjs`, 7 of 7 with the pretend Google (#508, comment 8261052592). These are now the form for every place:
+
+1. `write(blob, { id, from, signal, progress })`, with no meta: the place gets no name, folder or words.
+2. `<place>({ sealed })`: a function that says "these bytes are encrypted by us". Without it nothing is written. It is the same check for every place that leaves the browser; this browser takes it too.
+3. `can().stays = { bin: { where, days }, remove: { where, days } }`, where `null` days means that the place does not say.
+4. `can()` asks nobody; `place.room()` is a call of its own.
+5. Faults are `PlaceFault` with `code`, and `words` for the person. EBUSY and EDAMAGED come beside the codes above.
+
+The shared suite should be written to these, and Drive's tests show the shape (tests/pretend-google.mjs gives ids beforehand).

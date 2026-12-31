@@ -93,7 +93,7 @@ After each step:
   - send-278-check 4f7811292 (/check/, cl-3's patches);
   - send-522-access-2 9a7cba408 (#522 step 5, security yes, QA's 0025 in it).
 - **send-278-agent-keys 7e1a88b8e:** cl-1.send.design builds /admin/agents/ on it after Dinis chooses between the drawings of 1052. Keep it as it is.
-- **#508, the layer for files:** the form is read by security and cl-1.send.drive and agreed (plans/send-508-file-layer.md). The code is not begun: a place in memory, this browser, files.list and files.open, with one suite for every place.
+- **#508, the layer for files:** the form is read by security and cl-1.send.drive and agreed (plans/send-508-file-layer.md, with drive's five choices at its end). Google Drive is built behind it (send-279-place-drive ce8dbd150). Not begun by me: the place in memory, this browser, files.list and files.open, and the one suite for every place.
 - **Smaller:**
   - the see-inside viewer v0.2.1 (#1086: copy five files and files.json, change path and hash in the test, drop two list lines in tools.css);
   - Cancel on /send/ waits for a create request that never answers (dev-ops: watch() should abort it);
