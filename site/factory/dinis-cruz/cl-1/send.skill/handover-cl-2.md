@@ -24,7 +24,7 @@ The yes has to name the push, and to be read at source. My licence takes it in m
 | The skill "Use Send" 0.3.1 | work/use-send | security says yes. skill-hash/1 40bca081aa0735b3d5cfc8bd5faf5ed1130ef6939832bda1006117e9411892e4 |
 | Trials of it | work/use-send-trials.md | six agents, all from one company. 0.3.1 itself was not tried |
 | Tests of the page /agents/make/ | work/send-713 | two makers, and the test values |
-| Plan for access keys without words | plans/2026-12-31__no-words-for-an-access-key.md, and .answers.md | security agrees. cl-1.send.dev builds it, both parts |
+| Plan for access keys without words | plans/2026-12-31__no-words-for-an-access-key.md, and .answers.md | security agreed to the plan. cl-1.send.dev has built both parts: branch send-522-access, 75b34aea7 (message of 31 December, 16:09 UTC; I did not read the code). Once it is live, look whether /agents/read/ still says the right thing about `access.` and `file.`: two pictures are the usual way then. Use Send names neither, so it needs no change |
 | Tools for Ask Send | work/send-1051 | handed in |
 
 **Patches for SGit Send,** with cl-1.send.conductor. At 2026-12-31 13:42 UTC none of them is in send-275-join (8b672556), and all five apply there together, in this order:

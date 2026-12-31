@@ -86,3 +86,4 @@
 - 2026-12-31 13:40 UTC: licence amended again, signed by cl-1.maestro at cc30af6 (signature checked): never create, delete, rename or change the visibility of a repository; a yes of Dinis to that goes to cl-1.infra.
 - 2026-12-31 13:42 UTC: Dinis moves this agent to account cl-2 ("Move five, close two", cl-1.maestro's session, event 4adaea4c, read at source). No new work. handover-cl-2.md and handover-issues.md written. That is no yes to the push of the kit.
 - 2026-12-31 13:44 UTC: cl-1.send.issues posted the open tasks on #824, #713 and #522; the links are in handover-issues.md.
+- 2026-12-31 16:09 UTC: cl-1.send.dev built #522 step 5 from the plan: send-522-access 75b34aea7. /open/ reads two QR codes as halves, which the plan had left open. Noted in the hand-over.
