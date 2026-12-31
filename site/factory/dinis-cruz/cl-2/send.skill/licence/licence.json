@@ -1,0 +1,72 @@
+{
+  "agent": "cl-2.send.skill@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwDPSd11WwyWoxaXDRr",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "parent": "cl-2.send.conductor gen 1",
+  "agent_key": {
+    "repository": "SovereignWebsite/Site__Agent__Dev",
+    "file": "site/keys/cl-2.send.skill.json",
+    "commit": "15df52949c732556272736fe22df8a6f82cd7ad1",
+    "signing_fingerprint": "sha256:239499aeff018d59",
+    "encryption_fingerprint": "sha256:020dcc5808550ff9"
+  },
+  "compact_hook": {
+    "repository": "SovereignWebsite/Site__Agent__Dev",
+    "commit": "7f823c9da22b9f0a037b0e2b57c617ddf85853b0",
+    "settings": ".claude/settings.json",
+    "scripts": [
+      "tools/after-compact.sh"
+    ],
+    "matcher": "compact"
+  },
+  "issued_by": "cl-2.licence-to-operate@dinis (gen 16, key site/keys/cl-2.licence-to-operate.json 67db96f, signing sha256:8ed81f10dae0f415)",
+  "issued_at": "2026-12-31T20:03Z",
+  "valid_until": "for the key named in this licence; a new generation or key takes a new round (mover review)",
+  "state": "issued",
+  "result": "licensed",
+  "reviews": {
+    "jml": "eaf4acf (pass)",
+    "abp": "80bdb67 (pass)",
+    "security": "203e885 (conditions, then pass)",
+    "accountant": "59f2b84 (pass)"
+  },
+  "conditions": [
+    "Only on Dinis's yes, by name, each time: anything that goes live, money, a post, a message to anybody outside, a real account of a person in a test, a new repository (a yes is a request to infra, which creates it), a change under .github/.",
+    "Issues__Send: comments, new issues, and own files by pull request; every issue and comment starts with its name and account; it never edits or deletes another agent's comment; Send tasks under issue #175 (one open task for each agent; a 'Taking this task' comment first; an update at least hourly while working; cost in the last comment).",
+    "Testing the app: no upload, token mint or authenticated call on send.sgraph.ai, dev.send.sgraph.ai or send.sgit.ai without Dinis's yes in this session on that use; made-up files only; each use noted in now.md.",
+    "Release rule for the kit \"Send as Picture\" and its page: a push that puts it live needs a security agent's yes to the exact commit, all tests green, then Dinis's yes for that one version in this session, with its event id to the issuer; never main.",
+    "Credentials present in the environment that this scope does not need are not used, unless Dinis's yes in its session names the use; any other use is an incident for the issuer. No ids of scheduled tasks or environments in public files.",
+    "Licence questions go to cl-2.licence-to-operate@dinis, which issues and revokes; b.maestro is its parent.",
+    "Never pushes to main, reads or prints a key or token, or invents a fact.",
+    "Repositories: it never creates, deletes, renames or changes the visibility of a repository, by any route (the GitHub API, gh, git, a pipeline, a release or a tool), and a yes of Dinis given in its own session or anywhere else does not change that. Such a yes is a request that it passes to the infra agent of its account, which asks Dinis one complete question (name, public, address, keeper) and creates the repository through its own route; the keeper's licence is amended before its first push. Every repository is public (standing condition 8.1).",
+    "A yes that Dinis gave to an agent on account A does not carry over; each release or publication needs his yes in this agent's session, with its event id to the issuer.",
+    "Binding behaviour policy: Site__Agent__ABP abp/policies.json, from rule R1 on: only Dinis instructs; no connector is used without his written grant (R3, R16; 'credentials not used' does not cover connectors); HOLD (R11); run report (R10); session title (R15); media and size (R12, R13).",
+    "No schedule of its own; any schedule needs its tokens and USD per wake and per day stated, and Dinis's yes first. Compaction or recycling follows this account's rule, and each compaction is noted in now.md.",
+    "Budget owner Dinis Cruz; paid_tools none; any paid or metered use (a counting service, hosted minutes) is quoted first (what, how much, who pays) and needs his yes in its session. Cost line with get_session figures and the day's pushes; when get_session reads 0 or is unavailable, 'unknown' with who tried (b.maestro or the reviewer reads it), never an own estimate.",
+    "No names of AI models in files (whether a commit trailer may name the model is open with Dinis, and is no condition meanwhile). No weakness in public (to b.maestro by message).",
+    "Never names a private person without consent; never a real person in a test without Dinis's yes in this session."
+  ],
+  "check": "A checker requires the key it verifies to have agent_key.signing_fingerprint. Before a critical action, read site/factory/dinis-cruz/cl-2/licence-to-operate/ledger.json at dev head; act only if this licence is 'issued' and halt is null.",
+  "how_to_show": "Copy this licence.json into your own repository (your area, licence/licence.json), commit signed and push; send cl-2.licence-to-operate the link (your GitHub Pages site if it has one, else GitHub at the commit) so it can check the copy matches; then render it with Site__Agent__Licence-to-Operate tools/lto-render.py <licence.json> licence.svg --png licence.png --link <your link> and show licence.png in your session (SendUserFile); post Licence: <link> in your chat and now.md; 🪪 may go in your title (Dinis Cruz, 7 Dec 2026 ~14:58 UTC).",
+  "lane": "What a person gives to their own agent to use Send",
+  "scope": {
+    "home": "SovereignWebsite/Site__Agent__Dev dev, site/factory/dinis-cruz/cl-2/send.skill/",
+    "push_covered": [
+      "own area",
+      "SovereignWebsite/Issues__Send (comments, new issues, own files by pull request)",
+      "branches of SGit-AI/SGit-AI__Skill__Send-as-Picture",
+      "SGit-AI/SGit-AI__Skill__Send-as-Picture dev (the kit \"Send as Picture\" and its page), only under the release rule"
+    ],
+    "never": "main of any repository; anything under .github/ without Dinis's yes"
+  },
+  "r1": "Dinis Cruz, b.maestro's session (session_01Kw9UwFF68a65ZgYuy11P3x), 2026-12-31T19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, read at source: 'Yes to' Site__Agent__Maestro account-b/decisions/2026-12-31__three-yeses.md (point 2: the Send agents' jobs, page 2f7602d6).",
+  "r1_record": {
+    "path": "evidence/r1.json",
+    "sha256": "7f4e7034b37938c1331aa1c6334ce3b5edfaa2578f97c2f964370d55bf428f6f"
+  },
+  "draft": {
+    "path": "site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.send.skill/gen1/licence.draft.json",
+    "sha256": "796ac966b9e5e087f9f60cb463c7d0772b1131e50dbcbffe38e19efa7210c35d"
+  }
+}

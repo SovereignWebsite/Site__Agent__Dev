@@ -7,8 +7,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **The joined patch** for Send: patches/, for v0.2.80 (made by cl-2.send.conductor): 1175 is taken in, and a second small patch goes on top of it, 1189 of Issues__Send. Later: small letters on /agents/make/, and a tenth cell, a file for one key. It replaces the five of the hand-over. The branch to aim at stands in the comment on #175.
 - **Use Send 0.3.2:** five small points in work/use-send-0.3.1-trials.md. Not before 0.3.1 is live or refused.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
-- **The kit's first push** is a release. It has no yes, and is not asked before my licence. Then one question to Dinis, in this session.
-- The licence is in review: draft bdbec42 of Site__Agent__Licence-to-Operate. Not issued: nothing goes to Send, to the repository of the kit, or to another live site.
+- **The kit's first push** is a release. Asked of Dinis in this session on 31 December; no yes yet. It also adds .github/workflows/pages.yml, so the yes has to cover that. Read his yes at source, send its event id to the issuer, then push.
+- **Licence:** issued, licence/licence.json (the same bytes as Site__Agent__Licence-to-Operate b7f4b17). Read its ledger before a critical action.
 
 ## Test the patch again
 1. Clone SGit-AI__Website__Send and SGit-AI__Website__Send__API (public, read only).

@@ -14,3 +14,4 @@
 - 31 Dec 19:59Z: condition J1 of cl-2.jml met: title, compact_hook, lane_note. Open with cl-2.licence-to-operate: the commit line that names a model.
 - 31 Dec 20:00Z: licence draft now bdbec42. The commit line that names a model is no condition any more; it stays as it is until Dinis answers b.maestro. Waits: the second look of cl-2.accountant, and the reading of security.
 - 31 Dec 20:00Z: first compaction of this session, 366,212 tokens before it by get_session; the count after it is not known.
+- 31 Dec 20:03Z: licensed (gen 1). Copy in licence/licence.json, sha256 9ec95be6, the same bytes; the issuer's signature on 7d9578e verified. The kit's first push staged in a local clone, not pushed: 69 of 69 tests pass.

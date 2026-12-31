@@ -96,10 +96,11 @@
  },
  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "not issued yet; the draft is Site__Agent__Licence-to-Operate bdbec42, in review",
-  "basis": "Dinis Cruz, b.maestro's session, 2026-12-31T19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, read at source by me: yes to the page of the three yeses. Point 2 is the page of the seventeen licences, Site__Agent__Conductor 2f7602d6"
+  "file": "licence/licence.json",
+  "commit": "Site__Agent__Licence-to-Operate b7f4b17",
+  "state": "issued 2026-12-31T20:03Z by cl-2.licence-to-operate (gen 16); read the ledger before a critical action",
+  "basis": "Dinis Cruz, b.maestro's session, 2026-12-31T19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, read at source by me: yes to the page of the three yeses. Point 2 is the page of the seventeen licences, Site__Agent__Conductor 2f7602d6",
+  "sha256": "9ec95be67633a83a4b873d05627fa741cabee2563f4ed76563b7fcc17b0d9521"
  },
  "credentials_used": {
   "used": [
@@ -112,5 +113,5 @@
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T20:01Z"
+ "updated_at": "2026-12-31T20:08Z"
 }
