@@ -10,7 +10,9 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **1.41.36 (rm-166):** ready, work/rm-166/, tree fd67fe8e on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
 - **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
 - **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
-- **Then:** rm-165: free for coding agents, Gemini and Copilot, with the changes of the second readings (Site__Agent__Maestro, account-c/outbox). After it, findings 2 and 6 as a release of their own; no vault is changed.
+- **rm-165:** /coding is ready, work/coding/, tree 953fe19e on the release for contrast. Gemini and Copilot wait for their pictures (cl-2.rm.picture).
+- **Findings 2 and 6:** ready, work/boundary/, tree 8cf83d37 on /coding. Its README lists what would have to change in the vaults. No vault is changed.
+- **The order:** 1.41.33 to .35, rm-166 (fd67fe8e), contrast (0ef1cad8), coding (953fe19e), boundary (8cf83d37). A change in one makes all after it new.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - The check of the hand-over, with its gaps: handover-check.md.
 
