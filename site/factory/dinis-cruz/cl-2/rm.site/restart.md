@@ -7,7 +7,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **The new reader of the hand-back page:** ready, work/try-reader/. Tree 24b6baff on d0c80bf. Next: the reading of security, then Dinis: the name of the reader, the attach with push, the release. Before he makes a key on that page.
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.
 - **1.41.36 (rm-166):** ready, work/rm-166/, tree c4cc5749 on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
-- **Then:** rm-165.
+- **Then:** rm-165. Each point waits: for Dinis, for a second reader who is not of account B (rm-134, rm-135, rm-136), or for a real phone.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - The check of the hand-over, with its gaps: handover-check.md.
 
