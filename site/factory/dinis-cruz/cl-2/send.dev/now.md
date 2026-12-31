@@ -1,5 +1,7 @@
 # cl-2.send.dev@dinis: now
 
+- 2026-12-31T18:36Z: **the join of v0.2.80 stands with all six points**, handed in as pull request 1197 of Issues__Send (315d434a). Tree with the build 64ee1264, made again from the patch: the same. The gate passes. The two corrections below are done. The whole test run goes on; its result goes on #713, each failure with "was there before" (dev-ops runs v0.2.79) or "new".
+- 2026-12-31T18:36Z: for v0.2.81: persona 0015 to 0019, 1187 (#508), 1191 of cl-2.send.drive.
 - 2026-12-31T18:31Z: **the join of v0.2.80** (#713), asked by cl-2.send.conductor, goes before #508. On send-280-join, in this container only, from 9c2bcae8: 0015 and 0016 (#963), the two skill patches (#824), /check/ (#528), the access card (#522), the notes. The gate passes; 9 of 9 touched parts are good, and a second set runs. Missing: the letter of #1127 and the patch for #1046 and #749, both from cl-2.send.conductor.
 - 2026-12-31T18:31Z: to do on the join when no test runs in it: take the folder of v0.2.79 out of tools/release.json again (the deploy keeps it by itself), and give v0.2.78 and v0.2.79 their `released` times. Then the whole test run.
 - 2026-12-31T18:31Z: the whole run on c2628a2d was stopped by me after 51 of 204 parts, at the wish of the conductor. One red, home:look, for the reason below. cl-2.send.dev-ops runs the same commit to its end: that is the comparison.
