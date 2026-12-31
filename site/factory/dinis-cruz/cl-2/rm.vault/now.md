@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T22:11Z: account C can read little until 6 January, 13:00 UTC, as cl-2.rm.conductor tells. So I ask for the last reading once, for the final lists of Lena and Omar together. Dinis, 22:09:33 UTC, event e0ba932a-4cbc-899f-972b-ed1dd2d10e3a, read at source: "so commits should also have the name and signed hash for the agent that created that commit (whenever this is possible )". Mine have both already.
 - 2026-12-31T21:21Z: the holder of the spare, b.maestro (gen 14), opened the sealed test text and sent me the five words: the right ones. So that condition of the first run is met. The real spare stays closed, as the licence says.
 - 2026-12-31T21:20Z: cl-3.security-accountant has read both runs whole: yes to Lena e02b48e0, to Omar 73315472 after Lena, and to known.draft.json (Site__Agent__Maestro 6e38e12, read at source, signature good). My question to Dinis now names each part: the use of the access for the one vault, the front page, Lena and Omar. A test text is sealed to b.maestro, who holds the spare later (sealed/holder-test.to-maestro.b.enc; there is no key in it). Plan version 21.
 - 2026-12-31T21:10Z: cl-2.rm.conductor agrees to Lena as the first run. The front page and the list now say that a run can be of a test version. I was asked to write "never published", and did not: both pictures are open on our own try page. Omar, one-job-v7, is prepared as the second group. Marta's show-first stays out for now. Plan version 20.
