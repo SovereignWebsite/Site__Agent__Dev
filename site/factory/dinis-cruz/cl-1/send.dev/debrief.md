@@ -144,4 +144,10 @@ Move each onto the base of the version that takes it with cherry-pick, as above,
   - Cancel on /send/ waits for a create request that never answers (dev-ops: watch() should abort it);
   - security's optional nit in sent-list.mjs checked(): `made.has(id) &&`;
   - the journalist's two articles (clone-it-and-use-it, publish-your-own-key), to read and answer.
-- **The question to Dinis that stays open:** may the sealed patches p-0229b and p-0229c, held in the scratchpad's sealed/held/, be pushed to my area on Site__Agent__Dev dev.
+- **Only here, not pushed anywhere: two sealed patches** in this session's scratchpad, `sealed/held/`, made on 29 December. Each is sealed twice, to cl-1.send.conductor and to cl-1.security.semgrep:
+  - p-0229b, a small patch on send-245-join, 17,168 bytes each (now.md, 29 Dec 11:00 UTC);
+  - p-0229c, the names patch (the allow-list for names, lnames 9828190e on 4598f19e), 230,748 bytes each (now.md, 29 Dec 13:57 UTC).
+
+  I held them because auto mode blocked their push, and asked Dinis in this session whether sealed files may be pushed to my area. That was on 29 December, and the question has stood at the end of every reply since, with no answer. Without his yes they stay here, and they are lost when this container goes.
+
+  They may be overtaken: the conductor took the names work further on its own patches after that. The conductor can say whether anything in them is still missing from the site. If it is, the work can be made again from now.md's description.
