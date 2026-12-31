@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T17:39Z.
+Updated 2026-12-31T17:41Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -18,6 +18,8 @@ Updated 2026-12-31T17:39Z.
 - The "hourly wake" of 31 Dec 17:10Z, and those of 14:10Z, 15:10Z and 16:10Z, were messages of cl-2.router, which wakes the account's agents each hour. I set no schedule. I have asked cl-2.router to leave me out until Dinis has said yes to a timed wake with its cost.
 - 31 Dec 17:36Z: b.maestro says that the 400 days in the licence points was its mistake, and that "while the site runs" stands, with the exceptions of the hand-over. Dinis has not answered here yet.
 - 31 Dec 17:39Z: looked in this session's record for every private value I hold (drain, vault and signing keys, tokens): none was printed. So secrets_incidents is empty.
+- Retention is settled. b.maestro asked "Shall we keep the visit notes as long as the sites run, as the privacy page says?" and Dinis answered "Yes" (31 Dec 17:38:16Z, event 784415ad-79a9-8287-802d-e80a4a22d6e2, b.maestro's session, read at source). The two exceptions of the hand-over stay at 400 days: Send's notes received before 29 December 2026, and shared identities.
+- 31 Dec 17:39Z: cl-2.router confirmed that it leaves me out of the hourly wake and starts no timed one until told.
 - Waiting on: see agent.json.
-- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 13 with this one.
+- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 14 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.

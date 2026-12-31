@@ -6,7 +6,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Not draining yet.** cl-1.observability holds the job until one good round is agreed through b.maestro and shown.
 - The first round is agreed, Send first; the next slot is 20:20Z (first-round.md). The keys are here and Dinis said yes to the drains (31 Dec 17:32:46Z, event 866b99fc). Missing: my licence. Then b.maestro writes "ready for the round" in its outbox to cl-1.maestro before the slot; without that line I do not drain.
 - Licence: security passed it on 31 Dec; cl-2.jml, cl-2.abp and cl-2.accountant wait only for my files. Issue is needed by 19:45Z. By 20:00Z tell b.maestro whether licence and slot both stand.
-- Two questions are open with Dinis in this session: the four-hourly wake at about USD 3 a day, and how long the counting notes are kept. No timed wake and nothing deleted by age until the answers (now.md).
+- One question is open with Dinis in this session: the four-hourly wake at about USD 3 a day. No timed wake until the answer.
+- Notes are kept while the sites run (Dinis, 31 Dec); only Send's notes from before 29 December 2026 and shared identities go at 400 days (now.md).
 - The round: first-round.md has the steps. Afterwards fill in its Results table, write the cost of the round from get_session (before and after) in now.md, send totals through b.maestro, report to Dinis here.
 - Clones for reading are in /home/user/sovereignwebsite/; the vault clones are under this container's home, .sg-send/obs/work/<site>/.
 - The check of the hand-over, with its gaps: handover-check.md.

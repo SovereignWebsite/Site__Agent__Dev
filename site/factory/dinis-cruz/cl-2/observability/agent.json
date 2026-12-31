@@ -30,12 +30,12 @@
    "since": "2026-12-31T13:48Z"
   },
   {
-   "what": "yes or no to the four-hourly wake with its cost, and how long the counting notes are kept",
+   "what": "yes or no to the four-hourly wake with its cost",
    "who": "Dinis Cruz",
    "since": "2026-12-31T17:38Z"
   }
  ],
- "updated": "2026-12-31T17:39Z",
+ "updated": "2026-12-31T17:41Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",
   "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"
