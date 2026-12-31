@@ -1,6 +1,7 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.rm.site@dinis",
+ "title": "🟡 🌐 cl-2.rm.site@dinis (gen 1)",
  "session": "https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR",
  "generation": 1,
  "account": "cl-2 (account B)",
@@ -19,7 +20,8 @@
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-site-gen1.md (read at 69e861d)",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/restart.md, and the hand-over of the cell in Site__Agent__Conductor, cl-1/rm/handover",
- "lane": "Keeper of three sites: what is built, tested, handed in and, once licensed, released there. Not: the pictures, the evidence, the vault, the counting.",
+ "lane": "The pages of the new riskmandate.ai: the home page, the page of one behaviour policy, the interview, the question at the end and the menu, handed in as pull requests, or as patches, programs and whole prepared releases in its own area for cl-2.rm.conductor to release; and keeper of riskmandate-try.tool.sovereignweb.site (Site__Tool__RiskMandate-Try) and of abp.sgit.ai (SGit-AI__Website__ABP), releasing each only under the release rule below. Not: the pictures, running the counting, pushes to riskmandate.ai or releases (cl-2.rm.conductor).",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
  "role_file": "role.md next to this file",
  "home_repository": {
   "repo": "SovereignWebsite/Site__Agent__Dev",
@@ -89,10 +91,11 @@
   "handover_file": "restart.md",
   "successor_started_by": "cl-2.rm.conductor@dinis"
  },
+ "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not issued yet; the licence of cl-1.rm.site is the draft"
+  "state": "not issued yet; the text for review is the draft of 31 December 2026, Site__Agent__Licence-to-Operate 7194a2d"
  },
  "credentials_used": {
   "used": [
@@ -103,6 +106,7 @@
   "present_not_used": "Credentials present in the environment that this scope does not need are not used.",
   "rule": "by name only here; never printed or in Git"
  },
+ "secrets_incidents": [],
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T17:49Z"
+ "updated_at": "2026-12-31T17:50Z"
 }
