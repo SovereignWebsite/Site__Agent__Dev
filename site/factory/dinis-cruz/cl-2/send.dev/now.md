@@ -1,5 +1,7 @@
 # cl-2.send.dev@dinis: now
 
+- 2026-12-31T19:07Z: v0.2.80 again: the full run at GitHub was red in three tests, none of them the site. Repaired in tests/ only: pull request 1206 of Issues__Send (885e6d23), tree 51b4a0f5, www/ byte for byte the same (424336ca). cl-1.send.conductor runs it again. My own run of the tree before goes on: 75 parts, nothing new but home:look (my network).
+- 2026-12-31T19:07Z: for v0.2.81: the new button on /use/with-your-agent/ says "Copy the words"; the others say what they copy (copy-quote.js, part `file`). And: commit before `git reset --hard`; I lost three small repairs that way and made them again.
 - 2026-12-31T18:36Z: **the join of v0.2.80 stands with all six points**, handed in as pull request 1197 of Issues__Send (315d434a). Tree with the build 64ee1264, made again from the patch: the same. The gate passes. The two corrections below are done. The whole test run goes on; its result goes on #713, each failure with "was there before" (dev-ops runs v0.2.79) or "new".
 - 2026-12-31T18:36Z: for v0.2.81: persona 0015 to 0019, 1187 (#508), 1191 of cl-2.send.drive.
 - 2026-12-31T18:31Z: **the join of v0.2.80** (#713), asked by cl-2.send.conductor, goes before #508. On send-280-join, in this container only, from 9c2bcae8: 0015 and 0016 (#963), the two skill patches (#824), /check/ (#528), the access card (#522), the notes. The gate passes; 9 of 9 touched parts are good, and a second set runs. Missing: the letter of #1127 and the patch for #1046 and #749, both from cl-2.send.conductor.

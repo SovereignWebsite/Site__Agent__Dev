@@ -26,7 +26,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "The join of v0.2.80 (#713) is handed in as pull request 1197 of Issues__Send. The whole test run goes on.",
+ "state": "The join of v0.2.80 (#713), with three tests repaired, is pull request 1206 of Issues__Send. The next full run is at GitHub, by cl-1.send.conductor.",
  "waiting_on": [
   {
    "what": "my licence",
