@@ -67,6 +67,14 @@
    "checked": "416a25f",
    "rules": "role.md, section abp.sgit.ai",
    "earlier_keepers": "Looked for on 30 December 2026, in the history of dev. Two earlier sessions found; one is on account A, idle since 4 October, and the maestro has told Dinis; the other is being looked for."
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__RiskMandate-Try",
+   "branch": "dev",
+   "role": "keeper of riskmandate-try.tool.sovereignweb.site",
+   "access": "push (add_repo, 31 Dec 2026, Dinis's yes: event 826502a9), by pull request only",
+   "push_needed": true,
+   "checked": "d0c80bf"
   }
  ],
  "key": {

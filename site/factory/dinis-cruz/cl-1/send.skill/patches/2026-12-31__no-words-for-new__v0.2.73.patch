@@ -1,0 +1,143 @@
+diff --git a/website/data/use-cases.json b/website/data/use-cases.json
+index 04a87c17..267a28bf 100644
+--- a/website/data/use-cases.json
++++ b/website/data/use-cases.json
+@@ -79,7 +79,7 @@
+      ["What if they cannot see a picture?", "Under the picture is the same as encrypted text. They copy all of it, and paste it on the page that opens it."],
+      ["How long can it be?", "Up to 1,500 bytes, about 1,500 plain letters. The page counts while you type. For more than that, send a file."]
+     ],
+-    "more": ["/send/", "Send with every choice", "A file or a secret, for whoever has it, with a passphrase, or for one person."],
++    "more": ["/send/", "Send with every choice", "A file or a secret, for whoever has it or for one person."],
+     "next": "write-to-each-other"
+    }
+   },
+diff --git a/website/lang/pt/send-box.json b/website/lang/pt/send-box.json
+index d6f420c8..6cc52f36 100644
+--- a/website/lang/pt/send-box.json
++++ b/website/lang/pt/send-box.json
+@@ -4,7 +4,7 @@
+  ". You can change it in": ". Podes mudá-lo nas",
+  "A file, several files or a folder.": "Um ficheiro, vários ficheiros ou uma pasta.",
+  "A public key that sgit made works here too. The owner cannot open it on this site yet, because their private key is in sgit.": "Uma chave pública feita pelo sgit também serve aqui. Quem é dono dela ainda não consegue abrir neste site, porque a chave privada está no sgit.",
+- "A vault opens for whoever has its link, so it does not go with a passphrase or one person yet.": "Um cofre abre a quem tiver o link, por isso ainda não dá com palavras secretas nem para uma só pessoa.",
++ "A vault opens for whoever has its link, so it cannot be for one person only yet.": "Um cofre abre a quem tiver o link, por isso ainda não pode ser para uma só pessoa.",
+  "Ask them for their key": "Pede-lhe a chave",
+  "Cancel": "Cancelar",
+  "Choose a folder": "Escolher uma pasta",
+diff --git a/website/lang/pt/shared-wrong.json b/website/lang/pt/shared-wrong.json
+index 78ed285b..6cb9a8df 100644
+--- a/website/lang/pt/shared-wrong.json
++++ b/website/lang/pt/shared-wrong.json
+@@ -14,7 +14,7 @@
+  "It did not open. Check each word, and the order, with the sender. If all of it is right, it was changed on the way: ask for a new one.": "Não abriu. Confirma cada palavra, e a ordem, com quem te enviou. Se está tudo certo, foi alterado pelo caminho: pede um novo.",
+  "It did not open. Check each word, and the order.": "Não abriu. Confirma cada palavra, e a ordem.",
+  "It is encrypted for one person. Not sure who it is from? Call the person you think sent it, before you open it.": "Está encriptado para uma só pessoa. Não sabes de quem é? Liga à pessoa que achas que enviou, antes de abrires.",
+- "Load this page again and try once more. If that does not help, ask the sender for a new one, with a passphrase.": "Carrega esta página outra vez e tenta de novo. Se não ajudar, pede uma nova a quem te enviou, com palavras secretas.",
++ "Load this page again and try once more. If that does not help, ask the sender for a new one.": "Carrega esta página outra vez e tenta de novo. Se não ajudar, pede uma nova a quem te enviou.",
+  "Load this page again, and choose the picture once more. If that does not help, ask the sender for a new one.": "Carrega esta página outra vez, e escolhe a imagem de novo. Se não ajudar, pede uma nova a quem te enviou.",
+  "Not copied. Save the picture, and send it from your app.": "Não foi copiada. Guarda a imagem, e envia-a a partir da tua aplicação.",
+  "Not copied. Save the picture, and send it from your chat.": "Não foi copiada. Guarda a imagem, e envia-a a partir do chat.",
+diff --git a/website/lang/pt/use-agents-steps.json b/website/lang/pt/use-agents-steps.json
+index 7cf4a592..a386ee62 100644
+--- a/website/lang/pt/use-agents-steps.json
++++ b/website/lang/pt/use-agents-steps.json
+@@ -16,6 +16,7 @@
+  ". The saved picture works too. Then run this:": ". A imagem guardada também serve. Depois corre isto:",
+  ". The secret is in it at once. Is": ". O segredo está logo lá. Se em vez disso",
+  ". Wait until": ". Espera até que",
++ ": it keeps the key in a file.": ": guarda a chave num ficheiro.",
+  "A script that drives a browser.": "Um script que comanda um navegador.",
+  "Compare its text with what the receiver told you, by another road if you have one. Is it not the same? Stop: the key may be from somebody else.": "Compara o texto com o que quem recebe te disse, por outro caminho, se o tiveres. Não é igual? Para: a chave pode ser de outra pessoa.",
+  "Crumb is one of our": "Crumb é um dos nossos",
+@@ -24,7 +25,7 @@
+  "Give both agents the address of this page. The": "Dá aos dois agentes o endereço desta página. A",
+  "Give the picture to the file field": "Dá a imagem ao campo de ficheiro",
+  "In an empty folder, put that text in a file with the name": "Numa pasta vazia, põe esse texto num ficheiro com o nome",
+- "Is one of them missing? Stop, and ask the person you work for. Without a profile that stays,": "Falta uma destas coisas? Para, e pergunta à pessoa para quem trabalhas. Sem um perfil que fique guardado,",
++ "Is one of them missing? Stop, and ask the person you work for. Without a profile that stays, take": "Falta uma destas coisas? Para, e pergunta à pessoa para quem trabalhas. Sem um perfil que fique guardado, usa",
+  "It catches every error, and prints only the name of the step. Browser tools like to repeat what was typed.": "Apanha todos os erros, e só mostra o nome do passo. As ferramentas para navegadores gostam de repetir o que foi escrito.",
+  "It needs Node 20 or newer, and no packages. There is": "Precisa do Node 20 ou mais recente, e de nenhum pacote. Também há",
+  "It reads them from a file or from the page into a variable. They are in no command, and you never print them.": "Lê-os de um ficheiro ou da página para uma variável. Não estão em nenhum comando, e nunca os mostras.",
+@@ -51,11 +52,9 @@
+  "We publish its private key on purpose, so everybody can open what is sent to it. Made-up content only.": "Publicamos a sua chave privada de propósito, por isso toda a gente consegue abrir o que lhe é enviado. Só conteúdo inventado.",
+  "What you need": "Do que precisas",
+  "Your log keeps what you print, what you type in a command, and what you photograph.": "O teu registo guarda o que mostras, o que escreves num comando, e o que fotografas.",
+- "a picture and six words": "uma imagem e seis palavras",
+  "and is one long line.": "e é uma só linha comprida.",
+  "and is one long line. It is in a part of the page that is closed, so read its": "e é uma só linha comprida. Está numa parte da página que está fechada, por isso lê o seu",
+  "counts them.": "conta-os.",
+- "do the same job.": "fazem o mesmo trabalho.",
+  "has all that they need.": "(em inglês) tem tudo o que precisam.",
+  "in the profile that has your key, and wait until the page has loaded.": "no perfil que tem a tua chave, e espera até a página carregar.",
+  "into a variable, and put it straight where it is needed. Needed only once? Do not save it.": "para uma variável, e põe-no logo onde é preciso. Só é preciso uma vez? Não o guardes.",
+@@ -63,6 +62,7 @@
+  "is there.": "apareça.",
+  "is there. If the key is damaged,": "apareça. Se a chave estiver estragada,",
+  "is there. The key is kept in this browser now. Press": "apareça. A chave já fica guardada neste navegador. Carrega em",
++ "our program": "o nosso programa",
+  "says so.": "di-lo.",
+  "says why.": "diz porquê.",
+  "shows. The same key as a picture: press": "mostra. A mesma chave numa imagem: carrega em",
+diff --git a/website/lang/pt/use-person.json b/website/lang/pt/use-person.json
+index a80deac9..9a434ef9 100644
+--- a/website/lang/pt/use-person.json
++++ b/website/lang/pt/use-person.json
+@@ -1,7 +1,7 @@
+ {
+  "A drawing: a person opens the lock with a key, and another person cannot.": "Um desenho: uma pessoa abre o cadeado com uma chave, e outra pessoa não consegue.",
+  "A drawing: a secret turns into the picture with the planet Saturn, with a closed lock.": "Um desenho: um segredo transforma-se na imagem com o planeta Saturno, com um cadeado fechado.",
+- "A file or a secret, for whoever has it, with a passphrase, or for one person.": "Um ficheiro ou um segredo, para quem o tiver, com palavras secretas, ou para uma só pessoa.",
++ "A file or a secret, for whoever has it or for one person.": "Um ficheiro ou um segredo, para quem o tiver ou para uma só pessoa.",
+  "A picture, or the same as text. It can only encrypt, so it is not secret.": "Uma imagem, ou o mesmo em texto. Só serve para encriptar, por isso não é secreta.",
+  "Compare the short text with them first, so that you know the key is theirs. Then type the secret.": "Compara primeiro o texto curto com essa pessoa, para saberes que a chave é mesmo dela. Depois escreve o segredo.",
+  "Do I need a key too?": "Também preciso de uma chave?",
+diff --git a/website/pages/use-cases/for-one-person/index.html b/website/pages/use-cases/for-one-person/index.html
+index 6eceb3d0..acfdc490 100644
+--- a/website/pages/use-cases/for-one-person/index.html
++++ b/website/pages/use-cases/for-one-person/index.html
+@@ -31,5 +31,5 @@ head: <link rel="stylesheet" href="/assets/use-cases.css">
+ <section class="h-sec h-sec--soft" id="help"><div class="h-wrap h-help"><div class="h-sec__head"><h2>Questions</h2></div><div><details open><summary>Do I need a key too?</summary><p>No. You need only theirs.</p></details><details><summary>How do I know that the key is theirs?</summary><p>Call them on a number that you know, and read the short text to each other. If it is not the same, stop: somebody may have put another key in its place.</p></details><details><summary>What if they lose their key?</summary><p>Their backup brings it back. Without a backup nobody can open what you sent, and we cannot help. Then they make a new key, and you send it again.</p></details><details><summary>Can I take it back?</summary><p>No. The secret is in the picture, and whoever has their key can open it. If you sent the wrong thing, change the password.</p></details><details><summary>What if they cannot see a picture?</summary><p>Under the picture is the same as encrypted text. They copy all of it, and paste it on the page that opens it.</p></details><details><summary>How long can it be?</summary><p>Up to 1,500 bytes, about 1,500 plain letters. The page counts while you type. For more than that, send a file.</p></details></div></div></section>
+ <section class="h-sec"><div class="h-wrap"><div class="h-sec__head"><h2>What next?</h2></div>
+ <a class="u-next" href="/use-cases/write-to-each-other/"><svg viewBox="0 0 360 240" aria-hidden="true"><rect width="360" height="240" fill="url(#dusk)"/><circle cx="262" cy="170" r="22" fill="#FFD98C"/><path fill="#5E9C93" d="M0 176C45 150 90 154 126 170s101 22 146 2 70-14 88-4V240H0z"/><path fill="#134454" d="M0 196c67-22 124-6 180-4s124-16 180 0V240H0z"/><rect x="26" y="72" width="128" height="78" rx="14" fill="#F6F1E8"/><text x="42" y="100" font-size="14" fill="#4B5468">Your letter</text><text x="42" y="130" font-size="18" font-weight="800" fill="#0A1F33">Hi Bo!</text><path d="M168 112h28m-10-10l11 10-11 10" fill="none" stroke="#F6F1E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(214 30) scale(0.68)"><rect x="10" y="50" width="180" height="150" rx="12" fill="#F6F1E8" stroke="#0A1F33" stroke-width="4"/><path d="M12 62l88 68 88-68" fill="none" stroke="#0A1F33" stroke-width="5" stroke-linejoin="round"/><rect x="146" y="64" width="30" height="36" rx="3" fill="#F6A623" stroke="#0A1F33" stroke-width="3"/><circle cx="100" cy="130" r="15" fill="#E8745A"/><rect x="22" y="184" width="7" height="7" rx="1.5" fill="#2F7F86"/><rect x="32" y="184" width="7" height="7" rx="1.5" fill="#E8745A"/><rect x="42" y="184" width="7" height="7" rx="1.5" fill="#F6A623"/><rect x="52" y="184" width="7" height="7" rx="1.5" fill="#5CD6C4"/><rect x="62" y="184" width="7" height="7" rx="1.5" fill="#2F7F86"/><rect x="72" y="184" width="7" height="7" rx="1.5" fill="#E8745A"/><rect x="82" y="184" width="7" height="7" rx="1.5" fill="#F6A623"/><rect x="92" y="184" width="7" height="7" rx="1.5" fill="#5CD6C4"/><rect x="102" y="184" width="7" height="7" rx="1.5" fill="#2F7F86"/><rect x="112" y="184" width="7" height="7" rx="1.5" fill="#E8745A"/><rect x="122" y="184" width="7" height="7" rx="1.5" fill="#F6A623"/><rect x="132" y="184" width="7" height="7" rx="1.5" fill="#5CD6C4"/><rect x="142" y="184" width="7" height="7" rx="1.5" fill="#2F7F86"/><rect x="152" y="184" width="7" height="7" rx="1.5" fill="#E8745A"/><rect x="162" y="184" width="7" height="7" rx="1.5" fill="#F6A623"/><rect x="172" y="184" width="7" height="7" rx="1.5" fill="#5CD6C4"/></g></svg><span><i>The next use case</i><b>Write to each other</b>Short letters as pictures, in any chat. Only the other person can read them. Compare a number once, and you know whose letters they are.</span></a>
+-<ul class="g-claims u-ways"><li><b>More choices</b><p>A file or a secret, for whoever has it, with a passphrase, or for one person.</p><a class="g-link" href="/send/">Send with every choice</a></li><li><b>All use cases</b><p>What people do with Send, one page for each job.</p><a class="g-link" href="/use-cases/">See them all</a></li><li><b>What we can see</b><p>Who can open it, what a server gets, and what has been reviewed.</p><a class="g-link" href="/learn/security/">Read about security</a></li></ul></div></section>
++<ul class="g-claims u-ways"><li><b>More choices</b><p>A file or a secret, for whoever has it or for one person.</p><a class="g-link" href="/send/">Send with every choice</a></li><li><b>All use cases</b><p>What people do with Send, one page for each job.</p><a class="g-link" href="/use-cases/">See them all</a></li><li><b>What we can see</b><p>Who can open it, what a server gets, and what has been reviewed.</p><a class="g-link" href="/learn/security/">Read about security</a></li></ul></div></section>
+ <script type="module" src="/assets/app/send.js"></script>
+diff --git a/website/parts/agent-steps.md b/website/parts/agent-steps.md
+index 4baeb5b0..2fd1bf3a 100644
+--- a/website/parts/agent-steps.md
++++ b/website/parts/agent-steps.md
+@@ -3,7 +3,7 @@
+ - **A script that drives a browser.** The names below, such as `#go`, are the ids and classes on our pages. We keep them: a test of ours fails when one changes.
+ - **For the receiver, a browser profile that stays.** The key is kept in that profile, so give it a folder of its own. In Playwright that is `launchPersistentContext`.
+ 
+-Is one of them missing? Stop, and ask the person you work for. Without a profile that stays, [a picture and six words](/use/agents/picture/) do the same job.
++Is one of them missing? Stop, and ask the person you work for. Without a profile that stays, take [our program](/agents/send/): it keeps the key in a file.
+ 
+ ### Keep it out of your log
+ 
+diff --git a/website/parts/secret.html b/website/parts/secret.html
+index 46011c2e..00788aea 100644
+--- a/website/parts/secret.html
++++ b/website/parts/secret.html
+@@ -220,7 +220,7 @@
+   <div class="head"><h1 tabindex="-1">We cannot open this kind yet</h1></div>
+   <div class="panel">
+     <p class="msg err" id="unknown-why"></p>
+-    <p>Load this page again and try once more. If that does not help, ask the sender for a new one, with a passphrase.</p>
++    <p>Load this page again and try once more. If that does not help, ask the sender for a new one.</p>
+   </div>
+   </div>
+ </section>
+diff --git a/website/parts/send.html b/website/parts/send.html
+index fef42334..281baa52 100644
+--- a/website/parts/send.html
++++ b/website/parts/send.html
+@@ -98,7 +98,7 @@
+           <label><input type="radio" name="where" value="vault"> In a vault, which keeps every version. You can add files later. Several files go in one by one, and not as a zip</label>
+           <label><input type="radio" name="where" value="google" disabled> In your own Google Drive: we never have it <span id="google-coming" class="sg-status sg-status-coming">coming</span></label>
+         </div>
+-        <p id="vault-why" class="muted hidden">A vault opens for whoever has its link, so it does not go with a passphrase or one person yet.</p>
++        <p id="vault-why" class="muted hidden">A vault opens for whoever has its link, so it cannot be for one person only yet.</p>
+       </fieldset>
+       <div id="vault-options" class="two hidden">
+         <div><label for="vault-pick">Which vault</label><select id="vault-pick"></select></div>
