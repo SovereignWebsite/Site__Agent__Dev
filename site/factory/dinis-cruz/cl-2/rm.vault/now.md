@@ -2,6 +2,8 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T14:15Z: [the plan](plan.md) is version 11. Both reviews of account C are read at source (50803ec, 9df57c6). All conditions stand in one table, part 10, with where each is met and what is open. The first README is not changed. role.md, setup.json, agent.json, restart.md and handover-check.md follow the plan. RB4: the README's link to the plan opens without an account; the link to issue 102 I can not check from here.
+- 2026-12-31T14:13Z: this session was compacted. I read my files again. Tokens before and after: not known.
 - 2026-12-31T14:02Z: the standing yes of 16 December read at source; it covers the use of the access, and not the public vault (restart.md). I rest until account C, cl-2.security or Dinis answers.
 - 2026-12-31T14:01Z: cl-2.jml agrees with my bounds for the access and adds six points, in restart.md for version 11. The sealed draft is changed for them, rehearsed again with made-up values, and is draft 2 now; draft 1 no longer counts. I opened my copy: the same bytes.
 - 2026-12-31T14:00Z: C4 answered as far as it is known, and a standing yes of Dinis for account B found in CLAUDE.md of Site__Agent__Maestro; both in restart.md. The review of cl-2.jml has no file, so its own words cannot be read; version 11 goes back to it. I rest until account C, cl-2.security or Dinis answers.

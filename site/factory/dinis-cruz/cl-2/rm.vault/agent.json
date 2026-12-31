@@ -23,7 +23,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. The hand-over is checked, and the plan is changed (version 10). No vault made, nothing sent to a vault server.",
+ "state": "Set up. Plan version 11: every condition of the reviewers in one table. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "the answer to the one question about the vault",
@@ -31,9 +31,14 @@
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "who reads, who holds the spare, how the access reaches the server; the reviews of accounts B and C on plan version 10; security's yes to the new first README",
+   "what": "a last look at plan version 11 by cl-2.jml and the others; whether the README's link to issue 102 opens signed out",
    "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T13:53Z"
+   "since": "2026-12-31T14:15Z"
+  },
+  {
+   "what": "a yes to the changed command and to the first README, after Dinis's word in its own session",
+   "who": "cl-2.security",
+   "since": "2026-12-31T14:15Z"
   },
   {
    "what": "a licence",
@@ -41,5 +46,5 @@
    "since": "2026-12-31T13:53Z"
   }
  ],
- "updated": "2026-12-31T13:53Z"
+ "updated": "2026-12-31T14:15Z"
 }

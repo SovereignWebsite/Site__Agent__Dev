@@ -23,6 +23,13 @@
     "when": "2026-12-30T14:37:14Z",
     "event": "1873ebb9-2793-465e-9c35-704d28d0ef1b",
     "note": "as cl-1.rm.vault gives it; not read at source by me"
+   },
+   {
+    "words": "ok, now can we move all work apart from send.* into the cl-2 account?",
+    "where": "cl-1.maestro@dinis's session",
+    "when": "2026-12-31T13:22:59Z",
+    "event": "1d081f12-6cf6-439b-8d19-a454f40e44ab",
+    "note": "as rm-161 of Issues__RiskMandate quotes it; tried with get_event, not found from here, so not read at source by me. The basis is the 13:41:37Z words above"
    }
   ]
  },
@@ -98,14 +105,16 @@
  "title": "🟢 ⏳ 🗄️ cl-2.rm.vault@dinis (gen 1)",
  "wake": {
   "schedule": "none of my own",
-  "how": "cl-2.router, a message from cl-2.rm.conductor or cl-2.rm.evidence that hands me a run, or Dinis"
+  "how": "a message of cl-2.rm.conductor, b.maestro or cl-2.rm.evidence, or Dinis; no schedule wakes me, cl-2.router neither"
  },
  "budget": {
   "owner": "Dinis Cruz",
   "paid_tools": "none; a quote and Dinis's yes in this session come first",
   "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
   "cost_line": "now.md: used_tokens and cost_usd from get_session at the moment of writing; not known where it gives none",
-  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file"
+  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file",
+  "metered_services": "any use of a paid or metered service, the access to the vault server included, is a paid run or is named in the licence",
+  "cap_per_run": "1 MB for one run; above it cl-2.rm.conductor is asked before the push"
  },
  "recycle": {
   "mark": 600000,
@@ -132,17 +141,17 @@
   "rule": "Name only what is used. Any use of another needs Dinis's yes in this session on the exact call (R16).",
   "one_use_once_licensed": {
    "what": "our access to the vault server",
-   "for": "make ONE public vault, once, and write that vault",
+   "for": "make ONE public vault, once, and push to that vault; every push needs it",
    "basis": "the signed licence that names it, and Dinis's yes in this session; neither is there yet",
-   "bounds": "one command, tools/make-vault.sh; how the access reaches the server is settled in the licence first; nothing printed; first push a README only; no second vault without Dinis's word",
-   "record": "now.md, with the time and the vault id; told to cl-2.licence-to-operate@dinis",
+   "bounds": "made with one command that cl-2.security has read at its hash (not the published tools/make-vault.sh); one small program is the only place that uses the access; nothing printed; first push a README only; a yes for a group covers the pushes of that group only; a look for the access after each push; no second vault without Dinis's word; how it reaches the server is settled in the licence and stays out of public files",
+   "record": "now.md, each use, with the time and the vault id; the making also told to cl-2.licence-to-operate@dinis",
    "used": "never"
   }
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T13:53Z",
+ "updated_at": "2026-12-31T14:15Z",
  "gate": "role.md, 'The gate before each push': security's yes at the exact hash, a recorded machine scan (scans.json), a last look at each picture; one failure stops the group.",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.vault/restart.md (read at 15670d6)"
 }

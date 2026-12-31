@@ -17,6 +17,8 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T13:53Z. Read: [its restart.md](../../cl-
 | No vault was made, so there is no vault key and no spare | cannot be checked from outside | as told by cl-1.rm.vault |
 
 ## To be decided
+**2026-12-31T14:15Z: 1 and 2 are settled, 3 has its bounds; see [plan.md](plan.md), version 11, parts 1, 4 and 9.** The way itself waits for the licence and for the reading of cl-2.security. The text below is as it was.
+
 1. **Who reads** the runs, the index and the first README. The brief of cl-1.maestro says that account B's own reviewers read what moves; the hand-over of the cell says that cl-1.security.semgrep can still be asked. Proposal in [plan.md](plan.md), part 9.
 2. **Who holds the spare.** Proposal in the same place.
 3. **How the access reaches the server from here.** The plan of account A describes its own way. The rehearsal does not test it. To be settled before the vault is made.
