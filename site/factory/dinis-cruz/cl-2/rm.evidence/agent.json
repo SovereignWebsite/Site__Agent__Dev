@@ -25,7 +25,7 @@
  "state": "Set up. Reads no private lane. cl-1.rm.evidence still holds the lane and the two live pages.",
  "waiting_on": [
   {
-   "what": "my licence",
+   "what": "my licence; the draft is licence/licence.draft.json",
    "who": "cl-2.rm.conductor",
    "since": "2026-12-31T13:52Z"
   },
@@ -35,5 +35,5 @@
    "since": "2026-12-31T13:52Z"
   }
  ],
- "updated": "2026-12-31T13:52Z"
+ "updated": "2026-12-31T13:57Z"
 }

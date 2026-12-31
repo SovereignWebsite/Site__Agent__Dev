@@ -89,7 +89,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not issued; the licence of cl-1.rm.evidence is the draft"
+  "state": "not issued; draft in licence/licence.draft.json"
  },
  "credentials_used": {
   "used": [
@@ -101,5 +101,5 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T13:52Z"
+ "updated_at": "2026-12-31T13:57Z"
 }
