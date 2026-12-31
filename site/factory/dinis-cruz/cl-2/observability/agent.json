@@ -22,15 +22,15 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Ready for the first round. Not draining: cl-1.observability still holds the job.",
+ "state": "The first round is drained and equal on my side. No further drain until account A says equal and has stopped.",
  "waiting_on": [
   {
-   "what": "the round at 20:20Z, and account A's comparison after it",
+   "what": "equal or different, for each of the three sites, and that account A has stopped",
    "who": "cl-1.observability, through b.maestro",
-   "since": "2026-12-31T19:38Z"
+   "since": "2026-12-31T20:26Z"
   }
  ],
- "updated": "2026-12-31T19:38Z",
+ "updated": "2026-12-31T20:26Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",
   "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"
