@@ -25,10 +25,19 @@
  "state": "Ready for the first round. Not draining: cl-1.observability still holds the job.",
  "waiting_on": [
   {
-   "what": "my licence (being drafted), and comments on send-1081 (asked of account A)",
-   "who": "b.maestro",
+   "what": "my licence: security passed it, three reviewers wait for these files",
+   "who": "cl-2.licence-to-operate",
    "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "yes or no to the four-hourly wake with its cost, and how long the counting notes are kept",
+   "who": "Dinis Cruz",
+   "since": "2026-12-31T17:38Z"
   }
  ],
- "updated": "2026-12-31T17:33Z"
+ "updated": "2026-12-31T17:39Z",
+ "parent": {
+  "agent": "b.maestro@dinis (gen 14)",
+  "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"
+ }
 }
