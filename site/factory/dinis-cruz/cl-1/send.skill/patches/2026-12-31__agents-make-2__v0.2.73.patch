@@ -1,9 +1,9 @@
 diff --git a/website/pages/agents/make/index.md b/website/pages/agents/make/index.md
 new file mode 100644
-index 00000000..7a463b42
+index 00000000..696761dc
 --- /dev/null
 +++ b/website/pages/agents/make/index.md
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,206 @@
 +---
 +title: Make our pictures with your own program
 +description: How a program in any language makes a picture that opens on send.sgit.ai/open/, step by step, with a test value for each step: a secret for anybody, with a passphrase or for one key, two halves, a key card, a letter and a file.
@@ -173,12 +173,12 @@ index 00000000..7a463b42
 +1. **The file part:** a new AES key; `inner = SGMETA || 00 || the length of the JSON in 4 bytes || {"filename":"..."} || the file`, where the JSON is UTF-8 without spaces, and its length is in bytes; `nonce || AES-256-GCM(key, nonce, inner, no additional data)`
 +2. **The key part** is text: the AES key in base64url without `=`, 43 characters, for whoever has the picture. For one key or with a passphrase: `s.` and, in base64url, a secret of section 2 whose name is the word "key": `inner = 03 6b6579`, and then the 43 characters
 +3. **The body** is the key part and then the file part
-+4. **The size:** W pixels wide, 32 to 4,096. At the top a card of some rows, for words, which can be 0. Below it so many rows that the body fits: each sample holds 8 - d bits. d is 0, 1 or 2: so many high bits of each sample are free for something to look at. Then one more row. At most 16,384 high and 12 million pixels. The file part has at most 20 MB and 64 KB, and the key part 4,096 bytes
++4. **The size:** W pixels wide, 1,000 to 4,096, and the whole picture from 4/3 to 3/2 as high as it is wide. The page [/open/](/open/) looks for a file only in a PNG of that shape. The programs open others too, from 32 pixels wide. At the top a card of some rows, for words, which can be 0. Below it so many rows that the body fits, and more when the shape needs them: each sample holds 8 - d bits. d is 0, 1 or 2: so many high bits of each sample are free for something to look at. Then one more row. At most 16,384 high and 12 million pixels. The file part has at most 20 MB and 64 KB, and the key part 4,096 bytes
 +5. **Write the body** into the low 8 - d bits of the samples R, G, B, from the first pixel below the card. The highest bit of the first byte comes first. What is left over: random bits
 +6. **The header,** 52 bytes, goes into the last row in the same way, and always into the low 6 bits, whatever d is. The two high bits, and the rest of that row, can be anything. So can the card: no reader looks at them. [Its table](/agents/read/#5-a-file-picture)
 +7. **A PNG of 8 bits, RGB, not interlaced**
 +
-+**Test value:** the key and nonce of section 1, the name in the JSON as `{"filename":"made-up.csv"}`, and the file `a,b`, line feed, `1,2`, line feed (8 bytes). The body has 116 bytes, with the SHA-256 `fabe54dbc9f9e4afafb24d5408b2e8cf9d0f26bc14a77b9cde5fe987119ebb8f`. With d = 0, no card and W = 32 it takes 2 rows and the one for the header, which is
++**Test value:** the key and nonce of section 1, the name in the JSON as `{"filename":"made-up.csv"}`, and the file `a,b`, line feed, `1,2`, line feed (8 bytes). The body has 116 bytes, with the SHA-256 `fabe54dbc9f9e4afafb24d5408b2e8cf9d0f26bc14a77b9cde5fe987119ebb8f`. This is only for the numbers, and /open/ does not take so small a picture. With d = 0, no card and W = 32 it takes 2 rows and the one for the header, which is
 +
 +```
 +534746500100000000000000002000000049002bfabe54dbc9f9e4af
@@ -202,6 +202,7 @@ index 00000000..7a463b42
 +
 +- A program in Node, with no packages, was written from this page and the pages for readers alone, by a helper that had not seen our code. Every test value fitted at the first try. It made each kind of sections 1 to 6, and the ring of Saturn of section 7. send.mjs of v0.2.73 opened the texts, the halves and the files. The code of the page /open/ opened both letters, in a strip and in the ring, as PNG and as a JPEG 800 wide
 +- It found 26 places where the page was unclear or wrong, and they are changed here. One was a mistake: the page said "small letters" for the mark of two halves, and our program refuses a pair with an l or an o
++- After that, a test of the site: the page, send.mjs and that program each made a secret for anybody, two halves, a secret for one key and a file, and the page, send.mjs and read.py opened all of them. It found one more thing that this page did not say: the shape of a file picture for /open/
 +- Before that, a program in Python by the writer of the page made the same kinds, but for the drawing
 +- The values in test-values.json came after that. They were made by the program in Python, and computed again by the one in Node
 +- Not tried: a photo of a printed picture, and a real chat

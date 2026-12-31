@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "The kit Send as Picture is ready, and its first push waits for Dinis. The page /agents/make/ for Send is handed over as a patch. Use Send 0.3.0 waits for a reading by security.",
- "updated": "2026-12-31T11:47Z",
+ "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Three patches for Send v0.2.75 are handed over, and Use Send 0.3.0 waits for a reading by security.",
+ "updated": "2026-12-31T12:02Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
@@ -30,6 +30,11 @@
   }
  ],
  "done": [
+  {
+   "when": "2026-12-31T12:02Z",
+   "text": "A test for Send: made on the page, by our program or from our description, and opened by each of the three. It found one thing that no page said, and all 36 cells open now",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-713"
+  },
   {
    "when": "2026-12-31T11:47Z",
    "text": "A page for who writes a program that makes our pictures, with a test value for each step. A helper wrote one from the page alone, and our own programs opened its pictures",
@@ -49,11 +54,6 @@
    "when": "2026-12-29T21:50Z",
    "text": "A review of the article Seven circles, on what the other tools do for agents: eight findings",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-882/review.md"
-  },
-  {
-   "when": "2026-12-29T13:50Z",
-   "text": "The skill Use Send, a draft: your agent opens and makes pictures of Send, and takes a secret from you without the chat",
-   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/use-send"
   }
  ]
 }
