@@ -5,7 +5,9 @@
     lane.py token         a new token that adds; the old one is tried, and has to be refused
     lane.py count         how many messages wait. Each gets a number of ours: 1, 2, 3
     lane.py fetch N       fetches what is new, if no more than N wait (never above 60, or above 100 MB here). One file for each message, as tools/reader.mjs wants them
-    lane.py delete 1,2    deletes these for good, in the lane and here. "delete all N": only when exactly N wait
+    lane.py fetch first N     the N oldest that are not here yet, N up to 60, however many wait
+    lane.py fetch only 1,5-9  these numbers, up to 60. More than 60 under the token of now: both want a new token first, so that no more junk comes in
+    lane.py delete 1,5-9  deletes these for good, in the lane and here. "delete all N": only when exactly N wait
     lane.py close N       only when exactly N wait: nobody can add, all are deleted, the lane goes, then the keys here
 
 It prints numbers, "done" and "failed", and the number of the lane. Never an answer of the server, a key, a token, or a word of a message:
@@ -34,6 +36,25 @@ class Refused(Stop):
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a): return None
+
+
+def listed(text):
+    """1,5-9 as numbers."""
+    out = set()
+    for part in text.split(','):
+        a, _, b = part.partition('-'); a, b = int(a), int(b or a)
+        if b - a > 100_000: raise Stop('failed: too many numbers')
+        out |= set(range(a, b + 1))
+    return sorted(out)
+
+
+def short(numbers):
+    """Numbers as 1, 5-9."""
+    out = []
+    for n in sorted(numbers):
+        if out and out[-1][1] == n - 1: out[-1][1] = n
+        else: out.append([n, n])
+    return ', '.join(str(a) if a == b else f'{a}-{b}' for a, b in out)
 
 
 def sha(text): return hashlib.sha256(text.encode()).hexdigest()
@@ -165,20 +186,29 @@ class Lane:
 
     def count(self):
         self.made(); all_ = self.numbered(); new = [n for n in all_ if not (self.messages / f'{n:04d}.txt').exists()]
-        return f'{len(all_)} wait, {len(new)} not fetched' + (f'. Numbers: {", ".join(map(str, sorted(all_)))}' if 0 < len(all_) <= 50 else '')
+        return f'{len(all_)} wait, {len(new)} not fetched' + (f'. Numbers: {short(all_)}' if all_ else '')
 
-    def fetch(self, most):
-        self.made(); all_ = self.numbered(); got = 0
-        most = min(most, CAP); here = sum(f.stat().st_size for f in self.messages.iterdir())
-        if len(all_) > most: raise Stop(f'stopped: {len(all_)} wait, and that is more than {most}. Nothing was fetched')
-        for n, (box, name) in sorted(all_.items()):
-            to = self.messages / f'{n:04d}.txt'
-            if to.exists(): continue
+    def fetch(self, most=None, first=None, only=None):
+        self.made(); all_ = self.numbered(); got = 0; there = lambda n: (self.messages / f'{n:04d}.txt').exists()
+        if most is not None:
+            most = min(most, CAP)
+            if len(all_) > most: raise Stop(f'stopped: {len(all_)} wait, and that is more than {most}. Nothing was fetched. Next: a new token, then "fetch first" or "fetch only"')
+            some = sorted(all_)
+        else:
+            if (first if only is None else len(only)) > CAP: raise Stop(f'stopped: no more than {CAP} in one go. Nothing was fetched')
+            now = self.get('token')
+            if sum(box == now for box, _ in all_.values()) > CAP: raise Stop('stopped: a new token first, so that no more can come in. Nothing was fetched')
+            if only and [n for n in only if n not in all_]: raise Stop('stopped: a number that does not wait in the lane. Nothing was fetched')
+            some = only if only is not None else [n for n in sorted(all_) if not there(n)][:first]
+        here = sum(f.stat().st_size for f in self.messages.iterdir())
+        for n in some:
+            (box, name), to = all_[n], self.messages / f'{n:04d}.txt'
+            if there(n): continue
             files = self.post('fetch', {'inbox': box, 'file_ids': [name]}, 'list').get('files')          # one at a time: an answer has a limit
             try: text = files[0]['content']; right = files[0]['file_id'] == name and base64.b64decode(text, validate=True)
             except Exception: right = False
             if not right: raise Stop(f'failed at number {n}, after {got}')
-            if here + len(text) > SIZE: raise Stop(f'stopped at number {n}, after {got}: more than {SIZE // 1_000_000} MB would be here')
+            if here + len(text) > SIZE: raise Stop(f'stopped at number {n}, after {got}: more than {SIZE // 1_000_000} MB would be here. Read what is here, and delete by number')
             self.put(to, text); here += len(text); got += 1
         return f'done: {got} fetched'
 
@@ -196,7 +226,8 @@ class Lane:
         if self.ask('DELETE', f'/api/vault/destroy/{vault}', {'vault_id': vault}, {'x-sgraph-vault-write-key': self.get('write-key')}).get('status') != 'deleted': raise Stop('failed: the lane is empty, and still there')
         for f in self.messages.iterdir(): f.unlink()
         for name in (*KEYS, 'index.json', 'ready'): (self.dir / name).unlink(missing_ok=True)
-        return f'done: {len(left)} deleted, the lane is closed, and its keys here are gone'
+        rest = [say for name, say in (('opened', 'what was opened'), ('pinned.json', 'the pinned key')) if self.has(name)]
+        return f'done: {len(left)} deleted, the lane is closed, and its keys here are gone' + (f'. STILL HERE, to delete by hand, and to write the date down: {" and ".join(rest)}' if rest else '')
 
     def made(self):
         if not self.has('ready'): raise Stop('failed: there is no lane')
@@ -225,8 +256,11 @@ def main(args):
     if what in ('make', 'token', 'count') and not rest: return getattr(lane, what)()
     if what in ('fetch', 'close') and len(rest) == 1 and rest[0].isdigit(): return getattr(lane, what)(int(rest[0]))
     if what == 'delete' and len(rest) == 2 and rest[0] == 'all' and rest[1].isdigit(): return lane.delete(exactly=int(rest[1]))
-    if what == 'delete' and len(rest) == 1 and re.fullmatch(r'\d+(,\d+)*', rest[0]): return lane.delete(numbers=sorted({int(n) for n in rest[0].split(',')}))
-    raise Stop('make | token | count | fetch N | delete 1,2 | delete all N | close N')
+    some = len(rest) > 0 and re.fullmatch(r'\d{1,9}(-\d{1,9})?(,\d{1,9}(-\d{1,9})?)*', rest[-1])
+    if what == 'fetch' and len(rest) == 2 and rest[0] == 'first' and rest[1].isdigit(): return lane.fetch(first=int(rest[1]))
+    if what == 'fetch' and len(rest) == 2 and rest[0] == 'only' and some: return lane.fetch(only=listed(rest[1]))
+    if what == 'delete' and len(rest) == 1 and some: return lane.delete(numbers=listed(rest[0]))
+    raise Stop('make | token | count | fetch N | fetch first N | fetch only 1,5-9 | delete 1,5-9 | delete all N | close N')
 
 
 if __name__ == '__main__':

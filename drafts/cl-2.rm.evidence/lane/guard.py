@@ -3,16 +3,20 @@
 
     guard.py REPOSITORY [BASE]      BASE is origin/dev if it is not named
 
-It stops (exit 1) when a commit has eight words in a row, a whole short text of four to seven words, a whole file, or the name of a file
-that came through the lane: in a file, in the name of a file, in the message, in the name of the branch. It prints how many
+It stops (exit 1) when a commit has eight words in a row, a whole short text of up to seven words, a whole file, the name of a file, or
+the name on the key card that came through the lane: in a file, in the name of a file, in the message, in the name of the branch. It prints how many
 commits it stopped at and their numbers, and never the words. What stood in the same file before the commit does not count.
-It does NOT find words that were told in another way, words inside a picture, a PDF or another closed file, or a text of fewer than four words.
+A text of up to three words, and a name, count only from four letters on, and only when they stand nowhere in the repository at BASE:
+else every "yes" and every name of an app would stop it. It says how many it left out for that.
+It also stops when messages were fetched and nothing is in opened/: then it would compare with nothing. open.mjs writes there.
+It does NOT find words that were told in another way, words inside a picture, a PDF or another closed file.
 When it can not look at something, it stops too. Python and git only."""
 import hashlib, io, json, os, re, subprocess, sys, zipfile
 from pathlib import Path
 
-REAL, RUN, SHORT = Path.home() / '.sw-secret' / 'lane' / 'opened', 8, 4
+REAL, RUN, SHORT = Path.home() / '.sw-secret' / 'lane', 8, 4          # the folder of lane.py; open.mjs writes opened/ and pinned.json in it
 OURS = re.compile(r'\d{2}\.(md|txt|json|png|jpg|webp|closed)|record\.json')          # the names that reader.mjs gives
+FRAME = ('v', 'kind', 'picture', 'files', 'as', 'type')          # of record.json: ours, not his
 
 
 class Stop(Exception): pass
@@ -38,11 +42,23 @@ def texts(data):
 
 
 class Private:
-    def __init__(self, folder):
-        self.long, self.short, self.files, self.names, self.unread, self.tiny = set(), {}, set(), set(), 0, 0
-        for f in sorted(folder.rglob('*')):
+    def __init__(self, folder=None, known=lambda text: False):
+        self.long, self.short, self.files, self.names, self.unread, self.tiny, self.known = set(), {}, set(), set(), 0, 0, known
+        if not folder: return
+        for f in sorted((folder / 'opened').rglob('*')):
             if f.is_symlink(): raise Stop('a link in the folder')
             if f.is_file(): self.add(f.name, f.read_bytes())
+        card = folder / 'pinned.json'
+        if card.exists():
+            try: who = json.loads(card.read_text())['name']; assert isinstance(who, str)
+            except Exception: raise Stop('a pinned key that can not be read') from None
+            self.few(words(who))
+
+    def few(self, w):
+        """A text of a few words. Up to three words have to be rare: long enough, and nowhere in the repository yet."""
+        if not w: return
+        if len(w) < SHORT and (len(''.join(w)) < 4 or self.known(' '.join(w))): self.tiny += 1; return
+        self.short.setdefault(len(w), set()).update(runs(w, len(w)))
 
     def add(self, name, data, deep=0):
         if not OURS.fullmatch(name): self.name(name)
@@ -50,13 +66,14 @@ class Private:
         found = texts(data)
         if name == 'record.json' and found:
             try:
-                for f in json.loads(data).get('files', []): self.name(f.get('name', ''))
+                j = json.loads(data)
+                for f in j.get('files', []): self.name(f.get('name', ''))
+                found = [found[0], *(t for x in (j, *j.get('files', [])) for k, v in x.items() if k not in FRAME for t in strings(v))]          # his words, not the names of the fields
             except (ValueError, AttributeError, TypeError): raise Stop('a record that can not be read') from None
         for t in found:
             w = words(t)
             if len(w) >= RUN: self.long |= runs(w, RUN)
-            elif len(w) >= SHORT: self.short.setdefault(len(w), set()).update(runs(w, len(w)))
-            elif w and found[0] is t: self.tiny += 1
+            else: self.few(w)
         if data[:4] == b'PK\x03\x04' and deep < 3:
             try:
                 with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -68,7 +85,8 @@ class Private:
 
     def name(self, name):
         name = str(name).strip().casefold()
-        if len(Path(name).stem) >= 6: self.names.add(name)
+        if len(Path(name).stem) < 4 or self.known(name): self.tiny += bool(name)
+        else: self.names.add(name)
 
     def hit(self, new, old=''):
         """True when `new` holds something of the folder that `old` did not hold."""
@@ -99,19 +117,25 @@ def bad(repo, commit, private):
         if hashlib.sha256(new).digest() in private.files: return True
         if private.hit('\n'.join(texts(new)), '\n'.join(texts(old))): return True
         if new[:4] == b'PK\x03\x04':
-            inside = Private.__new__(Private); inside.long, inside.short, inside.files, inside.names, inside.unread, inside.tiny = set(), {}, set(), set(), 0, 0
-            inside.add('x', new)
-            if inside.files & private.files or inside.long & private.long: return True
+            inside = Private(); inside.add('x', new)
+            if inside.files & private.files or inside.long & private.long or any(s & private.short.get(n, set()) for n, s in inside.short.items()): return True
     return False
 
 
 def main(repo, base='origin/dev', folder=REAL):
-    if not folder.exists(): return 0, 'nothing of his is here, so nothing was compared'
-    private = Private(folder)
+    opened = (folder / 'opened').is_dir() and any((folder / 'opened').iterdir())
+    if not opened and (folder / 'messages').is_dir() and any((folder / 'messages').iterdir()): raise Stop('messages were fetched, and nothing is in opened/')
+    if not opened and not (folder / 'pinned.json').exists(): return 0, 'nothing of his is here, so nothing was compared'
+    git(repo, 'rev-parse', '--verify', f'{base}^{{commit}}')
+    def known(text):
+        r = subprocess.run(['git', '-C', str(repo), 'grep', '-qiF', '-f', '-', base], input=text.encode(), capture_output=True)          # not on the command line
+        if r.returncode > 1: raise Stop('git could not answer')
+        return r.returncode == 0
+    private = Private(folder, known)
     commits = git(repo, 'rev-list', '--reverse', f'{base}..HEAD').decode().split(); stopped = [c[:7] for c in commits if bad(repo, c, private)]
     if private.hit(git(repo, 'rev-parse', '--abbrev-ref', 'HEAD').decode()): stopped.append('the name of the branch')
     if stopped: return 1, f'STOP: something from the lane is in {len(stopped)} of {len(commits)}: {", ".join(stopped)}. Do not push. Take it out of the history, not only out of the file'
-    return 0, f'{len(commits)} commits compared, nothing copied was found. Not looked into: {private.unread} closed files and pictures, {private.tiny} texts of fewer than {SHORT} words. Retold words are never found'
+    return 0, f'{len(commits)} commits compared, nothing copied was found. Not looked into: {private.unread} closed files and pictures, {private.tiny} very short texts or names, too common to compare. Retold words are never found'
 
 
 if __name__ == '__main__':
