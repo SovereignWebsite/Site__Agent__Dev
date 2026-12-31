@@ -16,8 +16,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 3. get_session for the context. Note the compaction in now.md.
 
 ## Each run, once the job is mine
-1. The write address of each site answers an empty post with 400 and no redirect.
-2. In a clone of Site__Template__Observability, on dev: `python3 -I tools/obs_drain.py sites/<site>` for send.sgit.ai, newsroom.sgit.ai (up to 30 minutes), then riskmandate.ai. `--dry` lists and counts only.
+1. In as few steps as possible, as each one costs: `python3 -I run.py <template clone> <licence clone>` in this area, in the background (up to 30 minutes). It checks the licence ledger, the template version and the write addresses, then drains send.sgit.ai, newsroom.sgit.ai and riskmandate.ai once each and compares. `--dry` checks and counts only.
+2. On STOP: drain nothing more, tell b.maestro. On NOTE (a newer template): read the change, run its tests, then change READ_COMMIT.
 3. Pass on every line that begins with ALERT.
 4. At the first run after 08:00Z: the daily comment on Issues__Send send-1081; on Mondays the KPI list too.
 5. One line in now.md, tools/check.sh, a signed commit, push to dev.
