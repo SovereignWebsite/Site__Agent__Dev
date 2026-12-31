@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index fe3b829..4b095c7 100644
+index fe3b829..f46e6fd 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,2 +1,58 @@
@@ -30,7 +30,7 @@ index fe3b829..4b095c7 100644
 +| `site/assets/feedback`, `site/assets/secret`, `site/api` | 24 files of SGit Send at 6d145411: 22 byte for byte, 2 as `tools/changes.diff` says |
 +| `tools/reader.mjs` | For the reader: read a pasted key, make a set-up picture, put tries together. It asks no server, and prints no word of a try. No key is in it |
 +
-+**A new picture, or a new version beside an old one:** put the file in `site/pictures/`, and add a line in `config.mjs` with a new id and its SHA-256.
++**A new picture, or a new version beside an old one:** put the file in `site/pictures/`, and add a line in `config.mjs` with a new id and its SHA-256. An older version that somebody may still have used keeps its line, with `old: true` and without its file.
 +
 +## To check it
 +
@@ -421,10 +421,10 @@ index 0000000..3d88785
 +}
 diff --git a/site/app/config.mjs b/site/app/config.mjs
 new file mode 100644
-index 0000000..b01fb5f
+index 0000000..3155d22
 --- /dev/null
 +++ b/site/app/config.mjs
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,40 @@
 +// config.mjs: the only place that says where this page lives, who reads, and in which lane. A new reader is a new release of the page. Nothing here is a secret.
 +export const VERSION = 'trial 1'
 +/** The keys that this page makes belong to this address. On another one it makes none (keys.mjs). */
@@ -441,13 +441,17 @@ index 0000000..b01fb5f
 +export const short = hash => 'sha256:' + hash.slice(0, 16)
 +/** Bytes of one file. envelope.mjs says 3,000,000 for an image, and more than about 1,850,000 does not fit in its message: measured. */
 +export const MOST = { file: 1_800_000, files: 10, own: 12_000, far: 500, app: 100, model: 100, change: 2000, days: 90, draftDays: 7 }
-+/** A new picture, or a new version beside an old one: put the file in pictures/, and add a line with a new id. The try says which one it was, by this id and the SHA-256. */
++/** A new picture, or a new version beside an old one: put the file in pictures/, and add a line with a new id. The try says which one it was, by this id and the SHA-256.
++ *  old: true, for a version that somebody may still have used: it stands in the sheet, and is not offered to copy. */
 +export const PICTURES = [
 +    { id: 'one-job', name: 'A. One job', about: 'Version 6. It starts with the job. The agent shows the few keys that the job needs, and what could go wrong. You say never or ask me first. For the rest it asks you for one exception. At the end it says what it used that you had not approved.', file: 'one-job-v6.png', sha256: '823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46', say: 'Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.' },
-+    { id: 'interview-me', name: 'B. Interview me', about: 'The one that is on riskmandate.ai. The agent asks, and you answer yes, ask me first, or never.', file: 'interview-me.png', sha256: '8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a', say: 'Interview me with this picture: what can you do here, and what do I want you to do?' },
++    { id: 'interview-me-31-dec', name: 'B. Interview me', about: 'The one that is on riskmandate.ai. The agent asks, and you answer yes, ask me first, or never.', file: 'interview-me.png', sha256: 'c7a1b119f8e705b1e10e6a8181fa7bf79d3270b87eb4bee5aa582696471554a5', say: 'Interview me with this picture: what can you do here, and what do I want you to do?' },
++    { id: 'interview-me', name: 'B. Interview me, the one until 30 December', sha256: '8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a', old: true },
 +    { id: 'claude-in-gmail', name: 'C. Is your Claude in your Gmail?', about: 'One worry only, and only for Claude with the Gmail connector.', file: 'claude-in-gmail-v2.png', sha256: 'b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063', say: 'Show me what you could do in my day. Then ask me what I don’t want.' },
-+    { id: 'just-a-chat-chatgpt-v7', name: 'D. Just a chat, for ChatGPT', about: 'Version 7. For a talk, with everything else closed until you open it. It shows two cards first.', file: 'just-a-chat__chatgpt.png', sha256: '94bc476995d84b7fc56fb9f5a6a5db8d7cb5a33c22c85f56694c73d38148cb52', say: 'Use this as our licence for this chat. Show me the two cards, and then let us talk.' },
-+    { id: 'just-a-chat-claude-v7', name: 'E. Just a chat, for Claude', about: 'Version 7. For a talk, with everything else closed until you open it. It shows two cards first.', file: 'just-a-chat__claude.png', sha256: 'ce446af0b1c60899aca2302eb298781c52fa9f3aed171209d8558aa1fd1b70e1', say: 'Use this as our licence for this chat. Show me the two cards, and then let us talk.' },
++    { id: 'just-a-chat-chatgpt-v8', name: 'D. Just a chat, for ChatGPT', about: 'Version 8, the one that is on riskmandate.ai. For a talk, with everything else closed until you open it. It shows two cards first.', file: 'just-a-chat__chatgpt.png', sha256: '8266d04e094dd6cdc52a042e9fc44c3fa6dbce5328d2eea03f973b56e5ac291a', say: 'Use this as our licence for this chat. Show me the two cards, and then let us talk.' },
++    { id: 'just-a-chat-chatgpt-v7', name: 'D. Just a chat, for ChatGPT, version 7', sha256: '94bc476995d84b7fc56fb9f5a6a5db8d7cb5a33c22c85f56694c73d38148cb52', old: true },
++    { id: 'just-a-chat-claude-v8', name: 'E. Just a chat, for Claude', about: 'Version 8, the one that is on riskmandate.ai. For a talk, with everything else closed until you open it. It shows two cards first.', file: 'just-a-chat__claude.png', sha256: '9ba94ba90016d3ee294a4831cbc75cbc44f13aead17ccd63d8165beccce9e1af', say: 'Use this as our licence for this chat. Show me the two cards, and then let us talk.' },
++    { id: 'just-a-chat-claude-v7', name: 'E. Just a chat, for Claude, version 7', sha256: 'ce446af0b1c60899aca2302eb298781c52fa9f3aed171209d8558aa1fd1b70e1', old: true },
 +]
 +/** The first of each list is what a field says that nobody touched: never an answer. */
 +export const DEVICES = ['not said', 'a computer, in a web browser', 'a computer, in the app', 'a tablet, in a web browser', 'a tablet, in the app', 'a phone, in a web browser', 'a phone, in the app', 'a terminal']
@@ -616,7 +620,7 @@ index 0000000..d578f2c
 +export const count = text => Object.entries(look(text).reduce((n, f) => ({ ...n, [f.what]: (n[f.what] ?? 0) + 1 }), {})).map(([what, n]) => ({ what, n, key: PATTERNS.find(p => p[0] === what)[1] }))
 diff --git a/site/app/page.mjs b/site/app/page.mjs
 new file mode 100644
-index 0000000..7b3a372
+index 0000000..610a67c
 --- /dev/null
 +++ b/site/app/page.mjs
 @@ -0,0 +1,187 @@
@@ -803,7 +807,7 @@ index 0000000..7b3a372
 +const deb = el('blockquote', {}, F.DEBRIEF), debSays = el('p', { class: 'say', role: 'status' })
 +document.querySelector('main').replaceWith(el('main', {}, el('h1', {}, 'Hand back a try'), p('You try a picture in an agent, and bring back what happened. This browser encrypts it before it goes, and then only ', F.READER.name, ' can open it.'),
 +    el('p', { class: 'trial' }, el('b', {}, 'This is a trial. '), 'Your key is only in this browser. When the data of this site is cleared, it is gone. Then you make a new one, and give it to the reader again. If the reader loses its own key, it can not open what it has not read yet. So keep a copy of a try that matters to you.'),
-+    el('h2', {}, 'Set up this browser, once'), setBox, el('h2', {}, '1. Take a picture, and give it to an agent'), F.PICTURES.map(pictureOf), picSays, el('h2', {}, '2. At the end, ask for the debrief'), el('section', { 'aria-label': 'The question for the debrief' }, p('Paste this in the same chat.'), deb, btn('Copy the question', () => copyText(F.DEBRIEF, debSays), 'b'), debSays),
++    el('h2', {}, 'Set up this browser, once'), setBox, el('h2', {}, '1. Take a picture, and give it to an agent'), F.PICTURES.filter(x => !x.old).map(pictureOf), picSays, el('h2', {}, '2. At the end, ask for the debrief'), el('section', { 'aria-label': 'The question for the debrief' }, p('Paste this in the same chat.'), deb, btn('Copy the question', () => copyText(F.DEBRIEF, debSays), 'b'), debSays),
 +    el('h2', {}, '3. Hand it back'), el('section', { id: 'sheet', 'aria-label': 'The sheet' }, until, form, formSays), el('p', {}, toCheck), checkBox, sendSays,
 +    el('h2', {}, 'What this browser sent'), el('section', { 'aria-label': 'The list' }, k('Only the number, the time, the app and how many files. Your words are not kept here after they went.'), listBox, listSays, forgetBox), el('footer', { class: 'k' }, p(`This is ${F.VERSION}. It counts nobody. It calls one address only, and only when you send. Pictures and words CC BY 4.0, code Apache 2.0.`))))
 +drawUntil(); drawForm(); drawList(); drawForget(false); if (D.out) drawSend(); await drawSetup(); document.documentElement.dataset.ready = 'yes'
@@ -3654,7 +3658,7 @@ index 0000000..74174cf
 +console.log(`ok   ${MOST.file} bytes make ${payload.length} letters, and the most is ${E.LIMITS.payload}`)
 diff --git a/tests/browser/test.cjs b/tests/browser/test.cjs
 new file mode 100644
-index 0000000..ff5699c
+index 0000000..dcfcf5d
 --- /dev/null
 +++ b/tests/browser/test.cjs
 @@ -0,0 +1,111 @@
@@ -3696,7 +3700,7 @@ index 0000000..ff5699c
 +    const good = await make(reader.bundle); await paste(page, good, 'setup.png', 'image/png'); await waitFor(page, 'Ready.'); ok('the right one, pasted: ready', true)
 +    await page.reload(); await page.waitForSelector('html[data-ready=yes]'); ok('it stays after a reload', await has(page, 'Ready.'))
 +
-+    ok('it says that it is a trial, and that the key goes with the data of the site', await has(page, 'This is a trial.') && await has(page, 'When the data of this site is cleared, it is gone.')); ok('five pictures, and each one is the one that it names', await page.locator('.pic').count() === 5)
++    ok('it says that it is a trial, and that the key goes with the data of the site', await has(page, 'This is a trial.') && await has(page, 'When the data of this site is cleared, it is gone.')); ok('five pictures, and each one is the one that it names', await page.locator('.pic').count() === 5); ok('an older version is in the sheet, and not offered', await page.locator('#picture option').count() === 8)
 +    console.log('--- the pictures')
 +    await page.getByRole('button', { name: 'Copy the picture' }).first().click(); await waitFor(page, 'Copied. Now paste it in a new chat.'); const size = await page.evaluate(async () => { const [i] = await navigator.clipboard.read(), m = await createImageBitmap(await i.getType('image/png')); return [m.width, m.height, document.querySelector('.im img').naturalWidth] }); ok('the copied picture is as large as the file', size[0] === size[2] && size[0] >= 1000, size.join())
 +
@@ -3771,7 +3775,7 @@ index 0000000..ff5699c
 +})().catch(e => { console.error('FAIL', e); process.exit(1) })
 diff --git a/tests/page.test.mjs b/tests/page.test.mjs
 new file mode 100644
-index 0000000..0707398
+index 0000000..96010e7
 --- /dev/null
 +++ b/tests/page.test.mjs
 @@ -0,0 +1,57 @@
@@ -3799,8 +3803,8 @@ index 0000000..0707398
 +})
 +test('the address is the one of the site', () => { assert.equal(read('CNAME').trim(), F.HOST) })
 +test('each picture is the one that config.mjs names, and no other is there', () => {
-+    for (const p of F.PICTURES) assert.equal(sha(readFileSync(path.join(SITE, 'pictures', p.file))), p.sha256, p.file)
-+    assert.deepEqual(files.filter(f => f.startsWith('pictures/')).sort(), F.PICTURES.map(p => 'pictures/' + p.file).sort()); assert.equal(new Set(F.PICTURES.map(p => p.id)).size, F.PICTURES.length)
++    const offered = F.PICTURES.filter(p => !p.old); for (const p of offered) assert.equal(sha(readFileSync(path.join(SITE, 'pictures', p.file))), p.sha256, p.file)
++    assert.deepEqual(files.filter(f => f.startsWith('pictures/')).sort(), offered.map(p => 'pictures/' + p.file).sort()); assert.equal(new Set(F.PICTURES.map(p => p.id)).size, F.PICTURES.length)
 +})
 +test('one place sends, and nothing is shown as a page', () => {
 +    for (const f of app) { const s = read(f).replace(/^\s*\/\/.*$/gm, ''); assert.equal((s.match(/\bfetch\(/g) ?? []).length, f === 'app/lane.mjs' ? 1 : 0, f)
