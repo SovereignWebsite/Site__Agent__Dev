@@ -26,13 +26,8 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licence under review. rm-167 and rm-168 handed in, and their corrections (pull requests 173 and 175). The plan for Dinis's private lane and its programs are written (plans/lane.md, work/lane/); no lane is made, and I read none.",
+ "state": "Licence under review. rm-167 and rm-168 handed in, with their corrections, and taken in on dev. The plan for Dinis's private lane and its programs are written (plans/lane.md, work/lane/); no lane is made, and I read none.",
  "waiting_on": [
-  {
-   "what": "the corrections of rm-167 and rm-168 taken in",
-   "who": "the maintainer of Issues__RiskMandate",
-   "since": "2026-12-31T14:15Z"
-  },
   {
    "what": "my licence, text 72de85d",
    "who": "cl-2.licence-to-operate",
