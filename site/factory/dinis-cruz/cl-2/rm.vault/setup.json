@@ -121,7 +121,6 @@
   "recycle_by": 600000,
   "rule": "no new generation before 600k; told to compact and not to recycle",
   "mode": "compact",
-  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
   "after_compaction": "reread CLAUDE.md, restart.md top block, now.md top, setup.json, role.md; note the compaction in now.md",
   "handover_file": "restart.md",
   "successor_started_by": "cl-2.rm.conductor@dinis"
@@ -154,5 +153,6 @@
  "updated_at": "2026-12-31T15:23Z",
  "gate": "role.md, 'The gate before each push': security's yes at the exact hash, a recorded machine scan (scans.json), a last look at each picture; one failure stops the group.",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.vault/restart.md (read at 15670d6)",
- "security_reader": "cl-3.security-accountant@dinis: the one reader, for what goes into the vault and for both programs; one yes for each hash, never holds the key or the access (Site__Agent__Maestro 3a6e26a). A run has a yes of a second security agent too"
+ "security_reader": "cl-3.security-accountant@dinis: the one reader, for what goes into the vault and for both programs; one yes for each hash, never holds the key or the access (Site__Agent__Maestro 3a6e26a). A run has a yes of a second security agent too",
+ "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home"
 }
