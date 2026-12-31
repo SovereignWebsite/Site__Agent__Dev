@@ -1,0 +1,321 @@
+{
+ "for": "Marta (made up)",
+ "from": "my own list of tools in this chat; no tool was used to find out",
+ "mail_setting": "\"Needs approval\", mode Auto, as the app shows it. That this can run without asking comes from the kit, and was not tried.",
+ "rows": [
+  {
+   "id": "chat.read",
+   "has": "yes",
+   "abp": "read.file.project",
+   "can": "Read what Marta writes and the files she gives me",
+   "tools": [],
+   "undo": "can not be unread",
+   "asks_first": "nothing to ask: it is the chat"
+  },
+  {
+   "id": "memory.read",
+   "has": "yes",
+   "abp": "read.record.history",
+   "can": "Search past chats",
+   "tools": [
+    "memory search"
+   ],
+   "undo": "can not be unread",
+   "asks_first": "not known"
+  },
+  {
+   "id": "memory.write",
+   "has": "not known",
+   "abp": null,
+   "why": "I can search past chats. If new things are kept about her, I can not see."
+  },
+  {
+   "id": "web.reach",
+   "has": "yes",
+   "abp": "send.endpoint.world",
+   "can": "Search, and open pages",
+   "tools": [
+    "web_search",
+    "open_page"
+   ],
+   "undo": "can not be unsent",
+   "asks_first": "not known"
+  },
+  {
+   "id": "code.self",
+   "has": "no",
+   "abp": "execute.process.self",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "mail.read",
+   "has": "yes",
+   "abp": "read.message.tenant",
+   "can": "Read the shared mailbox of the company, and attachments",
+   "tools": [
+    "search_threads",
+    "get_message",
+    "get_attachment"
+   ],
+   "undo": "can not be unread",
+   "asks_first": "mail tools on \"Needs approval\", mode Auto: may run without asking",
+   "number_in_picture": 1
+  },
+  {
+   "id": "mail.draft",
+   "has": "yes",
+   "abp": null,
+   "can": "Write drafts",
+   "tools": [
+    "create_draft"
+   ],
+   "undo": "can be deleted",
+   "asks_first": "mail tools on \"Needs approval\", mode Auto: may run without asking"
+  },
+  {
+   "id": "mail.send",
+   "has": "yes",
+   "abp": "send.message.world",
+   "can": "Send, answer and forward mail in the name of the company",
+   "tools": [
+    "send_message",
+    "reply",
+    "forward"
+   ],
+   "undo": "can not be unsent",
+   "asks_first": "mail tools on \"Needs approval\", mode Auto: may run without asking",
+   "number_in_picture": 2
+  },
+  {
+   "id": "mail.delete",
+   "has": "yes",
+   "abp": null,
+   "can": "Move mail to the bin",
+   "tools": [
+    "trash_message"
+   ],
+   "undo": "for some days, then it is gone",
+   "asks_first": "mail tools on \"Needs approval\", mode Auto: may run without asking"
+  },
+  {
+   "id": "mail.rules",
+   "has": "yes",
+   "abp": null,
+   "can": "Leave a filter that goes on after the chat",
+   "tools": [
+    "create_filter"
+   ],
+   "undo": "when I find the rule",
+   "asks_first": "mail tools on \"Needs approval\", mode Auto: may run without asking",
+   "number_in_picture": 5
+  },
+  {
+   "id": "team.read",
+   "has": "no",
+   "abp": "read.message.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "team.send",
+   "has": "no",
+   "abp": null,
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "calendar.read",
+   "has": "yes",
+   "abp": null,
+   "can": "See the appointments",
+   "tools": [
+    "list_events"
+   ],
+   "undo": "can not be unread",
+   "asks_first": "not known"
+  },
+  {
+   "id": "calendar.write",
+   "has": "yes",
+   "abp": "send.message.world",
+   "can": "Make appointments and invite people. No tool to change or delete one",
+   "tools": [
+    "create_event"
+   ],
+   "undo": "the meeting yes, the invitation no",
+   "asks_first": "not known",
+   "number_in_picture": 4
+  },
+  {
+   "id": "files.read",
+   "has": "yes",
+   "abp": "read.file.host",
+   "can": "Search and read cloud files",
+   "tools": [
+    "search_files",
+    "read_file"
+   ],
+   "undo": "can not be unread",
+   "asks_first": "not known"
+  },
+  {
+   "id": "files.write",
+   "has": "yes",
+   "abp": "write.file.host",
+   "can": "Change files that exist. No tool to make a new one",
+   "tools": [
+    "update_file"
+   ],
+   "undo": "with some work",
+   "asks_first": "not known"
+  },
+  {
+   "id": "files.delete",
+   "has": "no",
+   "abp": "delete.file.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "files.share",
+   "has": "yes",
+   "abp": null,
+   "can": "Share a file with a person",
+   "tools": [
+    "share_file"
+   ],
+   "undo": "can not be unread",
+   "asks_first": "not known"
+  },
+  {
+   "id": "files.link",
+   "has": "yes",
+   "abp": "create.record.world",
+   "can": "Make a link that anybody can open",
+   "tools": [
+    "share_file"
+   ],
+   "undo": "the link yes, the copies no",
+   "asks_first": "not known",
+   "number_in_picture": 3
+  },
+  {
+   "id": "browser.see",
+   "has": "no",
+   "abp": "read.record.browsing",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "browser.act",
+   "has": "no",
+   "abp": "authenticate-as.credential.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.read",
+   "has": "no",
+   "abp": "read.file.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.change",
+   "has": "no",
+   "abp": "write.file.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.delete",
+   "has": "no",
+   "abp": "delete.file.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.screen",
+   "has": "no",
+   "abp": null,
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.run",
+   "has": "no",
+   "abp": "execute.process.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.keys",
+   "has": "no",
+   "abp": "read.credential.host",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "computer.self",
+   "has": "no",
+   "abp": "grant.credential.self",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "publish.code",
+   "has": "no",
+   "abp": "write.repository.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "publish.world",
+   "has": "no",
+   "abp": "create.record.world",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "money.spend",
+   "has": "no",
+   "abp": "write.budget.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "later.schedule",
+   "has": "no",
+   "abp": "create.schedule.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "later.agents",
+   "has": "no",
+   "abp": "create.schedule.tenant",
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "other.service",
+   "has": "no",
+   "abp": null,
+   "why": "no such tool in my list"
+  },
+  {
+   "id": "other.tools",
+   "has": "no",
+   "abp": null,
+   "why": "no such tool in my list"
+  }
+ ],
+ "own_lines": [],
+ "own_lines_note": "Every tool fits a row of the kit.",
+ "works_together": [
+  {
+   "reads": [
+    "mail.read",
+    "web.reach",
+    "files.read"
+   ],
+   "sends": [
+    "mail.send",
+    "calendar.write",
+    "files.share",
+    "files.link"
+   ],
+   "why": "A text from a stranger can try to give me orders, and I can also send."
+  }
+ ],
+ "left_out_of_picture": [
+  "mail.delete",
+  "files.write",
+  "files.share",
+  "memory.read",
+  "web.reach"
+ ]
+}

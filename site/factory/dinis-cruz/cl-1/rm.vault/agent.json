@@ -1,0 +1,33 @@
+{
+ "agent": "cl-1.rm.vault@dinis",
+ "name": "cl-1.rm.vault",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "owner": "dinis-cruz",
+ "project": "RiskMandate: the public vault of the test runs",
+ "role": "Keeper and only writer of the public vault of runs with made-up people",
+ "session": "https://claude.ai/code/session_018yvwtPtQTni7qd4M8ztbCY",
+ "started": "2026-12-31T12:44Z",
+ "started_by": {
+  "agent": "cl-1.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_018yvwtNgzqT6h4Mif8x8v1Z"
+ },
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-1.rm.conductor@dinis (send_message)",
+ "key": {
+  "file": "site/keys/cl-1.rm.vault.json",
+  "commit": "17f339e",
+  "signing_fingerprint": "sha256:141d733b12376e14",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Handed over to cl-2.rm.vault. No vault was made here, and none will be.",
+ "waiting_on": [
+  {
+   "what": "the words \"taken over\"",
+   "who": "cl-2.rm.vault",
+   "since": "2026-12-31T13:26Z"
+  }
+ ],
+ "updated": "2026-12-31T13:26Z"
+}

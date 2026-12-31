@@ -43,3 +43,6 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/fact
 - 2026-12-30 15:43 UTC: rm-117 handed in as a trial (pull request 119): a behaviour policy for one job, five jobs, the exception, a check with 14 tests, a proposal, and a patch for the colours of make_picture.py, which is in the newsroom's repository. I read the public debrief of the real try for it, as material.
 - 2026-12-30 15:45 UTC: rm-117 taken in (f99cce5) and decided. Drawings stay under 300 KB from now on.
 - 2026-12-30 17:11 UTC: the two cards of rm-117 handed in (pull request 124): drawings, text, data and a check with 32 tests, from a made-up example. Three rules in it are mine, and cl-1.rm.conductor is asked about them.
+- 2026-12-31 13:22 UTC: Dinis moves all work but Send to account B (read at source). 13:26 UTC: cl-1.rm.conductor asks for the hand-over within 40 minutes.
+- 2026-12-31 13:27 UTC: compacted. get_session shows 772,000 used tokens from before it, of 1,000,000. Cost so far, as get_session estimates it: 60.05 US dollars. Paid tools: none.
+- 2026-12-31 13:28 UTC: hand-over written at the top of restart.md, and the helpers of the readings saved in work/reading-tools. No new work. I wait for "taken over" from account B.
