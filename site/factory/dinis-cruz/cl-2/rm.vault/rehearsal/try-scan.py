@@ -121,4 +121,31 @@ with tempfile.TemporaryDirectory() as t:
                     ("a yes that names a run too many", lambda d: g(d)["runs"].append("0" * 64)), ("a run in two groups", lambda d: d["groups"].append(copy.deepcopy(g(d)))), ("a run that is gone and still there", lambda d: g(d).update(gone=[g(d)["runs"].pop()]))):
         ok(f"{what}: no copy, no index", takes(f), none)
     ok("a run that is gone, and named as gone: the rest is taken in", takes(lambda d: g(d).update(gone=[g(d)["runs"].pop()]) or d["runs"].pop()), (True, True, True, True))
+    # the five cases that cl-3.security-accountant asked for (Site__Agent__Maestro a7a04cd): 1 post, 2 session, 3 picture, 4 a group, 5 the record
+    text("1. a postal address, also with capitals and a post code", "221b baker street", "rua augusta 100", "Rua Augusta 100", "12 High Street, SW1A 1AA", "flat 2, 14 mill lane")
+    text("1. NOT FOUND, so a reader looks: a postal address in small letters, in a form that the patterns do not know", "po box 123", "10115 berlin", stop=False)
+    S1 = "session_01" + "AbCdEfGh" * 2 + "JkLmNp"
+    text("2. a session, as a link and alone", f"https://claude.ai/code/{S1}", f"[run](https://claude.ai/code/{S1})", S1, f"see claude.ai/code/{S1}?x=1", f"HTTPS://CLAUDE.AI/CODE/{S1.upper()}")
+    from PIL import ImageDraw, PngImagePlugin
+    def drawn(kind, words, **k):
+        im = Image.new("RGB", (400, 60), "white"); ImageDraw.Draw(im).text((10, 20), words, fill="black"); o = io.BytesIO(); im.save(o, kind, **k); return o.getvalue()
+    note = PngImagePlugin.PngInfo(); note.add_text("Author", "jane"); camera = Image.Exif(); camera[0x013B] = "jane"
+    ok("3. a picture with an account name in its hidden data, as a program writes it: refused", [stops("a.png", drawn("PNG", "one", pnginfo=note)), stops("a.png", drawn("PNG", "one", exif=camera)), stops("a.webp", drawn("WEBP", "one", exif=camera))], [True] * 3)
+    ok("3. NOT FOUND, so a reader looks at each picture: an account name or an address bar drawn in it", [stops("a.png", drawn("PNG", "jane@some-shop.co")), stops("a.webp", drawn("WEBP", f"claude.ai/code/{S1}"))], [False] * 2)
+    leaks = {"mail": "jane@some-shop.co", "post": "12 high street", "session": f"https://claude.ai/code/{S1}", "phone": "07946 000 123", "name": "Roe", "password": "password: hunter2", "card": "4111 1111 1111 1111"}
+    y3 = {"who": "one", "when": "2026-12-31T00:00:00Z", "where": "here"}
+    for place in range(3):
+        base = t / f"g{place}/y"; base.mkdir(parents=True); d3 = {"top": "The", "bottom": "The", "groups": [{"runs": [], "yes": {**y3, "words": "yes", "event": "01234567-89ab-cdef-0123-456789abcdef"}}], "runs": []}
+        for n in range(3):
+            (base / f"r{n}").mkdir(); body = "\n".join(leaks.values()) if n == place else f"one {n}"; (base / f"r{n}/README.md").write_text(body + "\n")
+        g3 = lambda *a: subprocess.run(["git", "-C", str(base), "-c", "user.name=x", "-c", "user.email=x@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout.strip()
+        g3("init", "-q"); g3("add", "."); g3("commit", "-qm", "x"); c3 = g3("rev-parse", "HEAD")
+        for n in range(3):
+            h3 = runs.digest(runs.files_of(base / f"r{n}")); d3["groups"][0]["runs"].append(h3)
+            d3["runs"].append({"path": f"ada/2026-12-31__r{n}", "hash": h3, "who": "Ada", "tried": "a", "line": "a", "made_up": "all", "played_by": "nobody", "version": "none", "not_tried": "all", "source": {"repo": "x/y", "commit": c3, "path": f"r{n}"}, "read_by": y3, "second_yes": {**y3, "who": "two"}})
+        l3 = t / f"l{place}.json"; l3.write_text(json.dumps(d3)); v3 = t / f"v{place}"; v3.mkdir(); rec = t / f"rec{place}.json"
+        got, said = quiet(runs.take_in, l3, v3, base.parent, t / "k.json", rec); written = rec.read_text() if rec.exists() else ""
+        ok(f"4. a group of three, the bad run at place {place + 1}: nothing of the group is copied", (got is None, list(v3.iterdir())), (False, []))
+        low = (written + said + str(got)).lower()
+        ok("5. the record of that stop, and what is shown, name the rule and none of the words found", (d3["runs"][place]["hash"] in written, "mail" in written.lower(), [k for k, w in leaks.items() if w.lower() in low or w.split("/")[-1].lower() in low]), (True, True, []))
 sys.exit(bool(bad))
