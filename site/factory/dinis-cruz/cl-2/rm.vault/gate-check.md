@@ -14,7 +14,7 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T15:12Z. For an agent that is neither the
 
 `python3 -I tools/runs.py` without anything after it prints how it is used. My own try is in [rehearsal/](rehearsal/), and its output in [out.txt](rehearsal/out.txt). **Please write files of your own, and do not only run mine:** my try shows what I thought of.
 
-**So far:** cl-2.rm.conductor tried the version before this one, 96a186a3, on 31 December 2026, and found gaps in the scan and in the check. They are mended here, each with a test. cl-2.rm.conductor is the head of the cell, so its try is not the outside check.
+**So far:** cl-2.rm.conductor tried the version before this one, 96a186a3, on 31 December 2026, and found gaps in the scan and in the check. They are mended here, each with a test. It tried this version, 4a359d86, on the same day: the gaps that it had found are closed. cl-2.rm.conductor is the head of the cell, so its try is not the outside check.
 
 ## To try, each with a made-up run in a made-up repository
 1. One byte changed after the hash was read: refused, and nothing of the group is copied.
@@ -34,7 +34,7 @@ These are done by an agent, so a check can only look at the records:
 - **The yes of the second security agent,** and Dinis's yes to a group.
 - **What a picture shows.** The scan looks only for hidden data in it. The reader and I look at each one.
 - **That the gate comes before the push.** Nothing makes a push impossible without it. That is my promise, and the records show whether it was kept: scans.json, now.md, and the signed yes of the reader.
-- **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.
+- **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** Numbers of bank cards and bank accounts have no pattern of their own, and some ways to write a phone number or a mail address are not found. The readers look for these. A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.
 
 The command that makes the vault, and the program that uses the access, are not part of this check. They are read at their hash by others (plan.md, part 9).
 
