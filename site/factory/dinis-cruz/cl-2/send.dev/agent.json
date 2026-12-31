@@ -1,0 +1,43 @@
+{
+ "agent": "cl-2.send.dev@dinis",
+ "name": "cl-2.send.dev",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "The code of the site of Send and of its API: what several agents need, joined and tested, and the branch of a release",
+ "session": "https://claude.ai/code/session_01Kw9UwBgwmnZwRrVUu7b14J",
+ "started": "2026-12-31T17:57Z",
+ "started_by": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "follows": "cl-1.send.dev@dinis (gen 1), paused",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.send.conductor@dinis",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "key": {
+  "file": "site/keys/cl-2.send.dev.json",
+  "commit": "7b4ec2a",
+  "fingerprint": "sha256:9ce18c70c71ea881",
+  "signing_fingerprint": "sha256:18e8c12d40b3c0e0",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "The whole test run of send-279-join is under way on this machine. Next: the layer for files (#508).",
+ "waiting_on": [
+  {
+   "what": "my licence",
+   "who": "b.maestro, through cl-2.send.conductor",
+   "since": "2026-12-31T18:05Z"
+  },
+  {
+   "what": "who writes which part of the layer for files (#508)",
+   "who": "cl-2.send.drive",
+   "since": "2026-12-31T18:05Z"
+  }
+ ],
+ "updated": "2026-12-31T18:05Z"
+}

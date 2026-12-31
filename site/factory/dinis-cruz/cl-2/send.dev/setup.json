@@ -1,0 +1,106 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.send.dev@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwBgwmnZwRrVUu7b14J",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "started_at": "2026-12-31T17:57:59Z",
+ "basis": {
+  "words": "see the message below/attached for the common sessions I talked to on cl-1 that we need to start here on cl-2",
+  "who": "Dinis Cruz",
+  "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
+  "when": "2026-12-31T17:32:06Z",
+  "event": "057cbe42-cbd6-8f54-8a6b-161bad2e16ad",
+  "seen": "not said in this session; read at source by me with get_event. The list in it names dev"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/b60fba7e/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.dev.md",
+ "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.dev/debrief.md",
+ "lane": "The code of the site of Send and of its API that several agents need; joining branches and testing the whole; preparing the branch of a release after v0.2.79; the form of the layer for files (#508). Not in the lane: what goes into a version (cl-1.send.conductor), Google Drive (cl-2.send.drive), personas (cl-2.send.persona), Messages (cl-2.send.feedback), a security reading of my own work.",
+ "role_file": "role.md next to this file",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/send.dev/",
+  "access": "push",
+  "push_works": "7b4ec2a"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "the issues; I hand in on my own branches by pull request, in issues/send-<n>/work/cl-2.send.dev/, and comment",
+   "access": "push, attached 2026-12-31; only my own branches",
+   "push_needed": true,
+   "checked": "6c795b2"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send",
+   "branch": "send-279-join",
+   "role": "the site: read, build and test on copies. Attached with push only when all that the common part names is there",
+   "access": "read (public clone)",
+   "push_needed": true,
+   "checked": "c2628a2d"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send__API",
+   "branch": "dev",
+   "role": "the API: needed by the tests",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "f8f9122"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Storyboards__API",
+   "branch": "dev",
+   "role": "needed by one test",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "31 December 2026"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.send.dev.json",
+  "commit": "7b4ec2a",
+  "fingerprint": "sha256:9ce18c70c71ea881",
+  "signing_fingerprint": "sha256:18e8c12d40b3c0e0",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "wake": {
+  "schedule": "none of my own",
+  "how": "cl-2.send.conductor or Dinis. No router wakes me"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "daily_budget": "none",
+  "cost_line": "now.md, one line a day"
+ },
+ "recycle": {
+  "mode": "compact",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.send.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not issued yet; the draft is the licence of cl-1.send.dev"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh",
+   "claude-code-remote tools (session, messages)",
+   "my signing key (private half in this session only)"
+  ],
+  "present_not_used": "Credentials and connectors present in the environment that this scope does not need are not used. Every test runs with an environment that holds none of them.",
+  "rule": "by name only; never printed or in Git"
+ },
+ "memory": "Never Claude's memory tools; state lives in Git.",
+ "secrets_incidents": [],
+ "updated_at": "2026-12-31T18:05Z"
+}
