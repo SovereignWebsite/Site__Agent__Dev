@@ -208,7 +208,7 @@ class OneWay(unittest.TestCase):
         try:
             (L.t / 'make.mjs').write_text(MAKE); made = subprocess.run(['node', L.t / 'make.mjs', tree, home], capture_output=True, text=True); self.assertEqual(made.returncode, 0, made.stderr); m = json.loads(made.stdout); un = base64.b64decode
             L.run_('make'); L.add(80, os.urandom(900)); L.add(1, un(m['other'])); L.add(1, un(m['good'])); L.add(1, un(m['old'])); L.add(117, b'junk'); L.run_('token'); lane = home / '.sw-secret/lane'
-            go = lambda *a: subprocess.run(a, capture_output=True, text=True, env=env); opened = lambda: go('node', HERE / 'open.mjs', tree)
+            go = lambda *a: subprocess.run(a, capture_output=True, text=True, env=env); op = L.t / 'op'; op.mkdir(); shutil.copy(HERE / 'open.mjs', op); opened = lambda: go('node', op / 'open.mjs', tree); (op / 'passed.json').write_text(json.dumps({'tree': git_tree(tree, L.t / 'git')}))
             def over(): shutil.rmtree(lane / 'messages', ignore_errors=True); shutil.copytree(L.f / 'messages', lane / 'messages')
             L.run_('fetch', 'first', 60); over(); r = opened(); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('NOT ONE IS HIS', r.stdout); junk = re.search(r'not signed by his key: (.*)', r.stdout)[1]; self.assertEqual(junk, ','.join(map(str, range(1, 61))))
             self.assertIn('done: 60 deleted', L.run_('delete', junk)); L.run_('fetch', 'first', 60); over(); r = opened(); self.assertIn('\nsigned by his key: 82\n', r.stdout); self.assertIn('\nask him: 83', r.stdout); self.assertNotIn('NOT ONE', r.stdout); self.assertIn('1 tries', r.stdout)
@@ -218,7 +218,33 @@ class OneWay(unittest.TestCase):
                 for text, code in (('nothing of it', 0), ('this is a long made up answer that nobody else has written', 1)):
                     G.commit('new.md', text); r = go(sys.executable, HERE / 'guard.py', G.r, 'base'); self.assertEqual(r.returncode, code, r.stdout)
             finally: G.tearDown()
+            with open(tree / 'site/app/parts.mjs', 'a') as f: f.write(' ')
+            r = opened(); self.assertEqual(r.returncode, 1); self.assertEqual(r.stdout, ''); self.assertIn('not the tree that security passed', r.stderr)
         finally: L.tearDown()
+
+    def test_only_the_tree_that_was_passed(self):
+        """OM1. The tree is made up; its reader.mjs leaves a mark when it runs. git itself says the right number."""
+        t = Path(tempfile.mkdtemp()); tree = t / 'tree'; op = t / 'op'; op.mkdir(); shutil.copy(HERE / 'open.mjs', op); mark = t / 'ran'; home = t / 'home'; (home / '.sw-secret').mkdir(parents=True); (home / '.sw-secret/bundle.json').write_text('{"fingerprint": "x:y"}')
+        go = lambda *a: subprocess.run(['node', op / 'open.mjs', *a], capture_output=True, text=True, env={**os.environ, 'HOME': str(home)})
+        try:
+            for name, text in {'tools/reader.mjs': f"import fs from 'node:fs'; import '../site/a.mjs'; fs.writeFileSync('{mark}', '')", 'site/a.mjs': '', 'site/a/b.txt': 'b', 'site/a-b': 'x', 'site/a0/\u00e9.txt': 'y', 'run.sh': 'z'}.items(): p = tree / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
+            os.chmod(tree / 'run.sh', 0o755); os.symlink('run.sh', tree / 'link'); (tree / 'empty').mkdir(); (tree / '.git').mkdir(); (tree / '.git/config').write_text('not looked at')
+            def no(say):
+                for a in ((tree,), ('--check', tree)): r = go(*a); self.assertEqual((r.returncode, r.stdout), (1, '')); self.assertIn(say, r.stderr); self.assertFalse(mark.exists())
+            no('no tree is named'); (op / 'passed.json').write_text('{"tree": "x"}'); no('no tree is named'); (op / 'passed.json').write_text(json.dumps({'tree': '0' * 40})); no('not the tree')
+            (op / 'passed.json').write_text(json.dumps({'tree': git_tree(tree, t / 'git')})); r = go('--check', tree); self.assertEqual(r.returncode, 0, r.stderr); self.assertFalse(mark.exists())
+            go(tree); self.assertTrue(mark.exists()); mark.unlink()          # the right tree does run
+            (tree / 'site/a.mjs').write_text(' '); no('not the tree'); (tree / 'site/a.mjs').write_text(''); self.assertEqual(go('--check', tree).returncode, 0)
+            (tree / 'node_modules').mkdir(); (tree / 'node_modules/x.js').write_text('more'); no('not the tree'); shutil.rmtree(tree / 'node_modules'); os.chmod(tree / 'run.sh', 0o644); no('not the tree'); os.chmod(tree / 'run.sh', 0o755); (tree / 'site/a-b').unlink(); no('not the tree')
+        finally: shutil.rmtree(t)
+
+
+def git_tree(tree, at):
+    """What git itself says, from a repository somewhere else."""
+    g = lambda *a: subprocess.run(['git', '-c', 'core.autocrlf=false', f'--git-dir={at}', f'--work-tree={tree}', *a], check=True, capture_output=True, text=True, cwd=tree).stdout.strip()
+    keep = Path(tree) / '.git'; aside = Path(str(at) + '-aside'); had = keep.exists(); had and keep.rename(aside)
+    try: g('init', '-q'); g('add', '-A', '-f'); return g('write-tree')
+    finally: had and aside.rename(keep)
 
 
 MAKE = r"""

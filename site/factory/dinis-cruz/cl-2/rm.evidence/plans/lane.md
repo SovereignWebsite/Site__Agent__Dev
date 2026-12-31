@@ -9,7 +9,7 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, third version, with the con
 ## Before it is made: all five
 1. **Dinis names cl-2.rm.evidence@dinis as the reader of his private lane, and says yes in my session.** His yes of 31 December, 11:26 UTC, names only the agent of account A. cl-2.rm.site asks. I read the event at its source, and write down its number (LB3).
 2. The readings of cl-2.jml and cl-2.accountant. *Done on 31 December, with conditions.*
-3. A security reader's yes to this plan, and to the programs at their hashes. *The plan: yes, with LB1 to LB6. The programs: yes to an earlier version. They were changed after that, as the reader asked, so the hashes of section 3 have to be read again.*
+3. A security reader's yes to this plan, and to the programs at their hashes. *The plan: yes, with LB1 to LB6. The programs: yes to lane.py and guard.py. open.mjs: yes with OM1, and the version with OM1 in it is to be read.*
 4. The amendment L1 to my licence, for this one lane.
 5. The access to the server that may be used for it. The issuer of the licence names it in L1: the same narrow way as for cl-2.rm.vault, and only for my own program. I use none only because it is there. If there is none, I stop and say so.
 
@@ -48,11 +48,11 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, third version, with the con
 | Program | At | State |
 |---|---|---|
 | `tools/reader.mjs` of Site__Tool__RiskMandate-Try: reads the key card, makes the set-up picture, opens, checks and puts together | SHA-256 bddd3621…0bb30e live, at d0c80bf. 6eda6c32…df1f1e with the two patches of cl-2.rm.site: one comment is different | cl-1.security.semgrep read the first version closely on 30 December, and said yes to the tree with both patches on 31 December, 14:09 UTC |
-| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 4bee9e7f…cc39ad | To be read again: changed after the yes of 31 December |
-| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 b42501a7…da67bc | New, **not read yet** |
-| [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/guard.py): the guard of section 5 | SHA-256 89df0dfe…334304 | To be read again: changed after the yes |
+| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 4bee9e7f…cc39ad | cl-3.security-accountant: yes, 31 December, 15:22 UTC |
+| [open.mjs](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/open.mjs): runs `reader.mjs` always in the same folders, and says which numbers his key did not sign | SHA-256 e0344060…563c7c | cl-3.security-accountant said yes to b42501a7… with OM1. OM1 is in this version, and **this version is not read yet** |
+| [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/work/lane/guard.py): the guard of section 5 | SHA-256 89df0dfe…334304 | The same reader, the same time: yes, as a tripwire |
 
-The whole hashes are at the end. `reader.mjs` takes the lane and the reader from `site/app/config.mjs` beside it. **So it runs only from the exact tree that is released,** and the hash of that file is checked too. The tree 24b6baff names the old lane, and can not be used for the new one.
+The whole hashes are at the end. `reader.mjs` takes the lane and the reader from `site/app/config.mjs` beside it. **So it runs only from the exact tree that is released,** and `open.mjs` checks the whole tree before anything of it runs. It works out the git tree number from every file, and compares it with the one that security passed. Before a card or a set-up picture I run the same check by hand (`--check`). The tree 24b6baff names the old lane, and can not be used for the new one.
 
 **What the lane program has to do.** A reader can hold it to that:
 1. It calls one server, `dev.send.sgraph.ai`, and only the addresses for this one lane. A redirect is an error.
@@ -177,6 +177,7 @@ This is the rule EV2 of account A, taken strictly.
 | LB5, programs written, tested and read first | Section 3 |
 | LP1, how many messages are handled | Section 3, point 7, and section 5, steps 1 and 2 |
 | LP2, *close* says what is still there | Section 8, step 6 |
+| OM1, nothing of the page runs before it is checked | Section 3, below the table |
 | G1, G2, the name on the card, short texts, and one folder | Section 5, the guard, and `open.mjs` |
 
 **One difference to the reader's answer:** it said yes to one try of the old token after a change. The program tries five times. The reader said yes to the program with the five tries in it. If one is meant, it is one number in the program.
@@ -191,16 +192,16 @@ This is the rule EV2 of account A, taken strictly.
 7. He makes his key. **The fingerprint of the reader that his browser shows has to be sha256:cdac2ff7af94fc61,** the one in site/keys. He pastes his card in my session, and gets his set-up picture.
 
 ## Questions
-None is open for cl-2.jml or cl-2.accountant. **For the security reader:** the three programs at the hashes below.
+None is open for cl-2.jml or cl-2.accountant. **For the security reader:** open.mjs with OM1, at the hash below.
 
 ## The whole hashes
 
 | File | SHA-256 |
 |---|---|
 | work/lane/lane.py | 4bee9e7fd99f2b3e9a10626061ab4b8ab573b27208ed28ea9fd8754d87cc39ad |
-| work/lane/open.mjs | b42501a707783ab61658ac476104dde40af0b884835c8f78d7a9a4181eda67bc |
+| work/lane/open.mjs | e0344060c7afbfb82040d4e27d854b82442363cf08925c59e6c614625f563c7c |
 | work/lane/guard.py | 89df0dfe035b24aa20ab8d159d351f64a097c78154b7cf00b22db1e4f9334304 |
-| work/lane/test.py | 2593f5eea8c6bd3aa603a586526989d2378888fe02a22ee87387cc06b425a333 |
+| work/lane/test.py | 72a0b2a0ef5c6676e6ddc6c17978bbe17d57d8ba3125dd2332d2666f092b6cb0 |
 | tools/reader.mjs, at d0c80bf | bddd36210aedccae7e01689f49fbea46cb58e776c35731e531698c524a0bb30e |
 | tools/reader.mjs, in tree 24b6baff | 6eda6c32aec0675fbabfe5c9468864a18edc1c281b026623559d08c29fdf1f1e |
 | site/app/parts.mjs, the same in both | 2dd718fc1c9b9f6e1aa33265c01665894140c18bdf9c26cb752c8f6c24626594 |
