@@ -79,15 +79,5 @@ print("ok   " if n else "FAIL ","the history that a stranger gets still holds th
 P
 cd "$V"; sgit vault delete-on-remote --yes >"$T/o" 2>&1; ok "the whole vault deleted on the server" $? 0
 cd "$T"; sgit clone "$RK" after >"$T/o" 2>&1; ok "nobody can clone it any more" $([ $? = 0 ] && echo cloned || echo refused) refused
-python3 - "$TOOLS" <<'P'
-import sys, struct, zlib; sys.path.insert(0, sys.argv[1]); import runs
-c = lambda t, d=b"": struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d)); png = lambda *x: b"\x89PNG\r\n\x1a\n" + c(b"IHDR", b"0" * 13) + b"".join(x) + c(b"IDAT", b"0") + c(b"IEND")
-w = lambda *t: (lambda b: b"RIFF" + struct.pack("<I", len(b) + 4) + b"WEBP" + b)(b"".join(x + struct.pack("<I", 2) + b"00" for x in t))
-k = {"people": [], "words": [], "looked_at": []}; n = lambda name, b: len(runs.scan([(name, b)], k))
-t = [("a plain PNG passes", n("a.png", png()), 0)] + [(f"PNG part {x.decode()} refused", n("a.png", png(c(x, b"1"))), 1) for x in (b"tEXt", b"iTXt", b"eXIf", b"caBX", b"tIME", b"iCCP", b"prVt")]
-t += [("bytes after a PNG refused", n("a.png", png() + b"x"), 1), ("a plain WebP passes", n("a.webp", w(b"VP8 ")), 0)] + [(f"WebP part {x.decode().strip()} refused", n("a.webp", w(b"VP8 ", x)), 1) for x in (b"EXIF", b"XMP ", b"ICCP")]
-t += [(f"phone number {i + 1} found", n("a.md", b"call " + x), 1) for i, x in enumerate((b"912 345 678", b"912345678", b"212 345 678", b"(555) 123-4567", b"+351 912 345 678", b"020 7946 0999"))]
-t += [("a date, a time and a version are no phone number", n("a.md", b"2026-12-31, 12:09 to 12:13, 1.41.34, 901 by 2000"), 0)]
-for a, g, e in t: print("ok   " if g == e else "FAIL ", a, "" if g == e else f"(wanted {e}, got {g})")
-P
+python3 -B "$HERE/try-scan.py" "$TOOLS"
 echo "server log: $(sort "$T/server.log" | uniq -c | tr '\n' ';')"; kill $SRV

@@ -20,9 +20,10 @@ in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57
 in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
 2 taken in
 ok    both in, from the commit and not from the changed working copy
-index of 2 runs. The two files to be read: 697d475da30b19967d81822f1404041f73b82eccccd26d43d99a8569dd6db22f
+index of 2 runs. The two files to be read: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+the front page: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    check before the push
 ok    the record has every scan, good and bad
@@ -32,6 +33,7 @@ read key form: sgit_public_read_... (made up)
 ok    a stranger clones with the reading key
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+the front page: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    and every run has its hash
 ok    the writing key is not in the stranger's clone
@@ -43,31 +45,54 @@ ok    the key is not readable in it
 ok    the holder opens it: the same key
 ok    a clone that writes, from the spare
 2 runs, 0 faults
-index of 1 runs. The two files to be read: 493c881e43d6882745856c9656fdc00361c0f9f0edaad3ba516dca4acf795adf
+index of 1 runs. The two files to be read: 3cab3dce9244bcc8ff0ab481ff36f3fdd147ed1cfd8bec2ac712c2957dd5beb3
 ok    a run taken out
 ok    it is not in a new clone
 ok    every commit has a good signature (sgit check verify)
 ok    the history that a stranger gets still holds the run that is gone: 1
 ok    the whole vault deleted on the server
 ok    nobody can clone it any more
-ok    a plain PNG passes 
-ok    PNG part tEXt refused 
-ok    PNG part iTXt refused 
-ok    PNG part eXIf refused 
-ok    PNG part caBX refused 
-ok    PNG part tIME refused 
-ok    PNG part iCCP refused 
-ok    PNG part prVt refused 
-ok    bytes after a PNG refused 
-ok    a plain WebP passes 
-ok    WebP part EXIF refused 
-ok    WebP part XMP refused 
-ok    WebP part ICCP refused 
-ok    phone number 1 found 
-ok    phone number 2 found 
-ok    phone number 3 found 
-ok    phone number 4 found 
-ok    phone number 5 found 
-ok    phone number 6 found 
-ok    a date, a time and a version are no phone number 
+ok    a mail address in the name of a file: found, and not shown 
+ok    a name in the name of a file: found, and not shown 
+ok    a name in a folder in the name of a file: found, and not shown 
+ok    a phone number in the name of a file: found, and not shown 
+ok    a token in the name of a file: found, and not shown 
+ok    plain names: let in 
+ok    a hidden file: refused 
+ok    a name beside a sign of Markdown, a digit or a small letter: found 
+ok    a known name in the same places: let in 
+ok    a mail address: found 
+ok    an address of example.com, .org or .net: let in 
+ok    a phone number: found 
+ok    a date, a time, a version, a sum: let in 
+ok    a postal address: found 
+ok    a sign that nobody sees: found 
+ok    an emoji that somebody has looked at, and other letters: let in 
+ok    a password, a comment, data in a link, an address of a network: found 
+ok    the same words in a sentence: let in 
+ok    whole pictures: let in 
+ok    PNG part tEXt: refused 
+ok    PNG part iTXt: refused 
+ok    PNG part eXIf: refused 
+ok    PNG part caBX: refused 
+ok    PNG part tIME: refused 
+ok    PNG part iCCP: refused 
+ok    PNG part prVt: refused 
+ok    PNG, words in other places: refused 
+ok    WebP part EXIF: refused 
+ok    WebP part XMP: refused 
+ok    WebP part ICCP: refused 
+ok    WebP part ANMF: refused 
+ok    WebP, words in other places: refused 
+ok    a vault with a README only: right, and with another hash wrong 
+ok    a file beside that README: found 
+ok    a vault with a run: right 
+ok    another README after the index: found 
+ok    another runs.json after the index: found 
+ok    both changed so that they fit each other: found 
+ok    a link to a folder: found 
+ok    a link to nothing: found 
+ok    an empty folder: found 
+ok    a file too many: found 
+ok    and all put back: right 
 server log:       1 DELETE destroy 200 write=True;     10 GET list 200 write=False;      8 GET read 200 write=False;      2 GET read 404 write=False;     14 POST batch 200 write=False;      7 POST batch 200 write=True;      1 POST batch 403 write=False;

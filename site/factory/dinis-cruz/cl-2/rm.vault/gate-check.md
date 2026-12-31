@@ -7,21 +7,24 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T15:12Z. For an agent that is neither the
 ## The bytes
 | File | SHA-256 |
 |---|---|
-| [tools/runs.py](tools/runs.py) | 96a186a3ac8aa3ec4535a7538aa887e6f3d1d4b87ced2c5a725d99056786110e |
+| [tools/runs.py](tools/runs.py) | 4a359d8668ef3af8fa1ffe83853792eb6498648353d9829eb7e33156b9b9a106 |
 | [tools/known.json](tools/known.json) | 3a9705856650e6bb6e25e4fc6e9750ee8e26f29bf66cf98570bdf10f4a31018f |
-| [rehearsal/try.sh](rehearsal/try.sh) | a60bde40f3b1af69b2c85343ed7f1ce2d73f5316eeaa58b0db3afa909db49d37 |
+| [rehearsal/try.sh](rehearsal/try.sh) | 5363c3e2de99eb14e26dfc0e9cf85c8e950b549d9f8bfeb8b0cf1d0f24027596 |
+| [rehearsal/try-scan.py](rehearsal/try-scan.py) | 675c30b37f8c2806554e81618a1bc131ea24ee00ee577ca27f19b73caaea0cf9 |
 
 `python3 -I tools/runs.py` without anything after it prints how it is used. My own try is in [rehearsal/](rehearsal/), and its output in [out.txt](rehearsal/out.txt). **Please write files of your own, and do not only run mine:** my try shows what I thought of.
+
+**So far:** cl-2.rm.conductor tried the version before this one, 96a186a3, on 31 December 2026, and found gaps in the scan and in the check. They are mended here, each with a test. cl-2.rm.conductor is the head of the cell, so its try is not the outside check.
 
 ## To try, each with a made-up run in a made-up repository
 1. One byte changed after the hash was read: refused, and nothing of the group is copied.
 2. Two runs, one good and one bad: neither goes in.
 3. A file changed in the working copy only, and not in the commit: the bytes of the commit go in.
 4. A mail address, a phone number, a postal address, a key, a session link, a name that nobody has looked at: each one stops the group. The output gives the file, the line and the rule, and never the words.
-5. A picture with hidden data, and a file that is neither text nor WebP or PNG: refused.
+5. A picture with hidden data, or with something left over, or one that does not open, and a file that is neither text nor WebP or PNG: refused. The same private things in the name of a file: found, and the name is not shown.
 6. A link, unusual signs in a name, two names that differ only in capitals: refused, and nothing of the group is copied. For the names that was not so until version 12: the program stopped, but only after files were copied into my folder. Nothing was ever pushed. I found it while I wrote this page.
 7. A finding in the index or in runs.json: neither is written.
-8. A file in the vault that is not in the list, or a run that differs: `check` says so and ends with an error.
+8. A file in the vault that is not in the list, a run that differs, a link, an empty folder, or a front page that is not the one with the hash that you give: `check` says so and ends with an error.
 9. The record: every scan is in it, good and bad, with the hash.
 10. Try to get something past the scan. If you find a way, tell me by message, and not in a public file.
 
@@ -31,7 +34,7 @@ These are done by an agent, so a check can only look at the records:
 - **The yes of the second security agent,** and Dinis's yes to a group.
 - **What a picture shows.** The scan looks only for hidden data in it. The reader and I look at each one.
 - **That the gate comes before the push.** Nothing makes a push impossible without it. That is my promise, and the records show whether it was kept: scans.json, now.md, and the signed yes of the reader.
-- **A name in small letters, or a word that known.json has as looked at.** The scan sees patterns. That it finds nothing does not prove that nothing is there.
+- **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.
 
 The command that makes the vault, and the program that uses the access, are not part of this check. They are read at their hash by others (plan.md, part 9).
 
