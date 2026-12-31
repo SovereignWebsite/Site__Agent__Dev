@@ -1,7 +1,8 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 15, with this one. Paid tools: none.
+**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 16, with this one. Paid tools: none.
 
+- 2026-12-31T23:39Z: **corrected:** the line below about #508 said that its tests were green in Chromium. One was red: the test did not give the list the storage of the persona, which is now needed. The test is repaired and checks more: what was seen stands under the persona, and goes when it ends. Now all four parts are green. A lesson: read the result before the note is written, never in the same step.
 - 2026-12-31T23:36Z: **v0.2.82:** the whole test run on 480a463e ended at 23:25Z: 217 of 218 parts good, one red (home:look, my network). The words for the page about privacy are on top: tree fe58f02c, commit f367cfaf, in this container only. It rests until cl-2.send.conductor sends the yes of cl-2.security and the commit of v0.2.81. Order: v0.2.80, v0.2.81, v0.2.82.
 - 2026-12-31T23:36Z: **#508:** the patch after the lock is done and its tests are green, in Chromium too. It goes out when v0.2.82 is done. For v0.2.83 one sealed file of cl-2.send.feedback (file 5; file 4 is dropped) is set aside.
 - 2026-12-31T22:27Z: the engine of #852 after its two readings is patch 0003 on pull request 1236, in the open with the yes of b.maestro. For #508 a patch after the lock is begun (branch send-lock-2): "not sure" when no list knows the file, and what a browser saw is kept with the persona. Its run in Chromium waits until the whole run of v0.2.82 has ended.
