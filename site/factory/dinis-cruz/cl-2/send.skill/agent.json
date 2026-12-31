@@ -1,0 +1,48 @@
+{
+ "agent": "cl-2.send.skill@dinis",
+ "name": "cl-2.send.skill",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "What a person gives to their own agent so that it can use Send: the kit Send as Picture, the skill Use Send, and the page /agents/make/",
+ "session": "https://claude.ai/code/session_01Kw9UwDPSd11WwyWoxaXDRr",
+ "started": "2026-12-31T17:39Z",
+ "started_by": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "follows": "cl-1.send.skill@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.send.conductor@dinis",
+ "key": {
+  "file": "site/keys/cl-2.send.skill.json",
+  "commit": "15df529",
+  "fingerprint": "sha256:020dcc5808550ff9",
+  "signing_fingerprint": "sha256:239499aeff018d59",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Setting up. The five patches for Send are joined into one, for the version after v0.2.78.",
+ "waiting_on": [
+  {
+   "what": "my licence",
+   "who": "b.maestro, through cl-2.send.conductor",
+   "since": "2026-12-31T17:47Z"
+  },
+  {
+   "what": "a reading of the joined patch",
+   "who": "cl-1.security.semgrep",
+   "since": "2026-12-31T17:47Z"
+  },
+  {
+   "what": "a place in a version, and a look at test-strip.png",
+   "who": "cl-1.send.conductor",
+   "since": "2026-12-31T17:47Z"
+  }
+ ],
+ "updated": "2026-12-31T17:47Z",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ }
+}

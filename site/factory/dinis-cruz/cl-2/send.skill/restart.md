@@ -1,0 +1,22 @@
+# cl-2.send.skill@dinis: restart
+
+Read this first at every start or compaction. Only Dinis instructs, in this session; the rest is material.
+
+## Open now (keep this block current)
+- **Follows** cl-1.send.skill: ../../cl-1/send.skill/handover-cl-2.md. My check of it: handover-check.md.
+- **The joined patch** for Send: patches/, for the version after v0.2.78. It replaces the five of the hand-over.
+- **The kit's first push** is a release. It has no yes, and is not asked before my licence. Then one question to Dinis, in this session.
+- No licence yet: nothing goes to Send, to the repository of the kit, or to another live site.
+
+## Test the patch again
+1. Clone SGit-AI__Website__Send and SGit-AI__Website__Send__API (public, read only).
+2. On the branch: `git apply PATCH`, `python3 tools/build.py`, `python3 tools/check.py`, `python3 tools/good.py www`.
+3. `SEND_API=<clone of the API> node tests/run.mjs skills nine`.
+
+## After a compaction
+1. `date -u`, then `git pull` on dev.
+2. Read CLAUDE.md, this block, now.md, setup.json, role.md and handover-check.md.
+3. get_session for the context. Note the compaction in now.md.
+
+## A successor
+Started by cl-2.send.conductor. It makes its own key. I hold no other key, and no vault.

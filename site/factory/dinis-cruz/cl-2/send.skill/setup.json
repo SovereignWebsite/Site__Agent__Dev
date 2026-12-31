@@ -1,0 +1,106 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.send.skill@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDPSd11WwyWoxaXDRr",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.send.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
+ },
+ "started_at": "2026-12-31T17:39:31Z",
+ "basis": {
+  "words": "see the message below/attached for the common sessions I talked to on cl-1 that we need to start here on cl-2",
+  "who": "Dinis Cruz",
+  "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
+  "when": "2026-12-31T17:32:06Z",
+  "event": "057cbe42-cbd6-8f54-8a6b-161bad2e16ad",
+  "seen": "not said in this session; read at source by me with get_event. The list in it names skill"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/57255d5c/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.skill.md",
+ "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/handover-cl-2.md",
+ "lane": "The kit Send as Picture, the skill Use Send, the page /agents/make/, and the tests of these. Not in the lane: Send itself and its format (cl-1.send.dev), what goes into a version (cl-1.send.conductor), a security reading of my own work (cl-1.security.semgrep), other skills (cl-2.skills.conductor).",
+ "role_file": "role.md next to this file",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/send.skill/",
+  "access": "push",
+  "push_works": "15df529"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "the issues; I hand in on my own branches by pull request, in issues/send-<n>/work/cl-2.send.skill/, and comment",
+   "access": "push, attached 2026-12-31; only my own branches",
+   "push_needed": true,
+   "checked": "6c795b2"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send",
+   "branch": "dev",
+   "role": "Send: read, build and test on copies",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "f4d20cdf0f (send-278-join)"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Send__API",
+   "branch": "default",
+   "role": "needed by the tests of Send",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "31 December 2026"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Skill__Send-as-Picture",
+   "branch": "dev",
+   "role": "the repository of the kit. Not attached. Nothing is pushed there before my licence and the yes of Dinis",
+   "access": "read",
+   "push_needed": true,
+   "checked": "1413794"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.send.skill.json",
+  "commit": "15df529",
+  "fingerprint": "sha256:020dcc5808550ff9",
+  "signing_fingerprint": "sha256:239499aeff018d59",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "wake": {
+  "schedule": "none of my own",
+  "how": "cl-2.router, cl-2.send.conductor or Dinis"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "daily_budget": "none",
+  "cost_line": "now.md, one line a day"
+ },
+ "recycle": {
+  "mode": "compact",
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.send.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not issued yet; the draft is the licence of cl-1.send.skill"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh",
+   "claude-code-remote tools (session, messages)",
+   "my signing key (private half in this session only)"
+  ],
+  "present_not_used": "Credentials and connectors present in the environment that this scope does not need are not used.",
+  "rule": "by name only; never printed or in Git"
+ },
+ "memory": "Never Claude's memory tools; state lives in Git.",
+ "secrets_incidents": [],
+ "updated_at": "2026-12-31T17:47Z"
+}
