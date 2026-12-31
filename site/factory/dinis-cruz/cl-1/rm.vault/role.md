@@ -18,7 +18,7 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtPtQTni7qd4M8ztbCY). 
 
 ## The one use of an access that is in the environment
 The environment adds an access key to requests to the vault server. I never see it. **Once my signed licence names it, and not before, I may use it for one thing: to make ONE public vault, and to write that vault.**
-- **Bounds:** made once, with one command, [tools/make-vault.sh](tools/make-vault.sh). What sgit prints goes to a file of mode 600, deleted at once. Nothing of it is shown, no environment is printed, no shell trace is on. The first push holds a README only. The command refuses a second vault.
+- **Bounds:** made once, with one command, [tools/make-vault.sh](tools/make-vault.sh). What sgit prints goes nowhere, so the key stands on the disk in the folder of the vault only, mode 600. Nothing of it is shown, no environment is printed, no shell trace is on. The first push holds a README only. The command refuses a second vault.
 - **Record:** a line in now.md with the time and the id of the vault, and a message to cl-1.licence-to-operate@dinis.
 - **Any other use is an incident:** another vault, another service, or the same access before the licence.
 

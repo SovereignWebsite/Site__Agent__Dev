@@ -48,7 +48,7 @@ def digest(files):
 
 RULES = [(n, re.compile(p, re.I if i else 0)) for n, i, p in [
     ("a mail address", 1, r"[a-z0-9._%+-]+@(?!(?:[a-z0-9-]+\.)*example\.(?:com|org|net)\b)[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}"),
-    ("a phone number", 0, r"(?<![\w.])(?:\+|00)\d[\d ()-]{7,}\d|(?<![\w.:-])0\d{2,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\w-])"),
+    ("a phone number", 0, r"(?<![\w.])(?:\+|00)\d[\d ()-]{7,}\d|(?<![\w.:-])0\d{2,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\w-])|(?<![\w.:-])(?:9[1236]\d|2\d\d)[ .-]\d{3}[ .-]?\d{3}(?![\w-])|(?<![\w.:-])9[1236]\d{7}(?![\w-])|\(\d{3}\) ?\d{3}[ .-]\d{4}\b"),
     ("a postal address", 1, r"\b\d{1,4}[a-z]?,? (?:[a-z]+ ){1,3}(?:street|road|avenue|lane|square|drive)\b|\b(?:rua|avenida|largo|travessa) (?:d[aeo]s? )?[a-z]+|\b[a-z]{1,2}\d[a-z\d]? \d[a-z]{2}\b|\b\d{4}-\d{3}\b"),
     ("a key block", 0, r"-----BEGIN [A-Z ]+-----"),
     ("a vault key", 1, r"sgit_(?:private|public)_\w+|\b[a-z0-9_-]{16,}:[a-z0-9]{8}\b"),
@@ -61,17 +61,18 @@ WORD = re.compile(r"(?<![\w])[^\W\d_a-zß-öø-ÿ]\w*(?:['\u2019-]\w+)*")
 
 
 def picture_faults(p, b):
-    """Hidden data in a WebP or PNG. What the picture shows, only a reader sees."""
+    """Every part of a WebP or PNG that is not on the short list is refused, a colour profile too: it can hold text.
+    What the picture shows, only a reader sees."""
     if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
         i, parts = 12, []
         while i + 8 <= len(b): n = struct.unpack("<I", b[i+4:i+8])[0]; parts.append(b[i:i+4]); i += 8 + n + n % 2
         if i != len(b): return ["bytes after the end of the picture"]
-        return [f"hidden data in a picture: {x.decode('latin1').strip()}" for x in parts if x not in (b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ANIM", b"ANMF", b"ICCP")]
+        return [f"hidden data in a picture: {x.decode('latin1').strip()}" for x in parts if x not in (b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ANIM", b"ANMF")]
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         i, out = 8, []
         while i + 12 <= len(b):
             n = struct.unpack(">I", b[i:i+4])[0]; t = b[i+4:i+8]; i += 12 + n
-            if t in (b"tEXt", b"zTXt", b"iTXt", b"eXIf"): out.append(f"hidden data in a picture: {t.decode()}")
+            if t not in (b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"pHYs"): out.append(f"hidden data in a picture: {t.decode('latin1')}")
             if t == b"IEND": break
         return out + (["bytes after the end of the picture"] if i != len(b) else [])
     return ["not a text, and not a WebP or PNG picture"]

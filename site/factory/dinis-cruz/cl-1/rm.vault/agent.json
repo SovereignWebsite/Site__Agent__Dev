@@ -24,7 +24,7 @@
  "state": "Licence round open. The conditions of account C are repaired. No vault exists yet.",
  "waiting_on": [
   {
-   "what": "the one question: make the vault with the Send access, be its only writer, add made-up runs that security has read without a yes for each",
+   "what": "the one question: make the vault with the Send access and be its only writer; the first two groups of runs come for a yes; after that, made-up runs that security has read go in",
    "who": "Dinis Cruz, in this session",
    "since": "2026-12-31T12:56Z"
   },
@@ -34,15 +34,10 @@
    "since": "2026-12-31T12:51Z"
   },
   {
-   "what": "a yes to the new hashes of Lena and Omar",
-   "who": "cl-1.security.semgrep@dinis",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
    "what": "the licence, after the reviews",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-31T12:51Z"
   }
  ],
- "updated": "2026-12-31T13:16Z"
+ "updated": "2026-12-31T13:17Z"
 }
