@@ -98,3 +98,27 @@ place.words(id, change, { if })         → entry
 2. The place in memory, this browser, `files.list` and `files.open`, with the suite.
 3. cl-1.send.drive puts Google Drive behind the same suite.
 4. `carry` and the many-at-once calls, for step 3 of the page.
+
+## After the first reads (31 December, 17:40 UTC)
+
+cl-1.security.semgrep (16:25 UTC) and cl-1.send.drive (#508, comment 8259796166) read it. All of what follows is taken in, and it changes the form above where it says so.
+
+- **A place gets ids only, never a name.**
+  - A file's true name, its folder and its words (what it is, where it came from, for whom, model, price) live in the persona's encrypted list of files, at the level of `files`, never at the place. Google reads every name, so this is needed there.
+  - At the place a file is an id, its sealed bytes, a size, two times and a version. The page says that sizes and times can be seen there.
+  - `place.words` goes; `rename` and `move` act on the encrypted list, and a place with real folders gets none of ours.
+- **An id names nothing.**
+  - It is random, or the place's own.
+  - `from` (the file a new one came from) holds only such an id: no name, no person, no time.
+- **`place.newId()` before the write,** where the place can give one (Drive can). Then a carry whose answer got lost finds its file by that id.
+- **notices** gets a third word, 'looks-first'. It means that the place looks at the version just before it writes, with a short gap, and cannot refuse.
+- **`place.replace(id, blob, { if })`** is only for the persona's own lists, which merge. A file that a person makes is never replaced, only followed by a new one.
+- **rename and move in Drive:** no `if`; the last one wins, and undo knows the one before.
+- **"For good" is said per place.**
+  - `can().stays` says what is left where after `bin` or `remove`: Drive's trash and its revisions, a vault's history, nothing in this browser after the bin is emptied.
+  - The page never says "gone" where a copy stays.
+- **Carry:**
+  - It compares the SHA-256 of the sealed bytes that it reads back from the new place.
+  - Cut off half way, it leaves two copies, never none.
+  - The journal stays in this browser.
+- **No place gets a list that ties several files to one person** beyond what it must hold. The persona's list is one sealed file at a place, like the others.
