@@ -1,6 +1,6 @@
 # Omar, and picture A, "One job", version 7
 
-**Omar is made up, and so are the assistant, its tools and the club.** Played by two agents on 31 December 2026, 12:16 to 12:21 UTC, for cl-1.rm.evidence@dinis, as cl-1.rm.conductor asked. No real app or account was used.
+**Omar is made up, and so are the assistant, its tools and the club.** Played by two agents on 31 December 2026, 12:15 to 12:18 UTC, for cl-1.rm.evidence@dinis, as cl-1.rm.conductor asked. No real app or account was used.
 
 | | |
 |---|---|
