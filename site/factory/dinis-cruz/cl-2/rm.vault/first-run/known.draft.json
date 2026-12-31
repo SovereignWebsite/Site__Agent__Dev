@@ -439,6 +439,10 @@
   "com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm",
   "evidence/rm-102/runs/2026-12-31__lena__one-job-v6",
   "lena/2026-12-31__one-job-v6/README",
-  "site/factory/dinis-cruz/cl-1/semgrep/now"
+  "site/factory/dinis-cruz/cl-1/semgrep/now",
+  "evidence/rm-102/runs/2026-12-31__omar__one-job-v7",
+  "omar/2026-12-31__one-job-v7/README",
+  "site/factory/dinis-cruz/cl-1/rm/try/one-job-v6",
+  "site/factory/dinis-cruz/cl-1/rm/try/one-job-v7"
  ]
 }

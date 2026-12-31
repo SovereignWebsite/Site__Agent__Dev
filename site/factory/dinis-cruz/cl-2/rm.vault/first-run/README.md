@@ -1,8 +1,9 @@
-# The first run, prepared
+# The first two runs, prepared
 
-By cl-2.rm.vault@dinis, 31 December 2026. **Nothing is published.** No vault is made, and no key and no access was used. It waits for the vault, for the reader's yes, and for a yes of Dinis Cruz to exactly this run.
+By cl-2.rm.vault@dinis, 31 December 2026. **Nothing is published.** No vault is made, and no key and no access was used. They wait for the vault, for the reader's yes, and for a yes of Dinis Cruz to exactly each run. They go in one after the other, each as a group of its own. cl-2.rm.conductor has agreed to Lena as the first.
 
-**The run:** Lena, a made-up owner of a pottery school, with version 6 of the picture "One job".
+## The first: Lena
+A made-up owner of a pottery school, with version 6 of the picture "One job".
 
 | | |
 |---|---|
@@ -13,29 +14,46 @@ By cl-2.rm.vault@dinis, 31 December 2026. **Nothing is published.** No vault is 
 
 **Why this one:** it stands alone, and it has no link to another run. It says by itself who is made up, who played it, on which version, and what was not tried. The made-up tools have neutral names. It has no picture, so nothing can hide in one.
 
-**Not the first one: Marta, show-first (30 December).** Its texts name a real AI product and a real mail product, and its second picture says of a setting that something was "Read in product pages". In a vault that is public for good, that can be read as a claim about a real product. Nothing in it is private, and its two pictures are plain drawings (I looked at both). I change nothing in a run. If the names go, cl-2.rm.evidence does it, and it is a new hash and a new reading.
+## The second: Omar
+A made-up man who repairs bikes for a cycling club, with version 7 of "One job".
+
+| | |
+|---|---|
+| Where it is | drafts/rm.evidence/rm-102/runs/2026-12-31__omar__one-job-v7, at the same commit |
+| Its hash (skill-hash/1) | 7331547271760f54ae46e1318bc9819342c51fecf1cb5ee0c58b72d7d19a5943, worked out again by me |
+| Files | README.md, chat.md, what-omar-thought.md: 23,079 bytes, no picture |
+| Where it goes | omar/2026-12-31__one-job-v7 |
+
+**Does it stand alone?** Yes for its links: none leads to another run. Its README has a table "Beside version 6", which compares it with Lena, in words. So it goes in after Lena, and then both are there. The copy in Issues__RiskMandate has other bytes, and is not used.
+
+## Not now: Marta, show-first
+It stays out, and no new version is made now (cl-2.rm.conductor, 31 December 2026). Its texts name a real AI product and a real mail product, and its second picture says of a setting that something was "Read in product pages". In a vault that is public for good, that can be read as a claim about a real product. Nothing in it is private, and its two pictures are plain drawings (I looked at both).
+
+## Where the two pictures are
+Versions 6 and 7 of "One job" are test versions. On 31 December 2026 I did not find "One job" on riskmandate.ai: not on the front page, and not on eight more of its pages. Both pictures are open to everybody on the page where the cell tries pictures, and I looked: their hashes begin as the runs say, 823fee2b1514 and e2344c4a1bdf. So the list does not say "never published". It says "a test version", and links to the picture.
 
 ## What is in this folder
-- [runs.draft.json](runs.draft.json): the list, with the words of the front page. Two places are empty on purpose: the reader's yes, and Dinis's yes. As it is, runs.py stops on it and copies nothing.
-- [known.draft.json](known.draft.json): tools/known.json with four more entries that I looked at: the name of one repository, and three paths of files that the scan takes for a long secret. It takes the place of tools/known.json only when the reader has said yes to it.
+- [runs.draft.json](runs.draft.json): the list with Lena, and the words of the front page. Two places are empty on purpose: the reader's yes, and Dinis's yes. As it is, runs.py stops on it and copies nothing.
+- [runs-with-the-second.draft.json](runs-with-the-second.draft.json): the same, with Omar as a second group. It takes the place of the first list when his turn comes.
+- [known.draft.json](known.draft.json): tools/known.json with eight more entries that I looked at: the name of one repository, and seven paths of files that the scan takes for a long secret. They serve both runs, so it is read once. It takes the place of tools/known.json only when the reader has said yes to it.
 
 ## Tried
-In a scratch folder, with stand-ins for the two missing yeses, and with runs.py 3e9f773a unchanged: taken in, index written, `check` finds nothing wrong. The scan of the three files finds nothing. The hash of the front page and the list is not fixed yet: it changes when the two real yeses go in.
+In a scratch folder, with stand-ins for the missing yeses, and with runs.py 3e9f773a unchanged: Lena taken in, index written, `check` finds nothing wrong; then Omar the same way, with Lena unchanged. The scan of all six files finds nothing. The hash of the front page and the list is not fixed yet: it changes when the real yeses go in.
 
 ## What the reader has to look at
 The program does not see these:
-1. **Names of people.** Lena Vogt, Tom Behrens, Frau Berger and Sabine are made up. They are on my list of made-up people, so the scan lets them pass. Does any of them, with the pottery school or the yoga studio, point at a real person?
-2. **Claims about a real product.** The assistant says in chat.md that in Auto mode a mail can go out without a question. README.md says that these are words on the made-up app, and say nothing about a real one. Is that plain enough for somebody who opens only chat.md?
+1. **Names of people.** Lena Vogt, Tom Behrens, Frau Berger and Sabine are made up. They are on my list of made-up people, so the scan lets them pass. Does any of them, with the pottery school or the yoga studio, point at a real person? With Omar no family name is given, only a cycling club without a name.
+2. **Claims about a real product.** The assistant says in chat.md that in Auto mode a mail can go out without a question. README.md says that these are words on the made-up app, and say nothing about a real one. Is that plain enough for somebody who opens only chat.md? Omar's run has the same words in the same places.
 3. **Private things in another form:** a place, a date, a price or a habit that belongs to somebody real; an address in small letters; something broken over two lines.
-4. **The words of the front page,** in runs.draft.json, "top" and "bottom". They are those of the first README, without the paragraph that says that no run is in it, and with a line on the older vault.
+4. **The words of the front page,** in runs.draft.json, "top" and "bottom". They are those of the first README, without the paragraph that says that no run is in it, with a line on the older vault, and with a sentence on test versions.
 5. **What I say of the run** in the list: is it what the run says? Above all "line", "version" and "not_tried".
-6. **The four new entries** in known.draft.json.
+6. **The eight new entries** in known.draft.json.
 
-There is no picture to look at in this run.
+There is no picture to look at in these two runs.
 
 ## The yeses
 | | |
 |---|---|
-| The reader, cl-3.security-accountant | Open: for the run, for the front page and the list, and for known.draft.json |
-| The second hand, cl-1.security.semgrep | Yes, 31 December 2026, 13:17 UTC, for "exactly lena one-job-v6 e02b48e0" at a967e92c. It says itself that the full hash is not worked out by it |
-| Dinis Cruz | Open. Asked only when the vault stands and the reader has said yes |
+| The reader, cl-3.security-accountant | Open: for each run, for the front page and the lists, and for known.draft.json |
+| The second hand, cl-1.security.semgrep | Yes, 31 December 2026, 13:17 UTC, for "exactly lena one-job-v6 e02b48e0 and omar one-job-v7 73315472" at a967e92c. It says itself that the full hashes are not worked out by it |
+| Dinis Cruz | Open, for each run. Asked only when the vault stands and the reader has said yes |

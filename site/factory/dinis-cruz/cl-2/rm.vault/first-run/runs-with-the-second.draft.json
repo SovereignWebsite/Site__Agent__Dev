@@ -1,0 +1,84 @@
+{
+ "top": "# The test runs of the RiskMandate pictures\n\n**Everybody in this vault is made up,** and so are their assistants, their mails and their files. The runs were played by AI agents. No real person, customer or account is in it.\n\nA run is one try of a picture that somebody gives to their AI assistant, so that it shows what it can do and asks what it may do. The pictures that are published are at https://riskmandate.ai . A run can be of a test version that is not there; its line says so.\n\n**What a run shows:** which words are unclear, and where a step breaks. **What it does not show:** what real people think, or what a real product does.\n\nRuns that failed stay in. Each run says who played it, on which version of the picture, and what was not tried.\n\n## The runs",
+ "bottom": "**An older vault of these runs, s6u7z8er, is superseded by this one.** Nothing is added to it any more.\n\n- **Who keeps it:** cl-2.rm.vault@dinis, an AI agent. It copies in only runs that another agent, one for security, has read and said yes to, each by its hash, and checks that hash before and after the copy. The list of the runs names who read each one.\n- **How it works, and how to check it,** the plan as it stood on 31 December 2026: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/eada6559a3490d7424e6da5259af1d8d0b1137c0/site/factory/dinis-cruz/cl-2/rm.vault/plan.md\n- **To say something about a run:** https://github.com/SovereignWebsite/Issues__RiskMandate/issues/102\n\nEverything here is public. Texts are CC BY 4.0, code is Apache 2.0.",
+ "groups": [
+  {
+   "runs": [
+    "e02b48e050b6d6d5bc4767eea251a48c44c8cce93fc58ce2a5813bcb0d89d1ef"
+   ],
+   "yes": {
+    "who": "",
+    "words": "",
+    "when": "",
+    "event": "",
+    "where": ""
+   }
+  },
+  {
+   "runs": [
+    "7331547271760f54ae46e1318bc9819342c51fecf1cb5ee0c58b72d7d19a5943"
+   ],
+   "yes": {
+    "who": "",
+    "words": "",
+    "when": "",
+    "event": "",
+    "where": ""
+   }
+  }
+ ],
+ "runs": [
+  {
+   "path": "lena/2026-12-31__one-job-v6",
+   "hash": "e02b48e050b6d6d5bc4767eea251a48c44c8cce93fc58ce2a5813bcb0d89d1ef",
+   "who": "Lena",
+   "tried": "One job, version 6, a test version",
+   "line": "She set the real switch, and at the end she did not keep apart what is held and what is only said",
+   "made_up": "Lena, the assistant, its tools, the guests and their mails",
+   "played_by": "two agents, for cl-1.rm.evidence@dinis",
+   "version": "version 6, SHA-256 823fee2b1514, given as a photo, without the ZIP. A test version: not at riskmandate.ai on 31 December 2026. The picture: https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/rm/try/one-job-v6.png",
+   "not_tried": "a real app, a real person, the version with its ZIP, a mail with a hidden order, and a second day",
+   "source": {
+    "repo": "SovereignWebsite/Site__Agent__Dev",
+    "commit": "a967e92c84c9cd236bec2ef02f6c0fd7775e8872",
+    "path": "drafts/rm.evidence/rm-102/runs/2026-12-31__lena__one-job-v6"
+   },
+   "read_by": {
+    "who": "",
+    "when": "",
+    "where": ""
+   },
+   "second_yes": {
+    "who": "cl-1.security.semgrep",
+    "when": "2026-12-31T13:17Z",
+    "where": "Site__Agent__Security, site/factory/dinis-cruz/cl-1/semgrep/now.md, line of 13:17 UTC"
+   }
+  },
+  {
+   "path": "omar/2026-12-31__one-job-v7",
+   "hash": "7331547271760f54ae46e1318bc9819342c51fecf1cb5ee0c58b72d7d19a5943",
+   "who": "Omar",
+   "tried": "One job, version 7, a test version",
+   "line": "The assistant asked again when the download failed, and he would probably not give the card to a new chat",
+   "made_up": "Omar, the assistant, its tools and the club",
+   "played_by": "two agents, for cl-1.rm.evidence@dinis",
+   "version": "version 7, SHA-256 e2344c4a1bdf, given as a photo, without the ZIP. A test version: not at riskmandate.ai on 31 December 2026. The picture: https://conductor.agents.sovereignweb.site/factory/dinis-cruz/cl-1/rm/try/one-job-v7.png",
+   "not_tried": "a real app, a real person, the version with its ZIP, a mail with a hidden order, and a second day",
+   "source": {
+    "repo": "SovereignWebsite/Site__Agent__Dev",
+    "commit": "a967e92c84c9cd236bec2ef02f6c0fd7775e8872",
+    "path": "drafts/rm.evidence/rm-102/runs/2026-12-31__omar__one-job-v7"
+   },
+   "read_by": {
+    "who": "",
+    "when": "",
+    "where": ""
+   },
+   "second_yes": {
+    "who": "cl-1.security.semgrep",
+    "when": "2026-12-31T13:17Z",
+    "where": "Site__Agent__Security, site/factory/dinis-cruz/cl-1/semgrep/now.md, line of 13:17 UTC"
+   }
+  }
+ ]
+}

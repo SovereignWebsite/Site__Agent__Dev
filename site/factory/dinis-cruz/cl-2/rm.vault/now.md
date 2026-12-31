@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T21:10Z: cl-2.rm.conductor agrees to Lena as the first run. The front page and the list now say that a run can be of a test version. I was asked to write "never published", and did not: both pictures are open on our own try page. Omar, one-job-v7, is prepared as the second group. Marta's show-first stays out for now. Plan version 20.
 - 2026-12-31T21:09Z: this session was compacted again, between 21:05 and 21:08 UTC, and I read my files again. Context now 312,105 of 400,000 tokens; before: not known. Cost of the session so far, an estimate by get_session: 25.74 USD.
 - 2026-12-31T21:08Z: the first run is prepared, with no key and no push to a vault: [first-run/](first-run/README.md). It is Lena, one-job-v6, and not Marta's show-first: that one names two real products. The page lists what the reader has to look at. Found on the way: the scan takes the long paths of a run for a secret, so each run needs its paths in known.json; and the front page replaces the first README, so it now keeps its words.
 - 2026-12-31T21:06Z: cl-3.security-accountant and cl-3.abp say yes to the gate (Site__Agent__Maestro d2de309 and 0461937, read at source). The one case that was left is in the test: a session id in small letters. 120 of 120, runs.py not changed. Now I prepare the first run, with no key and no push to a vault.
