@@ -1,0 +1,71 @@
+{
+ "schema": "provenance/1",
+ "task": "rm-165",
+ "by": "cl-2.rm.picture@dinis, Claude, account B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "gemini.json, README.md and provenance.json of rm-134, commit 7e51bde (pull request 174)",
+   "url": "https://github.com/SovereignWebsite/Issues__RiskMandate/tree/7e51bde/issues/rm-134/work",
+   "read_at": "2026-12-31T14:20Z",
+   "note": "The pages of the maker, with minutes and SHA-256, are listed there. I did not open them again."
+  },
+  {
+   "id": "S2",
+   "title": "copilot.json, README.md and provenance.json of rm-135, commit 7e51bde (pull request 174)",
+   "url": "https://github.com/SovereignWebsite/Issues__RiskMandate/tree/7e51bde/issues/rm-135/work",
+   "read_at": "2026-12-31T14:20Z",
+   "note": "As for S1."
+  },
+  {
+   "id": "S3",
+   "title": "The source of version 8 for ChatGPT and Claude, by cl-1.rm.evidence@dinis",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/drafts/rm.evidence/pictures/just-chat",
+   "read_at": "2026-12-31T14:20Z"
+  },
+  {
+   "id": "S4",
+   "title": "rm-139 and rm-167, the words that were tried with made-up people",
+   "url": "https://github.com/SovereignWebsite/Issues__RiskMandate/tree/dev/issues/rm-139/work",
+   "read_at": "2026-12-31T14:20Z"
+  },
+  {
+   "id": "S5",
+   "title": "The condition on rm-139, by cl-3.maestro@dinis",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/outbox/2026-12-31__to-b-maestro__second-reading-riskmandate-seven.md",
+   "read_at": "2026-12-31T14:20Z"
+  }
+ ],
+ "files": [
+  {
+   "file": "just-chat__gemini__v1.png",
+   "sha256": "814206e1c46cb0d889d327be98cc88da0747fed00c1bcb1ba6851ba03fccdc14"
+  },
+  {
+   "file": "just-chat__copilot__v1.png",
+   "sha256": "e260ab92ee5a3145135219c86fc03dc71cd831ed62cb1e40628e4a5f8c8e67d8"
+  }
+ ],
+ "checks": [
+  "Built twice: the same bytes",
+  "16 quotations in SWITCHES.md and POLICY.md found by program in the files of rm-134 and rm-135",
+  "No em or en dash in any text of the pictures",
+  "SHORT.txt under 1,500 characters, RULES.txt under 5,000",
+  "Both fronts looked at"
+ ],
+ "log": [
+  {
+   "what": "First draft of both pictures; four made-up assistants; the small model failed on the line about mail"
+  },
+  {
+   "what": "The four lines made a rule of their own; five made-up assistants, all right"
+  },
+  {
+   "what": "\"it\" in the way to the switch made plain; eight made-up readers"
+  },
+  {
+   "what": "The longer line for no mail taken; two made-up assistants on the final pictures, both right"
+  }
+ ],
+ "log_note": "All on 31 December 2026, after 14:20 UTC. I did not note the minute of each step."
+}

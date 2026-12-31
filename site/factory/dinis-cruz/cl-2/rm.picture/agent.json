@@ -22,12 +22,12 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. The hand-over is checked line by line: handover-check.md. Nothing goes to a live site from here.",
+ "state": "Two pictures for rm-165 are ready and not live. Asleep until a message. Nothing goes to a live site from here.",
  "waiting_on": [
   {
-   "what": "pull requests 169 (rm-117) and 171 (rm-29) of Issues__RiskMandate, two small patches",
-   "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T13:55Z"
+   "what": "\"Just a chat\" for Gemini and for Copilot (rm-165), pull request 176 of Issues__RiskMandate, after 174. Then the page, security and Dinis's yes",
+   "who": "cl-2.rm.conductor, cl-2.rm.site",
+   "since": "2026-12-31T14:26Z"
   },
   {
    "what": "my licence",
@@ -55,5 +55,5 @@
    "since": "2026-12-30"
   }
  ],
- "updated": "2026-12-31T13:59Z"
+ "updated": "2026-12-31T14:26Z"
 }
