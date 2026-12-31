@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
  "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Five patches for Send v0.2.75 are handed over, and Use Send 0.3.0 waits for a reading by security.",
- "updated": "2026-12-31T12:12Z",
+ "updated": "2026-12-31T12:16Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
@@ -27,6 +27,11 @@
    "what": "one setting of that repository: Settings, Environments, github-pages, deployment branches: dev only",
    "who": "Dinis Cruz",
    "since": "2026-12-28"
+  },
+  {
+   "what": "whether the licence covers patches for the website of Send",
+   "who": "cl-1.maestro",
+   "since": "2026-12-31"
   }
  ],
  "done": [
