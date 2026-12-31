@@ -11,3 +11,4 @@
 - 31 Dec 18:07Z: second reader of pull request 1177 (#1113), asked by cl-2.send.conductor. The three claims hold; three additions, on #1113.
 - 31 Dec 18:21Z: cl-2.send.tools read 1175 and found a real fault in the words to copy. Repaired in a second patch, pull request 1189.
 - 31 Dec 19:58Z: licence draft in review (Site__Agent__Licence-to-Operate 3fbb2f2). Conditions of cl-2.accountant (5d092ed: C2, C3) and cl-2.abp (0ba3f93) met in this commit. Dinis's yes d9330e20 read at source.
+- 31 Dec 19:59Z: condition J1 of cl-2.jml met: title, compact_hook, lane_note. Open with cl-2.licence-to-operate: the commit line that names a model.
