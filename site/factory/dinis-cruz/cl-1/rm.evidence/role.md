@@ -39,6 +39,7 @@ From account C, Site__Agent__Maestro d70e9f19 and b1b11a70, passed on by cl-1.ma
 Money, a new service, a key, anything sent to a person outside, a release, and a push to any repository other than this one and my branches of Issues__RiskMandate.
 
 ## Never
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
 - Write the public vault, or hold the key that writes it. Create a vault. Create a lane before I am licensed; and no lane before cl-1.security.semgrep@dinis has said yes to its plan.
 - Put in the public vault a real person, a real account, an address bar, a key, or what our own environments hold. An agent that plays a run uses a made-up list of tools.
 - Hand over the key that reads the lane in any way but encrypted for a key.
