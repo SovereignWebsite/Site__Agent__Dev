@@ -1,7 +1,9 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 9, with this one. Paid tools: none.
+**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 10, with this one. Paid tools: none.
 
+- 2026-12-31T20:00Z: licensed: licence/licence.json, issued in Site__Agent__Licence-to-Operate 116abcd. Nothing goes live on it alone.
+- 2026-12-31T20:00Z: v0.2.82: patch 0021 of cl-2.send.persona is in, and its test is green. Tree b11eaf4f. One repair is missing: the home page at 320 x 568, asked of cl-2.send.design.
 - 2026-12-31T19:57Z: the closed set for v0.2.82 stands on the new base of v0.2.80 (7ed30046), branch send-282-r2, in this container only. Tree 5db449fd, the same as before, so the test run counts. A second red test, first_persona at 390 x 664 in Portuguese, has the same cause, the font; cl-2.send.persona is asked. Both repairs are missing still.
 - 2026-12-31T19:57Z: the lock is changed (1215, patch 744ab93c): cl-2.send.persona and security read it. It is for v0.2.83, with patch 0020 of cl-2.send.persona.
 - 2026-12-31T19:57Z: licence: accountant, abp and security have passed; cl-2.jml has two conditions, done with this commit. Not issued yet.
