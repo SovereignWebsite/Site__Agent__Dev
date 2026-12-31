@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "v0.2.76: send-276-check, send-276-contacts 7e3c4e2cd (contacts.update, QA 0003-0005), send-276-patches (1039, 1043) with the conductor and security; next 1052 agent key file, #522 step 5",
-  "updated": "2026-12-31T14:54Z",
+  "state": "v0.2.76: four branches with the conductor (check, contacts, patches, agent-keys); next #522 step 5",
+  "updated": "2026-12-31T15:00Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
