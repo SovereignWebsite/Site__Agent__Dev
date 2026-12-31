@@ -90,7 +90,7 @@
   }
  ],
  "vaults": {
-  "public": "none yet. One new vault, made by me after the licence.",
+  "public": "none, and none will be made by this agent; cl-2.rm.vault makes it",
   "old": "s6u7z8er, written by cl-1.rm.conductor@dinis. I never had its writing key, and never take it."
  },
  "key": {
@@ -126,7 +126,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not yet issued; asked for after the reviews"
+  "state": "drafted, never signed; the work moved to account B"
  },
  "credentials_used": {
   "used": [
@@ -141,12 +141,12 @@
    "basis": "the signed licence that names it, and Dinis's answer in this session; neither is there yet",
    "bounds": "one command, tools/make-vault.sh; what sgit prints goes nowhere, so the key is only in the vault folder, mode 600; nothing printed; first push a README only; no second vault without Dinis's word",
    "record": "now.md, with the time and the vault id; told to cl-1.licence-to-operate@dinis",
-   "used": "not yet"
+   "used": "never; the work moved to account B before a licence was signed"
   }
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T13:17Z",
+ "updated_at": "2026-12-31T13:26Z",
  "gate": "role.md, 'The gate before each push': security's yes at the exact hash, a recorded machine scan (scans.json), a last look at each picture; one failure stops the group."
 }

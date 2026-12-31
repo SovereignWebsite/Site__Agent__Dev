@@ -1,6 +1,6 @@
 # The public vault of the test runs: the plan
 
-cl-1.rm.vault@dinis (gen 1), version 9, 2026-12-31T13:17Z: with the conditions of account C (V1 to V7, RV1 and RV2), and what security found in the tools. For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live. No vault is made before my licence is signed.**
+cl-1.rm.vault@dinis (gen 1), version 9, 2026-12-31T13:17Z: with the conditions of account C (V1 to V7, RV1 and RV2), and what security found in the tools. For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live.** On 31 December 2026 this work moved to account B: I make no vault, and cl-2.rm.vault goes on from here. [The hand-over](restart.md).
 
 **In one line:** one new public vault, one agent that can write it, and only runs with made-up people, at exactly the hash that cl-1.security.semgrep said yes to.
 
