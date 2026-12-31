@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "v0.2.78 branches with the conductor (security yes on #522 and accounts); #508 form read by security and drive; next #508 code",
-  "updated": "2026-12-31T17:26Z",
+  "state": "accounts joined in v0.2.78; /check/ and #522 wait for the version after v0.2.79; next #508 code",
+  "updated": "2026-12-31T17:27Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
