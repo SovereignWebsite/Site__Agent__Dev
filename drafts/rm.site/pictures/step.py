@@ -19,6 +19,8 @@ put('site/assets/count/steps.js', [("['starter', 'chat-claude', 'chat-chatgpt']"
 put('site/privacy.html', [('data-values="starter chat-claude chat-chatgpt"', f'data-values="{" ".join(["starter", "chat-claude", "chat-chatgpt", *new])}"'),
     ('with a button on <a href="what-can-your-agent-do.html">', 'with a button on <a href="pictures.html">Pick a picture</a>, <a href="what-can-your-agent-do.html">')])
 put('package.json', [('node scripts/site/build-app-pages.mjs --check && ', 'node scripts/site/build-app-pages.mjs --check && node scripts/site/build-pictures.mjs --check && ')])
+# the maker's page says it, read on 31 December 2026: "Outside a project, turning the toggle off also turns the connector off in your new chats until you turn it back on."
+put('scripts/site/apps/claude.json', [('That is the real switch for each account, in this one chat. Turn off web search', 'That is the real switch for each account. Outside a project it then stays off in your new chats too, until you turn it on again. Turn off web search')])
 put('scripts/site/build-app-pages.mjs', [('one thing at a time. About ten minutes.', 'one thing at a time. This takes a while.'), ('''<li><a href="/${esc(a.other[0])}">Just a chat, for ${esc(a.other[1])}</a></li></ul>''', '''<li><a href="/${esc(a.other[0])}">Just a chat, for ${esc(a.other[1])}</a></li><li><a href="/pictures.html">All our pictures</a>, in one place</li></ul>''')])
 # the list is long: cl-1.rm.evidence, 31 December 2026
 w = W / 'site/what-can-your-agent-do.html'; t = w.read_text(); assert t.count('About ten minutes, free, with no account.') == 2 and t.count('It takes about ten minutes, and you can stop when you like.') == 1

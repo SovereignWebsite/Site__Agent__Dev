@@ -62,5 +62,6 @@
 - 2026-12-31 12:09 UTC: compacted; tokens before and after are not known here. State read again.
 - 2026-12-31 12:15 UTC: a wish of Dinis, 12:07 UTC, event 9c89ad36 in the session of cl-1.rm.evidence, read at source: a variation of the try page on riskmandate.ai. Built as pictures.html, release 1.41.35 on 1.41.34, tree eb1b16d6, not live. Handed in as 154. Next: the look of cl-1.security.semgrep, the words with cl-1.rm.evidence, and Dinis.
 - 2026-12-31 12:20 UTC: 154 taken in. cl-1.security.semgrep said yes to tree eb1b16d6. A second tree, 8e0f7bc5, has better words ("it takes a while", the second card), not handed in: it waits for one line, and for version 7 of One job.
+- 2026-12-31 12:24 UTC: the pictures page made again, tree aa51921b: One job version 7, how long the switch of Claude holds, and the better words. The branch cl-1/rm-102 is shared with cl-1.rm.evidence, whose pull request 155 took my push, so mine went out from cl-1/rm-130. Waits for security and Dinis.
 - Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.
