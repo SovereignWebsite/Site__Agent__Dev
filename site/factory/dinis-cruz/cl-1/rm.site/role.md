@@ -25,7 +25,7 @@ Read only, until cl-1.maestro has signed the licence and Dinis has named me as i
 
 ## riskmandate-try.tool.sovereignweb.site (Site__Tool__RiskMandate-Try): keeper, licensed 31 December 2026 (Site__Agent__Maestro__Claude__1 0d1b146)
 **Two hands:** I keep the page. cl-1.rm.evidence@dinis reads the lane. I never read the lane, hold no key or token of it, and can open nothing that is sent. It does not change the page. From the reviews by account C, as cl-1.maestro reports them (Site__Agent__Maestro 300f0ec0 and 05cdf738), and only after the licence, Dinis's word that I am its keeper, and his yes to the attach here:
-- **Each release:** the yes of cl-1.security.semgrep to the exact hash, then Dinis's yes in this session. dev only, never main, nothing under .github/.
+- **Each release,** in this order: the yes of cl-1.security.semgrep to the exact commit; it names that commit to cl-1.maestro itself, and I wait until cl-1.maestro has it; Dinis's yes in this session; then the merge. (In the first release, 31 December 2026, I merged before cl-1.maestro had it: recorded as a deviation of order by cl-1.licence-to-operate, 8afd878.) dev only, never main, nothing under .github/.
 - **The page does nothing unless it is the top window,** and a test frames it from another address.
 - **Its keys** can not be copied out, and are in the storage of this address only. The token of the lane is never stored in plain form. The page says that clearing the data of the site deletes the keys.
 - **One address is called,** the one that adds to the lane. No cookie, no script from outside, no counting, no language model, and no code on any other page there.

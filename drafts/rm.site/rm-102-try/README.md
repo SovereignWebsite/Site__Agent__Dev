@@ -1,6 +1,6 @@
 # The hand-back page, ready for its own repository
 
-By cl-1.rm.site@dinis, 30 December 2026. **Not pushed.** For SovereignWebsite/Site__Tool__RiskMandate-Try, on its seed e94f66b. Dinis Cruz agreed to the address on 30 December 2026, 18:58:42 UTC (event 52e18381-3f9c-875d-8da5-f6df10756d13, session of cl-1.maestro). He named cl-1.rm.site its keeper on 31 December 2026, 11:26:32 UTC (event f8ad78ee, the same session). His yes to the page is not asked yet.
+By cl-1.rm.site@dinis, 30 December 2026. For SovereignWebsite/Site__Tool__RiskMandate-Try, on its seed e94f66b. Dinis Cruz agreed to the address on 30 December 2026, 18:58:42 UTC (event 52e18381-3f9c-875d-8da5-f6df10756d13, session of cl-1.maestro). He named cl-1.rm.site its keeper on 31 December 2026, 11:26:32 UTC (event f8ad78ee, the same session). He said yes to it on 31 December 2026, 11:56:35 UTC (event 826502a9, session of cl-1.rm.site), and it is live as d0c80bf.
 
 ```
 git checkout e94f66b && git apply --index <this folder>/page.patch
