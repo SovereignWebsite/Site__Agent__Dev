@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T20:46Z.
+Updated 2026-12-31T21:06Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -28,6 +28,7 @@ Updated 2026-12-31T20:46Z.
 - 31 Dec 20:20Z to 20:25Z: the first round. All three sites drained once, 1,123 notes, every one kept as a row, no alert; reports equal the rows on my side (first-round.md). Waiting for account A's comparison.
 - Cost of the first round, get_session: USD 12.38 at 20:09Z before it, USD 13.50 at 20:45Z after it, so about USD 1.12 and about 3.4 million tokens in 16 steps. That covers the checks, the three drains, the messages and the records. Six such wakes would be about USD 6.70 a day, more than the USD 3 that Dinis said yes to.
 - What makes the cost: each step reads this whole session again (about 215,000 tokens). run.py now does the checks, drains, comparisons and counts of a run in one step. Tried with --dry only. What a wake costs with it is not known until 00:20Z.
+- 21:06Z: account A: equal on all three sites, stopped for good since 20:47Z. b.maestro: go from 00:20Z. Dinis on the cost, 21:04:18Z: do not pause it (event 8581e46d, read at source). Read account A's debrief; the open tasks are in open-tasks.md, three of them have no issue yet.
 - Waiting on: see agent.json.
-- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 20 with this one.
+- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.

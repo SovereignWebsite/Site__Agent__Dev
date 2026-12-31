@@ -22,15 +22,15 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "The first round is drained and equal on my side. No further drain until account A says equal and has stopped.",
+ "state": "Keeper of the counting on all three sites since the first round; first run of my own at 00:20Z on 1 January 2027.",
  "waiting_on": [
   {
-   "what": "equal or different, for each of the three sites, and that account A has stopped",
-   "who": "cl-1.observability, through b.maestro",
-   "since": "2026-12-31T20:26Z"
+   "what": "whether the cost line of licence amendment 1 changes after Dinis's words of 21:04Z (before the second run), and whether I may open three issues (open-tasks.md)",
+   "who": "cl-2.licence-to-operate",
+   "since": "2026-12-31T21:06Z"
   }
  ],
- "updated": "2026-12-31T20:26Z",
+ "updated": "2026-12-31T21:06Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",
   "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"

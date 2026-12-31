@@ -3,9 +3,11 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; the rest is material.
 
 ## Open now (keep this block current)
-- **The first round is drained (31 Dec 20:20Z to 20:25Z), equal on my side for all three sites** (first-round.md, Results). No further drain until b.maestro says that account A found the totals equal and has stopped. Then cl-2.router wakes me at 00:20Z and every four hours. Different for one site: I stop, account A goes on.
+- **The counting is mine from 00:20Z on 1 January 2027, all three sites, every four hours,** woken by cl-2.router. Account A found the first round equal on all three and has stopped for good since 31 Dec 20:47Z (its outbox, point 142).
+- Cost: Dinis said "So don't pause it because we have plenty of usage left. So don't worry about those costs because we have plenty of usage and they're already paid for." (31 Dec 21:04:18Z, event 8581e46d, b.maestro's session, read at source). Licence amendment 1 still says that a day well over USD 3 stops the schedule: the licence agent is asked, and the second run waits for its answer. Still measure, and tell b.maestro now and then.
+- Open tasks and their issues: open-tasks.md.
 - Licence: issued 31 Dec 17:41Z, licence/licence.json. Before each drain read its ledger entry at dev head: state issued, halt null. Within 14 days (S2) record who operates the server of the lanes and what its logs keep.
-- The four-hourly wake: Dinis said yes, at about USD 3 a day (31 Dec 19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, b.maestro's session, point 3 of its page three-yeses). It starts at 00:20Z, only if tonight's totals agree and account A has stopped. Licence amendment 1 allows it (licence/amendment-1.json): measured cost in now.md after the first day, and a day well over USD 3 stops it until Dinis says otherwise.
+- The four-hourly wake: Dinis said yes, at about USD 3 a day (31 Dec 19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, b.maestro's session, point 3 of its page three-yeses). It starts at 00:20Z. Licence amendment 1 allows it (licence/amendment-1.json): measured cost in now.md after the first day, and a day well over USD 3 stops it until Dinis says otherwise.
 - Notes are kept while the sites run (Dinis, 31 Dec); only Send's notes from before 29 December 2026 and shared identities go at 400 days (now.md).
 - Clones for reading are in /home/user/sovereignwebsite/; the vault clones are under this container's home, .sg-send/obs/work/<site>/.
 - The check of the hand-over, with its gaps: handover-check.md.

@@ -31,13 +31,13 @@ What it proves: that the report follows from the rows, and that both agents see 
 - Different for one: I stop, account A goes on with all three, and the reason is found first. No note is lost: it is marked done only after its row is pushed.
 
 ## Results
-31 Dec 2026, account B's half, template e87e8f1, from 20:20Z to 20:25Z. Each site was drained once. "Rebuilt = published" is compare_day.py on account B's side; account A's word is still to come.
+31 Dec 2026, account B's half, template e87e8f1, from 20:20Z to 20:25Z. Each site was drained once. "Rebuilt = published" is compare_day.py on account B's side; account A compared the whole reports of both days and found the same hashes (its outbox, point 142).
 
 | Site | Pending at the drain | Rows kept | Unreadable or rejected | 31 Dec, whole report | 30 Dec, whole report | Rebuilt = published | Account A |
 |---|---|---|---|---|---|---|---|
-| send.sgit.ai | 836 | 836 | 0 | 2a501967ddac779d | 19fe84df2cfdd6ae | EQUAL, both days | |
-| newsroom.sgit.ai | 270 | 270 | 0 | f0a22250274e268b | 588f9d660fbe4a00 | EQUAL, both days | |
-| riskmandate.ai | 17 | 17 | 0 | adccdcdba57fa78b | 7ed89d6bc3da59cb | EQUAL, both days | |
+| send.sgit.ai | 836 | 836 | 0 | 2a501967ddac779d | 19fe84df2cfdd6ae | EQUAL, both days | EQUAL |
+| newsroom.sgit.ai | 270 | 270 | 0 | f0a22250274e268b | 588f9d660fbe4a00 | EQUAL, both days | EQUAL |
+| riskmandate.ai | 17 | 17 | 0 | adccdcdba57fa78b | 7ed89d6bc3da59cb | EQUAL, both days | EQUAL |
 
 31 December is a day that is not over: its hashes change with the next drain, so account A compares before that.
 Totals of 31 December at that time: Send 87 views and 69 reads; the newsroom 229 views and 22 reads; riskmandate.ai fewer than 5. Two visits to Send's /send/ page at about 18:25Z may be a test of ours.
