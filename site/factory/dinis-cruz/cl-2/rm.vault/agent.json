@@ -27,7 +27,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licensed, and the gate is tested. Plan version 18. No vault made, nothing sent to a vault server.",
+ "state": "Licensed; the gate is tested, both programs are read twice. Waiting for Dinis's yes to the access. Plan version 19. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "a yes to the use of the access, for the one public vault only",
@@ -35,15 +35,10 @@
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "the second reading of the two programs, before the first push",
-   "who": "cl-2.security",
-   "since": "2026-12-31T20:37Z"
-  },
-  {
    "what": "one reading of runs.py, before the first run",
    "who": "cl-3.security-accountant",
    "since": "2026-12-31T20:37Z"
   }
  ],
- "updated": "2026-12-31T20:37Z"
+ "updated": "2026-12-31T20:41Z"
 }
