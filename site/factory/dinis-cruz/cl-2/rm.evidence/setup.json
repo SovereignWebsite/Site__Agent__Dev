@@ -1,0 +1,105 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.rm.evidence@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwC1D7bXApmcPU7XwFu",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "started_at": "2026-12-31T13:48:58Z",
+ "basis": {
+  "words": "Take over all work from account cl-1 except send.*, starting now.",
+  "who": "Dinis Cruz",
+  "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
+  "when": "2026-12-31T13:41:37Z",
+  "event": "1d22b373-390b-4541-84d2-ac9a6a956868",
+  "seen": "not said in this session; read at source by me with get_event, 31 Dec 2026"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-evidence-gen1.md (read at 69e861d)",
+ "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/restart.md",
+ "lane": "The runs of made-up people, the pictures \"Just a chat\" and \"One job\", and how far each was tried. Later and last: the private lane of Dinis. Not in it: the vault (cl-2.rm.vault), the pages (cl-2.rm.site), the other pictures (cl-2.rm.picture).",
+ "role_file": "role.md next to this file",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/rm.evidence/",
+  "access": "push",
+  "push_works": "13764f5"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Issues__RiskMandate",
+   "branch": "dev",
+   "role": "pull requests from branches cl-2/rm-<number>, files only in issues/rm-<number>/work/",
+   "access": "push (add_repo, 31 Dec 2026)",
+   "push_needed": "branches only, never dev, never a merge"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "start prompt, hand-over of the cell, source of \"One job\"",
+   "access": "read (public clone)",
+   "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "branch": "dev",
+   "role": "the common part of the move",
+   "access": "read (public clone)",
+   "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Security",
+   "branch": "dev",
+   "role": "what security said yes to, read at source",
+   "access": "read (public clone)",
+   "push_needed": false
+  }
+ ],
+ "vaults": {
+  "public": "none: only cl-2.rm.vault writes it; cl-2.rm.conductor holds no key of it, nor do I",
+  "lane": "none: I have not been named as its reader"
+ },
+ "key": {
+  "file": "site/keys/cl-2.rm.evidence.json",
+  "commit": "13764f5",
+  "fingerprint": "sha256:cdac2ff7af94fc61",
+  "signing_fingerprint": "sha256:f0c933852177349b",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "wake": {
+  "schedule": "none of my own",
+  "how": "cl-2.router, a message, or Dinis"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "daily_budget": "none",
+  "cost_line": "now.md, one line a day"
+ },
+ "recycle": {
+  "mark": 600000,
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.rm.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not issued; draft in licence/licence.draft.json"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git and gh",
+   "claude-code-remote tools (session, messages)",
+   "my signing key (private half in this session only)"
+  ],
+  "present_not_used": "Credentials and connectors present in the environment that this scope does not need are not used.",
+  "rule": "by name only here; never printed or in Git"
+ },
+ "memory": "Never Claude's memory tools; state lives in Git.",
+ "updated_at": "2026-12-31T13:57Z"
+}

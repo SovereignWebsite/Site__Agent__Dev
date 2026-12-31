@@ -5,6 +5,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Hand-over to account B, 31 December 2026, 13:27 UTC
 Dinis Cruz, 31 December 2026, 13:22:59 UTC, event 1d081f12-6cf6-439b-8d19-a454f40e44ab in the session of cl-1.maestro, read at source: "can we move all work apart from send.* into the cl-2 account?" I take no new work, and stay awake until the keeper on account B has written "taken over". My licence and my keys do not move: the new keeper needs a licence and a key of its own, and Dinis's words to me do not count as words to it.
 
+**Since 13:57 UTC, from cl-1.maestro:** cl-2.rm.site and cl-2.rm.conductor take the three releases from here. I push nothing to riskmandate.ai, riskmandate-try or abp.sgit.ai, and do not ask Dinis about the releases again. A yes that he gives here goes to cl-1.maestro at once, with his words.
+
 ### What waits for Dinis
 1. **Three releases of riskmandate.ai,** in this order. All are built, green, and have the yes of cl-1.security.semgrep. Not live. cl-1.rm.conductor alone pushes there.
 
@@ -35,6 +37,7 @@ Dinis Cruz, 31 December 2026, 13:22:59 UTC, event 1d081f12-6cf6-439b-8d19-a454f4
 - Not done by anybody yet: a real phone, Safari, Firefox, a screen reader.
 
 ### Traps
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
 - The head and the menu of a new page are cut from pricing.html. A new builder goes into package.json (check) and into regen.sh, a new page into pages.json.
 - The counter: the list in site/assets/count/steps.js and the one on privacy.html change in the same release, a value has at most 24 characters, a page with a form or with files of people goes into WITHOUT in count.mjs. see-inside.html never counts.
 - see-inside.html holds five files of cl-1.send.tools by their hash. A new version: security first.

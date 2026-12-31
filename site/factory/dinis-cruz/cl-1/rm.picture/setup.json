@@ -98,8 +98,8 @@
  },
  "licence": {
   "file": "site/factory/dinis-cruz/cl-1/rm.picture/licence/licence.json",
-  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 7a42902 (signed by cl-1.maestro, verified by me)",
-  "state": "issued 2026-12-30T12:14Z, licensed with conditions"
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 cc30af6 (signed by cl-1.maestro, verified by me; the first was 7a42902)",
+  "state": "issued 2026-12-30T12:14Z, licensed with conditions; amended 2026-12-31T13:36Z, the condition on repositories"
  },
  "credentials_used": {
   "used": [

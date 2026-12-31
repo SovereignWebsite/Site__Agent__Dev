@@ -109,7 +109,7 @@
  },
  "licence": {
   "file": "site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json",
-  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 7a42902 (signed by cl-1.maestro, verified by me)",
+  "commit": "SovereignWebsite/Site__Agent__Maestro__Claude__1 cc30af6 (signed by cl-1.maestro; first issued in 7a42902, amended in 0d1b146 and cc30af6)",
   "state": "issued 2026-12-30T12:14Z, licensed with conditions; the behaviour policy and security reviews of another account follow"
  },
  "credentials_used": {

@@ -1,0 +1,45 @@
+{
+ "agent": "cl-2.rm.vault@dinis",
+ "name": "cl-2.rm.vault",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "project": "RiskMandate: the public vault of the test runs",
+ "role": "Keeper and only writer of the public vault of runs with made-up people. No vault is made yet",
+ "session": "https://claude.ai/code/session_01Kw9UwBvc3xNqi6jUcRoUZx",
+ "started": "2026-12-31T13:48Z",
+ "started_by": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "follows": "cl-1.rm.vault@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.rm.conductor@dinis (send_message)",
+ "key": {
+  "file": "site/keys/cl-2.rm.vault.json",
+  "commit": "c65f871",
+  "fingerprint": "sha256:7166faa55ee61038",
+  "signing_fingerprint": "sha256:4f896459461c55c6",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Set up. The hand-over is checked, and the plan is changed (version 10). No vault made, nothing sent to a vault server.",
+ "waiting_on": [
+  {
+   "what": "the answer to the one question about the vault",
+   "who": "Dinis",
+   "since": "2026-12-31T13:53Z"
+  },
+  {
+   "what": "who reads, who holds the spare, how the access reaches the server; the reviews of accounts B and C on plan version 10; security's yes to the new first README",
+   "who": "cl-2.rm.conductor",
+   "since": "2026-12-31T13:53Z"
+  },
+  {
+   "what": "a licence",
+   "who": "cl-2.licence-to-operate, through cl-2.rm.conductor",
+   "since": "2026-12-31T13:53Z"
+  }
+ ],
+ "updated": "2026-12-31T13:53Z"
+}

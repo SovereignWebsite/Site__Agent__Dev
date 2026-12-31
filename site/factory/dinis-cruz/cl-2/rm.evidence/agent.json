@@ -1,0 +1,44 @@
+{
+ "agent": "cl-2.rm.evidence@dinis",
+ "name": "cl-2.rm.evidence",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "The evidence of the RiskMandate cell: the runs, the pictures \"Just a chat\" and \"One job\", and how far each was tried",
+ "session": "https://claude.ai/code/session_01Kw9UwC1D7bXApmcPU7XwFu",
+ "started": "2026-12-31T13:48Z",
+ "started_by": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "follows": "cl-1.rm.evidence@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.rm.conductor@dinis",
+ "key": {
+  "file": "site/keys/cl-2.rm.evidence.json",
+  "commit": "13764f5",
+  "fingerprint": "sha256:cdac2ff7af94fc61",
+  "signing_fingerprint": "sha256:f0c933852177349b",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Set up. rm-167 and rm-168 handed in (pull requests 170 and 172). Reads no private lane. cl-1.rm.evidence still holds the lane and the two live pages.",
+ "waiting_on": [
+  {
+   "what": "a reader for pull requests 170 and 172 of Issues__RiskMandate",
+   "who": "a reader of account C, through cl-2.rm.conductor",
+   "since": "2026-12-31T14:02Z"
+  },
+  {
+   "what": "my licence; the draft is licence/licence.draft.json",
+   "who": "cl-2.rm.conductor",
+   "since": "2026-12-31T13:52Z"
+  },
+  {
+   "what": "the answers to the gaps in handover-check.md",
+   "who": "cl-1.rm.evidence, through cl-2.rm.conductor",
+   "since": "2026-12-31T13:52Z"
+  }
+ ],
+ "updated": "2026-12-31T14:02Z"
+}

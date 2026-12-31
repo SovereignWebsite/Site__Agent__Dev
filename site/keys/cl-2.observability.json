@@ -1,0 +1,17 @@
+{
+  "agent": "cl-2.observability@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwBt4WFp9zi1Vszptkj",
+  "status": "active",
+  "fingerprint": "sha256:29e375390709ee14",
+  "signing_fingerprint": "sha256:2e42fd077b739b0c",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPBqFKnTCoJQ3K8eTptrvYM9NUvqk6gio5BNllCMdmNCmO7TY+qcE4CqwVyNP+iu/+0UFMBLkLYmCw5d8Ph0kPw=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAqFS4LCHcn3uD5Iyav7x+\nGkpYMimC65UozpfjuFGb8m2Eq/tuZXv68TgRcwv8D9wb+kGad3GPE9G/JBUA7P+W\nMm3R4ygaUe4dlaFLJTeFWkTKfm6LSa5UajMYCnoeymn2VjA8JQK5jQUeFrnOeiA9\nIL4U0xzPCHJ1zcAk0SwxulhujmgwbBA0WP9U0g+2IBOj77Rtq/Pr+wh6oqHQYkAw\nj4ngyrhleRZl71KBXx3JYKEBOEWd9MMl9geWpQVlWrZ43XLCq2EcXQKdLicBtnBF\nevIOOd8AFky/kDa5XL4zq039IXsnJ0Um7UOgrxtBtRRuW/2qefaIzxiY8RD7aPFb\nUFIJBuE3QV+BPjDnMV7lT9AYI9Tx+iHIGq1nton0laBVUylkHgqCQJwvOxr8s/xY\nG19twwyZJFozoa5WxMd6Gb+bn0r3Sdf83XlSRQSs9AimlUXy/O6Xa4VkWbdUw0rF\nKzs/8yjlEMg5U8ybBFmmXDcJwKEJXpa/UY7UbzV67WF+nvhxji4eFny7xZeorW/n\nN9Mh6GHU5EdtLRyqGyjVsosWs9SMkViPXaKJDUzIIJliImYtTTsC5uZ8U+agLtdl\n9/q8+shkHX4GipJcM1Izx2BtCWLpa8RJV57HSrR7v7s1l4AflejXyKusfIE8mkt+\nHKAUizlWu+DfzBOdzsnYsN0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8GoUqdMKglDcrx5Om2u9gz01S+qT\nqCKjkE2WUIx2Y0KY7tNj6pwTgKrBXI0/6K7/7RQUwEuQtiYLDl3w+HSQ/A==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-2-observability-sovereignwebsite",
+    "fingerprint": "sha256:29e375390709ee14",
+    "signing_fingerprint": "sha256:2e42fd077b739b0c"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}

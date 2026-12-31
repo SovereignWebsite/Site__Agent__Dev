@@ -1,0 +1,44 @@
+{
+ "agent": "cl-2.observability@dinis",
+ "name": "cl-2.observability",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "Keeper of the counting template and of the private counting vaults of send.sgit.ai, newsroom.sgit.ai and riskmandate.ai",
+ "session": "https://claude.ai/code/session_01Kw9UwBt4WFp9zi1Vszptkj",
+ "started": "2026-12-31T13:45Z",
+ "started_by": {
+  "agent": "b.maestro@dinis (gen 14)",
+  "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"
+ },
+ "follows": "cl-1.observability@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "b.maestro@dinis",
+ "key": {
+  "file": "site/keys/cl-2.observability.json",
+  "commit": "40f24c0",
+  "fingerprint": "sha256:29e375390709ee14",
+  "signing_fingerprint": "sha256:2e42fd077b739b0c",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Set up. Not draining: cl-1.observability still holds the job.",
+ "waiting_on": [
+  {
+   "what": "the keeper credentials of the three sites and of the shared report page, sealed to my key",
+   "who": "cl-1.observability, through b.maestro",
+   "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "the first round agreed with account A",
+   "who": "b.maestro",
+   "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "my licence (being drafted), and comments on send-1081 (asked of account A)",
+   "who": "b.maestro",
+   "since": "2026-12-31T13:48Z"
+  }
+ ],
+ "updated": "2026-12-31T13:49Z"
+}
