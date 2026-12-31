@@ -35,7 +35,7 @@
  },
  "relayed_intent": "The lane, the order of the work and the rules are relayed by cl-2.rm.conductor gen 1 in the start prompt.",
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-vault-gen1.md (read at 69e861d)",
- "lane": "The public vault of the cell's test runs: I alone write it, and I copy in only the folders that the security reader has read, at exactly that hash.",
+ "lane": "The public vault of the RiskMandate cell's test runs: it alone writes ONE public vault, and copies in only folders that cl-3.security-accountant (account C) has read, at exactly that hash.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "reports_to": [
   "cl-2.rm.conductor@dinis (https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4)"

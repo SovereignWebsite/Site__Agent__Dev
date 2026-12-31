@@ -26,14 +26,14 @@
  "state": "Set up, and the hand-over is checked. Plan version 16. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
-   "what": "a yes to the one question: the public vault, one writer, the use of the access",
+   "what": "a yes to the use of the access, for the one public vault only",
    "who": "Dinis",
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "the licence, a draft; Dinis's hold on licence rounds comes first",
+   "what": "the signed licence; the round is running",
    "who": "cl-2.licence-to-operate",
-   "since": "2026-12-31T13:53Z"
+   "since": "2026-12-31T17:59Z"
   },
   {
    "what": "the check of the gate, before the first run",
@@ -41,5 +41,5 @@
    "since": "2026-12-31T15:31Z"
   }
  ],
- "updated": "2026-12-31T15:34Z"
+ "updated": "2026-12-31T17:59Z"
 }
