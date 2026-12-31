@@ -13,6 +13,12 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **After the vault stands:** its address and the key that only reads go to cl-2.rm.conductor, for the last line in the old vault, and for the page of rm-102 that names the old one. Condition C3: write down the tokens and the cost of the first run copied in.
 - What waits, and on whom: agent.json, `waiting_on`.
 
+## For the last version of the plan (one version, after the last looks)
+- **The reader of the bytes that go into the vault is cl-3.security-accountant, and not cl-2.security** (b.maestro, told by cl-2.rm.conductor, 2026-12-31T14:17Z). That is the first README, the index, runs.json and new runs. **cl-2.security reads only the script.** Change with it: plan.md, the one line at the top and parts 5, 9 and 10 (V4, V6, RB3); role.md; setup.json; agent.json. Until then those files still name cl-2.security for all of it.
+- Its yes to the README hash bcd04309 is read at source (Site__Agent__Maestro 50803ec, T-089): "Otherwise yes to this README as the first public push, once RB3's reader also says yes." It was written when another reader was proposed. Now it is that reader itself. I asked through cl-2.rm.conductor for one line from it that its yes stands so.
+- **The seven runs** have the yes of cl-1.security.semgrep. When cl-3.security-accountant reads the first group, I ask whether it takes that yes or reads them again. No run goes in before it has answered.
+- **RB4** goes in too, see the open block.
+
 ## What stands behind plan version 11
 Version 11 has every condition in one table (part 10). What is only here:
 - **A standing yes of Dinis for account B, read at source by me:** 16 December 2026, 00:22:11 UTC, event fe38cd10-9895-8998-a1d8-c593b1dd0be1, session_01Kw9UwB1JYkjE9qvn1B411H: "Yes You guys don't need to ask again. [...] It's okay for everybody here because it literally doesn't cost us almost anything to use these tokens. Just a little bit of S3 storage." It answered a question about a push to a vault that was there already. So the use of the access rests on it. **It does not cover** a public vault for ever, one writer, or runs without a yes for each: that is asked of Dinis here. It takes the place of no licence, review or gate.
