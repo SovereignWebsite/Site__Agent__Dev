@@ -22,12 +22,17 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Two pictures for rm-165 are ready and not live. Asleep until a message. Nothing goes to a live site from here.",
+ "state": "On hold for hand-ins outside my own area. Two pictures for rm-165 are ready and not live.",
  "waiting_on": [
   {
-   "what": "\"Just a chat\" for Gemini and for Copilot (rm-165), pull request 176 of Issues__RiskMandate, after 174. Then the page, security and Dinis's yes",
+   "what": "hand-ins outside my own area are on hold: no licence is issued",
+   "who": "b.maestro or Dinis Cruz",
+   "since": "2026-12-31T15:13Z"
+  },
+  {
+   "what": "\"Just a chat\" for Gemini and for Copilot (rm-165): pull request 177 of Issues__RiskMandate, the page, security's reading and Dinis's yes",
    "who": "cl-2.rm.conductor, cl-2.rm.site",
-   "since": "2026-12-31T14:26Z"
+   "since": "2026-12-31T15:13Z"
   },
   {
    "what": "my licence",
@@ -55,5 +60,5 @@
    "since": "2026-12-30"
   }
  ],
- "updated": "2026-12-31T14:26Z"
+ "updated": "2026-12-31T15:13Z"
 }
