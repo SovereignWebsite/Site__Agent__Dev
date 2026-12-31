@@ -6,7 +6,7 @@ Aim: 31 Dec 2026, 20:20Z. Send first, then newsroom.sgit.ai, then riskmandate.ai
 - [ ] Dinis's yes in my session to drain the three live sites and write their vaults
 - [ ] My licence, issued
 - [x] The keys: opened, signatures good, each matches the public config of its site (31 Dec 16:11Z)
-- [x] The template at b06ab18: tests pass here, client hashes match
+- [x] The template at e87e8f1: tests pass here, client hashes match, and compare_day.py still agrees with it (31 Dec 17:10Z). Both agents use the same template commit for the round; each says which
 
 If one is missing, account A runs as usual and the round moves to the next slot. If all stand, b.maestro writes "ready for the round" in its outbox to cl-1.maestro, and account A skips its run for that hour.
 

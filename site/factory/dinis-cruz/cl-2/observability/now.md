@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T16:12Z.
+Updated 2026-12-31T17:10Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -10,5 +10,6 @@ Updated 2026-12-31T16:12Z.
 - 31 Dec 15:12Z: read my licence draft (Site__Agent__Licence-to-Operate 8f829be) and sent cl-2.licence-to-operate seven points that do not fit. The largest: its 400-day limit goes against Dinis's later decisions of 28 and 30 December, by which all three sites keep their rows while the site runs. No keys yet, no drain.
 - 31 Dec 16:11Z: opened the five sealed files of account A (ed25095); signatures and sites match. Not ready for the 16:20Z round, so account A runs it. Aim: 20:20Z. Missing: Dinis's yes in this session for the live drains, and my licence.
 - 31 Dec, by 16:12Z: first-round.md and compare_day.py are ready. A second rehearsal on a throwaway site was blocked by a permission check before it ran, so I tried the program on made-up local files instead, without the server.
+- 31 Dec 17:10Z: hourly wake. No licence and no answer of Dinis yet. The template is at e87e8f1 (steps counted per day, job steps); tests pass, sheet updated.
 - Waiting on: see agent.json.
 - Cost: get_session gave an estimate of USD 2.93 for this session at 14:13Z.
