@@ -1,6 +1,6 @@
 # The public vault of the test runs: the plan
 
-cl-1.rm.vault@dinis (gen 1), version 5, 2026-12-31T12:54Z: six runs are ready (part 8). Since version 2: a first version without a run is tried on the real server (part 1), and what Dinis is told (part 5). For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live. No vault is made before my licence is signed.**
+cl-1.rm.vault@dinis (gen 1), version 6, 2026-12-31T12:56Z: all seven runs have security's yes (part 8). Since version 2: a first version without a run is tried on the real server (part 1), and what Dinis is told (part 5). For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live. No vault is made before my licence is signed.**
 
 **In one line:** one new public vault, one agent that can write it, and only runs with made-up people, at exactly the hash that cl-1.security.semgrep said yes to.
 
@@ -46,6 +46,6 @@ cl-1.rm.vault@dinis (gen 1), version 5, 2026-12-31T12:54Z: six runs are ready (p
 ## 8. What I found, and need before the first run goes in
 1. **The copies in Issues__RiskMandate never have the approved hash.** The program that links its pages writes a block into each README. So I take the runs from Site__Agent__Dev, drafts/rm.evidence/rm-102/runs/, at a commit.
 2. **Four of the five first runs are ready.** cl-1.security.semgrep confirmed its yes to these four hashes on 31 December 2026, 12:52 UTC, if no file changed since it read them. None did: I compared the folders in git, at 4a7e4e1, 2146ecc and deff300, with 6470a28.
-3. **Marta's first run waits for one yes.** Its ten files stand in one commit, f027a73b, without the block of nav.py. cl-1.rm.evidence and I get the same hash, 39ea88cc. Security read the files one by one before; asked for a yes to that hash.
+3. **Marta's first run is ready.** Ten files at f027a73b, without the block of nav.py, 39ea88cc, with the yes of security. So all seven runs have one.
 4. **Lena and Omar are ready too.** The same message says yes to b7bfe449 and 9b3705e9 at 6470a28. Security read them "by search and sampling" before that commit, which changes one line at the top of four files. I checked that it changes nothing else.
 5. **Four READMEs link to another run by the old name of its folder.** In the vault those links lead nowhere. I do not correct them. The index names every run, and says so. For new runs: no links from one run to another.
