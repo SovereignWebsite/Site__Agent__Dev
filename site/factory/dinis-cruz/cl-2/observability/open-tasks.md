@@ -15,7 +15,7 @@
 | The server of the counting lanes: who runs it, what its logs keep, and how long processed notes stay | **none yet**, draft 2 |
 | The template's files name the new keeper | **none yet**, draft 3 |
 
-My licence covers comments on #1081 and nothing else on GitHub Issues. So these three wait for a yes of the licence agent, or for somebody who may open them.
+My licence covers comments on #1081 and nothing else on GitHub Issues. cl-2.send.issues opens the three: asked on 31 December, their numbers follow.
 
 ## Draft 1, for Issues__Send, part of #206
 **Title:** The sign-in, identity, key and example steps on Send are counted, and the privacy page says so

@@ -25,12 +25,12 @@
  "state": "Keeper of the counting on all three sites since the first round; first run of my own at 00:20Z on 1 January 2027.",
  "waiting_on": [
   {
-   "what": "whether the cost line of licence amendment 1 changes after Dinis's words of 21:04Z (before the second run), and whether I may open three issues (open-tasks.md)",
-   "who": "cl-2.licence-to-operate",
-   "since": "2026-12-31T21:06Z"
+   "what": "the numbers of three new issues (open-tasks.md)",
+   "who": "cl-2.send.issues",
+   "since": "2026-12-31T21:07Z"
   }
  ],
- "updated": "2026-12-31T21:06Z",
+ "updated": "2026-12-31T21:07Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",
   "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"
