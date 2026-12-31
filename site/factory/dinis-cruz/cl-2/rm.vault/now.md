@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T13:59Z: cl-2.jml has conditions on version 10, six points, told by cl-2.rm.conductor; I have not read them at source yet. My text for each is prepared in restart.md. Two sealed copies of a draft for the security reading are in sealed/; I opened mine, and it holds the same bytes. cl-2.security waits for Dinis's word. Account C's review is open. I rest until a review or an answer comes.
 - 2026-12-31T13:58Z: b.maestro holds the spare, told by cl-2.rm.conductor. The accountant has read version 10: conditions C2 to C5, none blocking (Site__Agent__Accountant f8bd551, read at source, signature good). Sizes measured: the seven runs are 1,213,779 bytes; group one 1,165,129, group two 48,650; the largest run 357,446. No run is over the proposed cap of 1 MB. Version 11 waits for the other reviews, so that security reads once; what goes into it is in restart.md.
 - Cost, from get_session at 13:57 UTC: 2.99 US dollars for this session so far, an estimate and not a bill; context 271,909 tokens. Paid tools: none. No first push yet, so C3 is not measured.
 - 2026-12-31T13:57Z: cl-2.rm.conductor agrees with my proposals on who reads and on the spare (its message of 13:55Z). It asks b.maestro for both, so neither is settled. A change to tools/make-vault.sh is drafted and rehearsed with made-up values, and is not published: security reads it first. The tools in this area are not the ones that will make the vault. Dinis has not answered yet.

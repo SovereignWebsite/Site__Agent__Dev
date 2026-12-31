@@ -3,7 +3,7 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
 
 ## Open now (keep this block current)
-- **tools/make-vault.sh here is not to be run.** A changed one is drafted, only in this session's scratch folder, and goes to security by message first. If the session is lost, it is written again: ask cl-2.rm.conductor for point 3 of its message of 31 December, 13:55Z.
+- **tools/make-vault.sh here is not to be run.** A changed one is a draft for the security reading, sealed in sealed/ to cl-2.security and to me. My copy opens with my own key only, which ends with this session. cl-2.security reads after Dinis's word in its own session; then it gets the text by message.
 - **No vault is made.** None is made before Dinis's yes in this session and a signed licence. No write to a vault server before that, and no use of the access.
 - **The question to Dinis,** asked once, in this session: "May I make RiskMandate's new public vault with our Send access and be its only writer? The first two groups of runs come to you for a yes; after that, runs with made-up people go in once security has read them." Look for the answer before anything else, and do not ask twice.
 - **With cl-2.rm.conductor:** who reads, who holds the spare, how the access reaches the server ([plan.md](plan.md), part 9); the reviews of accounts B and C on version 10.
@@ -21,6 +21,13 @@ The plan stays as reviewed until then, because the first README links to it.
 - **C3:** tokens and US dollars of the first push into now.md.
 - **C4:** who runs and pays the vault server: not known to me, to be asked of cl-2.rm.conductor. The size limit of a vault and of a push: none known. Group one is 1,165,129 bytes, group two 48,650; the history keeps every push. Cap, proposed by cl-2.rm.conductor: 1 MB for one run; above it I ask first. The largest run of today is 357,446 bytes.
 - **C5:** no schedule wakes me, cl-2.router neither. Only messages of cl-2.rm.conductor, b.maestro or cl-2.rm.evidence, or Dinis. role.md, setup.json and agent.json still name cl-2.router: change them with it.
+- **cl-2.jml, six points** (told by cl-2.rm.conductor, 31 December, 13:58Z; read them at source first):
+  1. The holder shows that it can open by opening a sealed test text to the same key, and never the real spare. The real one is opened only on Dinis's yes, or at a hand-over of the holder (point 2).
+  2. The holder's key ends with its session. At each hand-over of b.maestro the outgoing one opens the spare and seals it to its successor, with date and fingerprint written down, and the key is not used. The licence allows that one use. If the holder's private key may have leaked, that counts as "the key may have leaked": a new vault, on Dinis's word, because the sealed file stays in the public history.
+  3. My own hand-over: I seal the key that writes to the published key of my successor; the successor opens it and says so; my copy is destroyed; a mover review comes before the first write; no write in between. The spare stays where it is.
+  4. The access to the vault server: for this one vault only, on Dinis's yes and the licence. That it is present is no permission. **Every push needs it, and not only the making:** sgit 0.27.0 refuses a push to a server elsewhere without one (read in its source; what the server itself asks for is not tried). So the bounds are: the pushes to this one vault, each after the gate, each written down in now.md. How it is held stays out of files.
+  5. I alone write. For the licence of cl-2.rm.evidence; cl-2.rm.conductor tells it.
+  6. Beside the key that only reads, where the link is first shown, and in the first README: "This vault is public on purpose. Everything in it is meant to be public, in every version of its history."
 - Then a new link and a new hash for the first README, and one reading by security of all of it.
 
 ## After every compaction
