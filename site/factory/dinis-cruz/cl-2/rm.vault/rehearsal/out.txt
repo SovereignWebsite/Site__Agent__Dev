@@ -11,13 +11,16 @@ ok    one wrong hash of two: refused
 ok    and nothing was copied
 ok    one run of two fails the scan: the whole group is refused
 ok    and nothing was copied
+ok    a run with an odd name, two names alike or a link (odd), its hash right: refused, and nothing was copied
+ok    a run with an odd name, two names alike or a link (caps), its hash right: refused, and nothing was copied
+ok    a run with an odd name, two names alike or a link (link), its hash right: refused, and nothing was copied
 ok    it finds the mail address, the phone number, the session and the name
 ok    and shows none of the words
 in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
 2 taken in
 ok    both in, from the commit and not from the changed working copy
-index of 2 runs. The two files to be read: cc05c053cdae12521965816401ede66f966cf093f1cd9f844c2a56139cab74d4
+index of 2 runs. The two files to be read: 697d475da30b19967d81822f1404041f73b82eccccd26d43d99a8569dd6db22f
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
 2 runs, 0 faults
@@ -40,7 +43,7 @@ ok    the key is not readable in it
 ok    the holder opens it: the same key
 ok    a clone that writes, from the spare
 2 runs, 0 faults
-index of 1 runs. The two files to be read: ac929385efc18f78383525501f56618f5d155635c867c6810954496b1055cd31
+index of 1 runs. The two files to be read: 493c881e43d6882745856c9656fdc00361c0f9f0edaad3ba516dca4acf795adf
 ok    a run taken out
 ok    it is not in a new clone
 ok    every commit has a good signature (sgit check verify)

@@ -32,6 +32,13 @@ KF=$V/.sg_vault/local/vault_key; ok "the key file is mode 600" "$(stat -c %a "$K
 bash "$TOOLS/make-vault.sh" "$V-2" "$PWD" "$C" first.md "$W" >"$T/m2" 2>&1; ok "a second vault: refused" $? 1
 python3 -I "$TOOLS/runs.py" in "$T/wrong.json" "$V" "$T/clones" "$T/known.json" "$T/record.json"; ok "one wrong hash of two: refused" $? 1; ok "and nothing was copied" "$(ls "$V" | wc -l)" 1
 python3 -I "$TOOLS/runs.py" in "$T/leak.json" "$V" "$T/clones" "$T/known.json" "$T/record.json" >"$T/l" 2>&1; ok "one run of two fails the scan: the whole group is refused" $? 1; ok "and nothing was copied" "$(ls "$V" | wc -l)" 1
+mkdir runs/odd runs/caps runs/link; for d in odd caps link; do printf '# Bo, made up\n' > runs/$d/README.md; done; printf 'one\n' > 'runs/odd/a#b.md'; printf 'one\n' > runs/caps/a.md; printf 'one\n' > runs/caps/A.md; ln -s README.md runs/link/l.md; git add .; git commit -qm names; CN=$(git rev-parse HEAD)
+for d in odd caps link; do python3 - "$T" "$CN" $d <<'P'
+import hashlib,json,os,sys; t,c,d=sys.argv[1:]; f=lambda b: hashlib.sha256(b).hexdigest(); p="runs/"+d
+h=f("".join(f"{f(open(p+'/'+n,'rb').read())}  {n}\n" for n in sorted(os.listdir(p),key=str.encode)).encode())
+j=json.load(open(t+"/runs.json")); j["runs"][1].update(path="bo/2026-12-31__"+d,hash=h); j["runs"][1]["source"].update(path=p,commit=c); json.dump(j,open(t+"/"+d+".json","w"))
+P
+python3 -I "$TOOLS/runs.py" in "$T/$d.json" "$V" "$T/clones" "$T/known.json" "$T/names.json" >/dev/null 2>&1; ok "a run with an odd name, two names alike or a link ($d), its hash right: refused, and nothing was copied" "$? $(ls "$V" | wc -l)" "1 1"; done
 ok "it finds the mail address, the phone number, the session and the name" "$(grep -cE 'chat.md:(1 a mail|1 a phone|2 a name|3 a session)' "$T/l")" 4; ok "and shows none of the words" "$(cat "$T/l" "$T/record.json" | grep -ciE 'jane|7946|0123456789abc')" 0
 echo changed >> runs/a/chat.md; python3 -I "$TOOLS/runs.py" in "$T/runs.json" "$V" "$T/clones" "$T/known.json" "$T/record.json"; ok "both in, from the commit and not from the changed working copy" $? 0
 python3 -I "$TOOLS/runs.py" index "$T/runs.json" "$V" "$T/known.json" "$T/record.json"; python3 -I "$TOOLS/runs.py" check "$V"; ok "check before the push" $? 0; ok "the record has every scan, good and bad" "$(python3 -c "import json,sys;print(*[('ok' if x['result']=='nothing found' else 'stop') for x in json.load(open(sys.argv[1]))])" "$T/record.json")" "ok stop ok stop ok ok ok"

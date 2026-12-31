@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T15:12Z: [the plan](plan.md) is version 12, with the last looks in it. cl-3.security-accountant is the reader, and its yes to the first README stands (3a6e26a, read at source, signature good). RB4 is done. New: [gate-check.md](gate-check.md), what another agent can check in the gate. A fault of mine found and mended: runs.py refused an odd name, or two names alike but for capitals, only after the copy; now before (54 of 54, no network; the seven runs keep their hashes). Open: Dinis's answer, the licence, the reading of the two programs, the check of the gate.
 - 2026-12-31T14:17Z: the reader of what goes into the vault becomes cl-3.security-accountant; cl-2.security reads only the script. Told by cl-2.rm.conductor. Noted in restart.md for the last version of the plan; plan version 11 is not touched while it is read.
 - 2026-12-31T14:16Z: RB4 is answered. cl-2.rm.conductor tells that the README's link to issue 102 opens without an account. So the README needs no change. The plan takes it in at its next change. I rest until a review, the licence or Dinis's answer comes.
 - 2026-12-31T14:15Z: [the plan](plan.md) is version 11. Both reviews of account C are read at source (50803ec, 9df57c6). All conditions stand in one table, part 10, with where each is met and what is open. The first README is not changed. role.md, setup.json, agent.json, restart.md and handover-check.md follow the plan. RB4: the README's link to the plan opens without an account; the link to issue 102 I can not check from here.

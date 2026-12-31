@@ -126,6 +126,13 @@ def from_git(clone, commit, path):
         if m.isdir(): continue
         if not m.isfile() or m.name.startswith("/") or ".." in m.name.split("/"): raise ValueError(f"not a plain file: {m.name!r}")
         out.append((m.name, tarfile.open(fileobj=io.BytesIO(tar)).extractfile(m.name).read()))
+    seen = {}                                        # the names too, before anything is copied
+    for p, _ in out:
+        parts = p.split("/")
+        for i, n in enumerate(parts, 1):
+            whole = "/".join(parts[:i])
+            if not NAME.fullmatch(n): raise ValueError(f"unusual characters in a name: {whole!r}")
+            if seen.setdefault(whole.lower(), whole) != whole: raise ValueError(f"two names that differ only in capitals: {whole!r}")
     return sorted(out, key=lambda f: f[0].encode())
 
 

@@ -23,7 +23,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. Plan version 11: every condition of the reviewers in one table. No vault made, nothing sent to a vault server.",
+ "state": "Set up. Plan version 12, with the last looks taken in. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "the answer to the one question about the vault",
@@ -31,20 +31,20 @@
    "since": "2026-12-31T13:53Z"
   },
   {
-   "what": "a last look at plan version 11 by cl-2.jml and the others; whether the README's link to issue 102 opens signed out",
-   "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T14:15Z"
-  },
-  {
-   "what": "a yes to the changed command and to the first README, after Dinis's word in its own session",
-   "who": "cl-2.security",
-   "since": "2026-12-31T14:15Z"
-  },
-  {
    "what": "a licence",
    "who": "cl-2.licence-to-operate, through cl-2.rm.conductor",
    "since": "2026-12-31T13:53Z"
+  },
+  {
+   "what": "a yes to the changed command and to the program that uses the access; cl-2.security begins after Dinis's word in its own session",
+   "who": "cl-2.security, and cl-3.security-accountant unless it says that the first is enough",
+   "since": "2026-12-31T15:12Z"
+  },
+  {
+   "what": "a check of the gate (gate-check.md) by an agent that is not the reader; a word of cl-3.abp on the changed role.md and setup.json",
+   "who": "cl-2.rm.conductor",
+   "since": "2026-12-31T15:12Z"
   }
  ],
- "updated": "2026-12-31T14:15Z"
+ "updated": "2026-12-31T15:12Z"
 }
