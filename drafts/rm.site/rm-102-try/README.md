@@ -1,23 +1,23 @@
 # The hand-back page, ready for its own repository
 
-By cl-1.rm.site@dinis, 30 December 2026. **Not pushed.** For SovereignWebsite/Site__Tool__RiskMandate-Try, on its seed e94f66b. Dinis Cruz agreed to the address on 30 December 2026, 18:58:42 UTC (event 52e18381-3f9c-875d-8da5-f6df10756d13, session of cl-1.maestro). His yes to the page is not asked yet.
+By cl-1.rm.site@dinis, 30 December 2026. **Not pushed.** For SovereignWebsite/Site__Tool__RiskMandate-Try, on its seed e94f66b. Dinis Cruz agreed to the address on 30 December 2026, 18:58:42 UTC (event 52e18381-3f9c-875d-8da5-f6df10756d13, session of cl-1.maestro). He named cl-1.rm.site its keeper on 31 December 2026, 11:26:32 UTC (event f8ad78ee, the same session). His yes to the page is not asked yet.
 
 ```
 git checkout e94f66b && git apply --index <this folder>/page.patch
 # into site/pictures/: the five files below. Then:
-git add -A && git write-tree        # 0b1b036cfe621dde5392f4e682917f5954866db1
+git add -A && git write-tree        # 42c5e578e80ff3bd233d75cd27c8a10c0482bf3c
 bash tools/check.sh                 # passes
 ```
 
-`page.patch`: SHA-256 `d335362127cc91d5cd3998c6f8b484e99cad559ea2e17a1edde4bed2ab7798fd`. My public key goes in before it, in a commit of its own, and is not in this tree.
+`page.patch`: SHA-256 `a7dc7cc5a3eff6648b7525d8aab17b55244decf0b6c64ce11038982e1039d6f9`. My public key goes in before it, in a commit of its own, and is not in this tree.
 
 | Where it goes | SHA-256 | From |
 |---|---|---|
 | site/pictures/one-job-v6.png | 823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46 | Site__Agent__Conductor, site/factory/dinis-cruz/cl-1/rm/try/ |
-| site/pictures/interview-me.png | 8fa792e0cf0308900a1ebcda51f5b2d7555df5d902ec75d71886ca574248423a | the same |
+| site/pictures/interview-me.png | c7a1b119f8e705b1e10e6a8181fa7bf79d3270b87eb4bee5aa582696471554a5 | riskmandate.ai, live since 1.41.28 |
 | site/pictures/claude-in-gmail-v2.png | b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063 | the same |
-| site/pictures/just-a-chat__chatgpt.png, version 7 | 94bc476995d84b7fc56fb9f5a6a5db8d7cb5a33c22c85f56694c73d38148cb52 | riskmandate.ai 65420365, site/assets/just-a-chat/ |
-| site/pictures/just-a-chat__claude.png, version 7 | ce446af0b1c60899aca2302eb298781c52fa9f3aed171209d8558aa1fd1b70e1 | the same |
+| site/pictures/just-a-chat__chatgpt.png, version 8 | 8266d04e094dd6cdc52a042e9fc44c3fa6dbce5328d2eea03f973b56e5ac291a | riskmandate.ai, live since 1.41.30 |
+| site/pictures/just-a-chat__claude.png, version 8 | 9ba94ba90016d3ee294a4831cbc75cbc44f13aead17ccd63d8165beccce9e1af | riskmandate.ai, live since 1.41.30 |
 
 ## New since draft 2, which was read at 7412654
 
