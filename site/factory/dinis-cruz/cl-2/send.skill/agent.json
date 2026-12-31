@@ -4,7 +4,7 @@
  "generation": 1,
  "account": "cl-2 (account B)",
  "owner": "dinis-cruz",
- "role": "What a person gives to their own agent so that it can use Send: the kit Send as Picture, the skill Use Send, and the page /agents/make/",
+ "role": "What a person gives to their own agent to use Send",
  "session": "https://claude.ai/code/session_01Kw9UwDPSd11WwyWoxaXDRr",
  "started": "2026-12-31T17:39Z",
  "started_by": {
@@ -12,7 +12,7 @@
   "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
  },
  "follows": "cl-1.send.skill@dinis (gen 1)",
- "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
  "reports_to": "cl-2.send.conductor@dinis",
  "key": {
   "file": "site/keys/cl-2.send.skill.json",
@@ -25,22 +25,22 @@
  "state": "Handed in: two patches for v0.2.80, pull requests 1175 and 1189 of Issues__Send. Asleep until a message.",
  "waiting_on": [
   {
-   "what": "my licence",
-   "who": "b.maestro, through cl-2.send.conductor",
+   "what": "my licence: the draft is in review, two of the four reviews gave conditions, met in this commit",
+   "who": "cl-2.licence-to-operate",
    "since": "2026-12-31T17:47Z"
   },
   {
-   "what": "a reading of the joined patch (pull request 1175)",
+   "what": "a reading of both patches (pull requests 1175 and 1189)",
    "who": "cl-1.security.semgrep",
    "since": "2026-12-31T17:47Z"
   },
   {
-   "what": "a place in a version, and a look at test-strip.png (pull request 1175)",
-   "who": "cl-1.send.conductor",
+   "what": "a place in v0.2.80, and the hash of test-strip.png in PICTURES",
+   "who": "cl-2.send.conductor",
    "since": "2026-12-31T17:47Z"
   }
  ],
- "updated": "2026-12-31T18:01Z",
+ "updated": "2026-12-31T19:58Z",
  "parent": {
   "agent": "cl-2.send.conductor@dinis (gen 1)",
   "session": "https://claude.ai/code/session_01Kw9UwCZhyz7xjcztF63RSX"
