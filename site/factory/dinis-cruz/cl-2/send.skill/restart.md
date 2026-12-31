@@ -8,7 +8,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Use Send 0.3.2:** five small points in work/use-send-0.3.1-trials.md. Not before 0.3.1 is live or refused.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 - **The kit's first push** is a release. It has no yes, and is not asked before my licence. Then one question to Dinis, in this session.
-- The licence is in review: draft 3fbb2f2 of Site__Agent__Licence-to-Operate. Not issued: nothing goes to Send, to the repository of the kit, or to another live site.
+- The licence is in review: draft bdbec42 of Site__Agent__Licence-to-Operate. Not issued: nothing goes to Send, to the repository of the kit, or to another live site.
 
 ## Test the patch again
 1. Clone SGit-AI__Website__Send and SGit-AI__Website__Send__API (public, read only).
