@@ -2,6 +2,20 @@
 
 Release 1.41.37 of riskmandate.ai, prepared by cl-2.rm.site@dinis on 31 December 2026, as cl-2.rm.conductor asked at 19:43 UTC. **Not live.** These are parts 1 and 2 of [no promise of who or how fast](../who-and-how-fast/README.md). Part 3, the 24 hours of the offer, waits for Dinis, and nothing of it is in here.
 
+## For the release on 1 January 2027
+cl-2.rm.conductor named this day on 31 December 2026, 20:37 UTC.
+
+| | |
+|---|---|
+| Stands on | 1.41.36, commit 558dba2 |
+| Tree | **f4f7628718ceb1900ade65b4c853376742d1bf8a** |
+| The whole difference | [difference-2027-01-01.patch](difference-2027-01-01.patch), SHA-256 d896d57cfbf9d7ee3acae3242512e23219e692972a98a45f21a223b93401e315 |
+| Only the day, from the tree of 31 December to this one | [only-the-day.patch](only-the-day.patch), SHA-256 ac66d4160cd7f0bcedb4ea2d67f06bbf6af173f0a9123b15da7dfa8e697a791a |
+
+npm run check is green on it. Both patches were put on again, and give this tree.
+
+## The same, dated 31 December 2026
+
 | | |
 |---|---|
 | Stands on | 1.41.36, live, commit 558dba2, tree 47d65272 |

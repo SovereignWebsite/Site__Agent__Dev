@@ -1,0 +1,26 @@
+diff --git a/site/versions.md b/site/versions.md
+index 0e4717ef938d4743f147da77de909eefd7cd2257..93d0d15ba749ef7d13c5361ed67f3111a4f6d161 100644
+--- a/site/versions.md
++++ b/site/versions.md
+@@ -9,7 +9,7 @@ they describe are not in this repository.
+ 
+ Rendered at https://riskmandate.ai/versions.html · index at https://riskmandate.ai/versions/index.json
+ 
+-- **v1.41.37** · 2026-12-31 — What came through the old form
++- **v1.41.37** · 2027-01-01 — What came through the old form
+   Notes: https://riskmandate.ai/versions/1.41.37.md · Source: `git:v1.41.37`
+ - **v1.41.36** · 2026-12-31 — Write to us by mail
+   Notes: https://riskmandate.ai/versions/1.41.36.md · Source: `git:v1.41.36`
+diff --git a/site/versions/index.json b/site/versions/index.json
+index 4789c48ef17837401eac8614989cdca8e7149680..8165cc6b97ecbaeb054967c2b5115ca2ab1b5b59 100644
+--- a/site/versions/index.json
++++ b/site/versions/index.json
+@@ -4,7 +4,7 @@
+   "releases": [
+     {
+       "version": "1.41.37",
+-      "date": "2026-12-31",
++      "date": "2027-01-01",
+       "title": "What came through the old form",
+       "file": "1.41.37.md",
+       "source": "git:v1.41.37"

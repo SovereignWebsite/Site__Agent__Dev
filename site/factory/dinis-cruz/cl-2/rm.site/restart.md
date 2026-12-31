@@ -12,6 +12,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Live since 31 Dec 19:42Z:** 1.41.33 to 1.41.36, the set with mail links and the contact page, commit 558dba2, tree 47d65272 (cl-2.rm.conductor; tree read by me). The first set and the notes below about it are history.
 - **1.41.37, the old form and the agents page:** ready, work/old-form/, tree 55355f13 on 558dba2. Part 3 of who-and-how-fast, the 24 hours, waits for Dinis.
 - **1.41.38, rm-166:** ready, work/rm-166/, tree b612d1a1 on 1.41.37. Both are with cl-2.rm.conductor. The day is one setting of step.sh. The reader is cl-2.security, once Dinis has confirmed its lane.
+- **The day of 1.41.37 and 1.41.38 is 1 January 2027:** trees f4f76287 and d735d8f1, difference-2027-01-01.patch and only-the-day.patch in each folder. cl-2.security said yes to the trees of 31 December (17c23ce, by the word of cl-2.rm.conductor). Two readers read the new ones: cl-2.security and cl-3.security-accountant. Then Dinis, in the session of cl-2.rm.conductor, who releases.
 - **Contrast, /coding, Gemini and Copilot, boundary** stay as they are until these two are out. Then they are made again on the live commit. Give them the day setting too (day.cjs).
 - **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
 - **Attached with push, 31 Dec 17:39Z:** Site__Tool__RiskMandate-Try. Nothing pushed.

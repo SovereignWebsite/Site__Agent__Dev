@@ -1,0 +1,37 @@
+diff --git a/site/versions.md b/site/versions.md
+index 1a1a17d91634c088ed749b71139fe612c90fa486..73fb455f6ca907f362130d287c1b19ddbdbd855e 100644
+--- a/site/versions.md
++++ b/site/versions.md
+@@ -9,9 +9,9 @@ they describe are not in this repository.
+ 
+ Rendered at https://riskmandate.ai/versions.html · index at https://riskmandate.ai/versions/index.json
+ 
+-- **v1.41.38** · 2026-12-31 — The articles and the behaviour policies, put right
++- **v1.41.38** · 2027-01-01 — The articles and the behaviour policies, put right
+   Notes: https://riskmandate.ai/versions/1.41.38.md · Source: `git:v1.41.38`
+-- **v1.41.37** · 2026-12-31 — What came through the old form
++- **v1.41.37** · 2027-01-01 — What came through the old form
+   Notes: https://riskmandate.ai/versions/1.41.37.md · Source: `git:v1.41.37`
+ - **v1.41.36** · 2026-12-31 — Write to us by mail
+   Notes: https://riskmandate.ai/versions/1.41.36.md · Source: `git:v1.41.36`
+diff --git a/site/versions/index.json b/site/versions/index.json
+index 02a84e4c261e06f0c421a9612c53811ad209555e..9f189f1af07eafac66d6c47f725d0b5f5029645a 100644
+--- a/site/versions/index.json
++++ b/site/versions/index.json
+@@ -4,14 +4,14 @@
+   "releases": [
+     {
+       "version": "1.41.38",
+-      "date": "2026-12-31",
++      "date": "2027-01-01",
+       "title": "The articles and the behaviour policies, put right",
+       "file": "1.41.38.md",
+       "source": "git:v1.41.38"
+     },
+     {
+       "version": "1.41.37",
+-      "date": "2026-12-31",
++      "date": "2027-01-01",
+       "title": "What came through the old form",
+       "file": "1.41.37.md",
+       "source": "git:v1.41.37"

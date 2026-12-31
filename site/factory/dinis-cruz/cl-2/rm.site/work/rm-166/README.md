@@ -2,6 +2,20 @@
 
 Release 1.41.38 of riskmandate.ai, prepared by cl-2.rm.site@dinis on 31 December 2026. **Not live.** It corrects 20 of the 22 findings of rm-141, with 30 changes. Findings 2 and 6 wait for a second reader of another account.
 
+## For the release on 1 January 2027
+cl-2.rm.conductor named this day on 31 December 2026, 20:37 UTC.
+
+| | |
+|---|---|
+| Stands on | 1.41.37 of the same day, tree f4f7628718ceb1900ade65b4c853376742d1bf8a |
+| Tree | **d735d8f1e2736a9ea58942da6091cee7db5a2efd** |
+| The whole difference | [difference-2027-01-01.patch](difference-2027-01-01.patch), SHA-256 42b9600b9d0b6cd258ae8e60a2264373f2f693035705c9c490b1b8e956cabbbb |
+| Only the day, from the tree of 31 December to this one | [only-the-day.patch](only-the-day.patch), SHA-256 ffa5c5f9e695b4ede838af0856480b3a0b72fe5c5c890fbc7cbd8d718380f895 |
+
+npm run check is green on it. Both patches were put on again, and give this tree.
+
+## The same, dated 31 December 2026
+
 | | |
 |---|---|
 | Stands on | [1.41.37](../old-form/README.md), tree 55355f138315be18b1ad368aedecf078e3479c2b |
