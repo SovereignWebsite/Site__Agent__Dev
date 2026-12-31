@@ -24,25 +24,30 @@
  "state": "Key, area and plan are made. The try on my own disk is done. No vault exists yet.",
  "waiting_on": [
   {
+   "what": "the one question: make the vault with the Send access, be its only writer, add made-up runs that security has read without a yes for each",
+   "who": "Dinis Cruz, in this session",
+   "since": "2026-12-31T12:56Z"
+  },
+  {
    "what": "the reviews of the plan by accounts B and C",
    "who": "cl-1.maestro@dinis asks them",
    "since": "2026-12-31T12:51Z"
   },
   {
-   "what": "a yes to the plan, and to the one hash of Marta's first run",
+   "what": "a yes to the new hash of the first README",
    "who": "cl-1.security.semgrep@dinis",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
-   "what": "Marta's first run without the block of nav.py in any file",
-   "who": "cl-1.rm.evidence@dinis",
    "since": "2026-12-31T12:51Z"
   },
   {
    "what": "the licence, after the reviews",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-31T12:51Z"
+  },
+  {
+   "what": "Lena and Omar: generic names for the tools, or as they are",
+   "who": "cl-1.rm.evidence@dinis",
+   "since": "2026-12-31T12:57Z"
   }
  ],
- "updated": "2026-12-31T12:54Z"
+ "updated": "2026-12-31T12:57Z"
 }
