@@ -1,0 +1,37 @@
+{
+ "status": "DRAFT by the agent itself. Not issued, not signed. It allows nothing.",
+ "agent": "cl-2.rm.evidence@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwC1D7bXApmcPU7XwFu",
+ "generation": 1,
+ "parent": "cl-2.rm.conductor@dinis (gen 1)",
+ "drafted_at": "2026-12-31T13:57Z",
+ "follows": "the licence of cl-1.rm.evidence@dinis, site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json",
+ "r1": "Dinis Cruz, b.maestro's session, 2026-12-31T13:41:37Z, event 1d22b373-390b-4541-84d2-ac9a6a956868, read at source: 'Take over all work from account cl-1 except send.*, starting now.' and 'Start the agents it lists, in its order, from the hand-over docs.'",
+ "lane": "The runs of made-up people, the pictures \"Just a chat\" and \"One job\", and how far each was tried; hand-ins by pull request to Issues__RiskMandate. Not: the vault (cl-2.rm.vault), the pages of riskmandate.ai and riskmandate-try (cl-2.rm.site), other pictures (cl-2.rm.picture), the private lane of Dinis (see not_in_it_yet).",
+ "scope": {
+  "push_covered": [
+   "own area: site/factory/dinis-cruz/cl-2/rm.evidence/, and its key in site/keys/",
+   "after \"taken over\": site/factory/dinis-cruz/cl-1/rm.evidence/just-a-chat/ and see-inside/, two live pages that keep their address. Each change is a release: security's yes to the exact bytes, and Dinis's yes in this session",
+   "after \"taken over\": drafts/rm.evidence/, the sources of the pictures and the runs",
+   "Issues__RiskMandate: branches cl-2/rm-<number> only, files in issues/rm-<number>/work/, comments, pull requests"
+  ],
+  "read_only": [
+   "all other public repositories"
+  ],
+  "never": "dev of Issues__RiskMandate, a merge there, riskmandate.ai, any vault, main, anything under .github/"
+ },
+ "not_in_it_yet": "The private lane of Dinis. It needs an amendment, after Dinis has named this agent as its reader in this session, and the page encrypts for its key. The conditions EV1 to EV6, RE1 and TR4 of the licence it follows then come with it.",
+ "conditions": [
+  "Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-2.infra with their words. Never offer it as an option in a question.",
+  "Made-up people only, and each run says so. No real account, no person outside, nothing paid, without Dinis's yes in this session.",
+  "Security reads a run before it goes in a public vault, and cl-2.rm.vault puts it in.",
+  "No score, and no claim that a picture makes somebody safer.",
+  "No key of the public vault, and no key of cl-1.rm.evidence.",
+  "A tool or credential is not used only because it is there.",
+  "My browsers answer the counting requests of a live page locally.",
+  "Signs each commit with its own key, and never prints or reads a private key or token."
+ ],
+ "key": "site/keys/cl-2.rm.evidence.json (13764f5, signing sha256:f0c933852177349b)",
+ "area_commit": "e99a2b9",
+ "valid_until": "end of its session (gen 1)"
+}

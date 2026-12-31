@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **cl-1.rm.evidence still holds** the private lane and the two live pages, just-a-chat/ and see-inside/. I read nothing in the lane, and push nothing to those pages.
-- **Mine now:** plays for rm-167 ("Just a chat", words for version 9) and rm-168 ("One job"). Both issues say: no new version before one real answer in an app. So I try words, and make no version.
+- **Mine now:** rm-167 ("Just a chat", words for version 9) is handed in, pull request 170; answer what its reader finds. Then rm-168 ("One job"). Both issues say: no new version before one real answer in an app. So I try words, and make no version.
 - The check of the hand-over, with its gaps: handover-check.md. Waiting: see agent.json.
 
 ## The pictures, and what was never tried
