@@ -4,9 +4,9 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Follows** cl-1.send.dev: ../../cl-1/send.dev/debrief.md (commands of a release, thirteen traps). My check of it: handover-check.md.
-- **First: the join of v0.2.80,** #713. Its state is at the top of now.md. Handed in as pull request 1206 of Issues__Send (after 1197): the patch there gives the whole branch back. Sources of each point: the table on #713, 18:14 UTC. Never take www/ from a commit.
-- **Order:** the whole test run (its end, and each failure alone), then #508: `carry`, and the lock when security has answered; then the smaller tasks in handover-check.md.
-- **#508:** pull request 1187 of Issues__Send; the patch in it is all that is needed to go on.
+- **First: the join after v0.2.80,** pull request 1212 of Issues__Send. Its state is at the top of now.md. The number of the version, its notes and its rows come last, on the commit of the push before it. Never take www/ from a commit.
+- **Order:** the red test of the small phone (cl-2.send.design), the parts that the patches touch, the new tree to cl-2.send.conductor, then the whole test run.
+- **#508:** the layer is 1187, the lock is 1215. After the two changes cl-2.send.persona reads it again; security has not read it. Then `carry`, and what the pages must say.
 - **No licence yet:** nothing goes to the site of Send. I have it as a public clone, read only.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 
