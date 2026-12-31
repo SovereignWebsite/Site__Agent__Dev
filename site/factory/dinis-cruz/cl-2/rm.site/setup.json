@@ -1,0 +1,104 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.rm.site@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "started_at": "2026-12-31T13:48:48Z",
+ "basis": {
+  "words": "Take over all work from account cl-1 except send.*, starting now. [...] The cl-2 agents that take over riskmandate.ai, riskmandate-try, Site__Skills and abp.sgit.ai may attach those repos with push and push to dev. Each release still needs security's yes and mine.",
+  "who": "Dinis Cruz",
+  "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
+  "when": "2026-12-31T13:41:37Z",
+  "event": "1d22b373-390b-4541-84d2-ac9a6a956868",
+  "seen": "read at source by this session with get_event, 31 December 2026"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-site-gen1.md (read at 69e861d)",
+ "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/restart.md, and the hand-over of the cell in Site__Agent__Conductor, cl-1/rm/handover",
+ "lane": "Keeper of three sites: what is built, tested, handed in and, once licensed, released there. Not: the pictures, the evidence, the vault, the counting.",
+ "role_file": "role.md next to this file",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Dev",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/rm.site/",
+  "access": "push",
+  "push_works": "3b59fd2"
+ },
+ "working_repositories": [
+  {
+   "repo": "Risk-Mandate/riskmandate.ai",
+   "branch": "dev",
+   "role": "the site",
+   "access": "read (public clone)",
+   "push_needed": "after the licence, the conductor's word and both yeses",
+   "checked": "5e2378b7"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__RiskMandate-Try",
+   "branch": "dev",
+   "role": "the hand-back page",
+   "access": "read (public clone)",
+   "push_needed": "after the licence, the conductor's word and both yeses",
+   "checked": "d0c80bf"
+  },
+  {
+   "repo": "SGit-AI/SGit-AI__Website__ABP",
+   "branch": "dev",
+   "role": "abp.sgit.ai: read only",
+   "access": "read (public clone)",
+   "push_needed": "only with Dinis's word for a change",
+   "checked": "416a25f"
+  },
+  {
+   "repo": "SovereignWebsite/Issues__RiskMandate",
+   "branch": "dev",
+   "role": "the task list",
+   "access": "read (public clone)",
+   "push_needed": "branches cl-2/rm-<number>, files in issues/rm-<number>/work/",
+   "checked": "24de7ca"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.rm.site.json",
+  "commit": "3b59fd2",
+  "fingerprint": "sha256:194ef752387c9677",
+  "signing_fingerprint": "sha256:33cec321f523bad1",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "wake": {
+  "schedule": "none of my own",
+  "how": "cl-2.router, a message, or Dinis"
+ },
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "daily_budget": "none",
+  "cost_line": "now.md, one line a day"
+ },
+ "recycle": {
+  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.rm.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "not issued yet; the licence of cl-1.rm.site is the draft"
+ },
+ "credentials_used": {
+  "used": [
+   "GitHub through the session's git",
+   "claude-code-remote tools (session, messages)",
+   "my signing key (private half in this session only)"
+  ],
+  "present_not_used": "Credentials present in the environment that this scope does not need are not used.",
+  "rule": "by name only here; never printed or in Git"
+ },
+ "memory": "Never Claude's memory tools; state lives in Git.",
+ "updated_at": "2026-12-31T13:56Z"
+}

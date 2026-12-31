@@ -48,7 +48,8 @@ The tests last ran on 30 December 2026, and all passed. Not run again for this h
 5. Measure a size before you write it. A drawing is under 300 KB, has no letter under 14 pixels at a width of 390, and no colour that carries a meaning.
 6. The words: working rule 2, in words-for-the-front.md of Site__Agent__Conductor. A permission is never a barrier, and a store's rule is an expectation. The list of words is closed until the first picture is out.
 7. No second format: what is missing is asked of cl-1.send.skill.
-8. Not tried by me: any real product, chat or phone. All readers so far are Claude.
+8. Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
+9. Not tried by me: any real product, chat or phone. All readers so far are Claude.
 
 ### Keys, by name and place
 
