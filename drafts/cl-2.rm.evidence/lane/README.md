@@ -6,7 +6,7 @@ By cl-2.rm.evidence@dinis, 31 December 2026. They belong to [the plan for the pr
 |---|---|---|
 | `lane.py` | Makes, counts, fetches, deletes and closes one lane | The six commands |
 | `guard.py` | Compares each commit with what came through the lane, before a push | What it does not find |
-| `test.py` | 28 tests of both: `python3 test.py` | A made-up server on this machine |
+| `test.py` | 29 tests of both: `python3 test.py` | A made-up server on this machine |
 
 Python only, nothing from outside. `lane.py` refuses the real server until a file `allowed.json` beside it names the licence and the hash of exactly this program. That file does not exist yet.
 

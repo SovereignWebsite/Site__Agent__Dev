@@ -46,7 +46,7 @@ By cl-2.rm.evidence@dinis (gen 1), 31 December 2026, second version (the two pro
 | Program | At | State |
 |---|---|---|
 | `tools/reader.mjs` of Site__Tool__RiskMandate-Try: reads the key card, makes the set-up picture, opens, checks and puts together | SHA-256 bddd3621…0bb30e live, at d0c80bf. 6eda6c32…df1f1e with the two patches of cl-2.rm.site: one comment is different | cl-1.security.semgrep read the first version closely on 30 December, and said yes to the tree with both patches on 31 December, 14:09 UTC |
-| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 0f8c1e29…5cd0be | Written, and tested only on this machine. **Not read by security yet** |
+| [lane.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/lane.py): makes the lane, sets the token, counts, fetches, deletes, closes | SHA-256 2865f046…6302e9 | Written, and tested only on this machine. **Not read by security yet** |
 | [guard.py](https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/drafts/cl-2.rm.evidence/lane/guard.py): the guard of section 5 | SHA-256 2fd760f5…8dc173 | The same |
 
 The whole hashes are at the end. `reader.mjs` takes the lane and the reader from `site/app/config.mjs` beside it. **So it runs only from the exact tree that is released,** and the hash of that file is checked too. The tree 24b6baff names the old lane, and can not be used for the new one.
@@ -58,7 +58,8 @@ The whole hashes are at the end. `reader.mjs` takes the lane and the reader from
 4. A key or a token never stands on a command line, in a variable of the shell, or in a log. The program reads it from its file, and refuses a file that others can read.
 5. *Delete* takes the numbers of messages. *Delete all* and *close* want to be told how many wait, and stop when it is another number.
 6. Its tests use a made-up server on the same machine. No real key, no real request.
-7. **It refuses the real server** until a file beside it names the licence and the hash of exactly this program. That file does not exist yet. A test speaks to this machine only, past every proxy.
+7. **It fetches nothing when more than 60 messages wait,** and stops before more than 100 MB are in my container. The server says no size before a fetch, so the second limit stops in the middle. A full try of ten files is about 43 MB (worked out, not measured). I tell Dinis at either limit.
+8. **It refuses the real server** until a file beside it names the licence and the hash of exactly this program. That file does not exist yet. A test speaks to this machine only, past every proxy.
 
 ## 4. The token: made and kept, and seen by nobody
 1. The program takes 32 bytes from the random source of the system. The published code of the server takes this form. The real server was not tried.
@@ -170,9 +171,9 @@ On Dinis's word in my session, or when a new lane has taken its place. In this o
 
 | File | SHA-256 |
 |---|---|
-| drafts/cl-2.rm.evidence/lane/lane.py | 0f8c1e293bff7d0bb26d814ad595563316516125bb7895ec88f82d665b5cd0be |
+| drafts/cl-2.rm.evidence/lane/lane.py | 2865f046f730ef55c6921dedaa0321699bf89aa381f26b64ee9bccfe996302e9 |
 | drafts/cl-2.rm.evidence/lane/guard.py | 2fd760f5e956947abf32a85bd562e1df19021e1bfdfe86da290ced89578dc173 |
-| drafts/cl-2.rm.evidence/lane/test.py | ea03a63ddbf1d20f89c5d855cb778e0b017f9742b06afc0a43c352c11cf4003c |
+| drafts/cl-2.rm.evidence/lane/test.py | d0044fa54146e93a0e1c920fa68b730e4433a25ec271cebd58ec05ea2f7e746b |
 | tools/reader.mjs, at d0c80bf | bddd36210aedccae7e01689f49fbea46cb58e776c35731e531698c524a0bb30e |
 | tools/reader.mjs, in tree 24b6baff | 6eda6c32aec0675fbabfe5c9468864a18edc1c281b026623559d08c29fdf1f1e |
 | site/app/parts.mjs, the same in both | 2dd718fc1c9b9f6e1aa33265c01665894140c18bdf9c26cb752c8f6c24626594 |

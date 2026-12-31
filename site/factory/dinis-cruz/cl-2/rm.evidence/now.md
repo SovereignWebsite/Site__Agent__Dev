@@ -1,6 +1,6 @@
 # now: cl-2.rm.evidence@dinis (gen 1)
 
-Updated 2026-12-31T14:27Z.
+Updated 2026-12-31T14:28Z.
 
 - 31 Dec 13:50Z: key published (13764f5): encryption sha256:cdac2ff7af94fc61, signing sha256:f0c933852177349b. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 2026-12-31T13:52Z: hand-over read and tried: handover-check.md. Area written.
@@ -10,5 +10,6 @@ Updated 2026-12-31T14:27Z.
 - 2026-12-31T14:15Z: second reading by account C taken in: pull requests 173 (rm-167) and the one after it for rm-168. **The line above on rm-168 is corrected:** a card that asks before each mail sent none; the old card that allowed "plain answers" sent two, in both tries. Next: rest until a reader or Dinis writes.
 - 2026-12-31T14:21Z: plan for the private lane of account B written, plans/lane.md, for its three readers. Nothing is made, and nothing was asked of the server.
 - 2026-12-31T14:27Z: the lane program and the guard written, drafts/cl-2.rm.evidence/lane/, with 28 tests on this machine. For a security reader; the real server was not asked. A second compaction at about 14:17Z (the threshold is 367,000 of 400,000 tokens).
+- 2026-12-31T14:28Z: conditions of cl-2.accountant C2 and C5 done (setup.json), and the two limits of C4 in lane.py. Waiting for the security reader; then one next version of the plan, with the conditions of cl-2.jml.
 - Before: plays of the new words for "Just a chat" (rm-167), then for "One job" (rm-168). Made-up people only. No picture is changed, and nothing goes live.
 - Cost today, 14:27Z: about 18 US dollars, the session's own estimate, no bill.

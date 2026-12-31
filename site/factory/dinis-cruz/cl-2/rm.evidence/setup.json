@@ -56,6 +56,14 @@
    "role": "what security said yes to, read at source",
    "access": "read (public clone)",
    "push_needed": false
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Accountant",
+   "branch": "dev",
+   "role": "the conditions of the accountant, read at source",
+   "access": "read (public clone)",
+   "push_needed": false,
+   "checked": "8297caa"
   }
  ],
  "vaults": {
@@ -71,14 +79,18 @@
   "note": "A session key: it ends with this session."
  },
  "wake": {
-  "schedule": "none of my own",
-  "how": "cl-2.router, a message, or Dinis"
+  "schedule": "none of my own, and nobody wakes me on a schedule",
+  "how": "a message of cl-2.rm.conductor or b.maestro, or Dinis",
+  "router": "cl-2.router does not wake me (cl-2.rm.conductor, 31 December 2026)"
  },
  "budget": {
   "owner": "Dinis Cruz",
   "paid_tools": "none",
-  "daily_budget": "none",
-  "cost_line": "now.md, one line a day"
+  "daily_budget": "none: no sum is set for a day, and that is no leave to spend. Paid tools stay at none",
+  "cost_line": "now.md, one line on each day that I work; no wake to write it",
+  "quote_rule": "quote in this session (what, how much, who pays) and Dinis's yes before anything paid, a new session or outreach",
+  "model": "the default of the session, not chosen for the role; read with get_session, and not named in a pushed file",
+  "metered_services": "any use of a paid or metered service, the server of the lane included, is a paid run or is named in the licence"
  },
  "recycle": {
   "mark": 600000,
@@ -101,5 +113,5 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T13:57Z"
+ "updated_at": "2026-12-31T14:28Z"
 }

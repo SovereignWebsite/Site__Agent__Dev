@@ -4,7 +4,7 @@
     lane.py make          a new lane: its keys are made here and written to files, and its number is printed (the number is public)
     lane.py token         a new token that adds; the old one is tried, and has to be refused
     lane.py count         how many messages wait. Each gets a number of ours: 1, 2, 3
-    lane.py fetch N       fetches what is new, if no more than N wait. One file for each message, as tools/reader.mjs wants them
+    lane.py fetch N       fetches what is new, if no more than N wait (never above 60, or above 100 MB here). One file for each message, as tools/reader.mjs wants them
     lane.py delete 1,2    deletes these for good, in the lane and here. "delete all N": only when exactly N wait
     lane.py close N       only when exactly N wait: nobody can add, all are deleted, the lane goes, then the keys here
 
@@ -21,6 +21,7 @@ SERVER, REAL = 'https://dev.send.sgraph.ai', Path.home() / '.sw-secret' / 'lane'
 ID, INBOX, FILE = re.compile(r'[a-z0-9]{24}'), re.compile(r'[0-9a-f]{16,128}'), re.compile(r'\d{13}_[0-9a-f]{24}\.enc')
 KEYS = ('vault', 'write-key', 'list-key', 'token', 'token.new')
 MOST, TRIES = 32 * 1024 * 1024, 5
+CAP, SIZE = 60, 100_000_000          # one fetch: never when more messages wait than CAP, and it stops before SIZE bytes are here
 
 
 class Stop(Exception):
@@ -168,6 +169,7 @@ class Lane:
 
     def fetch(self, most):
         self.made(); all_ = self.numbered(); got = 0
+        most = min(most, CAP); here = sum(f.stat().st_size for f in self.messages.iterdir())
         if len(all_) > most: raise Stop(f'stopped: {len(all_)} wait, and that is more than {most}. Nothing was fetched')
         for n, (box, name) in sorted(all_.items()):
             to = self.messages / f'{n:04d}.txt'
@@ -176,7 +178,8 @@ class Lane:
             try: text = files[0]['content']; right = files[0]['file_id'] == name and base64.b64decode(text, validate=True)
             except Exception: right = False
             if not right: raise Stop(f'failed at number {n}, after {got}')
-            self.put(to, text); got += 1
+            if here + len(text) > SIZE: raise Stop(f'stopped at number {n}, after {got}: more than {SIZE // 1_000_000} MB would be here')
+            self.put(to, text); here += len(text); got += 1
         return f'done: {got} fetched'
 
     def delete(self, numbers=None, exactly=None):

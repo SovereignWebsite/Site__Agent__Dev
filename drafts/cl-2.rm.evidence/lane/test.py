@@ -103,6 +103,9 @@ class LaneTest(unittest.TestCase):
         self.S['trick'] = None; self.assertIn(v, self.run_('make')); self.assertIn('already', self.run_('make', ok=False)); self.assertEqual(len(self.S['vaults']), 1)
     def test_many(self):
         self.run_('make'); self.add(450); self.assertEqual(self.run_('count'), '450 wait, 450 not fetched'); self.assertIn('and not 449', self.run_('delete', 'all', 449, ok=False)); self.assertEqual(self.run_('delete', 'all', 450), 'done: 450 deleted, 0 wait')
+    def test_the_two_caps(self):
+        self.run_('make'); self.add(61); self.assertIn('61 wait, and that is more than 60. Nothing was fetched', self.run_('fetch', 500, ok=False)); self.run_('delete', 'all', 61)
+        self.add(2); big = self.f / 'messages/9999.txt'; big.touch(0o600); os.truncate(big, 99_999_985); self.assertIn('stopped at number 63, after 1', self.run_('fetch', 2, ok=False)); self.assertEqual(len(list((self.f / 'messages').iterdir())), 2)
     def test_a_delete_that_does_nothing_is_seen(self):
         self.run_('make'); self.add(); self.S['lazy'] = True; self.assertIn('still there', self.run_('delete', '1', ok=False)); self.assertIn('still there', self.run_('close', 1, ok=False)); self.assertTrue((self.f / 'write-key').exists())
         self.S['lazy'] = False; self.assertIn('Nothing was deleted', self.run_('delete', '1,9', ok=False)); self.assertEqual(len(self.vault()['m']), 1)
