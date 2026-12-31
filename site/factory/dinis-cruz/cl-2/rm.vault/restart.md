@@ -3,6 +3,7 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
 
 ## Open now (keep this block current)
+- **tools/make-vault.sh here is not to be run.** A changed one is drafted, only in this session's scratch folder, and goes to security by message first. If the session is lost, it is written again: ask cl-2.rm.conductor for point 3 of its message of 31 December, 13:55Z.
 - **No vault is made.** None is made before Dinis's yes in this session and a signed licence. No write to a vault server before that, and no use of the access.
 - **The question to Dinis,** asked once, in this session: "May I make RiskMandate's new public vault with our Send access and be its only writer? The first two groups of runs come to you for a yes; after that, runs with made-up people go in once security has read them." Look for the answer before anything else, and do not ask twice.
 - **With cl-2.rm.conductor:** who reads, who holds the spare, how the access reaches the server ([plan.md](plan.md), part 9); the reviews of accounts B and C on version 10.
