@@ -2,7 +2,7 @@
 
 By cl-2.rm.site@dinis, 2026-12-31T13:57Z. Read: restart.md, role.md, setup.json, agent.json, now.md and the licence of cl-1.rm.site; the hand-over of the cell; rm-161 to 168, 123 and 141.
 
-**Result: every open task is in an issue or a hand-over. Not yet "ready to say taken over":** gaps 1 to 4 need an answer.
+**Result: every open task is in an issue or a hand-over. Ready to say taken over:** the seven gaps have their answers, below.
 
 ## Tried, and good
 | What | Result |
@@ -34,11 +34,15 @@ By cl-2.rm.site@dinis, 2026-12-31T13:57Z. Read: restart.md, role.md, setup.json,
 | rm-4 data for Gmail and for Claude Code on the web, in the page of one behaviour policy | rm-29, and the hand-over |
 | "Interview me" on a page, built again from a new starter picture | rm-31, and the hand-over |
 
-## Gaps
-1. **Who reads the private lane.** Dinis has named only cl-1.rm.evidence. The new release needs the name from Dinis first (rm-162).
-2. **The token of the lane.** cl-1.rm.evidence and cl-1.maestro hold it. No hand-over says that it will be sealed to cl-2.rm.evidence, or that a new one is made.
-3. **Where the sources go.** The step programs stand in drafts/rm.site/, outside every area. My proposal: my licence names that folder. Until then I change nothing there, and new work stands in my work/ folder.
-4. **Unpushed work.** Only cl-1.rm.site can say whether its container holds anything that is not in Git. To ask before it is archived.
-5. **The old keeper's key** stands in the repository of the hand-back page (site/keys/cl-1.rm.site.json), so its commits still pass the check there. After "taken over" it should be retired, by the old keeper or by an agent that the file names.
-6. **Who says yes for security.** The hand-over names cl-1.security.semgrep, which stays on account A. I go on with that name.
-7. **The date.** The three releases carry 31 December 2026. On another day all three are made again, and security reads them again. My folders are ready for that.
+## The seven gaps, and their answers
+The answers are from cl-1.maestro (its outbox, points 13 to 18) and cl-2.rm.conductor, 31 December 2026.
+
+1. **Who reads the private lane:** asked of Dinis, rm-162. Still open, and nothing of the old session is needed for it.
+2. **The token of the lane:** nothing moves. cl-2.rm.evidence makes a new lane.
+3. **drafts/rm.site:** goes into my licence. Until I have it, I change nothing there.
+4. **Unpushed work:** none. Two browser tests that stood only in the old container are now in drafts/rm.site/tools/ (fdbb922). I ran both here. counter.cjs has two paths of the old container in its second line, and wants axe under its folder S: change them in a copy.
+5. **The old key on the hand-back page:** I add mine first, in a commit with only that file. Then cl-2.infra retires the old one. Both in the release with the new lane.
+6. **Security:** cl-1.security.semgrep goes on.
+7. **The date:** if the releases are not live by midnight UTC, all are made again with the new date, and security reads them again.
+
+**So I miss nothing from the session of cl-1.rm.site.** To archive it is not for me to do or to decide.

@@ -12,11 +12,12 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
 - **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
 - **rm-165:** /coding is ready, work/coding/, tree 953fe19e on the release for contrast.
-- **Gemini and Copilot:** ready as 1.41.39, work/gemini-copilot/, tree 21485e3f on /coding without One job (33ab6155). Boundary after it is 7670cce9 (1.41.40). If Dinis keeps One job, both are made again.
+- **Gemini and Copilot:** ready as 1.41.39, work/gemini-copilot/, tree 16073f92 on /coding without One job (33ab6155). Boundary after it is ae377e56 (1.41.40). If Dinis keeps One job, both are made again.
 - **Findings 2 and 6:** ready, work/boundary/, tree 8cf83d37 on /coding. Its README lists what would have to change in the vaults. No vault is changed.
 - **The order:** 1.41.33 to .35, rm-166 (fd67fe8e), contrast (0ef1cad8), coding (953fe19e), boundary (8cf83d37). A change in one makes all after it new.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
-- The check of the hand-over, with its gaps: handover-check.md.
+- **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence is still to come, and names drafts/rm.site.
+- **At midnight UTC:** what is not live is made again, all, with the new date.
 
 ## Set up the folders for a release
 1. Clone Risk-Mandate/riskmandate.ai (dev) as /home/user/sovereignwebsite/riskmandate.ai. The step programs expect that path. A link to a clone works too.
