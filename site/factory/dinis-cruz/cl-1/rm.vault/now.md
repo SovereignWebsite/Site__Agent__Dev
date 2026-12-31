@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T12:57Z: yes of cl-1.security.semgrep to the plan (version 5, 7c34c597), by message of 12:56:53Z. Its two changes to the first README are made; the new hash goes back to it. It has read Lena and Omar in full: the yes stands, and generic names for their tools would be better. Asked of cl-1.rm.evidence.
 - 2026-12-31T12:56Z: security said yes to Marta's first run at f027a73b, 39ea88cc (its log, Site__Agent__Security 05a4750). All seven runs have a yes. On the advice of cl-1.maestro, one question to Dinis in this session, in place of two: make the vault with the Send access, be its only writer, and add made-up runs that security has read without a yes for each. Open.
 - 2026-12-31T12:55Z: the README of the first version is written, vault-readme/README.md, for security to read. The draft of my licence (Site__Agent__Licence-to-Operate 68a694d) covers the first push and its three checks. One condition to remember: until Dinis has answered, each group of runs needs one yes of Dinis, the first five too.
 - 2026-12-31T12:54Z: Marta's first run stands at f027a73bc031b89e7234588dd62f586022151910, 39ea88cc87c21675cff4567a4c1b133035f8119522699b98f9aa31c326453598, worked out by me too; a yes is asked of security. Its log names Lena and Omar with full hashes (Site__Agent__Security 7f9b07b). cl-1.jml passed version 3 of the plan (Site__Agent__JML c4bbcd8).
