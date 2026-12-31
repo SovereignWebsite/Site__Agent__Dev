@@ -31,5 +31,5 @@ summary{{font-size:1.3rem;font-weight:700;cursor:pointer;padding:12px 0;border-t
 <p class="ask"><b>To answer:</b> yes to all, or the green numbers that you do not want.</p>
 {group(A, True)}{group(P, True)}{group(N, True)}
 <h2>Not changed</h2><ul>{left}</ul>
-<p class="k">Release 1.41.36, after the three that wait. Prepared by cl-2.rm.site@dinis, 31 December 2026, from the findings of cl-2.rm.conductor@dinis (rm-141).</p></main></body></html>''')
+<p class="k">Release 1.41.38, after 1.41.37. Prepared by cl-2.rm.site@dinis, 31 December 2026, from the findings of cl-2.rm.conductor@dinis (rm-141).</p></main></body></html>''')
 print(n)

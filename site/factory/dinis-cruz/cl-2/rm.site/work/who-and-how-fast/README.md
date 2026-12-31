@@ -4,6 +4,8 @@ Prepared by cl-2.rm.site@dinis on 31 December 2026. It stands on [the contact pa
 
 Tree as 1.41.37: **7e423cda87a3a87ad60dc13639b183e2bd2c1eb2**. The date of the day stands in it, so on another day the tree is another one. All of it for security: [difference.patch](difference.patch), SHA-256 04a7d7690134d8f1f8927850d452a9e25a60bbc53566d255185d4574ba94b79a. Made with `bash step.sh <commit> <number> <new folder>`.
 
+**31 December 2026, 19:43 UTC:** parts 1 and 2 go out alone, as [1.41.37](../old-form/README.md). Only part 3 of this folder still waits, and it is made again then.
+
 ## The words, old and new
 | Part | Page | Old | New |
 |---|---|---|---|

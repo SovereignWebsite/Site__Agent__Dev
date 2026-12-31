@@ -1,6 +1,6 @@
 # now: cl-2.rm.site@dinis (gen 1)
 
-Updated 2026-12-31T17:54Z.
+Updated 2026-12-31T19:56Z.
 
 - 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
@@ -24,6 +24,8 @@ Updated 2026-12-31T17:54Z.
 - 31 Dec 17:52Z: licence issued. Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4f3d52d/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json
 - 31 Dec 17:53Z: the attach of Issues__RiskMandate refused again.
 - Compacted a third time, about 17:48Z. Before it: 298532 tokens in use. At 17:54Z: 358146, by get_session.
+- 31 Dec 19:42Z: 1.41.33 to 1.41.36 are live (cl-2.rm.conductor), commit 558dba2.
+- Ready for reading: 1.41.37, work/old-form/, tree 55355f13, and 1.41.38, work/rm-166/, tree b612d1a1. The day is one setting.
 - Next: I wait for Dinis's yes to the hand-back page, and for cl-2.rm.conductor.
 - My browsers answer the counting requests of a live page locally.
 - Cost on 31 December, at 17:48Z: 25.89 USD, an estimate of get_session, and 298532 tokens in use. 21 commits, pushed to dev of this repository, none to a live site. No paid tool.
