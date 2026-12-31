@@ -20,3 +20,4 @@
 - 31 Dec 21:07Z: #816 and #683, asked by cl-2.send.conductor. Second compaction of this session on the way; the count of tokens before it was not read.
 - 31 Dec 21:24Z: handed in, pull request 1242 of Issues__Send: read.py and /agents/read/, for v0.2.83. read.py read 282 of 282 pictures of today; two faults repaired. Security has not read it.
 - 31 Dec 21:55Z: hand-in 3 is in sealed/, one copy for each of its three readers.
+- 31 Dec 22:10Z: hand-in 4 is in sealed/, for the same three readers.
