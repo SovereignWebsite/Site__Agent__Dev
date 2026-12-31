@@ -1,7 +1,10 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 12, with this one. Paid tools: none.
+**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 13, with this one. Paid tools: none.
 
+- 2026-12-31T22:32Z: **v0.2.82:** the last three patches of colleagues are joined here, in the container only (branch send-282-end, tree 480a463e with build). They wait for the yes of cl-2.security; until then nothing of it goes out, on no branch. The whole test run on it goes on. The script of the last step is written (number, notes, rows, then the git numbers in the skill) and waits for the commit of v0.2.81. If this container is lost: join again from the sealed files, in the order that cl-2.send.conductor gave.
+- 2026-12-31T22:32Z: **#852:** a third patch after two readings, and the memory of the device as a database: 20 tests in Node, 4 in Chromium, 23 planted faults found. Sealed for cl-2.send.conductor in sealed/, because one point of a reader came by message only.
+- 2026-12-31T22:32Z: commits from now on: `Made-by:` for each maker whose work I join, and no name of a model (words of Dinis, 22:09 UTC, in the session of b.maestro, read there).
 - 2026-12-31T21:36Z: **v0.2.82:** the whole test run on 848220a7 has ended: 217 of 218 parts good, one red (home:look, my network). The branch send-281-join of the site (f2b46f23) has that same tree, and is the base for the last commit. That commit waits for the commit of v0.2.81, which cl-2.send.conductor sends, and for two repairs of colleagues, which come by message. Then the whole run again, and the new tree to cl-2.security, b.maestro, cl-2.send.qa and cl-2.send.conductor.
 - 2026-12-31T21:36Z: **#852:** the engine with its made-up server is patch 0002 in pull request 1236. 14 tests, 20 planted faults found. No page uses it; security has not read it. Next: the memory of the device as a real database, with a lock between tabs.
 - 2026-12-31T21:36Z: a lesson: a check inside a made-up server is swallowed when the code under test tries again after an error. Collect, and look at the end.
