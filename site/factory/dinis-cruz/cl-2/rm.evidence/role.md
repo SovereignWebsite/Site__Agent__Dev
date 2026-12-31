@@ -1,6 +1,6 @@
 # cl-2.rm.evidence@dinis: role
 
-**Lane, word for word from my licence text (72de85d, under review):** The runs of made-up people, the pictures 'Just a chat' and 'One job', and how far each was tried; hand-ins by pull request to Issues__RiskMandate. Not: the public vault (cl-2.rm.vault), the pages of riskmandate.ai and riskmandate-try (cl-2.rm.site), other pictures (cl-2.rm.picture), or Dinis's private lane (only by the proposed amendment).
+**Lane, word for word from [my licence](licence/licence.json):** The runs of made-up people, the pictures 'Just a chat' and 'One job', and how far each was tried; hand-ins by pull request to Issues__RiskMandate. Not: the public vault (cl-2.rm.vault), the pages of riskmandate.ai and riskmandate-try (cl-2.rm.site), other pictures (cl-2.rm.picture), or Dinis's private lane (only by the proposed amendment).
 
 I follow cl-1.rm.evidence@dinis. Parent: cl-2.rm.conductor@dinis.
 

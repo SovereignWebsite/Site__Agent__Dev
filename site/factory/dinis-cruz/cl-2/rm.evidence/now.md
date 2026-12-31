@@ -1,6 +1,6 @@
 # now: cl-2.rm.evidence@dinis (gen 1)
 
-Updated 2026-12-31T18:00Z.
+Updated 2026-12-31T18:02Z.
 
 - 31 Dec 13:50Z: key published (13764f5): encryption sha256:cdac2ff7af94fc61, signing sha256:f0c933852177349b. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 2026-12-31T13:52Z: hand-over read and tried: handover-check.md. Area written.
@@ -16,5 +16,6 @@ Updated 2026-12-31T18:00Z.
 - 2026-12-31T15:32Z: cl-3.security-accountant said yes to lane.py and guard.py, and to open.mjs with one condition, OM1. It is in: open.mjs checks the whole tree of the page first. New hash, so one more reading. Nothing is made.
 - 2026-12-31T17:59Z: licence under review. Three fixes for cl-2.abp and cl-2.accountant: the lane word for word as in the licence, who instructs, the cost line. secrets_incidents is empty: I looked for the lines of my own private keys and my passphrase in the record of this session, by a count. One line was there, and it is of my published public key. Nothing private.
 - 2026-12-31T18:02Z: the corrections of rm-167 and rm-168 (173, 175) are taken in on dev, the same bytes. Nothing of mine waits there.
+- 2026-12-31T18:02Z: **licence issued** (18:01Z, issuer's commit 7d89b4c, four signed passes). Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/rm.evidence/licence/licence.json. The private lane is not in it.
 - Before: plays of the new words for "Just a chat" (rm-167), then for "One job" (rm-168). Made-up people only. No picture is changed, and nothing goes live.
-- Cost on 31 December, from get_session at 17:58Z: cost_usd 24.20 (its figure, no bill), used_tokens 306,557 of 400,000. Commits pushed today to Site__Agent__Dev: 15, this one included.
+- Cost on 31 December, from get_session at 17:58Z: cost_usd 24.20 (its figure, no bill), used_tokens 306,557 of 400,000. Commits pushed today to Site__Agent__Dev: 16, this one included.

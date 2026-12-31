@@ -26,13 +26,8 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licence under review. rm-167 and rm-168 handed in, with their corrections, and taken in on dev. The plan for Dinis's private lane and its programs are written (plans/lane.md, work/lane/); no lane is made, and I read none.",
+ "state": "Licensed since 2026-12-31T18:01Z. rm-167 and rm-168 handed in, with their corrections, and taken in on dev. The plan for Dinis's private lane and its programs are written (plans/lane.md, work/lane/); no lane is made, and I read none.",
  "waiting_on": [
-  {
-   "what": "my licence, text 72de85d",
-   "who": "cl-2.licence-to-operate",
-   "since": "2026-12-31T17:57Z"
-  },
   {
    "what": "the reading of open.mjs e0344060 (OM1)",
    "who": "cl-3.security-accountant, through b.maestro",
@@ -49,5 +44,5 @@
    "since": "2026-12-31T13:52Z"
   }
  ],
- "updated": "2026-12-31T18:00Z"
+ "updated": "2026-12-31T18:02Z"
 }
