@@ -1,0 +1,42 @@
+routes out: 0
+no network: yes
+ok    vault made
+key file: vault/.sg_vault/local/vault_key mode 600
+ok    sgit init prints the key that writes
+stopped: refused, nothing copied. bo/2026-12-31__b: read at 0000000000000000000000000000000000000000000000000000000000000000, the source has ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+ok    one wrong hash of two: refused
+ok    and nothing was copied
+in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 taken in
+ok    both in, from the commit and not from the changed working copy
+index of 2 runs. The two files to be read: 89e0b427a9599a8b8bdb935b96bab27697f6f5f80df0e4c457effcb8930a2545
+the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 runs, 0 faults
+ok    check before the push
+ok    commit
+ok    push
+read key form: sgit_public_read_... (made up)
+ok    a stranger clones with the reading key
+the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
+the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
+2 runs, 0 faults
+ok    and every run has its hash
+ok    the writing key is not in the stranger's clone
+  commit in the read-only clone: 1
+ok    a stranger cannot write
+ok    public key of the holder taken in
+ok    spare sealed
+ok    the key is not readable in it
+ok    the holder opens it: the same key
+ok    a clone that writes, from the spare
+2 runs, 0 faults
+index of 1 runs. The two files to be read: 0c4e9deef7428c9c12c83a1141eb55127c829d887f23a2a888f95d44d8318f32
+ok    a run taken out
+ok    it is not in a new clone
+ok    every commit has a good signature (sgit check verify)
+ok    the history that a stranger gets still holds the run that is gone: 1
+ok    the whole vault deleted on the server
+ok    nobody can clone it any more
+server log:       1 DELETE destroy 200 write=True;      8 GET list 200 write=False;      4 GET read 200 write=False;      2 GET read 404 write=False;     12 POST batch 200 write=False;      5 POST batch 200 write=True;      1 POST batch 403 write=False;

@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# The rehearsal: a made-up vault, two made-up runs, a stand-in server, and no network at all. Every key in it is made up. Apache 2.0.
+# From this folder:  env -i PATH="$PATH" LANG=C.UTF-8 unshare -rn bash try.sh <a new scratch folder> ../tools .
+set -u; T=$(realpath -m "$1"); TOOLS=$(realpath "$2"); HERE=$(realpath "$3"); rm -rf "$T"; mkdir -p "$T/clones/made-up" "$T/home"; export HOME=$T/home; umask 077
+python3 -c "
+import fcntl,socket,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack('16sH14s',b'lo',0x1|0x40,b''))"
+echo "routes out: $(($(wc -l < /proc/net/route) - 1))"; curl -sm 3 https://dev.send.sgraph.ai >/dev/null 2>&1 && { echo "THERE IS A NETWORK"; exit 1; } || echo "no network: yes"
+python3 "$HERE/server.py" 8099 "$T/server.log" & SRV=$!; sleep 1; export SGIT_DEFAULT_BASE_URL=http://127.0.0.1:8099
+ok(){ if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "FAIL  $1 (wanted $3, got $2)"; fi; }
+git config --global user.name x; git config --global user.email x@example.org; git config --global init.defaultBranch dev
+cd "$T/clones/made-up"; git init -q; mkdir -p runs/a runs/b; printf '# Ada, made up\n' > runs/a/README.md; printf 'one\n' > runs/a/chat.md; printf '# Bo, made up. It failed\n' > runs/b/README.md; git add .; git commit -qm x; C=$(git rev-parse HEAD)
+HA=$(python3 -I "$TOOLS/runs.py" hash runs/a); HB=$(python3 -I "$TOOLS/runs.py" hash runs/b)
+mk(){ python3 - "$1" "$C" "$HA" "$HB" <<'P'
+import json,sys
+o,c,a,b=sys.argv[1:]; y={"who":"made up","when":"2026-12-31T00:00:00Z","where":"nowhere"}
+r=lambda n,w,h,l:{"path":f"{w.lower()}/2026-12-31__{n}","hash":h,"who":w,"tried":n,"line":l,"source":{"repo":"x/made-up","commit":c,"path":f"runs/{n}"},"read_by":y}
+json.dump({"top":"# A made-up vault","bottom":"End.","runs":[r("a","Ada",a,"It worked"),r("b","Bo",b,"It failed")]},open(o,"w"),indent=1)
+P
+}
+mk "$T/runs.json"; python3 - "$T" <<'P'
+import json,sys; t=sys.argv[1]; d=json.load(open(t+"/runs.json")); d["runs"][1]["hash"]="0"*64; json.dump(d,open(t+"/wrong.json","w"))
+P
+V=$T/vault; sgit init "$V" >"$T/init.out" 2>&1; ok "vault made" $? 0; chmod 600 "$T/init.out"
+KF=$(find "$V/.sg_vault/local" -type f -name '*vault_key*' | head -1); echo "key file: ${KF#$T/} mode $(stat -c %a "$KF")"; ok "sgit init prints the key that writes" "$(grep -cF "$(cat "$KF")" "$T/init.out")" 1; rm "$T/init.out"
+python3 -I "$TOOLS/runs.py" in "$T/wrong.json" "$V" "$T/clones"; ok "one wrong hash of two: refused" $? 1; ok "and nothing was copied" "$(ls "$V" | wc -l)" 0
+echo changed >> runs/a/chat.md; python3 -I "$TOOLS/runs.py" in "$T/runs.json" "$V" "$T/clones"; ok "both in, from the commit and not from the changed working copy" $? 0
+python3 -I "$TOOLS/runs.py" index "$T/runs.json" "$V"; python3 -I "$TOOLS/runs.py" check "$V"; ok "check before the push" $? 0
+cd "$V"; sgit commit "two made-up runs" >"$T/o" 2>&1; ok commit $? 0; sgit push >"$T/o" 2>&1; ok push $? 0
+RK=$(python3 - "$KF" <<'P'
+import sys
+from sgit_ai.crypto.Vault__Crypto import Vault__Crypto
+c=Vault__Crypto(); k=open(sys.argv[1]).read().strip(); d=c.derive_keys_from_vault_key(k)
+print("sgit_public_read_"+d["read_key"]+":"+c.parse_vault_key(k)[1])
+P
+); echo "read key form: ${RK:0:17}... (made up)"
+cd "$T"; sgit clone "$RK" stranger >"$T/o" 2>&1; ok "a stranger clones with the reading key" $? 0;
+python3 -I "$TOOLS/runs.py" check stranger; ok "and every run has its hash" $? 0
+grep -rqF "$(cat "$KF")" stranger; ok "the writing key is not in the stranger's clone" $? 1
+cd stranger; echo x > x.md; sgit commit x >"$T/o" 2>&1; echo "  commit in the read-only clone: $?"; sgit push >"$T/o" 2>&1; R=$?; ok "a stranger cannot write" $([ $R = 0 ] && echo wrote || echo refused) refused; cd ..
+# the sealed spare, for a made-up holder
+echo holderpass > hp; cat hp hp | HOME=$T/holder sh -c 'mkdir -p $HOME; sgit pki keygen --label holder' >"$T/kg" 2>&1; FP=$(sed -n 's/^ *Fingerprint: *\(sha256:[0-9a-f]*\).*/\1/p' "$T/kg" | head -1)
+HOME=$T/holder sgit pki export "$FP" > holder.json; sgit pki import holder.json >"$T/o" 2>&1; ok "public key of the holder taken in" $? 0
+sgit pki encrypt --recipient "$FP" -o spare.enc "$KF" >"$T/o" 2>&1; ok "spare sealed" $? 0; grep -qF "$(cat "$KF")" spare.enc; ok "the key is not readable in it" $? 1
+cat hp | HOME=$T/holder sgit pki decrypt --fingerprint "$FP" -o opened spare.enc >"$T/o" 2>&1; cmp -s opened "$KF"; ok "the holder opens it: the same key" $? 0; [ -f opened ] || tail -2 "$T/o"
+# key lost: from the spare
+[ -f opened ] && { sgit clone - again < opened >"$T/o" 2>&1; ok "a clone that writes, from the spare" $? 0; python3 -I "$TOOLS/runs.py" check again | tail -1; }
+# a run has to go
+cd "$V"; rm -r bo; python3 - runs.json "$T/less.json" <<'P'
+import json,sys; d=json.load(open(sys.argv[1])); d["runs"]=d["runs"][:1]; json.dump(d,open(sys.argv[2],"w"),indent=1)
+P
+python3 -I "$TOOLS/runs.py" index "$T/less.json" .; sgit commit "one run is gone" >"$T/o" 2>&1; sgit push >"$T/o" 2>&1; ok "a run taken out" $? 0
+cd "$T"; sgit clone "$RK" later >"$T/o" 2>&1; ok "it is not in a new clone" "$(ls later/bo 2>/dev/null | wc -l)" 0
+cd later; ok "every commit has a good signature (sgit check verify)" "$(sgit check verify 2>&1 | grep -c " 0 bad, 0 unsigned, 0 without a known key")" 1
+python3 - "$T/later" "${RK#sgit_public_read_}" <<'P'
+import sys,glob
+from sgit_ai.crypto.Vault__Crypto import Vault__Crypto
+c=Vault__Crypto(); k=bytes.fromhex(sys.argv[2].split(":")[0]); n=0
+for f in glob.glob(sys.argv[1]+"/.sg_vault/bare/data/*"):
+    try: n+=b"Bo, made up. It failed" in c.decrypt(k,open(f,"rb").read())
+    except Exception: pass
+print("ok   " if n else "FAIL ","the history that a stranger gets still holds the run that is gone:",n)
+P
+cd "$V"; sgit vault delete-on-remote --yes >"$T/o" 2>&1; ok "the whole vault deleted on the server" $? 0
+cd "$T"; sgit clone "$RK" after >"$T/o" 2>&1; ok "nobody can clone it any more" $([ $? = 0 ] && echo cloned || echo refused) refused
+echo "server log: $(sort "$T/server.log" | uniq -c | tr '\n' ';')"; kill $SRV
