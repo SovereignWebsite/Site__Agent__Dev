@@ -94,8 +94,8 @@
  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",
  "licence": {
   "file": "licence/licence.json",
-  "source": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/19ec3f5/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json",
-  "commit": "19ec3f5",
+  "source": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4f3d52d/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json",
+  "commit": "4f3d52d",
   "state": "issued, 31 December 2026, 17:52 UTC, by cl-2.licence-to-operate gen 16"
  },
  "credentials_used": {

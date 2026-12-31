@@ -3,7 +3,7 @@
   "session": "https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR",
   "generation": 1,
   "account": "cl-2 (account B)",
-  "parent": "b.maestro gen 14",
+  "parent": "cl-2.rm.conductor gen 1 (started by it, get_session, per cl-2.jml)",
   "agent_key": {
     "repository": "SovereignWebsite/Site__Agent__Dev",
     "file": "site/keys/cl-2.rm.site.json",
@@ -107,5 +107,14 @@
   "draft": {
     "path": "site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.rm.site/gen1/licence.draft.json",
     "sha256": "1a084174e5150a07af32d524bbe57aeae9d1c83ea16cc81d9b69c81eb1de64dd"
-  }
+  },
+  "corrections": [
+    {
+      "at": "2026-12-31T17:54Z",
+      "field": "parent",
+      "was": "b.maestro gen 14",
+      "is": "cl-2.rm.conductor gen 1 (started by it, get_session, per cl-2.jml)",
+      "why": "the issue tool took its own argument instead of the reviewed text"
+    }
+  ]
 }

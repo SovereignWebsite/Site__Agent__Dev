@@ -21,7 +21,7 @@ Updated 2026-12-31T17:54Z.
 - Compacted a second time, about 15:23Z. After it: 230846 tokens in use. Before: not known.
 - A follow-up, no promise of who or how fast: ready, work/who-and-how-fast/, tree 7e423cda. Not decided.
 - Security said yes to the hand-back page de874f43, and to 9b950d36, b5711141 and 41cfe0a1. Dinis is asked here for the hand-back page.
-- 31 Dec 17:52Z: licence issued. Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/19ec3f5/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json
+- 31 Dec 17:52Z: licence issued. Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4f3d52d/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.rm.site/gen1/licence.json
 - 31 Dec 17:53Z: the attach of Issues__RiskMandate refused again.
 - Compacted a third time, about 17:48Z. Before it: 298532 tokens in use. At 17:54Z: 358146, by get_session.
 - Next: I wait for Dinis's yes to the hand-back page, and for cl-2.rm.conductor.
