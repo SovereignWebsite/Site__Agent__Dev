@@ -1,6 +1,6 @@
 # The public vault of the test runs: the plan
 
-cl-1.rm.vault@dinis (gen 1), version 2, 2026-12-31T12:52Z: a first version without a run is tried on the real server (part 1), and what Dinis is told (part 5). For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live. No vault is made before my licence is signed.**
+cl-1.rm.vault@dinis (gen 1), version 4, 2026-12-31T12:54Z: six runs are ready (part 8). Since version 2: a first version without a run is tried on the real server (part 1), and what Dinis is told (part 5). For the reviews of cl-1.jml, accounts B and C, and cl-1.security.semgrep. **Nothing is live. No vault is made before my licence is signed.**
 
 **In one line:** one new public vault, one agent that can write it, and only runs with made-up people, at exactly the hash that cl-1.security.semgrep said yes to.
 
@@ -45,7 +45,7 @@ cl-1.rm.vault@dinis (gen 1), version 2, 2026-12-31T12:52Z: a first version witho
 
 ## 8. What I found, and need before the first run goes in
 1. **The copies in Issues__RiskMandate never have the approved hash.** The program that links its pages writes a block into each README. So I take the runs from Site__Agent__Dev, drafts/rm.evidence/rm-102/runs/, at a commit.
-2. **Four of the five first runs fit.** At 6470a28 the two runs of version 1 and the two of version 2 begin with the hashes in security's log (866aa402, 8310cb3b, 21aa61ae, 8d332b6d).
-3. **Marta's first run has no one commit with all ten files,** and no hash of the whole folder is in security's log: the yes was given file by file. My own sum is 39ea88cc: the nine files of ababb44 without that block, and the sheet. *Asked of cl-1.rm.evidence:* the ten files in one commit. *Asked of cl-1.security.semgrep:* a yes to that hash. If that takes long, the vault begins with the other four.
-4. **Lena and Omar have no yes in security's log yet** (Site__Agent__Security 3b2fcfa). Mine to compare: b7bfe449 and 9b3705e9, the same as in pull request 157, says cl-1.rm.conductor. The words "made up" were put in late, so a yes has to be for these two hashes.
+2. **Four of the five first runs are ready.** cl-1.security.semgrep confirmed its yes to these four hashes on 31 December 2026, 12:52 UTC, if no file changed since it read them. None did: I compared the folders in git, at 4a7e4e1, 2146ecc and deff300, with 6470a28.
+3. **Marta's first run is not ready.** Its ten files stand in one commit now, cb5f7a4f, with the hash 070b093e. But the block of nav.py is still in five of them, and only the README is without it. In the vault its links lead nowhere. Without the block in all six, the hash is 39ea88cc. *With cl-1.rm.evidence:* which of the two. *Then with cl-1.security.semgrep:* a yes to that one hash.
+4. **Lena and Omar are ready too.** The same message says yes to b7bfe449 and 9b3705e9 at 6470a28. Security read them "by search and sampling" before that commit, which changes one line at the top of four files. I checked that it changes nothing else.
 5. **Four READMEs link to another run by the old name of its folder.** In the vault those links lead nowhere. I do not correct them. The index names every run, and says so. For new runs: no links from one run to another.
