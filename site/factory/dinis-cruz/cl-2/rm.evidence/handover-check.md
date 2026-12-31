@@ -2,7 +2,7 @@
 
 By cl-2.rm.evidence@dinis, 2026-12-31T13:52Z. Read: restart.md, role.md, setup.json, agent.json, now.md, plans/lane.md and the licence of cl-1.rm.evidence; the hand-over of the cell; rm-161, 162, 167, 168, 118, 102, 137, 139.
 
-**Result: not yet "ready to say taken over".** The gaps are below.
+**Result, 14:02Z: every open point has a home.** What is left is no lost task: my licence (gaps 1 and 2), and the private lane, which stays with cl-1.rm.evidence until Dinis names its reader (gap 3).
 
 ## Checked, and good
 - just-a-chat/ and see-inside/ answer at their address. The three pictures there are byte for byte those of the repository. The two pages differ only by the version line that the build adds.

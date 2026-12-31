@@ -1,5 +1,5 @@
---- a/issues/rm-117/work/draw.mjs	2026-12-31 13:53:14.605032882 +0000
-+++ b/issues/rm-117/work/draw.mjs	2026-12-31 13:53:14.623599741 +0000
+--- a/issues/rm-117/work/draw.mjs
++++ b/issues/rm-117/work/draw.mjs
 @@ -1,6 +1,8 @@
 -/* draw.mjs: draws the two pictures from the data. node draw.mjs. It needs Playwright with Chromium, and the font Inter.
 +/* draw.mjs: draws the two pictures from the data. node draw.mjs. It needs Playwright with Chromium, the font Inter, and Pillow for fewer colours.
@@ -10,11 +10,11 @@
  import { createRequire } from 'node:module'
  import { problems } from './check-job.mjs'
  const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright')
-@@ -38,5 +40,6 @@
+@@ -38,5 +40,6 @@ ${three.map(([k, s]) => `<tr><td>${s}</td>${five.jobs.map(j => `<td>${j[k] ? 'ye
  <p class="small" style="margin-top:13px">Needed in none of the five: ${off.map(k => k.say[0].toLowerCase() + k.say.slice(1)).join('; ')}.</p></main>
  <div class="foot">“Only talk” is a real chat that its owner made public. The other four are examples that the agent wrote in it. These are rules in words: the agent can still use each tool in each chat. This describes, and stops nothing by itself. RiskMandate, a trial, 30 December 2026. CC BY 4.0.</div>`
  const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 })
 -for (const [name, c, body, w] of [['job__only-talk', css, job, 540], ['five-jobs', css5, jobs, 760]]) { await p.setViewportSize({ width: w, height: 400 }); await p.setContent(`<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>${name}</title><style>${c}</style>${body}`); await p.evaluate(() => document.fonts.ready); const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); if (over) throw Error(name + ' is wider than the page'); await p.screenshot({ path: at(name + '.png').pathname, fullPage: true }) }
 +for (const [name, c, body, w] of [['job__only-talk', css, job, 540], ['five-jobs', css5, jobs, 760]]) { await p.setViewportSize({ width: w, height: 400 }); await p.setContent(`<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>${name}</title><style>${c}</style>${body}`); await p.evaluate(() => document.fonts.ready); const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); if (over) throw Error(name + ' is wider than the page'); const file = fileURLToPath(at(name + '.png')); await p.screenshot({ path: file, fullPage: true })
-+    const r = spawnSync('python3', ['-I', '-c', 'import sys;from PIL import Image;f=sys.argv[1];Image.open(f).convert("RGB").quantize(64,dither=Image.Dither.NONE).save(f,optimize=True)', file], { encoding: 'utf8' }); if (r.status) throw Error(r.stderr) }
++    const r = spawnSync('python3', ['-I', '-c', 'import sys;from PIL import Image;f=sys.argv[1];Image.open(f).convert("RGB").quantize(64,dither=Image.Dither.NONE).save(f,optimize=True)', file], { encoding: 'utf8' }); if (r.status !== 0) throw Error(r.stderr || r.error) }
  await b.close()

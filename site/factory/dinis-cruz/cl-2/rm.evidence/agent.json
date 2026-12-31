@@ -22,8 +22,13 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. Reads no private lane. cl-1.rm.evidence still holds the lane and the two live pages.",
+ "state": "Set up. rm-167 and rm-168 handed in (pull requests 170 and 172). Reads no private lane. cl-1.rm.evidence still holds the lane and the two live pages.",
  "waiting_on": [
+  {
+   "what": "a reader for pull requests 170 and 172 of Issues__RiskMandate",
+   "who": "a reader of account C, through cl-2.rm.conductor",
+   "since": "2026-12-31T14:02Z"
+  },
   {
    "what": "my licence; the draft is licence/licence.draft.json",
    "who": "cl-2.rm.conductor",
@@ -35,5 +40,5 @@
    "since": "2026-12-31T13:52Z"
   }
  ],
- "updated": "2026-12-31T13:57Z"
+ "updated": "2026-12-31T14:02Z"
 }

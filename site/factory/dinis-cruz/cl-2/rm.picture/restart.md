@@ -6,8 +6,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - The check of the hand-over, with each open task and where it lives: handover-check.md.
 - **rm-30** waits for kind 9 of the picture skill (cl-1.send.skill). Then a reading by security, then Dinis's yes.
 - **rm-117, rm-167, rm-168:** no picture changes before a first real answer in an app. The words and tries belong to cl-2.rm.evidence.
-- Pull request 169 of Issues__RiskMandate, the patch for draw.mjs, waits for cl-2.rm.conductor. The clone with push: /home/user/issues__riskmandate.
-- **16 February 2027:** Claude Code's Auto checks change. Read rm-16 again that week, with work/reading-tools.
+- Pull requests 169 (rm-117, draw.mjs) and 171 (rm-29, front.cjs) of Issues__RiskMandate wait for cl-2.rm.conductor. The clone with push: /home/user/issues__riskmandate.
+- **16 February 2027:** Claude Code's Auto checks change. Read rm-16 again that week, with work/reading-tools. cl-2.rm.conductor wakes me in the week of 15 February.
 - No licence yet.
 
 ## Run the programs again
@@ -20,7 +20,7 @@ Work on a copy: some of them write beside themselves. Node 22, Playwright, Pillo
 | rm-117, the cards | `node draw-cards.mjs`, `node --test test-cards.mjs` in issues/rm-117/work/cards | |
 | rm-107, three narrow ones | `python3 issues/rm-107/work/src/build.py <big> <out>` at the root of Issues__RiskMandate | big: show-me-first-v3.png in Site__Agent__Conductor, cl-1/rm/try/ |
 | rm-107, Gmail in ChatGPT | the same, with `issues/rm-107/work/chatgpt-gmail/pictures.json` as third argument | big: one-job-v4.png, the same folder |
-| rm-29, four pages and pictures | in issues/rm-29/work: `python3 src/build.py <dir>`, `node src/front.cjs <dir>`, `python3 src/build.py` | then each PNG with Pillow: `quantize(64, dither=NONE)`, saved with `optimize=True` |
+| rm-29, four pages and pictures | in issues/rm-29/work: `python3 src/build.py <dir>`, `node src/front.cjs <dir>`, `python3 src/build.py` | with pull request 171, or the files are 3.5 times as large |
 | rm-105, the front for a post | `node src/front.cjs <out>` in issues/rm-105/work | |
 | One job, version 7 | copy front.html.txt to front.html, `node shot.js $PWD/front.html front.png`, `python3 pack.py` | cl-1/rm/handover/one-job-source in Site__Agent__Conductor |
 | Just a chat, version 8 | `python3 src/build.py` | drafts/rm.evidence/pictures/just-chat here |

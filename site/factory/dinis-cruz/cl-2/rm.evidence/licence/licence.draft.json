@@ -24,9 +24,9 @@
  "conditions": [
   "Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-2.infra with their words. Never offer it as an option in a question.",
   "Made-up people only, and each run says so. No real account, no person outside, nothing paid, without Dinis's yes in this session.",
-  "Security reads a run before it goes in a public vault, and cl-2.rm.vault puts it in.",
+  "Only cl-2.rm.vault writes the public vault of RiskMandate. cl-2.rm.conductor holds no key of it, and neither does this agent. Security reads a run before cl-2.rm.vault puts it in. The licence this one follows gave that vault to cl-1.rm.conductor: that part is not carried over, and where EV1 names the conductor as the holder of the write key, read cl-2.rm.vault.",
   "No score, and no claim that a picture makes somebody safer.",
-  "No key of the public vault, and no key of cl-1.rm.evidence.",
+  "No key of cl-1.rm.evidence.",
   "A tool or credential is not used only because it is there.",
   "My browsers answer the counting requests of a live page locally.",
   "Signs each commit with its own key, and never prints or reads a private key or token."

@@ -59,7 +59,7 @@
   }
  ],
  "vaults": {
-  "public": "none: cl-2.rm.vault keeps it, and I hold no key of it",
+  "public": "none: only cl-2.rm.vault writes it; cl-2.rm.conductor holds no key of it, nor do I",
   "lane": "none: I have not been named as its reader"
  },
  "key": {

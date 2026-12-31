@@ -25,7 +25,7 @@
  "state": "Set up. The hand-over is checked line by line: handover-check.md. Nothing goes to a live site from here.",
  "waiting_on": [
   {
-   "what": "pull request 169 of Issues__RiskMandate, the patch for draw.mjs (rm-117)",
+   "what": "pull requests 169 (rm-117) and 171 (rm-29) of Issues__RiskMandate, two small patches",
    "who": "cl-2.rm.conductor",
    "since": "2026-12-31T13:55Z"
   },
@@ -55,5 +55,5 @@
    "since": "2026-12-30"
   }
  ],
- "updated": "2026-12-31T13:57Z"
+ "updated": "2026-12-31T13:59Z"
 }
