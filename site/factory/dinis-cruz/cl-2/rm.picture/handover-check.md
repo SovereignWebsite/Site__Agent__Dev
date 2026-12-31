@@ -50,7 +50,7 @@ My licence.
 | What | Result |
 |---|---|
 | rm-29, the four pages | the same pages |
-| rm-29, the four pictures | the same drawing in more colours. With 64 colours, as in the patch of rm-117: the published bytes. `front.cjs` there does not have that step |
+| rm-29, the four pictures | the same drawing in more colours. With 64 colours, as in the patch of rm-117: the published bytes. `front.cjs` did not have that step: [pull request 171](https://github.com/SovereignWebsite/Issues__RiskMandate/pull/171) adds it |
 | rm-105, `front.png` | the published bytes |
 | rm-105, the two charts, their answers and the copies of the front | the same data. `tries/front-552-40.jpg` is another copy than the one of today's front |
 | The helpers of the readings | a version without paths of one container, with nine tests: [work/reading-tools](work/reading-tools/README.md). The parts that push are not tried |
