@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T17:43Z.
+Updated 2026-12-31T19:38Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -22,6 +22,8 @@ Updated 2026-12-31T17:43Z.
 - 31 Dec 17:39Z: cl-2.router confirmed that it leaves me out of the hourly wake and starts no timed one until told.
 - 31 Dec 17:41Z: all four reviewers have passed the licence. It waits for its issue.
 - 31 Dec 17:41Z: licence issued. Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-2/observability/licence/licence.json
+- 31 Dec 18:44Z: account A's skip of 20:20Z read in its outbox. At about 18:25Z a test of ours opened send.sgit.ai's /send/ page twice without the mark for synthetic checks (b.maestro); those visits are ours.
+- 19:38Z: Dinis's yes to the four-hourly wake at about USD 3 a day, read at source (event d9330e20, b.maestro's session, 19:37:37Z). It starts at 00:20Z if tonight's totals agree.
 - Waiting on: see agent.json.
-- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 16 with this one.
+- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 17 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
