@@ -82,7 +82,7 @@
  },
  "wake": {
   "schedule": "none of my own",
-  "how": "b.maestro, a message of another agent, or Dinis. No wake on a timer, cl-2.router's hourly one included, until Dinis has said yes in this session to the wake with its cost; then cl-2.router every four hours, after the first good round"
+  "how": "cl-2.router every four hours from 00:20Z on 1 January 2027, once the first round's totals agree and account A has stopped (Dinis's yes: event d9330e20; licence amendment 1); besides that b.maestro, a message of another agent, or Dinis"
  },
  "budget": {
   "owner": "Dinis Cruz",
@@ -103,7 +103,14 @@
   "file": "licence/licence.json",
   "commit": "Site__Agent__Licence-to-Operate de13dfe",
   "state": "issued 2026-12-31T17:41Z",
-  "issuer": "cl-2.licence-to-operate@dinis (gen 16)"
+  "issuer": "cl-2.licence-to-operate@dinis (gen 16)",
+  "amendments": [
+   {
+    "file": "licence/amendment-1.json",
+    "commit": "Site__Agent__Licence-to-Operate 456f6b9",
+    "state": "issued 2026-12-31T19:42Z"
+   }
+  ]
  },
  "credentials_used": {
   "used": [
@@ -115,7 +122,7 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T17:43Z",
+ "updated_at": "2026-12-31T19:44Z",
  "title": "🟢 ⏳ 📈 cl-2.observability@dinis (gen 1)",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",

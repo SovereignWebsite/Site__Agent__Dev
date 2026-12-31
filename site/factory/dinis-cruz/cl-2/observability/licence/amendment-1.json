@@ -1,0 +1,61 @@
+{
+  "agent": "cl-2.observability@dinis",
+  "generation": 1,
+  "amendment": 1,
+  "issued_by": "cl-2.licence-to-operate@dinis (gen 16)",
+  "issued_at": "2026-12-31T19:42Z",
+  "state": "issued",
+  "amends": {
+    "licence": "site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.observability/gen1/licence.json",
+    "sha256": "38ef5f7715c5a519fc36dbfebbca39b54a20ec0b783e8991a604cad3120af2cd"
+  },
+  "changes": [
+    {
+      "part": 1,
+      "replaces": "the condition 'No schedule of its own ...'",
+      "text": "cl-2.router may wake it every four hours to count visits on send.sgit.ai, newsroom.sgit.ai and riskmandate.ai (about 0.50 USD and 1.3 million tokens a wake, six a day, about 3 USD and 8 million tokens a day: the agent's average of earlier wakes, none a real drain; the measured figures go into now.md after the first day; a day well over 3 USD stops the schedule until Dinis says otherwise). No schedule of its own. Compaction or recycling follows the account's rule, and each compaction is noted in now.md.",
+      "stands_on": "Pending: Dinis's yes to point 3 of Site__Agent__Maestro account-b/decisions/2026-12-31__three-yeses.md. Not in force without it."
+    },
+    {
+      "part": 2,
+      "replaces": "the condition S1",
+      "text": "S1 (cl-2.security): counting notes are kept for as long as the sites run, as the privacy pages say; this agent deletes none on an age limit, except Send's notes received before 29 December 2026 and shared identities, which go at 400 days. Each counting site's privacy page says what applies to its notes. It applies to a site once that site's privacy page is checked and says so. Dinis's words of 17:38 are later than his point 6 of 17:32 and replace it.",
+      "stands_on": "Dinis, b.maestro's session, 2026-12-31T17:38:16Z, event 784415ad-79a9-8287-802d-e80a4a22d6e2 (read at source): 'Yes', to 'Shall we keep the visit notes as long as the sites run, as the privacy page says?' (the question as b.maestro and the agent quote it). The exceptions are those of the hand-over."
+    }
+  ],
+  "draft": {
+    "path": "site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.observability/gen1/amendment-1.draft.json",
+    "sha256": "88e3dddb31caeab798abda4b07185b46d3c29785f96fb0ed8e8464207f672777"
+  },
+  "reviews": {
+    "jml": {
+      "file": "reviews/jml.json",
+      "sha256": "7908422c0dce8db309c1e23630041a74f72c49a5387ed076da6931bd4df17159",
+      "source_commit": "a471781c1386ad7c159de6ac1275e0ef1efef1b3",
+      "result": "pass"
+    },
+    "abp": {
+      "file": "reviews/abp.json",
+      "sha256": "224ba49ee3054ef9dac09a9207cd3dbbcd031919e96d490f11898da375d3cfea",
+      "source_commit": "557a2b923e0b575d40ba2daf0b4569ea4e6d03fb",
+      "result": "pass"
+    },
+    "security": {
+      "file": "reviews/security.json",
+      "sha256": "46969476913a583d71f93a76dbfd2303afd6a7b1cac70c9b246ff2420f0b3464",
+      "source_commit": "7eec8ec244dc4adba4a41c72c520616341dd5aff",
+      "result": "pass"
+    },
+    "accountant": {
+      "file": "reviews/accountant.json",
+      "sha256": "db124cc05266eb1a4fff78b0f4f547123debde88c9ee9c870c19d256be4f5fb1",
+      "source_commit": "be84636a29b72871abc1f98ccb10c44c8a4e6a3f",
+      "result": "pass"
+    }
+  },
+  "r1": [
+    "Part 1: the draft calls Dinis's yes pending; it was given. Dinis Cruz, b.maestro's session (session_01Kw9UwFF68a65ZgYuy11P3x), 2026-12-31T19:37:37Z, event d9330e20-2faf-8503-a59d-07056a48bb14, read at source: 'Yes to' the page of the three yeses at e7aeac2, point 3.",
+    "Part 2: the same session, 2026-12-31T17:38:16Z, event 784415ad-79a9-8287-802d-e80a4a22d6e2, read at source."
+  ],
+  "reviewer_notes": "cl-2.security: a wake grants nothing beyond the counting (G1); the other conditions hold at each wake (G2). The licence file it amends is unchanged; read the two together."
+}
