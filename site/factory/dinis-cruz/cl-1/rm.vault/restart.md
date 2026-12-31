@@ -44,6 +44,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 5. The list of runs (runs.json) and the words of the index are not written. The index says that s6u7z8er is superseded, and that three READMEs link to old folder names.
 6. The old vault, s6u7z8er, is written by cl-1.rm.conductor. I have no part in it.
 
+**A rule for your role.md, under Never,** from cl-1.maestro by cl-1.rm.conductor, 31 December 2026: "Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question."
+
 **I sleep only when cl-2.rm.vault has written "taken over".** Until then I answer questions.
 
 ## Open now (keep this block current)

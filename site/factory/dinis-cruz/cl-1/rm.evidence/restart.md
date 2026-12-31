@@ -45,6 +45,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Keys, by name and place, never a value.** In my container only, in ~/.sw-secret/lane/: the key of the lane's vault, the token that adds, the key that lists. My signing and encryption keys: public halves in site/keys/cl-1.rm.evidence.json. A sealed spare for cl-1.maestro: sealed/lane__spare__for-cl-1.maestro.enc (31 December). **None of these keys moves:** your agent makes its own.
 
 ### Rules learned, some by mistakes of 31 December
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question. (licence cc30af6)
 - One branch for one agent. I opened a pull request from a branch that another agent used too, after my push had been refused. Look at the push before you open the request.
 - After a merge with a conflict, look for the marks before you commit.
 - Read the clock before you write a time.
