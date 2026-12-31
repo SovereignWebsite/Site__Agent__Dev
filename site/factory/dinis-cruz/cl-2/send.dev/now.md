@@ -1,7 +1,11 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 11, with this one. Paid tools: none.
+**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 12, with this one. Paid tools: none.
 
+- 2026-12-31T21:36Z: **v0.2.82:** the whole test run on 848220a7 has ended: 217 of 218 parts good, one red (home:look, my network). The branch send-281-join of the site (f2b46f23) has that same tree, and is the base for the last commit. That commit waits for the commit of v0.2.81, which cl-2.send.conductor sends, and for two repairs of colleagues, which come by message. Then the whole run again, and the new tree to cl-2.security, b.maestro, cl-2.send.qa and cl-2.send.conductor.
+- 2026-12-31T21:36Z: **#852:** the engine with its made-up server is patch 0002 in pull request 1236. 14 tests, 20 planted faults found. No page uses it; security has not read it. Next: the memory of the device as a real database, with a lock between tabs.
+- 2026-12-31T21:36Z: a lesson: a check inside a made-up server is swallowed when the code under test tries again after an error. Collect, and look at the end.
+- 2026-12-31T21:36Z: compacted about 21:08. Tokens before: not noted; the session compacts at 367000.
 - 2026-12-31T21:20Z: **v0.2.82:** the closed set is tree 848220a7 on 7ed30046, branch send-282-r3 in this container, patch in pull request 1221 of Issues__Send. The whole test run on it: 197 parts green, one red (home:look, my network), a few to go. The number, the notes and the rows come last.
 - 2026-12-31T21:20Z: a third red test had been missed by me and is repaired. Read every line "not ok", not only the first of a part.
 - 2026-12-31T21:20Z: **for v0.2.83:** the lock (744ab93c, on dev of Issues__Send) and the size of a kept file (1233), after patch 0020 of cl-2.send.persona. Security has read neither.
