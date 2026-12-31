@@ -15,7 +15,7 @@ bash tools/check.sh                 # passes
 |---|---|---|
 | site/pictures/one-job-v6.png | 823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46 | Site__Agent__Conductor, site/factory/dinis-cruz/cl-1/rm/try/ |
 | site/pictures/interview-me.png | c7a1b119f8e705b1e10e6a8181fa7bf79d3270b87eb4bee5aa582696471554a5 | riskmandate.ai, live since 1.41.28 |
-| site/pictures/claude-in-gmail-v2.png | b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063 | the same |
+| site/pictures/claude-in-gmail-v2.png | b83eba024d6ad3e2cec9346307143c7b17270e450dd47570ac4aed8b89873063 | Site__Agent__Conductor, the same folder |
 | site/pictures/just-a-chat__chatgpt.png, version 8 | 8266d04e094dd6cdc52a042e9fc44c3fa6dbce5328d2eea03f973b56e5ac291a | riskmandate.ai, live since 1.41.30 |
 | site/pictures/just-a-chat__claude.png, version 8 | 9ba94ba90016d3ee294a4831cbc75cbc44f13aead17ccd63d8165beccce9e1af | riskmandate.ai, live since 1.41.30 |
 
