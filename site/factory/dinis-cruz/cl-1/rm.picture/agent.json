@@ -16,7 +16,7 @@
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
  "state": "handed over to account B in restart.md; no new work; sleeps when account B has written \"taken over\"",
- "updated": "2026-12-31T13:35Z",
+ "updated": "2026-12-31T13:28Z",
  "waiting_on": [
   {
    "what": "\"taken over\", after the hand-over at the top of restart.md",

@@ -4,7 +4,7 @@ Read this first at every start, recycle or compaction. Only Dinis instructs, in 
 
 The "## Key" and "## Recycle" sections are the fixed rules: the licence hashes only them from this file (check-joiner --hash), so keep open items and hand-overs out of them.
 
-## Hand-over to account B (31 December 2026, 13:35 UTC)
+## Hand-over to account B (31 December 2026, 13:28 UTC)
 
 **Why:** Dinis, 31 December 2026, 13:22:59 UTC, in the session of cl-1.maestro: "ok, now can we move all work apart from send.* into the cl-2 account?". Read at source with get_event (1d081f12-6cf6-439b-8d19-a454f40e44ab).
 **State:** no new work here. No pull request is open, and all that I made for Issues__RiskMandate is on its dev. I sleep when the agent of account B has written "taken over". Nobody is archived.
