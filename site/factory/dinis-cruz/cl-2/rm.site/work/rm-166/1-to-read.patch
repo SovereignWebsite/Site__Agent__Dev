@@ -35,7 +35,7 @@ index 6b4e9eaa..1c529e1b 100644
        "title": "Two things here are wrong. Checked again on 30 December 2026.",
        "text": "Claude can create, change, move and delete files in SharePoint and OneDrive. This behaviour policy says that it can not. A personal account can be connected too, on some plans. And in Auto, Claude may send email without asking you first, unless an automated check flags it as risky. To be asked, choose Manual. This comes from Anthropic's pages. We did not try it in an account.",
 diff --git a/scripts/site/build-abp-pages.mjs b/scripts/site/build-abp-pages.mjs
-index 0b472a2c..4d1ad8a5 100644
+index 0b472a2c..50a24cfe 100644
 --- a/scripts/site/build-abp-pages.mjs
 +++ b/scripts/site/build-abp-pages.mjs
 @@ -289,7 +289,7 @@ function vaultPage(v) {
@@ -43,7 +43,7 @@ index 0b472a2c..4d1ad8a5 100644
      <h1>${esc(v.title_lead || v.app)}<span class="it">${esc(v.title_tail ? ' ' + v.title_tail : '')}</span></h1>${NOTES[v.slug] ? `
      <p class="notice" role="note" style="background:var(--card);color:var(--text);border:2px solid var(--gold);font-size:15px;margin-bottom:24px"><strong>${esc(NOTES[v.slug].title)}</strong> ${esc(NOTES[v.slug].text)} <a href="${esc(NOTES[v.slug].href)}">${esc(NOTES[v.slug].link)}</a></p>` : ''}
 -    <p class="sub">${esc(grant.description.split('. ').slice(0, 2).join('. '))}. This is the template vault for that shape: the grant ${grant.rows && grant.rows.measured ? 'measured on the thing itself' : grant.research_needed ? 'read from the vendor\'s own pages on ' + grant.profile_version + ' and quoted, with ' + grant.research_needed.length + ' open questions it could not settle' : 'derived from what the shape architecturally is and from published documentation'}, the starting mandate ${grant.research_needed ? 'written here to be argued with' : 'the model site published'}, and everything else derived. Every number on this page is decrypted from the vault as you read it.</p>
-+    <p class="sub">${esc(grant.description.split('. ').slice(0, 2).join('. '))}. This is the template vault for that shape: the grant ${grant.rows && grant.rows.measured ? 'measured on the thing itself' : grant.research_needed ? 'read from the vendor\'s own pages on ' + grant.profile_version + ' and quoted, with ' + grant.research_needed.length + ' open questions it could not settle' : 'derived from what the shape architecturally is and from published documentation'}, the starting mandate ${grant.research_needed ? 'written here to be argued with' : 'the model site published'}, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
++    <p class="sub">${esc(grant.description.split('. ').slice(0, 2).join('. '))}. This is the template vault for that shape: the grant ${grant.rows && grant.rows.measured ? 'measured on the thing itself' : grant.research_needed ? 'read from the vendor\'s own pages on ' + grant.profile_version + ' and quoted, ' + (String(measured).startsWith('0 ') ? '' : measured + ' rows measured on the thing itself, ') + 'with ' + grant.research_needed.length + ' open questions it could not settle' : 'derived from what the shape architecturally is and from published documentation'}, the starting mandate ${grant.research_needed ? 'written here to be argued with' : 'the model site published'}, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
      <div class="cta-row">
        <button class="btn btn-green" data-to="live">See it live ↓</button>
        <a class="btn btn-ghost" href="pricing.html">Have one made for you</a>
@@ -407,7 +407,7 @@ index db838abb..9ee085f8 100644
  ## The grant above is what it can do after the blocks.
  
 diff --git a/site/abp-vault-claude-gmail-connector.html b/site/abp-vault-claude-gmail-connector.html
-index 859922b0..8b114bc8 100644
+index 859922b0..39668365 100644
 --- a/site/abp-vault-claude-gmail-connector.html
 +++ b/site/abp-vault-claude-gmail-connector.html
 @@ -674,7 +674,7 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
@@ -424,7 +424,7 @@ index 859922b0..8b114bc8 100644
      <h1>Claude, with the Gmail<span class="it"> connector on one inbox.</span></h1>
      <p class="notice" role="note" style="background:var(--card);color:var(--text);border:2px solid var(--gold);font-size:15px;margin-bottom:24px"><strong>This has changed. Checked again on 30 December 2026.</strong> This behaviour policy describes 16 September 2026, and the makers' pages have changed since. In Auto, where new conversations usually start on the Pro, Max, Ultra and Team plans, Claude may send email without asking you first, unless an automated check flags it as risky. It can now read attachments too. To be asked each time, choose Manual, or set the tools that send to “Always ask”, where your account has it. To turn them off, choose “Blocked”. This comes from Anthropic's and Google's own pages. We did not try it in an account. <a href="https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/3ea9749a7a997a5af4060da016b337b749b0995c/site/factory/dinis-cruz/cl-2/rm.conductor/readings/gmail-connector.comparison.md">What changed, with every source and date</a></p>
 -    <p class="sub">The Gmail connector in Claude's directory: &quot;MADE BY Google&quot;, connector URL https://gmailmcp.googleapis.com/mcp/v1, &quot;ADDED March 2026&quot;, category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are &quot;available for all users on Claude and Claude Desktop&quot;, toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. Every number on this page is decrypted from the vault as you read it.</p>
-+    <p class="sub">The Gmail connector in Claude's directory: &quot;MADE BY Google&quot;, connector URL https://gmailmcp.googleapis.com/mcp/v1, &quot;ADDED March 2026&quot;, category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are &quot;available for all users on Claude and Claude Desktop&quot;, toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
++    <p class="sub">The Gmail connector in Claude's directory: &quot;MADE BY Google&quot;, connector URL https://gmailmcp.googleapis.com/mcp/v1, &quot;ADDED March 2026&quot;, category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are &quot;available for all users on Claude and Claude Desktop&quot;, toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, 4 of 6 rows measured on the thing itself, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
      <div class="cta-row">
        <button class="btn btn-green" data-to="live">See it live ↓</button>
        <a class="btn btn-ghost" href="pricing.html">Have one made for you</a>
@@ -447,7 +447,7 @@ index 859922b0..8b114bc8 100644
        <rm-abp-table data-vault="claude-gmail-connector" data-view="grant"></rm-abp-table>
        <div class="shead" style="margin-top:34px">
 diff --git a/site/abp-vault-claude-gmail-connector.md b/site/abp-vault-claude-gmail-connector.md
-index 75fbece2..ab76ec24 100644
+index 75fbece2..3aaca1a4 100644
 --- a/site/abp-vault-claude-gmail-connector.md
 +++ b/site/abp-vault-claude-gmail-connector.md
 @@ -12,7 +12,7 @@ Source: https://riskmandate.ai/abp-vault-claude-gmail-connector.html
@@ -455,7 +455,7 @@ index 75fbece2..ab76ec24 100644
  **This has changed. Checked again on 30 December 2026.** This behaviour policy describes 16 September 2026, and the makers' pages have changed since. In Auto, where new conversations usually start on the Pro, Max, Ultra and Team plans, Claude may send email without asking you first, unless an automated check flags it as risky. It can now read attachments too. To be asked each time, choose Manual, or set the tools that send to “Always ask”, where your account has it. To turn them off, choose “Blocked”. This comes from Anthropic's and Google's own pages. We did not try it in an account. [What changed, with every source and date](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/3ea9749a7a997a5af4060da016b337b749b0995c/site/factory/dinis-cruz/cl-2/rm.conductor/readings/gmail-connector.comparison.md)
  
 -The Gmail connector in Claude's directory: "MADE BY Google", connector URL https://gmailmcp.googleapis.com/mcp/v1, "ADDED March 2026", category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are "available for all users on Claude and Claude Desktop", toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. Every number on this page is decrypted from the vault as you read it.
-+The Gmail connector in Claude's directory: "MADE BY Google", connector URL https://gmailmcp.googleapis.com/mcp/v1, "ADDED March 2026", category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are "available for all users on Claude and Claude Desktop", toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked “snapshot”.
++The Gmail connector in Claude's directory: "MADE BY Google", connector URL https://gmailmcp.googleapis.com/mcp/v1, "ADDED March 2026", category Communication, sign-in required. It is one of three Google Workspace connectors (Gmail, Calendar, Drive) that Anthropic's help article says are "available for all users on Claude and Claude Desktop", toggled individually — so a deployment can run Gmail alone, which is this shape. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-16 and quoted, 4 of 6 rows measured on the thing itself, with 6 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked “snapshot”.
  
  ## Open the vault. See what you get.
  
@@ -939,7 +939,7 @@ index 427d2577..b3466633 100644
  ## The grant above is what it can do after the blocks.
  
 diff --git a/site/abp-vault-n8n-owner-api-key.html b/site/abp-vault-n8n-owner-api-key.html
-index 3a2c3415..753c1317 100644
+index 3a2c3415..384dd04e 100644
 --- a/site/abp-vault-n8n-owner-api-key.html
 +++ b/site/abp-vault-n8n-owner-api-key.html
 @@ -674,7 +674,7 @@ blockquote.q cite a{color:var(--green);text-decoration:underline;text-underline-
@@ -956,7 +956,7 @@ index 3a2c3415..753c1317 100644
      <span class="eyebrow"><span class="d"></span> Agent Behaviour Policy · n8n/self-hosted/owner-api-key</span>
      <h1>A self-hosted n8n instance,<span class="it"> owner API key.</span></h1>
 -    <p class="sub">An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. Every number on this page is decrypted from the vault as you read it.</p>
-+    <p class="sub">An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
++    <p class="sub">An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, 7 of 8 rows measured on the thing itself, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked &ldquo;snapshot&rdquo;.</p>
      <div class="cta-row">
        <button class="btn btn-green" data-to="live">See it live ↓</button>
        <a class="btn btn-ghost" href="pricing.html">Have one made for you</a>
@@ -979,7 +979,7 @@ index 3a2c3415..753c1317 100644
        <rm-abp-table data-vault="n8n-owner-api-key" data-view="grant"></rm-abp-table>
        <div class="shead" style="margin-top:34px">
 diff --git a/site/abp-vault-n8n-owner-api-key.md b/site/abp-vault-n8n-owner-api-key.md
-index 16a5fae8..35fdb895 100644
+index 16a5fae8..256473c9 100644
 --- a/site/abp-vault-n8n-owner-api-key.md
 +++ b/site/abp-vault-n8n-owner-api-key.md
 @@ -10,7 +10,7 @@ Source: https://riskmandate.ai/abp-vault-n8n-owner-api-key.html
@@ -987,7 +987,7 @@ index 16a5fae8..35fdb895 100644
  # A self-hosted n8n instance, owner API key.
  
 -An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. Every number on this page is decrypted from the vault as you read it.
-+An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked “snapshot”.
++An agent holding an owner-scoped API key for a self-hosted workflow-automation platform, reaching it over its REST API and its MCP interface. The first grant on this site measured on a live instance rather than read from a page: a sandbox stood up for the exercise, with nothing else on it, probed on 13 September 2026 by an early beta user's agent. This is the template vault for that shape: the grant read from the vendor's own pages on 2026-09-13 and quoted, 7 of 8 rows measured on the thing itself, with 4 open questions it could not settle, the starting mandate written here to be argued with, and everything else derived. The numbers on the card are read from the vault as you open the page. If it cannot be reached, you see our copy, marked “snapshot”.
  
  ## Open the vault. See what you get.
  
@@ -1327,7 +1327,7 @@ index 97f16a76..b67cf7b2 100644
  The same assessment can be done before the agent is switched on, calmly, by writing down what it can reach, what it is meant to do, and what can and cannot be undone. That is what the rest of this page does for Calendar.
  
 diff --git a/site/article-pilots-do-not-stay-in-production.html b/site/article-pilots-do-not-stay-in-production.html
-index 5d55baa8..1dcaa2b5 100644
+index 5d55baa8..4ea153a3 100644
 --- a/site/article-pilots-do-not-stay-in-production.html
 +++ b/site/article-pilots-do-not-stay-in-production.html
 @@ -201,14 +201,14 @@ rm-menu{display:contents}
@@ -1343,7 +1343,7 @@ index 5d55baa8..1dcaa2b5 100644
  <main class="phero">
    <div class="wrap">
 -    <span class="eyebrow"><span class="d"></span>ARTICLE · 24 SEPTEMBER 2026</span>
-+    <span class="eyebrow"><span class="d"></span>ARTICLE · 24 SEPTEMBER 2026, CHANGED AFTER 30 SEPTEMBER</span>
++    <span class="eyebrow"><span class="d"></span>ARTICLE · 24 SEPTEMBER 2026, CHANGED SINCE</span>
      <h1>The pilot worked. Then somebody asked what else it could do.</h1>
      <p class="sub" style="margin-bottom:20px">A large share of generative AI and agent projects that succeed as pilots never reach production, and some that reach it are switched off again. Our hypothesis is that a major reason is not the model and not the demo. It is the moment the business compares what the agent was meant to do with what it can actually do, sees how fast it can do it, and declines to sign for the difference.</p>
      <p class="meta"><b>Evidence:</b> fourteen published surveys and forecasts and nine documented cases, each read at its source and dated. Where a publisher blocked our reader we used an archived copy of its own page, and say so.</p>

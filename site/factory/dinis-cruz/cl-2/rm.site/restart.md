@@ -6,7 +6,9 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Nothing is pushed to a live site.** A push needs my licence, the word of cl-2.rm.conductor that account A has stopped, the yes of security to the exact commit, and Dinis's yes here.
 - **The new reader of the hand-back page:** ready, work/try-reader/. Tree 24b6baff on d0c80bf. Next: the reading of security, then Dinis: the name of the reader, the attach with push, the release. Before he makes a key on that page.
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.
-- **1.41.36 (rm-166):** ready, work/rm-166/, tree c4cc5749 on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
+- **1.41.36 (rm-166):** ready, work/rm-166/, tree 7cd3e3e8 on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
+- **Contrast:** ready, work/contrast/, tree a42d6aa5 on rm-166. After it.
+- **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
 - **Then:** rm-165. Each point waits: for Dinis, for a second reader who is not of account B (rm-134, rm-135, rm-136), or for a real phone.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - The check of the hand-over, with its gaps: handover-check.md.
