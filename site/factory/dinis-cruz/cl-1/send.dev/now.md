@@ -453,3 +453,36 @@
 - 2026-12-30 13:33 UTC: design yes on the look; their three small points in send-941-frame a11c9ddcf; send-263-dev ca66921c3 with the conductor.
 - 2026-12-30 13:34 UTC: design checked a11c9ddcf: clean in both languages; nothing more on #941 from design.
 - 2026-12-30 14:15 UTC: v0.2.63 joined (send-263-join f8e77740a); picture-file.js merge read: right. #951 done: send-951-pt-twins 97d7c8df9 (66 Portuguese text copies, /pt/llms.txt, 464 KB).
+- 2026-12-30 14:47 UTC: #951 joined (send-264-join a71ca184). #843 follow-ups: said Taking this on #843; send-843-early 020d21f8a (early mark is a time, one day; first-key page names who came in). With the conductor and security. Lesson: one run at a time (a contacts part ran while lang still ran; both green).
+- 2026-12-30 15:11 UTC: #843 follow-ups joined (v0.2.65). #950 problem 3: Taking this on #950; send-950-password 08e9ddf66 (new tab keeps the text; one-person link on Send a password).
+- 2026-12-30 15:29 UTC: security yes to send-843-early. #843 cl-2 point with design's words: send-843-start 6224c2dd3 (Start with a key of your own for contacts-only). Answered cl-1.rm.evidence privately (server package, not mine; no call to dev.send.sgraph.ai). Slip again: a NAME run overlapped the lang run; reran first_persona alone (23/23). Rule: check pgrep runwt before every run.
+- 2026-12-30 15:30 UTC: send-950-password joined (v0.2.65). Private question from the conductor answered privately (transfer path in a server package, read only; no detail here).
+- 2026-12-30 15:30 UTC: security yes to send-843-start 6224c2dd3.
+- 2026-12-30 16:47 UTC: security yes to send-843-start. #963 (Dinis, via the conductor): Taking this; point 2 built send-963-agents 6d5c0cf14 (Our agents under One person); point 3 way written on #963, waiting for security and design.
+- 2026-12-30 17:07 UTC: #963 design's four look changes: send-963-agents 109728595. Point 3 waits for security (passing on) and the button stays off until then.
+
+- 2026-12-30 17:11 UTC, cl-1.send.dev: compaction (after: 748801 tokens). send-963-look (l963b) suites running; #966 next on send-966-own (l966).
+- 2026-12-30 17:22 UTC: send-963-look 21177952a (l963b, on send-266-join 1452ef9b0): design's four look changes that were not in send-266-join; gate, lang 34/34, contacts 51/51; told the conductor. #966 own persona on send-966-own (l966): signed.js names one's other persona; new test in test_swap passes 3/3; full suites running.
+- 2026-12-30 17:40 UTC: #966 send-966-own 15fcb36f3 (l966, on send-266-join) pushed: Open names one's other persona. Gate, swap 37/37, open 31/31, lang 34/34. Told the conductor and security (it reads other personas' key cards).
+- 2026-12-30 18:11 UTC: #966 security yes with two changes, done: send-966-own 0a24d89b6 (warn words, time check); green. Design: messagesOn() read the wrong storage (in send-266-join); fix on send-963-on (l963on, from send-266-join 9f2e307fa), contacts running. Security's terms for #963 point 3 in (record v2 with for-whom {name, fingerprint}, no shrinking, reachable list empty at first); next.
+- 2026-12-30 18:19 UTC: send-963-on 821a7efbc (messagesOn in the persona's storage; import after people.js, or the #833 test fails) pushed, contacts 51/51. #963 point 3 step 1 send-963-messages 76ef3bafc (l963on): record v2 'for whom' + reader --team hand-on; feedback 15/15, feedback_page 12/12. Told security, design, the conductor. Next: the page button, off behind an empty reachable list.
+- 2026-12-30 18:37 UTC: send-267-own 59b6d44f5 (l267, one commit on send-267-join 378b3daa1): #966 security changes + nit, for v0.2.67; swap 37, open 31; lang 1 failure not mine (test_problems.mjs:170 PT in a test, from 60a225773), told the conductor.
+- 2026-12-30 18:40 UTC: security yes on #963 step 1 with two conditions, both done: send-963-messages f71cc299d (picture checked in open() for v2; handOnFile fixed fields). feedback 15/15, feedback_page 12/12, gate. Next: the page button.
+- 2026-12-30 18:41 UTC: security yes on f71cc299d. Step 2 plan written: plans/send-963-send-in-messages-button.md; asked design and security about moving READERS/LANE/readerOf/signer from page.mjs into feedback/lane.mjs.
+- 2026-12-30 18:42 UTC: security yes to feedback/lane.mjs on five terms (in the plan). Waiting for design.
+- 2026-12-30 18:42 UTC: design: lane.mjs all right, but proposes way B (Messages frame sends, via messages-about). Put A and B to security; preferred B.
+- 2026-12-30 18:43 UTC: security chose way B with five terms (in the plan); lane.mjs dropped. Building B on send-963-messages next.
+- 2026-12-30 18:58 UTC: #963 step 2 way B built in l963on (uncommitted): feedback/reachable.mjs (REACHABLE = []), page.mjs pictureFor()/toAgent(), button.mjs relays 'messages-to-agent', send.js #live-messages; new test in test_feedback_page (made-up REACHABLE route) passes; full suites running.
+- 2026-12-30 19:14 UTC: #963 step 2 way B pushed: send-963-messages 790c3d45a; green (gate, feedback 16, feedback_page 13, contacts 51, swap 34, words 11, lang 34). Sent to security and design.
+- 2026-12-30 19:15 UTC: security yes on #963 step 2 (790c3d45a). Rule: the first entry in REACHABLE goes to security as its own one-line change before it joins.
+- 2026-12-30 19:32 UTC: design's seven points on #963 step 2 done: send-963-messages 9d172d432; green (gate, feedback 16, feedback_page 14, contacts 51, words 11, lang 34). Sent to design and security.
+- 2026-12-30 19:33 UTC: security yes on send-963-messages 9d172d432.
+- 2026-12-30 19:34 UTC: design yes for the look and for Messages on 9d172d432. REACHABLE stays empty until security has read it and Dinis says yes to the lanes; design writes its hand-on tool when the first lane exists.
+- 2026-12-30 20:03 UTC: 790c3d45a joined in send-269-join 78a6ba3f4; 9d172d432 not (budget 111 KB of 110). send-269-messages fb9dbbe0e (l269): to-messages.js module + design's 7 points; /send/ 109 KB; green except a base lang failure (test_ask.mjs PT). #982 way posted on #963 (comment 8232772252), no build before security. send-267-own is in v0.2.68.
+- 2026-12-30 20:07 UTC: security yes on send-269-messages fb9dbbe0e. #982 way committed as plans/send-982-our-agents-with-cards.md for security (no Issues__Send access there).
+- 2026-12-30 20:08 UTC: security yes to #982 points 2 and 4 with terms (in the plan). Waiting for cl-2's point 1 (cards in people.json) before building.
+- 2026-12-30 20:10 UTC: v0.2.68 live. send-269-messages fb9dbbe0e joined (send-269-join bb3d78c2). #982: field 'card'; build when cl-2's cards are on a join. #977 after Dinis's yes to the drawing (debrief 10, question 2).
+- 2026-12-30 23:17 UTC: cl-2 built #991/#995 (send-270-join 1a8a9c6f). Compared with security's terms; missing parts on send-270-cards c75f33b9d (l270): byte-for-byte key check in ourAgent, 'signing' passed, Open words. Green. Sent to the conductor and security.
+- 2026-12-30 23:21 UTC: security yes on send-270-cards; small point done: ea834cc2a (signing required). Ready to join.
+- 2026-12-30 23:21 UTC: security yes on send-270-cards ea834cc2a.
+- 2026-12-31 10:55 UTC: #977 is mine (Dinis's yes relayed by the conductor, event 3578b43f). Viewer v0.2.0 fetched, five files match files.json. Plan: plans/send-977-see-inside.md; worktree l977 on send-274-join 7f5b17462.

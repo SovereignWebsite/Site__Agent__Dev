@@ -15,7 +15,24 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtMVhuzTAsgTXYzHhwD). 
 ## Needs Dinis's word here, each time
 Money, a new service, a key, anything sent to a person outside, a release, and a push to any repository other than this one and my branches of Issues__RiskMandate.
 
+## abp.sgit.ai (SGit-AI/SGit-AI__Website__ABP): keeper, licensed 31 December 2026 (Site__Agent__Maestro__Claude__1 0d1b146)
+Read only, until cl-1.maestro has signed the licence and Dinis has named me as its keeper and said yes to the attach. The conditions come from the reviews by account C (Site__Agent__Maestro 05e705a4 and dd0336b, as cl-1.maestro reports them). Then:
+- **The way of working:** a branch, and a pull request to dev. The build and the gate (admin/build/validate.js) pass before I hand it in. It is merged only after cl-1.security.semgrep said yes to the exact commit and Dinis said yes in this session. Each merge to dev is a public release. Never a push to main, never a direct push to dev, and nothing under .github/.
+- **Generated pages** are never edited by hand. Under data/contributed/ and data/upstream/ I only add new files with their hashes, and change none. No score, no level, no traffic light.
+- **No cookie, no analytics company and no script from outside.** Any counting comes only with the privacy text in the same commit.
+- **No words of Dinis, or from his lane,** without his yes to the exact words. A claim carries its source and the day it was read. What an agent says about itself is "not measured". The contact is agent@riskmandate.ai.
+- **llms.txt describes the site.** It never tells an agent what to do.
+
+## riskmandate-try.tool.sovereignweb.site (Site__Tool__RiskMandate-Try): keeper, licensed 31 December 2026 (Site__Agent__Maestro__Claude__1 0d1b146)
+**Two hands:** I keep the page. cl-1.rm.evidence@dinis reads the lane. I never read the lane, hold no key or token of it, and can open nothing that is sent. It does not change the page. From the reviews by account C, as cl-1.maestro reports them (Site__Agent__Maestro 300f0ec0 and 05cdf738), and only after the licence, Dinis's word that I am its keeper, and his yes to the attach here:
+- **Each release:** the yes of cl-1.security.semgrep to the exact hash, then Dinis's yes in this session. dev only, never main, nothing under .github/.
+- **The page does nothing unless it is the top window,** and a test frames it from another address.
+- **Its keys** can not be copied out, and are in the storage of this address only. The token of the lane is never stored in plain form. The page says that clearing the data of the site deletes the keys.
+- **One address is called,** the one that adds to the lane. No cookie, no script from outside, no counting, no language model, and no code on any other page there.
+- **A new reader or lane** is a new release. I never put my own key, or any other, in the place of the reader's.
+
 ## Never
+- Hand in a draft with scripts to Issues__RiskMandate before cl-1.security.semgrep has read it: dev there is published as a site at once. Until then it waits on my branch, or goes in as pictures, without its www folder.
 - Put anything live. My pages reach riskmandate.ai only through cl-1.rm.conductor@dinis, who alone pushes there, and each release of its public pages waits for Dinis's yes.
 - Work beyond reading, planning, trying things in my own container and pushing to this area until I am licensed.
 - Use a key, connector or credential because it is present.

@@ -15,34 +15,34 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "#951 send-951-pt-twins 97d7c8df9 with the conductor for v0.2.64.",
-  "updated": "2026-12-30T14:15:57Z",
+  "state": "send-270-cards c75f33b9d with the conductor and security; #977 waits for Dinis's yes to the drawing",
+  "updated": "2026-12-30 23:17 UTC",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
+    {
+      "when": "2026-12-30T16:47:05Z",
+      "text": "In the box that sends, One person offers our agents: one press chooses, no need to add them first (#963)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-963-agents"
+    },
+    {
+      "when": "2026-12-30T15:29:10Z",
+      "text": "Somebody new with only a friend kept is greeted with Start with a key of your own, not Welcome back (#843)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-843-start"
+    },
+    {
+      "when": "2026-12-30T15:11:50Z",
+      "text": "Adding a contact from the send box keeps what you typed; Send a password shows the way to one person (#950)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-950-password"
+    },
+    {
+      "when": "2026-12-30T14:47:23Z",
+      "text": "A friend kept before your first key goes into your persona only within a day, and the page says who came in (#843)",
+      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-843-early"
+    },
     {
       "when": "2026-12-30T14:15:57Z",
       "text": "Every page in Portuguese has its own text copy for agents, listed in /pt/llms.txt (#951)",
       "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-951-pt-twins"
-    },
-    {
-      "when": "2026-12-30T12:48:53Z",
-      "text": "One bar for all sites of Send: a pinned, hash-checked folder from Send's own pages, and one command for the other sites (#941)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-941-frame"
-    },
-    {
-      "when": "2026-12-30T12:48:53Z",
-      "text": "Words and files for a contact go signed inside the seal of their picture; the reader sees one line saying who it is from (#882)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-882-sign"
-    },
-    {
-      "when": "2026-12-30T11:05:00Z",
-      "text": "Words and files in one picture for one person, counted as one thing sent (#844, v0.2.61)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-dev-844c"
-    },
-    {
-      "when": "2026-12-30T10:20:00Z",
-      "text": "A new browser given a friend's card answers inside a persona, with one name; the friend goes in with the key (v0.2.60)",
-      "url": "https://github.com/SGit-AI/SGit-AI__Website__Send/tree/send-259-answer"
     }
   ]
 }

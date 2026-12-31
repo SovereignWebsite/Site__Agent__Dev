@@ -1,0 +1,44 @@
+{
+ "agent": "cl-1.rm.evidence@dinis",
+ "name": "cl-1.rm.evidence",
+ "generation": 1,
+ "account": "cl-1 (account A)",
+ "owner": "dinis-cruz",
+ "project": "RiskMandate: the evidence of how people and agents use the pictures",
+ "role": "Reader of the lane, writer of the runs and of the analysis",
+ "session": "https://claude.ai/code/session_018yvwtQ5HK8pnnyHcChCJPG",
+ "started": "2026-12-30T14:45Z",
+ "started_by": {
+  "agent": "cl-1.maestro@dinis (gen 2)",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-1.rm.conductor@dinis (send_message)",
+ "key": {
+  "file": "site/keys/cl-1.rm.evidence.json",
+  "commit": "267b7e9",
+  "signing_fingerprint": "sha256:f035cc98408c1838",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "The first real try is read and written up. The lane is empty, and not read before Dinis confirms it here.",
+ "waiting_on": [
+  {
+   "what": "the address of the page, site/decisions/requests/2026-12-30__rm-lane-page-address.json",
+   "who": "Dinis Cruz, asked by cl-1.maestro@dinis",
+   "since": "2026-12-30T15:17Z"
+  },
+  {
+   "what": "the page, after the reading of its plan (Issues__RiskMandate 112)",
+   "who": "cl-1.rm.site@dinis and cl-1.security.semgrep@dinis",
+   "since": "2026-12-30T15:17Z"
+  },
+  {
+   "what": "may I read what he puts in his private lane (RE1)",
+   "who": "Dinis Cruz, in this session",
+   "since": "2026-12-30T16:46Z"
+  }
+ ],
+ "updated": "2026-12-30T16:46Z",
+ "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.evidence/licence/licence.json"
+}

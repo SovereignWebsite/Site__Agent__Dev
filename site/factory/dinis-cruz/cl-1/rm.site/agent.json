@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "rm-103 is handed in; waiting for the choice of a drawing",
+ "state": "the plan of the page for handing back a try waits to be read",
  "waiting_on": [
   {
    "what": "the behaviour policy and security reviews of another account",
@@ -37,8 +37,23 @@
    "what": "which drawing of rm-103 to build on",
    "who": "Dinis Cruz",
    "since": "2026-12-30T14:41Z"
+  },
+  {
+   "what": "the address of the hand-back page",
+   "who": "Dinis Cruz",
+   "since": "2026-12-30T15:17Z"
+  },
+  {
+   "what": "the reading of the counting release, 126",
+   "who": "cl-1.security.semgrep@dinis, then Dinis Cruz",
+   "since": "2026-12-30T18:07Z"
+  },
+  {
+   "what": "the licence, the push right and the yes for abp.sgit.ai",
+   "who": "cl-1.maestro@dinis, then Dinis Cruz",
+   "since": "2026-12-30T16:45Z"
   }
  ],
- "updated": "2026-12-30T14:41Z",
+ "updated": "2026-12-30T18:07Z",
  "licence": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/rm.site/licence/licence.json"
 }

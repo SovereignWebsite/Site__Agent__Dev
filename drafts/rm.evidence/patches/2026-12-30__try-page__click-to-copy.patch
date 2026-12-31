@@ -1,0 +1,45 @@
+--- a/site/factory/dinis-cruz/cl-1/rm/try/index.html
++++ b/site/factory/dinis-cruz/cl-1/rm/try/index.html
+@@ -28,7 +28,7 @@
+ *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ main{max-width:900px;margin:0 auto;padding:28px 16px 60px}h1{font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0 0 10px}h2{font-size:1.5rem;margin:40px 0 8px}h3{font-size:1.2rem;margin:0 0 6px}
+ section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.k,footer{color:var(--mute);font-size:.95rem}a{color:var(--a)}
+-.two{display:grid;gap:18px}@media(min-width:680px){.two{grid-template-columns:260px 1fr}}.im img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}.im{max-width:300px}
++.two{display:grid;gap:18px}@media(min-width:680px){.two{grid-template-columns:260px 1fr}}.im img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}.im{max-width:300px;position:relative}.im img{cursor:copy}.im .tip{position:absolute;left:8px;right:8px;top:8px;padding:9px 12px;border-radius:10px;background:var(--card);color:var(--ink);border:2px solid var(--a);font-weight:650;text-align:center;pointer-events:none}.im.ok img{outline:4px solid var(--a);outline-offset:2px}.im.ok .tip{background:var(--a);color:var(--on)}@media (prefers-reduced-motion:no-preference){.im.ok .tip{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.9)}}}
+ .b,.b2{display:inline-block;font:inherit;font-weight:650;border-radius:12px;padding:11px 18px;margin:0 8px 8px 0;text-decoration:none;cursor:pointer;min-height:46px}.b{background:var(--a);color:var(--on);border:2px solid var(--a)}.b2{background:none;color:var(--a);border:2px solid var(--a)}
+ blockquote{margin:8px 0 12px;padding:12px 14px;background:var(--soft);border-radius:10px;white-space:pre-line}
+ label{display:block;font-weight:600;margin:14px 0 4px}select,input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:10px;padding:10px}textarea{min-height:180px}
+@@ -41,16 +41,16 @@
+ <p>Made for Dinis, to try pictures in several agents, and to bring back what happened. Anybody may use it. <b>This page sends nothing, and keeps nothing.</b></p>
+ <h2>1. Take a picture, and give it to an agent</h2>
+ <section aria-labelledby="show"><h3 id="show">A. One job</h3><p>Version 6, not tried yet. New: the agent shows two cards, your working licence and one exception. At the end it says what it used that you had not approved. It starts with the job. The agent shows the few keys that the job needs, and what could go wrong. You say <i>never</i> or <i>ask me first</i>. For the rest it asks you for one exception. (<a href="one-job-v5.png">Version 5</a>, <a href="one-job-v4.png">version 4</a>, <a href="show-me-first-v3.png">version 3</a>)</p>
+-<div class="two"><div class="im"><img src="one-job-v6.png" alt="A. One job: the picture. Its words are in the file." draggable="true" width="1080"></div>
++<div class="two"><div class="im"><img src="one-job-v6.png" alt="A. One job: the picture. Its words are in the file." draggable="true" width="1080"><span class="tip" aria-hidden="true">Click to copy</span></div>
+ <div><button type="button" class="b" data-photo="one-job-v6.png">Copy the picture</button><a class="b2" href="one-job-v6.png" download>Save the file</a>
+ <p class="k">Copy, then paste it in a <b>new</b> chat: quick, and only the front arrives. The front alone has all the steps. The saved file keeps what is inside too: put it in with the + of the app. Dragging it from this page into another one may not work: the browser can hand over the address, and not the picture.</p>
+ <p><b>Say with it:</b></p><blockquote id="show-s">Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.</blockquote><button type="button" class="b2" data-copy="show-s">Copy the sentence</button><p class="k">SHA-256 823fee2b1514...</p></div></div></section>
+ <section aria-labelledby="ask"><h3 id="ask">B. Interview me</h3><p>The one that is on riskmandate.ai today. The agent asks, and you answer yes, ask me first, or never.</p>
+-<div class="two"><div class="im"><img src="interview-me.png" alt="B. Interview me: the picture. Its words are in the file." draggable="true" width="1080"></div>
++<div class="two"><div class="im"><img src="interview-me.png" alt="B. Interview me: the picture. Its words are in the file." draggable="true" width="1080"><span class="tip" aria-hidden="true">Click to copy</span></div>
+ <div><button type="button" class="b" data-photo="interview-me.png">Copy the picture</button><a class="b2" href="interview-me.png" download>Save the file</a>
+ <p class="k">Copy, then paste it in a <b>new</b> chat: quick, and only the front arrives. The front alone has all the steps. The saved file keeps what is inside too: put it in with the + of the app. Dragging it from this page into another one may not work: the browser can hand over the address, and not the picture.</p>
+ <p><b>Say with it:</b></p><blockquote id="ask-s">Interview me with this picture: what can you do here, and what do I want you to do?</blockquote><button type="button" class="b2" data-copy="ask-s">Copy the sentence</button><p class="k">SHA-256 8fa792e0cf03...</p></div></div></section><section aria-labelledby="mail"><h3 id="mail">C. Is your Claude in your Gmail?</h3><p>One worry only, by account B, and only for Claude with the Gmail connector. Played with made-up people. Not tried in the real app.</p>
+-<div class="two"><div class="im"><img src="claude-in-gmail-v2.png" alt="C. Is your Claude in your Gmail?: the picture. Its words are in the file." draggable="true" width="1080"></div>
++<div class="two"><div class="im"><img src="claude-in-gmail-v2.png" alt="C. Is your Claude in your Gmail?: the picture. Its words are in the file." draggable="true" width="1080"><span class="tip" aria-hidden="true">Click to copy</span></div>
+ <div><button type="button" class="b" data-photo="claude-in-gmail-v2.png">Copy the picture</button><a class="b2" href="claude-in-gmail-v2.png" download>Save the file</a>
+ <p class="k">Copy, then paste it in a <b>new</b> chat: quick, and only the front arrives. The front alone has all the steps. The saved file keeps what is inside too: put it in with the + of the app. Dragging it from this page into another one may not work: the browser can hand over the address, and not the picture.</p>
+ <p><b>Say with it:</b></p><blockquote id="mail-s">Show me what you could do in my day. Then ask me what I don’t want.</blockquote><button type="button" class="b2" data-copy="mail-s">Copy the sentence</button><p class="k">SHA-256 b83eba024d6a...</p></div></div></section>
+@@ -83,7 +83,12 @@
+ const $=i=>document.getElementById(i),said=t=>{$('said').textContent=t}
+ async function copy(t){try{await navigator.clipboard.writeText(t);said('Copied.')}catch{said('Your browser did not let us copy. Please select the words and copy them.')}}
+ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy($(b.dataset.copy).textContent)))
+-document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':fetch(b.dataset.photo).then(r=>r.blob())})]);said('Copied. Now paste it in a new chat.')}catch{said('Your browser did not let us copy the picture. Save it, and drop the file.')}}))
++async function photo(src){const im=document.querySelector('.im:has(img[src="'+src+'"])'),tip=im?.querySelector('.tip');let ok=true
++ try{await navigator.clipboard.write([new ClipboardItem({'image/png':fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()})})])}catch{ok=false}
++ said(ok?'Copied. Now paste it in a new chat.':'Your browser did not let us copy the picture. Save it, and drop the file.')
++ if(tip){clearTimeout(im.t);im.classList.toggle('ok',ok);tip.textContent=ok?'✓ Copied. Paste it in a new chat':'Not copied. Press Save the file';im.t=setTimeout(()=>{im.classList.remove('ok');tip.textContent='Click to copy'},4000)}}
++document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>photo(b.dataset.photo)))
++document.querySelectorAll('.im img').forEach(i=>i.addEventListener('click',()=>photo(i.getAttribute('src'))))
+ const sheet=()=>['# A try of a RiskMandate picture','','- Written: '+new Date().toISOString().slice(0,16)+'Z','- Picture: '+$('pic').value+[' (823fee2b1514)',' (8fa792e0cf03)',' (b83eba024d6a)'][$('pic').selectedIndex],'- Agent or app: '+$('app').value,'- On: '+$('dev').value,'- It went in: '+$('how').value,'- How far: '+$('far').value,'','## In my own words','',$('got').value,'','## Files','',...(F.length?F.map(f=>'- '+f.name):['none']),'','## The debrief of the agent','',$('out').value,''].join('\n')
+ $('all').addEventListener('click',()=>copy(sheet()))
+ let F=[]
