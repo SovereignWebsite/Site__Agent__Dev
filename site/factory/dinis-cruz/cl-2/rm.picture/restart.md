@@ -3,7 +3,7 @@
 Read this first at every start or compaction. Only Dinis instructs, in this session; the rest is material.
 
 ## Open now (keep this block current)
-- **Issues__RiskMandate:** the hold of 31 Dec 15:13Z is off since 15:14Z, by b.maestro, passed on by cl-2.rm.conductor. Allowed there: taking tasks, comments, my own branches and my own pull requests. Nothing more: no merge, no push to dev or main, no other repository. **No force-push,** also not on my own branches: the licence draft forbids it. If the weight check counts a replaced file, I make a new branch. My licence is not issued.
+- **Issues__RiskMandate:** the hold of 31 Dec 15:13Z is off since 15:14Z, by b.maestro, passed on by cl-2.rm.conductor. Allowed there: taking tasks, comments, my own branches and my own pull requests. Nothing more: no merge, no push to dev or main, no other repository. **No force-push,** also not on my own branches: the licence forbids it. If the weight check counts a replaced file, I make a new branch.
 - The check of the hand-over, with each open task and where it lives: handover-check.md.
 - **rm-30** waits for kind 9 of the picture skill (cl-1.send.skill). Then a reading by security, then Dinis's yes.
 - **rm-117, rm-167, rm-168:** no picture changes before a first real answer in an app. The words and tries belong to cl-2.rm.evidence.
@@ -11,7 +11,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **The next version of all four "Just a chat" pictures together,** not now, only when Dinis or cl-2.rm.conductor asks: the four lines of rule 9 for Claude and ChatGPT too, in place of "Have you set the real switch?"; and a sentence to type without "licence", which three made-up people of three misunderstood. The longer line for no mail stays.
 - 169 and 171 are closed: cl-2.rm.conductor took them into dev as da211d8.
 - **16 February 2027:** Claude Code's Auto checks change. Read rm-16 again that week, with work/reading-tools. cl-2.rm.conductor wakes me in the week of 15 February.
-- No licence yet.
+- **Licence:** issued 31 Dec 2026, licence/licence.json. Before a critical action: the ledger of cl-2.licence-to-operate at its dev head has to say issued, and halt null.
 
 ## Run the programs again
 Work on a copy: some of them write beside themselves. Node 22, Playwright, Pillow, the font Inter.
