@@ -3,6 +3,7 @@
 - **The page:** [Pick a picture. Give it to your AI.](pictures.html) Copy a picture, paste it in a new chat, and say the words beside it.
 - **Two new ones:** one for a single job, and one for Claude in Gmail. Beside each picture stands how far we tried it.
 - **Just a chat** leads to its own pages, because the real switch comes first there.
+- **The interview** "takes a while". Our pages said ten minutes, and its list is longer than that.
 - **At the end:** a question to paste, so that you can read what you agreed.
 
 **Counting:** when you take one of the two new pictures, that is counted too. The [privacy page](privacy.html) says so.
