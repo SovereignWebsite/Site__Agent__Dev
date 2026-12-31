@@ -19,7 +19,9 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - **Security said yes to c7bb3214** (1.41.35 without One job), 31 Dec 15:06Z, Site__Agent__Security cl-1/semgrep/now.md. The three releases wait for Dinis and my licence.
 - **Taken over** is written, and cl-1.rm.site is archived (cl-2.rm.conductor, 15:11Z).
-- **My licence draft** (Site__Agent__Licence-to-Operate 8f829be, not issued) says that cl-2.rm.conductor pushes riskmandate.ai, and I never do. My start prompt and the messages say that I release. Asked on 31 Dec; until it is settled I push nothing there.
+- **Settled, 31 Dec 15:20Z:** cl-2.rm.conductor pushes riskmandate.ai, and Dinis's yes for it stands in that session. I make and hand in. I push riskmandate-try and abp.sgit.ai, after licence, security and Dinis's yes here.
+- **The second set of the three releases**, with mail links: 9b950d36, b5711141, 41cfe0a1, work/mail-links/. The first set stays.
+- **Next:** contact.html: the form gives way to the mail address, no promise of who or how fast. Look at early access too.
 - **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence is still to come, and names drafts/rm.site.
 - **At midnight UTC:** what is not live is made again, all, with the new date.
 

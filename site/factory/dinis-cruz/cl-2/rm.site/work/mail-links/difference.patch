@@ -1,0 +1,119 @@
+##### 1.41.33: from 5126f4640d85affc0f4acb69bfd574ba494c5e21 to 9b950d36d9c9840be7154ea1af04baa38ebc071d
+diff --git a/scripts/site/build-reviewer-pages.mjs b/scripts/site/build-reviewer-pages.mjs
+index e2e6c8b6..8ad657ac 100644
+--- a/scripts/site/build-reviewer-pages.mjs
++++ b/scripts/site/build-reviewer-pages.mjs
+@@ -123 +123 @@ function reviewerPage(p) {
+-           : `<a class="btn btn-green" href="contact.html">Talk to us</a>`}
++           : `<a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>`}
+@@ -218 +218 @@ function indexPage() {
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/abp-reviewed.html b/site/abp-reviewed.html
+index 5b68bcbc..d34f47e1 100644
+--- a/site/abp-reviewed.html
++++ b/site/abp-reviewed.html
+@@ -228 +228 @@ rm-menu{display:contents}
+-            <span class="rw-who"><b>You</b>, on <a href="contact.html">the contact page</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
++            <span class="rw-who"><b>You</b> &middot; by mail to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
+@@ -357 +357 @@ rm-menu{display:contents}
+-        <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++        <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/reviewer-dinis-cruz.html b/site/reviewer-dinis-cruz.html
+index 30a83e0c..c47c94ba 100644
+--- a/site/reviewer-dinis-cruz.html
++++ b/site/reviewer-dinis-cruz.html
+@@ -310 +310 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-green" href="contact.html">Talk to us</a>
++      <a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/reviewers.html b/site/reviewers.html
+index d8a089b6..b7e37f19 100644
+--- a/site/reviewers.html
++++ b/site/reviewers.html
+@@ -311 +311 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+##### 1.41.34: from a5133ae47de0586e2554640223c7bf9d3f89605e to b571114121e816980881cad0d90c44ecc5f97cb3
+diff --git a/scripts/site/build-reviewer-pages.mjs b/scripts/site/build-reviewer-pages.mjs
+index e2e6c8b6..8ad657ac 100644
+--- a/scripts/site/build-reviewer-pages.mjs
++++ b/scripts/site/build-reviewer-pages.mjs
+@@ -123 +123 @@ function reviewerPage(p) {
+-           : `<a class="btn btn-green" href="contact.html">Talk to us</a>`}
++           : `<a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>`}
+@@ -218 +218 @@ function indexPage() {
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/abp-reviewed.html b/site/abp-reviewed.html
+index 9b5f4e0f..70525933 100644
+--- a/site/abp-reviewed.html
++++ b/site/abp-reviewed.html
+@@ -228 +228 @@ rm-menu{display:contents}
+-            <span class="rw-who"><b>You</b>, on <a href="contact.html">the contact page</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
++            <span class="rw-who"><b>You</b> &middot; by mail to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
+@@ -357 +357 @@ rm-menu{display:contents}
+-        <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++        <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/reviewer-dinis-cruz.html b/site/reviewer-dinis-cruz.html
+index 2abaf0f4..2a8a51c1 100644
+--- a/site/reviewer-dinis-cruz.html
++++ b/site/reviewer-dinis-cruz.html
+@@ -310 +310 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-green" href="contact.html">Talk to us</a>
++      <a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/reviewers.html b/site/reviewers.html
+index d6ce0f05..b430625b 100644
+--- a/site/reviewers.html
++++ b/site/reviewers.html
+@@ -311 +311 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+##### 1.41.35: from c7bb3214e0a9cb56fdc8b3a133e90c8a85ddf72f to 41cfe0a153d04b5f737960c95affc6c364b2734b
+diff --git a/scripts/site/build-pictures.mjs b/scripts/site/build-pictures.mjs
+index 920224f5..f1a75ff8 100644
+--- a/scripts/site/build-pictures.mjs
++++ b/scripts/site/build-pictures.mjs
+@@ -85 +85 @@ function page() {
+-  const hdr = abs(chrome.match(/<header class="top">.*?<\/header>/s)[0]), foot = abs(chrome.match(/<footer class="foot">.*?<\/footer>/s)[0]);
++  const hdr = abs(chrome.match(/<header class="top">.*?<\/header>/s)[0]), foot = abs(chrome.match(/<footer class="foot">.*?<\/footer>/s)[0]).replace('href="/contact.html">Contact<', 'href="mailto:agent@riskmandate.ai">Contact<');
+diff --git a/scripts/site/build-reviewer-pages.mjs b/scripts/site/build-reviewer-pages.mjs
+index e2e6c8b6..8ad657ac 100644
+--- a/scripts/site/build-reviewer-pages.mjs
++++ b/scripts/site/build-reviewer-pages.mjs
+@@ -123 +123 @@ function reviewerPage(p) {
+-           : `<a class="btn btn-green" href="contact.html">Talk to us</a>`}
++           : `<a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>`}
+@@ -218 +218 @@ function indexPage() {
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/abp-reviewed.html b/site/abp-reviewed.html
+index be46ffd8..71b3b985 100644
+--- a/site/abp-reviewed.html
++++ b/site/abp-reviewed.html
+@@ -228 +228 @@ rm-menu{display:contents}
+-            <span class="rw-who"><b>You</b>, on <a href="contact.html">the contact page</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
++            <span class="rw-who"><b>You</b> &middot; by mail to <a href="mailto:agent@riskmandate.ai">agent@riskmandate.ai</a> &middot; <a href="reviewers.html">choose the reviewer</a></span>
+@@ -357 +357 @@ rm-menu{display:contents}
+-        <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++        <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/pictures.html b/site/pictures.html
+index 4f943374..e1c91273 100644
+--- a/site/pictures.html
++++ b/site/pictures.html
+@@ -397 +397 @@ table.lv td a{color:var(--green)}
+-    <span class="footsite"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/newsroom.html">From the newsroom</a> · <a href="https://www.linkedin.com/company/riskmandate/" target="_blank" rel="noopener">RiskMandate on LinkedIn</a></span>
++    <span class="footsite"><a href="/about.html">About</a> · <a href="mailto:agent@riskmandate.ai">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/newsroom.html">From the newsroom</a> · <a href="https://www.linkedin.com/company/riskmandate/" target="_blank" rel="noopener">RiskMandate on LinkedIn</a></span>
+diff --git a/site/reviewer-dinis-cruz.html b/site/reviewer-dinis-cruz.html
+index f99632b9..a9c0e41a 100644
+--- a/site/reviewer-dinis-cruz.html
++++ b/site/reviewer-dinis-cruz.html
+@@ -310 +310 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-green" href="contact.html">Talk to us</a>
++      <a class="btn btn-green" href="mailto:agent@riskmandate.ai">Talk to us</a>
+diff --git a/site/reviewers.html b/site/reviewers.html
+index b2fc0a79..d6cee3bb 100644
+--- a/site/reviewers.html
++++ b/site/reviewers.html
+@@ -311 +311 @@ table.lv td a{color:var(--green)}
+-      <a class="btn btn-ghost" href="contact.html">Talk to us</a>
++      <a class="btn btn-ghost" href="mailto:agent@riskmandate.ai">Talk to us</a>
