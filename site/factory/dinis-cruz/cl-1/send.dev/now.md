@@ -486,3 +486,5 @@
 - 2026-12-30 23:21 UTC: security yes on send-270-cards; small point done: ea834cc2a (signing required). Ready to join.
 - 2026-12-30 23:21 UTC: security yes on send-270-cards ea834cc2a.
 - 2026-12-31 10:55 UTC: #977 is mine (Dinis's yes relayed by the conductor, event 3578b43f). Viewer v0.2.0 fetched, five files match files.json. Plan: plans/send-977-see-inside.md; worktree l977 on send-274-join 7f5b17462.
+- 2026-12-31 11:11 UTC: #977 built in l977 (uncommitted): /tools/see-inside/ with the vendored viewer v0.2.0, Open it to /open/ and the photo tool via photo-in.js nouns 'look'/'look-photo', under Tools, PT (whole page), preview from a real screenshot, chat-licence step 2 links to it; test_see_inside 4/4, gate passed; wider suites running.
+- 2026-12-31 11:48 UTC: #977 pushed: send-977-inside 7504cce9f (l977, on send-274-join 7f5b17462); green (gate, see_inside 4, tools 48, lang 37, photo 79, open 31, home 103, speed 12). With security; told the conductor.

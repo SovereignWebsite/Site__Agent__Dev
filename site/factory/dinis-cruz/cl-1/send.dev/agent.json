@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-270-cards c75f33b9d with the conductor and security; #977 waits for Dinis's yes to the drawing",
-  "updated": "2026-12-30 23:17 UTC",
+  "state": "#977 send-977-inside 7504cce9f with security; send-270-cards ready to join",
+  "updated": "2026-12-31 11:48 UTC",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
