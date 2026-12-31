@@ -11,6 +11,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **1.41.35 has two versions:** a75994a3, and c7bb3214 without One job (work/pictures-without-one-job/). Dinis chooses. The four releases after it are made on both; the README there has all the trees. cl-2.rm.conductor proposes that boundary waits, and goes out together with the vaults.
 - **1.41.36 (rm-166):** ready, work/rm-166/, tree fd67fe8e on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
 - **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
+- **Attached with push, 31 Dec 17:39Z:** Site__Tool__RiskMandate-Try. Nothing pushed.
+- **Refused, 31 Dec 17:39Z:** SGit-AI/SGit-AI__Website__ABP: "you need push access to sgit-ai/sgit-ai__website__abp for Claude to make changes there". Dinis gives the push right, nobody goes round it.
 - **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
 - **rm-165:** /coding is ready, work/coding/, tree 953fe19e on the release for contrast.
 - **Gemini and Copilot:** ready as 1.41.39, work/gemini-copilot/, tree 15bedea0 on /coding without One job (33ab6155). Boundary after it is b4524ce9 (1.41.40). If Dinis keeps One job, both are made again.
