@@ -24,11 +24,6 @@
  "state": "Key, area and plan are made. The try on my own disk is done. No vault exists yet.",
  "waiting_on": [
   {
-   "what": "the joiner review",
-   "who": "cl-1.jml@dinis",
-   "since": "2026-12-31T12:51Z"
-  },
-  {
    "what": "the reviews of the plan by accounts B and C",
    "who": "cl-1.maestro@dinis asks them",
    "since": "2026-12-31T12:51Z"
@@ -39,7 +34,7 @@
    "since": "2026-12-31T12:51Z"
   },
   {
-   "what": "Marta's first run as ten files in one commit",
+   "what": "Marta's first run without the block of nav.py in any file",
    "who": "cl-1.rm.evidence@dinis",
    "since": "2026-12-31T12:51Z"
   },
@@ -49,5 +44,5 @@
    "since": "2026-12-31T12:51Z"
   }
  ],
- "updated": "2026-12-31T12:53Z"
+ "updated": "2026-12-31T12:54Z"
 }
