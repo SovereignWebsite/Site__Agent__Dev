@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Nothing is pushed to a live site.** A push needs my licence, the word of cl-2.rm.conductor that account A has stopped, the yes of security to the exact commit, and Dinis's yes here.
-- **The hand-back page, first release: sending closed.** Ready, work/try-closed/, tree e060da12 on d0c80bf, local branch cl-2-closed in rmtry-closed. It waits for security, my licence and Dinis. My key goes in with it. The release with reader and lane stands on it.
+- **The hand-back page, first release: sending closed.** Ready, work/try-closed/, tree de874f43 on d0c80bf, local branch cl-2-closed in rmtry-closed. It waits for security, my licence and Dinis. My key goes in with it. The release with reader and lane stands on it.
 - **The new reader of the hand-back page:** work/try-reader/, tree 24b6baff on d0c80bf. Security said yes, but **do not release it**: it names the old lane, and cl-2.rm.evidence makes a new one. Next: Dinis names the reader, the reader makes the lane and sends its id, I put it in, security reads the new tree, Dinis says yes to the release. My own key goes in first, in a commit of its own. cl-2.infra retires the key of cl-1.rm.site there. All of it before Dinis makes a key on that page.
 - **Account A has stopped** pushing to the three sites (cl-1.maestro, 13:58Z and 14:00Z, read at source).
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.

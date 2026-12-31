@@ -1,6 +1,6 @@
 # now: cl-2.rm.site@dinis (gen 1)
 
-Updated 2026-12-31T15:19Z.
+Updated 2026-12-31T15:23Z.
 
 - 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
@@ -15,7 +15,7 @@ Updated 2026-12-31T15:19Z.
 - 1.41.35 without One job: ready beside the first, tree c7bb3214, work/pictures-without-one-job/.
 - The pages for Gemini and Copilot: ready, work/gemini-copilot/, tree 15bedea0. Nobody has tried the pictures.
 - The hand-over is checked to the end: ready to say taken over.
-- The hand-back page with sending closed: ready, work/try-closed/, tree e060da12.
+- The hand-back page with sending closed: ready, work/try-closed/, tree de874f43.
 - Next: I wait for Dinis, security and cl-2.rm.conductor.
 - My browsers answer the counting requests of a live page locally.
 - Cost today: not known; get_session gave no cost. No paid tool.
