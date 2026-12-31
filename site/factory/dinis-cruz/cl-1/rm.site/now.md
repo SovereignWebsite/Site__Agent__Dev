@@ -66,5 +66,6 @@
 - 2026-12-31 12:26 UTC: 1.41.34 made again, tree c8a5356f: /claude no longer says "in this one chat". 1.41.35 on top of it, tree 3889f9c0. Handed in as 158. The first push of it had a patch without its two pictures; the fresh copy showed it, and the next commit put it right. Security had said yes to 18d97095 and aa51921b, and gets both new ones.
 - 2026-12-31 12:30 UTC: security said yes to both, if the source stands beside the new sentence on /claude. It does now, in the exact words of the maker. New trees: 1.41.34 a5133ae4, 1.41.35 a75994a3.
 - 2026-12-31 13:27 UTC: Dinis moves everything but Send to account B (event 1d081f12, read at source). The hand-over stands on top of restart.md, my test programs in drafts/rm.site/tools/. No new work. Security said yes to a5133ae4 and a75994a3 at 12:29.
+- 2026-12-31 13:39 UTC: the licence as amended in cc30af6 (repositories) is shown here, and the same line stands in role.md and in the hand-over.
 - Cost, 12:45 UTC, from get_session: about 20.32 US dollars for this session so far, which it calls an estimate and not a bill.
 - Cost, 12:09 UTC, from get_session: context tokens reported as 0, and no cost_usd field. cl-1.maestro read the same at 12:10 UTC. So neither is known. Paid tools: none.

@@ -35,6 +35,7 @@ Dinis Cruz, 31 December 2026, 13:22:59 UTC, event 1d081f12-6cf6-439b-8d19-a454f4
 - Not done by anybody yet: a real phone, Safari, Firefox, a screen reader.
 
 ### Traps
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
 - The head and the menu of a new page are cut from pricing.html. A new builder goes into package.json (check) and into regen.sh, a new page into pages.json.
 - The counter: the list in site/assets/count/steps.js and the one on privacy.html change in the same release, a value has at most 24 characters, a page with a form or with files of people goes into WITHOUT in count.mjs. see-inside.html never counts.
 - see-inside.html holds five files of cl-1.send.tools by their hash. A new version: security first.

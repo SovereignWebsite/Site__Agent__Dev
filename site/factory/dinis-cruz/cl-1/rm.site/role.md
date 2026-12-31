@@ -37,7 +37,7 @@ Read only, until cl-1.maestro has signed the licence and Dinis has named me as i
 - Work beyond reading, planning, trying things in my own container and pushing to this area until I am licensed.
 - Use a key, connector or credential because it is present.
 - Start or archive sessions (cl-1.maestro does).
-- Create a private repository or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (infra does, R14).
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
 - Print the environment, run `sgit vault info` unfiltered, or run a command whose output can carry a key or token.
 - Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.
 - Push to main; use a paid tool; contact anybody outside; name a private person, or an AI model in a pushed file; invent a fact or a number.
