@@ -27,13 +27,18 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Licensed; the gate is tested, both programs are read twice. Waiting for Dinis's yes to the access. Plan version 19. No vault made, nothing sent to a vault server.",
+ "state": "Licensed; the gate is tested, both programs and the first two runs are read. Waiting for Dinis's yes. Plan version 21. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
-   "what": "a yes to the use of the access, for the one public vault only",
+   "what": "one yes that names each part: the use of the access for this one vault, the front page, Lena e02b48e0 and Omar 73315472",
    "who": "Dinis",
-   "since": "2026-12-31T13:53Z"
+   "since": "2026-12-31T13:53Z, in this wider form since 2026-12-31T21:20Z"
+  },
+  {
+   "what": "the five words of the sealed test text, before the first run goes in",
+   "who": "b.maestro",
+   "since": "2026-12-31T21:20Z"
   }
  ],
- "updated": "2026-12-31T20:46Z"
+ "updated": "2026-12-31T21:20Z"
 }

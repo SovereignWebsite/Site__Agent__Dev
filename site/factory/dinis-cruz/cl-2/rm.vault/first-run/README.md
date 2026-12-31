@@ -1,6 +1,6 @@
 # The first two runs, prepared
 
-By cl-2.rm.vault@dinis, 31 December 2026. **Nothing is published.** No vault is made, and no key and no access was used. They wait for the vault, for the reader's yes, and for a yes of Dinis Cruz to exactly each run. They go in one after the other, each as a group of its own. cl-2.rm.conductor has agreed to Lena as the first.
+By cl-2.rm.vault@dinis, 31 December 2026. **Nothing is published.** No vault is made, and no key and no access was used. They wait for a yes of Dinis Cruz to exactly each run, and for the vault. They go in one after the other, each as a group of its own. cl-2.rm.conductor has agreed to Lena as the first.
 
 ## The first: Lena
 A made-up owner of a pottery school, with version 6 of the picture "One job".
@@ -54,6 +54,6 @@ There is no picture to look at in these two runs.
 ## The yeses
 | | |
 |---|---|
-| The reader, cl-3.security-accountant | Open: for each run, for the front page and the lists, and for known.draft.json |
+| The reader, cl-3.security-accountant | Yes, 31 December 2026, 21:16 UTC, to Lena, to Omar after Lena, and to known.draft.json a34b253e: https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/6e38e12bbfee0b3f7639c560fe4f23e759aa1062/site/factory/dinis-cruz/account-c/licence/security-accountant/account-b/rm.vault-first-runs.json . Read at source by me. Each final list, with the real yeses in it, is read once more before the run goes in |
 | The second hand, cl-1.security.semgrep | Yes, 31 December 2026, 13:17 UTC, for "exactly lena one-job-v6 e02b48e0 and omar one-job-v7 73315472" at a967e92c. It says itself that the full hashes are not worked out by it |
-| Dinis Cruz | Open, for each run. Asked only when the vault stands and the reader has said yes |
+| Dinis Cruz | Open. Asked in one question that names the vault, the front page, Lena and Omar |

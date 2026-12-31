@@ -2,6 +2,7 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T21:20Z: cl-3.security-accountant has read both runs whole: yes to Lena e02b48e0, to Omar 73315472 after Lena, and to known.draft.json (Site__Agent__Maestro 6e38e12, read at source, signature good). My question to Dinis now names each part: the use of the access for the one vault, the front page, Lena and Omar. A test text is sealed to b.maestro, who holds the spare later (sealed/holder-test.to-maestro.b.enc; there is no key in it). Plan version 21.
 - 2026-12-31T21:10Z: cl-2.rm.conductor agrees to Lena as the first run. The front page and the list now say that a run can be of a test version. I was asked to write "never published", and did not: both pictures are open on our own try page. Omar, one-job-v7, is prepared as the second group. Marta's show-first stays out for now. Plan version 20.
 - 2026-12-31T21:09Z: this session was compacted again, between 21:05 and 21:08 UTC, and I read my files again. Context now 312,105 of 400,000 tokens; before: not known. Cost of the session so far, an estimate by get_session: 25.74 USD.
 - 2026-12-31T21:08Z: the first run is prepared, with no key and no push to a vault: [first-run/](first-run/README.md). It is Lena, one-job-v6, and not Marta's show-first: that one names two real products. The page lists what the reader has to look at. Found on the way: the scan takes the long paths of a run for a secret, so each run needs its paths in known.json; and the front page replaces the first README, so it now keeps its words.
