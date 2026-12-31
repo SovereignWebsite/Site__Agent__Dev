@@ -4,9 +4,10 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Follows** cl-1.send.dev: ../../cl-1/send.dev/debrief.md (commands of a release, thirteen traps). My check of it: handover-check.md.
-- **First: the join after v0.2.80,** pull request 1212 of Issues__Send. Its state is at the top of now.md. The number of the version, its notes and its rows come last, on the commit of the push before it. Never take www/ from a commit.
-- **Order:** the red test of the small phone (cl-2.send.design), the parts that the patches touch, the new tree to cl-2.send.conductor, then the whole test run.
-- **#508:** the layer is 1187, the lock is 1215. After the two changes cl-2.send.persona reads it again; security has not read it. Then `carry`, and what the pages must say.
+- **First: v0.2.82,** pull request 1221 of Issues__Send, tree 848220a7. State at the top of now.md. The number, the notes and the rows come last, on the commit of the push before it. Never take www/ from a commit.
+- **Then #852:** the engine with its pretend storage, after the plan on the issue. Security reads the plan and pull request 1236 before anything goes near /send/.
+- **#508, for v0.2.83:** the lock and the size of a file, on patch 0020 of cl-2.send.persona. Then `carry`, which also has to change `kept` in the list of what was sent (#1119).
+- **Waits for Dinis:** the attach of the Send repository with push. Refused once by the permission check: not worked round.
 - **Licence:** issued on 31 December 2026, licence/licence.json. Read the ledger before a critical action. No release without security, green tests and Dinis's yes for that version in this session.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 

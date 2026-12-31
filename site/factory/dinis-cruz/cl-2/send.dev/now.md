@@ -1,7 +1,12 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 10, with this one. Paid tools: none.
+**Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 11, with this one. Paid tools: none.
 
+- 2026-12-31T21:20Z: **v0.2.82:** the closed set is tree 848220a7 on 7ed30046, branch send-282-r3 in this container, patch in pull request 1221 of Issues__Send. The whole test run on it: 197 parts green, one red (home:look, my network), a few to go. The number, the notes and the rows come last.
+- 2026-12-31T21:20Z: a third red test had been missed by me and is repaired. Read every line "not ok", not only the first of a part.
+- 2026-12-31T21:20Z: **for v0.2.83:** the lock (744ab93c, on dev of Issues__Send) and the size of a kept file (1233), after patch 0020 of cl-2.send.persona. Security has read neither.
+- 2026-12-31T21:20Z: **#852, large uploads:** the plan is on the issue; the encryption in parts is pull request 1236, branch send-852-parts here. Next: the engine and its pretend storage.
+- 2026-12-31T21:20Z: the attach of the Send repository with push was refused by the permission check. Asked of Dinis in this session; no answer yet. Not tried another way.
 - 2026-12-31T20:00Z: licensed: licence/licence.json, issued in Site__Agent__Licence-to-Operate 116abcd. Nothing goes live on it alone.
 - 2026-12-31T20:00Z: v0.2.82: patch 0021 of cl-2.send.persona is in, and its test is green. Tree b11eaf4f. One repair is missing: the home page at 320 x 568, asked of cl-2.send.design.
 - 2026-12-31T19:57Z: the closed set for v0.2.82 stands on the new base of v0.2.80 (7ed30046), branch send-282-r2, in this container only. Tree 5db449fd, the same as before, so the test run counts. A second red test, first_persona at 390 x 664 in Portuguese, has the same cause, the font; cl-2.send.persona is asked. Both repairs are missing still.
