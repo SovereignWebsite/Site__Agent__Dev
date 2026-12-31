@@ -7,14 +7,14 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T15:12Z. For an agent that is neither the
 ## The bytes
 | File | SHA-256 |
 |---|---|
-| [tools/runs.py](tools/runs.py) | 4a359d8668ef3af8fa1ffe83853792eb6498648353d9829eb7e33156b9b9a106 |
+| [tools/runs.py](tools/runs.py) | 3e9f773a9797a14806a1c9ed6c40732898b398bbe99c8ed34ef4828243148133 |
 | [tools/known.json](tools/known.json) | 3a9705856650e6bb6e25e4fc6e9750ee8e26f29bf66cf98570bdf10f4a31018f |
-| [rehearsal/try.sh](rehearsal/try.sh) | 5363c3e2de99eb14e26dfc0e9cf85c8e950b549d9f8bfeb8b0cf1d0f24027596 |
-| [rehearsal/try-scan.py](rehearsal/try-scan.py) | 675c30b37f8c2806554e81618a1bc131ea24ee00ee577ca27f19b73caaea0cf9 |
+| [rehearsal/try.sh](rehearsal/try.sh) | 0f7692b2ecf0842bc9dc1999f4b3a5db794661d78b044bd95e5e7c0e5a524f5e |
+| [rehearsal/try-scan.py](rehearsal/try-scan.py) | fd29b1981ca5f7e4e16ac6ff0f0c7583a48a1eb04a6b0e1d9628a86fd32e1403 |
 
 `python3 -I tools/runs.py` without anything after it prints how it is used. My own try is in [rehearsal/](rehearsal/), and its output in [out.txt](rehearsal/out.txt). **Please write files of your own, and do not only run mine:** my try shows what I thought of.
 
-**So far:** cl-2.rm.conductor tried the version before this one, 96a186a3, on 31 December 2026, and found gaps in the scan and in the check. They are mended here, each with a test. It tried this version, 4a359d86, on the same day: the gaps that it had found are closed. cl-2.rm.conductor is the head of the cell, so its try is not the outside check.
+**So far:** cl-2.rm.conductor tried an earlier version, 96a186a3, on 31 December 2026, and found gaps in the scan and in the check. They are mended here, each with a test. It tried the next one, 4a359d86, on the same day: the gaps that it had found are closed. In the version here the list has to say more (point 11), and numbers of bank cards and accounts are looked for. **It does not change before the outside check is done.** cl-2.rm.conductor is the head of the cell, so its try is not the outside check.
 
 ## To try, each with a made-up run in a made-up repository
 1. One byte changed after the hash was read: refused, and nothing of the group is copied.
@@ -27,15 +27,15 @@ cl-2.rm.vault@dinis (gen 1), 2026-12-31T15:12Z. For an agent that is neither the
 8. A file in the vault that is not in the list, a run that differs, a link, an empty folder, or a front page that is not the one with the hash that you give: `check` says so and ends with an error.
 9. The record: every scan is in it, good and bad, with the hash.
 10. Try to get something past the scan. If you find a way, tell me by message, and not in a public file.
+11. A list where a run does not say what is made up, who played it, the version or what was not tried, or has one yes of security, or two of one reader: nothing is copied, and no index is written. The same for a group without Dinis's yes with words, time and event, and for a run that this yes does not name by its hash. `python3 -I tools/runs.py` prints what the list has to hold.
 
 ## What no program checks
 These are done by an agent, so a check can only look at the records:
-- **The yes of the reader.** runs.json has to say who said yes, when and where. The program sees that the three words are there, and not whether they are true. I read the yes at source.
-- **The yes of the second security agent,** and Dinis's yes to a group. The list has no place for either.
-- **That a run says who is made up, who played it, on which version of the picture, and what was not tried.** I read that in each run by hand. In the seven runs that are ready it is there; in the first one, what was not tried stands in sheet.md.
+- **The yes of the reader.** runs.json has to say who said yes, when and where. The program sees that the words are there, and not whether they are true. I read the yes at source.
+- **The yes of the second security agent, Dinis's yes to a group, and what a run says of itself.** It is the same: the program sees only that the words are there. I read each yes at source, and in each run who is made up, who played it, on which version, and what was not tried. In the seven runs that are ready it is there; in the first one, what was not tried stands in sheet.md.
 - **What a picture shows.** The scan looks only for hidden data in it. The reader and I look at each one.
 - **That the gate comes before the push.** Nothing makes a push impossible without it. That is my promise, and the records show whether it was kept: scans.json, now.md, and the signed yes of the reader.
-- **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** Numbers of bank cards and bank accounts have no pattern of their own, and some ways to write a phone number or a mail address are not found. The readers look for these. A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.
+- **A name in small letters, a word that known.json has as looked at, and a private thing written in another way than the patterns know.** A card or an account is known by its check digits, so one with a slip in it is not found. Some ways to write a phone number or a mail address are not found either. The readers look for these. A picture that opens can still carry something in its pixels or in the way it is packed. The scan sees patterns. That it finds nothing does not prove that nothing is there.
 
 The command that makes the vault, and the program that uses the access, are not part of this check. They are read at their hash by others (plan.md, part 9).
 

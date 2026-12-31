@@ -20,10 +20,10 @@ in: ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57
 in: bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
 2 taken in
 ok    both in, from the commit and not from the changed working copy
-index of 2 runs. The two files to be read: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d
+index of 2 runs. The two files to be read: ba5caf846102dab8b2ef5edde669330612f4b8db668d81e5e51998b933572b76
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
-the front page: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d, compared with nothing: give the hash that was read
+the front page: ba5caf846102dab8b2ef5edde669330612f4b8db668d81e5e51998b933572b76, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    check before the push
 ok    the record has every scan, good and bad
@@ -33,7 +33,7 @@ read key form: sgit_public_read_... (made up)
 ok    a stranger clones with the reading key
 the same   ada/2026-12-31__a  73f872eb1c5ed0d4442e7bc1be983e0f36e5a05fef8e48f5442e52d57cd3e9bc
 the same   bo/2026-12-31__b  ca82a23745495df331839a674717476161c013b6a902ac635b9797c63bf4322a
-the front page: 3ea91f446c70cdf9df53458ebe0de5672c3e5629957f2d17682c1882a8e81e1d, compared with nothing: give the hash that was read
+the front page: ba5caf846102dab8b2ef5edde669330612f4b8db668d81e5e51998b933572b76, compared with nothing: give the hash that was read
 2 runs, 0 faults
 ok    and every run has its hash
 ok    the writing key is not in the stranger's clone
@@ -45,7 +45,7 @@ ok    the key is not readable in it
 ok    the holder opens it: the same key
 ok    a clone that writes, from the spare
 2 runs, 0 faults
-index of 1 runs. The two files to be read: 3cab3dce9244bcc8ff0ab481ff36f3fdd147ed1cfd8bec2ac712c2957dd5beb3
+index of 1 runs. The two files to be read: c35d782c9a56e8eedfc532a37fffa687bba5685c124958086b3deb297086d376
 ok    a run taken out
 ok    it is not in a new clone
 ok    every commit has a good signature (sgit check verify)
@@ -69,6 +69,8 @@ ok    a postal address: found
 ok    a sign that nobody sees: found 
 ok    an emoji that somebody has looked at, and other letters: let in 
 ok    a password, a comment, data in a link, an address of a network: found 
+ok    a card number, an account number: found 
+ok    other long numbers: let in 
 ok    the same words in a sentence: let in 
 ok    whole pictures: let in 
 ok    PNG part tEXt: refused 
@@ -95,4 +97,33 @@ ok    a link to nothing: found
 ok    an empty folder: found 
 ok    a file too many: found 
 ok    and all put back: right 
+ok    a whole list: taken in, and an index 
+ok    one run of two does not say who, or says nothing there: no copy, no index 
+ok    one run of two does not say tried, or says nothing there: no copy, no index 
+ok    one run of two does not say line, or says nothing there: no copy, no index 
+ok    one run of two does not say made_up, or says nothing there: no copy, no index 
+ok    one run of two does not say played_by, or says nothing there: no copy, no index 
+ok    one run of two does not say version, or says nothing there: no copy, no index 
+ok    one run of two does not say not_tried, or says nothing there: no copy, no index 
+ok    one run of two does not say read_by, or says nothing there: no copy, no index 
+ok    one run of two does not say second_yes, or says nothing there: no copy, no index 
+ok    one run of two does not say source, or says nothing there: no copy, no index 
+ok    a yes of security without who: no copy, no index 
+ok    a yes of security without when: no copy, no index 
+ok    a yes of security without where: no copy, no index 
+ok    both yeses of one reader: no copy, no index 
+ok    a yes of the owner without who: no copy, no index 
+ok    a yes of the owner without words: no copy, no index 
+ok    a yes of the owner without when: no copy, no index 
+ok    a yes of the owner without event: no copy, no index 
+ok    a yes of the owner without where: no copy, no index 
+ok    a time or an event that is none: no copy, no index 
+ok    no groups at all: no copy, no index 
+ok    no yes of the owner: no copy, no index 
+ok    a run that the yes does not name: no copy, no index 
+ok    another hash than the one that the yes names: no copy, no index 
+ok    a yes that names a run too many: no copy, no index 
+ok    a run in two groups: no copy, no index 
+ok    a run that is gone and still there: no copy, no index 
+ok    a run that is gone, and named as gone: the rest is taken in 
 server log:       1 DELETE destroy 200 write=True;     10 GET list 200 write=False;      8 GET read 200 write=False;      2 GET read 404 write=False;     14 POST batch 200 write=False;      7 POST batch 200 write=True;      1 POST batch 403 write=False;

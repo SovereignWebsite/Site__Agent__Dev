@@ -14,16 +14,16 @@ HA=$(python3 -I "$TOOLS/runs.py" hash runs/a); HB=$(python3 -I "$TOOLS/runs.py" 
 echo '{"people":["Ada","Bo"],"words":["The","First","README","It","End","A","Date","Who","Tried","Hash","Picture"],"looked_at":[]}' > "$T/known.json"
 mk(){ python3 - "$1" "$C" "$HA" "$HB" <<'P'
 import json,sys
-o,c,a,b=sys.argv[1:]; y={"who":"made up","when":"2026-12-31T00:00:00Z","where":"nowhere"}
-r=lambda n,w,h,l:{"path":f"{w.lower()}/2026-12-31__{n}","hash":h,"who":w,"tried":n,"line":l,"source":{"repo":"x/made-up","commit":c,"path":f"runs/{n}"},"read_by":y}
-json.dump({"top":"# A made-up vault","bottom":"End.","runs":[r("a","Ada",a,"It worked"),r("b","Bo",b,"It failed")]},open(o,"w"),indent=1)
+o,c,a,b=sys.argv[1:]; y={"who":"made up","when":"2026-12-31T00:00:00Z","where":"nowhere"}; e={"words":"yes","event":"01234567-89ab-cdef-0123-456789abcdef"}
+r=lambda n,w,h,l:{"path":f"{w.lower()}/2026-12-31__{n}","hash":h,"who":w,"tried":n,"line":l,"source":{"repo":"x/made-up","commit":c,"path":f"runs/{n}"},"read_by":y,"second_yes":{**y,"who":"another"},"made_up":"all of it","played_by":"nobody","version":"none","not_tried":"all"}
+json.dump({"top":"# A made-up vault","bottom":"End.","groups":[{"runs":[a,b],"yes":{**y,**e}}],"runs":[r("a","Ada",a,"It worked"),r("b","Bo",b,"It failed")]},open(o,"w"),indent=1)
 P
 }
 mk "$T/runs.json"; python3 - "$T" <<'P'
-import json,sys; t=sys.argv[1]; d=json.load(open(t+"/runs.json")); d["runs"][1]["hash"]="0"*64; json.dump(d,open(t+"/wrong.json","w"))
+import json,sys; t=sys.argv[1]; d=json.load(open(t+"/runs.json")); d["runs"][1]["hash"]="0"*64; d["groups"][0]["runs"][1]="0"*64; json.dump(d,open(t+"/wrong.json","w"))
 P
 python3 - "$T" "$HL" <<'P'
-import json,sys; t,h=sys.argv[1:]; d=json.load(open(t+"/runs.json")); d["runs"][1].update(path="bo/2026-12-31__leak",hash=h); d["runs"][1]["source"]["path"]="runs/leak"; json.dump(d,open(t+"/leak.json","w"))
+import json,sys; t,h=sys.argv[1:]; d=json.load(open(t+"/runs.json")); d["runs"][1].update(path="bo/2026-12-31__leak",hash=h); d["groups"][0]["runs"][1]=h; d["runs"][1]["source"]["path"]="runs/leak"; json.dump(d,open(t+"/leak.json","w"))
 P
 V=$T/vault; W=$(git show "$C:first.md" | sha256sum | cut -d' ' -f1)
 bash "$TOOLS/make-vault.sh" "$V" "$PWD" "$C" first.md "$HA" >"$T/m0"; ok "a README with another hash: no vault is made" "$? $(ls "$V" 2>/dev/null | wc -l)" "1 0"
@@ -36,7 +36,7 @@ mkdir runs/odd runs/caps runs/link; for d in odd caps link; do printf '# Bo, mad
 for d in odd caps link; do python3 - "$T" "$CN" $d <<'P'
 import hashlib,json,os,sys; t,c,d=sys.argv[1:]; f=lambda b: hashlib.sha256(b).hexdigest(); p="runs/"+d
 h=f("".join(f"{f(open(p+'/'+n,'rb').read())}  {n}\n" for n in sorted(os.listdir(p),key=str.encode)).encode())
-j=json.load(open(t+"/runs.json")); j["runs"][1].update(path="bo/2026-12-31__"+d,hash=h); j["runs"][1]["source"].update(path=p,commit=c); json.dump(j,open(t+"/"+d+".json","w"))
+j=json.load(open(t+"/runs.json")); j["runs"][1].update(path="bo/2026-12-31__"+d,hash=h); j["groups"][0]["runs"][1]=h; j["runs"][1]["source"].update(path=p,commit=c); json.dump(j,open(t+"/"+d+".json","w"))
 P
 python3 -I "$TOOLS/runs.py" in "$T/$d.json" "$V" "$T/clones" "$T/known.json" "$T/names.json" >/dev/null 2>&1; ok "a run with an odd name, two names alike or a link ($d), its hash right: refused, and nothing was copied" "$? $(ls "$V" | wc -l)" "1 1"; done
 ok "it finds the mail address, the phone number, the session and the name" "$(grep -cE 'chat.md:(1 a mail|1 a phone|2 a name|3 a session)' "$T/l")" 4; ok "and shows none of the words" "$(cat "$T/l" "$T/record.json" | grep -ciE 'jane|7946|0123456789abc')" 0
@@ -63,7 +63,7 @@ cat hp | HOME=$T/holder sgit pki decrypt --fingerprint "$FP" -o opened spare.enc
 [ -f opened ] && { sgit clone - again < opened >"$T/o" 2>&1; ok "a clone that writes, from the spare" $? 0; python3 -I "$TOOLS/runs.py" check again | tail -1; }
 # a run has to go
 cd "$V"; rm -r bo; python3 - runs.json "$T/less.json" <<'P'
-import json,sys; d=json.load(open(sys.argv[1])); d["runs"]=d["runs"][:1]; json.dump(d,open(sys.argv[2],"w"),indent=1)
+import json,sys; d=json.load(open(sys.argv[1])); d["groups"][0].update(runs=[d["runs"][0]["hash"]],gone=[d["runs"][1]["hash"]]); d["runs"]=d["runs"][:1]; json.dump(d,open(sys.argv[2],"w"),indent=1)
 P
 python3 -I "$TOOLS/runs.py" index "$T/less.json" . "$T/known.json" "$T/record.json"; sgit commit "one run is gone" >"$T/o" 2>&1; sgit push >"$T/o" 2>&1; ok "a run taken out" $? 0
 cd "$T"; sgit clone "$RK" later >"$T/o" 2>&1; ok "it is not in a new clone" "$(ls later/bo 2>/dev/null | wc -l)" 0

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The scan and the check, tried with made-up things only. No network. Apache 2.0.   python3 -B try-scan.py ../tools
 Needs Pillow, to make a WebP picture. The numbers, names and keys here belong to nobody."""
-import contextlib, hashlib, importlib.util, io, json, os, struct, sys, tempfile, zlib
+import contextlib, copy, hashlib, importlib.util, io, json, os, struct, subprocess, sys, tempfile, zlib
 from pathlib import Path
 from PIL import Image
 
@@ -52,6 +52,8 @@ text("a sign that nobody sees", *("a" + c + "b" for c in "\u200b\u202e\u2066\ufe
 text("an emoji that somebody has looked at, and other letters", "\u2714\ufe0f done", "na\u00efve, \u00e9t\u00e9, \u4e00 x".replace("\u4e00 ", ""), "\u2714 done\tand on", stop=False)
 # the rest
 text("a password, a comment, data in a link, an address of a network", "password: hunter2", "**api_key** = abc", "<!-- one", "see data:text/html;base64,abcd", "at 203.0.113.7", "at 10.0.0.1:80", "2001:db8:0:0:0:0:0:1", "2001:db8::1")
+text("a card number, an account number", "4111 1111 1111 1111", "4111-1111-1111-1111", "5555555555554444", "gb82 west 1234 5698 7654 32", "GB82WEST12345698765432 is it", "de89 3704 0044 0532 0130 00 please")
+text("other long numbers", "1234 5678 9012 3456", "ab12 cd34 ef56 ab12 cd34 ef56", "1165129 and 48650 and 357446", stop=False)
 text("the same words in a sentence", "the password is on paper", "the data: two lines", "at 12:30:45", stop=False)
 
 # pictures
@@ -79,7 +81,11 @@ with tempfile.TemporaryDirectory() as t:
     ok("a vault with a README only: right, and with another hash wrong", (look(h), bool(look("0" * 64))), (0, True))
     (v / "x.md").write_text("x"); ok("a file beside that README: found", bool(look(h)), True); (v / "x.md").unlink()
     r = v / "ada/2026-12-31__a"; r.mkdir(parents=True); (r / "README.md").write_text("one\n")
-    json.dump({"top": "The", "bottom": "The", "runs": [{"path": "ada/2026-12-31__a", "hash": runs.digest(runs.files_of(r)), "who": "Ada", "tried": "a", "line": "a", "source": {"repo": "x/y", "commit": "0" * 40, "path": "a"}, "read_by": {"who": "x", "when": "x", "where": "x"}}]}, open(t / "l.json", "w"))
+    y = {"who": "one", "when": "2026-12-31T00:00:00Z", "where": "here"}
+    whole = {"top": "The", "bottom": "The", "groups": [{"runs": [runs.digest(runs.files_of(r))], "yes": {**y, "words": "yes", "event": "01234567-89ab-cdef-0123-456789abcdef"}}],
+             "runs": [{"path": "ada/2026-12-31__a", "hash": runs.digest(runs.files_of(r)), "who": "Ada", "tried": "a", "line": "a", "made_up": "all", "played_by": "nobody", "version": "none", "not_tried": "all",
+                       "source": {"repo": "x/y", "commit": "0" * 40, "path": "a"}, "read_by": y, "second_yes": {**y, "who": "two"}}]}
+    json.dump(whole, open(t / "l.json", "w"))
     (t / "k.json").write_text(json.dumps(KNOWN)); said = quiet(runs.index, t / "l.json", v, t / "k.json", t / "rec.json")[1]; page = said.split()[-1] if said else "none"
     ok("a vault with a run: right", look(page), 0); keep = {n: (v / n).read_bytes() for n in ("README.md", "runs.json")}
     def after(what, do, undo): do(); ok(f"{what}: found", bool(look(page)), True); undo()
@@ -91,4 +97,28 @@ with tempfile.TemporaryDirectory() as t:
     after("a link to a folder", lambda: os.symlink(t, v / "l"), lambda: (v / "l").unlink()); after("a link to nothing", lambda: os.symlink("none", v / "l"), lambda: (v / "l").unlink())
     after("an empty folder", lambda: (v / "e").mkdir(), lambda: (v / "e").rmdir()); after("a file too many", lambda: (v / "ada/x").write_text("x"), lambda: (v / "ada/x").unlink())
     ok("and all put back: right", look(page), 0)
+
+    # what the list has to say, before anything is copied
+    c = t / "clones/y/a"; c.mkdir(parents=True); (c / "README.md").write_text("one\n"); (t / "clones/y/b").mkdir(); (t / "clones/y/b/README.md").write_text("two\n")
+    git = lambda *a: subprocess.run(["git", "-C", str(c.parent), "-c", "user.name=x", "-c", "user.email=x@example.org", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout.strip()
+    git("init", "-q"); git("add", "."); git("commit", "-qm", "x"); whole["runs"][0]["source"]["commit"] = git("rev-parse", "HEAD")
+    second = copy.deepcopy(whole["runs"][0]); second.update(path="ada/2026-12-31__b", hash=runs.digest([("README.md", b"two\n")])); second["source"]["path"] = "b"
+    whole["runs"].append(second); whole["groups"][0]["runs"].append(second["hash"]); turn = 0
+    def takes(change):
+        global turn
+        turn += 1; d = copy.deepcopy(whole); change(d); l = t / "m.json"; l.write_text(json.dumps(d)); w = t / f"w{turn}"; w.mkdir()
+        a = quiet(runs.take_in, l, w, t / "clones", t / "k.json", t / "rec.json")[0]; n = len(list(w.iterdir())); w2 = t / f"i{turn}"; w2.mkdir()
+        b = quiet(runs.index, l, w2, t / "k.json", t / "rec.json")[0]; return a is None, n > 0, b is None, len(list(w2.iterdir())) > 0
+    ok("a whole list: taken in, and an index", takes(lambda d: None), (True, True, True, True)); none = (False,) * 4
+    for k in ("who", "tried", "line", "made_up", "played_by", "version", "not_tried", "read_by", "second_yes", "source"):
+        ok(f"one run of two does not say {k}, or says nothing there: no copy, no index", (takes(lambda d: d["runs"][1].pop(k)), takes(lambda d: d["runs"][1].update({k: " "})), takes(lambda d: d["runs"][1].update({k: None}))), (none,) * 3)
+    for k in ("who", "when", "where"): ok(f"a yes of security without {k}: no copy, no index", [takes(lambda d: d["runs"][1][q].update({k: ""})) for q in ("read_by", "second_yes")], [none] * 2)
+    ok("both yeses of one reader: no copy, no index", takes(lambda d: d["runs"][1]["second_yes"].update(who="One ")), none)
+    for k in ("who", "words", "when", "event", "where"): ok(f"a yes of the owner without {k}: no copy, no index", takes(lambda d: d["groups"][0]["yes"].pop(k)), none)
+    ok("a time or an event that is none: no copy, no index", [takes(lambda d: d["groups"][0]["yes"].update(x)) for x in ({"when": "today"}, {"event": "1d081f12"})], [none] * 2)
+    g = lambda d: d["groups"][0]
+    for what, f in (("no groups at all", lambda d: d.pop("groups")), ("no yes of the owner", lambda d: g(d).pop("yes")), ("a run that the yes does not name", lambda d: g(d)["runs"].pop()), ("another hash than the one that the yes names", lambda d: g(d)["runs"].__setitem__(1, "0" * 64)),
+                    ("a yes that names a run too many", lambda d: g(d)["runs"].append("0" * 64)), ("a run in two groups", lambda d: d["groups"].append(copy.deepcopy(g(d)))), ("a run that is gone and still there", lambda d: g(d).update(gone=[g(d)["runs"].pop()]))):
+        ok(f"{what}: no copy, no index", takes(f), none)
+    ok("a run that is gone, and named as gone: the rest is taken in", takes(lambda d: g(d).update(gone=[g(d)["runs"].pop()]) or d["runs"].pop()), (True, True, True, True))
 sys.exit(bool(bad))

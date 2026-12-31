@@ -23,7 +23,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up, and the hand-over is checked. Plan version 15. No vault made, nothing sent to a vault server.",
+ "state": "Set up, and the hand-over is checked. Plan version 16. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
    "what": "a yes to the one question: the public vault, one writer, the use of the access",
@@ -39,12 +39,7 @@
    "what": "the check of the gate, before the first run",
    "who": "cl-2.security",
    "since": "2026-12-31T15:31Z"
-  },
-  {
-   "what": "whether runs.py should ask for two more things",
-   "who": "cl-2.rm.conductor",
-   "since": "2026-12-31T15:31Z"
   }
  ],
- "updated": "2026-12-31T15:31Z"
+ "updated": "2026-12-31T15:34Z"
 }

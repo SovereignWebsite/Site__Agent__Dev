@@ -18,6 +18,13 @@ One wrong hash or one finding, and nothing of the whole group is copied. A findi
 and never the words; a finding in a name of a file says "file 3", and not the name. known.json holds the made-up people, the other words with a capital, and the numbers and hashes that
 somebody has looked at. The scan sees patterns: a lower bound. What a picture shows, no program sees. Security reads all.
 
+runs.json has to hold, or nothing is copied and no index is written: for each run what is made up, who played it, on which version,
+what was not tried, and two yeses of security; for each group the yes of the owner, and the hashes of exactly the runs that it covers:
+  "groups": [{"runs": ["<hash>"], "gone": ["<hash of a run taken out since>"], "yes": {"who", "words", "when", "event", "where"}}]
+  "runs": [{"path", "hash", "who", "tried", "line", "made_up", "played_by", "version", "not_tried",
+            "source": {"repo", "commit", "path"}, "read_by": {"who", "when", "where"}, "second_yes": {"who", "when", "where"}}]
+The program sees that the words are there, and not that they are true.
+
 skill-hash/1: SHA-256 of the lines "<SHA-256 of the file>  <path>\\n", sorted by the bytes of the path."""
 import datetime, hashlib, html, io, json, os, re, stat, struct, subprocess, sys, tarfile, unicodedata, zlib
 from pathlib import Path
@@ -27,6 +34,8 @@ NAME = re.compile(r"[A-Za-z0-9._+@=, ()-]+")
 RUN = re.compile(r"[a-z]+/\d{4}-\d{2}-\d{2}__[a-z0-9-]+")
 HEX = re.compile(r"[0-9a-f]{64}")
 TAIL = 32
+MOMENT = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z")
+EVENT = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 OURS = {"README.md", "runs.json"}
 
 
@@ -157,12 +166,31 @@ def picture_faults(b):
     return ["not a text, and not a WebP or PNG picture"]
 
 
+CARD = re.compile(r"(?<![\w.-])\d(?:[ -]?\d){12,18}(?![\w-])")
+ACCOUNT = re.compile(r"(?<![^\W_])[a-z]{2}\d{2}(?:[ -]?[a-z0-9]){11,30}(?![^\W_])", re.I)
+
+
+def bank(line):
+    """Numbers of cards and accounts, known by their own check digits, so that other long numbers do not stop a run."""
+    out = []
+    for m in CARD.finditer(line):
+        d = [int(c) for c in re.sub(r"\D", "", m.group(0))][::-1]
+        if sum(d[0::2]) + sum(sum(divmod(2 * x, 10)) for x in d[1::2]) and (sum(d[0::2]) + sum(sum(divmod(2 * x, 10)) for x in d[1::2])) % 10 == 0: out.append("a card number")
+    for m in ACCOUNT.finditer(line):
+        words = re.split(r"([ -])", m.group(0))
+        for k in range(1, len(words) + 1, 2):        # words of the sentence may follow the number
+            t = re.sub(r"[ -]", "", "".join(words[:k])).upper()
+            if 15 <= len(t) <= 34 and int("".join(str(int(c, 36)) for c in t[4:] + t[:4])) % 97 == 1: out.append("an account number"); break
+    return out
+
+
 def line_faults(line, words, seen):
     for s in seen:
         if hidden(s): line = line.replace(s, "")     # a sign that somebody has looked at, an emoji say
     out = []
     for t in readings(line):
         out += [rule for rule, rx in RULES if any(m.group(0) not in seen for m in rx.finditer(t))]
+        out += bank(t)
         if hidden(t): out.append("a sign that nobody sees")
         if any(m.group(0) not in words and re.sub(r"['\u2019]s$", "", m.group(0)) not in words for m in WORD.finditer(TIME.sub("", t))): out.append("a name or a word with a capital that nobody has looked at")
     return list(dict.fromkeys(out))
@@ -197,13 +225,31 @@ def gate(what, files, known_path, record, looked=None, wanted=None):
 
 
 def load(path):
-    runs = json.loads(Path(path).read_text())["runs"]
+    data = json.loads(Path(path).read_text()); runs = data["runs"]; hashes = [r["hash"] for r in runs]
+    said = lambda d, *keys: isinstance(d, dict) and all(isinstance(d.get(k), str) and d[k].strip() for k in keys)
+    moment = lambda d: bool(MOMENT.fullmatch(d["when"]))
     for r in runs:
+        if not said(r, "path", "hash"): raise ValueError("a run without a path or a hash")
         if not RUN.fullmatch(r["path"]): raise ValueError(f"not <person>/<date>__<what>: {r['path']!r}")
         if not HEX.fullmatch(r["hash"]): raise ValueError(f"no full hash: {r['path']}")
-        if not all(r["read_by"].get(k) for k in ("who", "when", "where")): raise ValueError(f"no yes with its source: {r['path']}")
-        if not re.fullmatch(r"[0-9a-f]{40}", r["source"]["commit"]): raise ValueError(f"no full commit id: {r['path']}")
+        for k in ("who", "tried", "line", "made_up", "played_by", "version", "not_tried"):
+            if not said(r, k): raise ValueError(f"it does not say {k}: {r['path']}")
+        for k in ("read_by", "second_yes"):
+            if not said(r.get(k), "who", "when", "where") or not moment(r[k]): raise ValueError(f"no yes with who, when and where, {k}: {r['path']}")
+        if r["read_by"]["who"].strip().lower() == r["second_yes"]["who"].strip().lower(): raise ValueError(f"the two yeses are of one reader: {r['path']}")
+        if not said(r.get("source"), "repo", "commit", "path") or not re.fullmatch(r"[0-9a-f]{40}", r["source"]["commit"]): raise ValueError(f"no source with a full commit id: {r['path']}")
     if len({r["path"] for r in runs}) != len(runs): raise ValueError("the same run twice")
+    named = []
+    for n, g in enumerate(data.get("groups") or [], 1):
+        yes = g.get("yes")
+        if not said(yes, "who", "words", "when", "event", "where") or not moment(yes) or not EVENT.fullmatch(yes["event"]): raise ValueError(f"no yes of the owner with its words, time and event: group {n}")
+        here, gone = g.get("runs") or [], g.get("gone") or []
+        if not here + gone or not all(isinstance(h, str) and HEX.fullmatch(h) for h in here + gone): raise ValueError(f"it does not name its runs by full hashes: group {n}")
+        if set(here) - set(hashes) or set(gone) & set(hashes): raise ValueError(f"it names a run that the list does not have, or one that is gone and still there: group {n}")
+        named += here + gone
+    if len(set(named)) != len(named): raise ValueError("a run in two groups, or twice in one")
+    if set(hashes) - set(named): raise ValueError("a run that no yes of the owner covers: " + ", ".join(r["path"] for r in runs if r["hash"] not in named))
+    if len(set(hashes)) != len(hashes): raise ValueError("the same hash twice")
     return runs
 
 
@@ -248,7 +294,7 @@ def front(data):
 def index(ledger, vault, known, record):
     runs = load(ledger); raw = Path(ledger).read_bytes()
     new = [("README.md", front(json.loads(raw)).encode()), ("runs.json", raw)]
-    ids = {r["hash"] for r in runs} | {r["hash"][:16] for r in runs} | {r["source"]["commit"] for r in runs}      # what the list itself is made of
+    ids = {r["hash"] for r in runs} | {r["hash"][:16] for r in runs} | {r["source"]["commit"] for r in runs} | {g["yes"]["event"] for g in json.loads(raw)["groups"]} | {h for g in json.loads(raw)["groups"] for h in g.get("gone") or []}      # what the list itself is made of
     own = [(p, re.sub("|".join(sorted(ids, key=len, reverse=True)), "", b.decode()).encode()) for p, b in new]
     found = gate("the index", new, known, record, own)
     if found: raise ValueError("refused, no index written. The scan found:\n  " + "\n  ".join(f"{p}:{n} {r}" for p, n, r in found))
@@ -302,3 +348,4 @@ if __name__ == "__main__":
         elif cmd == "index": index(*args)
         elif check(*args): sys.exit(1)
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as e: sys.exit(f"stopped: {e}")
+    except (TypeError, AttributeError): sys.exit("stopped: the list has not the form that is asked for")
