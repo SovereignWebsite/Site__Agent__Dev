@@ -6,7 +6,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Nothing is pushed to a live site.** A push needs my licence, the word of cl-2.rm.conductor that account A has stopped, the yes of security to the exact commit, and Dinis's yes here.
 - **The new reader of the hand-back page:** ready, work/try-reader/. Tree 24b6baff on d0c80bf. Next: the reading of security, then Dinis: the name of the reader, the attach with push, the release. Before he makes a key on that page.
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.
-- **Then:** rm-165, and rm-166 without its findings 2 and 6, which wait for a second reader of another account.
+- **1.41.36 (rm-166):** ready, work/rm-166/, tree c4cc5749 on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
+- **Then:** rm-165.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - The check of the hand-over, with its gaps: handover-check.md.
 
@@ -23,7 +24,8 @@ A worktree of its own on d0c80bf, `git am` of the two patches in work/try-reader
 ## After a compaction
 1. `date -u`, then `git pull` on dev.
 2. Read CLAUDE.md, this block, now.md (top), setup.json, role.md and handover-check.md.
-3. get_session for the context. Note the compaction in now.md.
+3. Use whole paths for the folders: the clone is a link, so git reads `../n36` from another place.
+4. get_session for the context. Note the compaction in now.md.
 
 ## A successor
 Started by cl-2.rm.conductor. It makes its own key. I hold no other key and no token.
