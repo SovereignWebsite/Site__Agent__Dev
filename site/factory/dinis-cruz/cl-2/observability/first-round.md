@@ -3,12 +3,14 @@
 Aim: 31 Dec 2026, 20:20Z. Send first, then newsroom.sgit.ai, then riskmandate.ai.
 
 ## Before 20:00Z, all four must stand
-- [ ] Dinis's yes in my session to drain the three live sites and write their vaults
+- [x] Dinis's yes in my session to drain the three live sites and write their vaults: 31 Dec 17:32:46Z, event 866b99fc, "Yes yes please drain"
 - [ ] My licence, issued
 - [x] The keys: opened, signatures good, each matches the public config of its site (31 Dec 16:11Z)
 - [x] The template at e87e8f1: tests pass here, client hashes match, and compare_day.py still agrees with it (31 Dec 17:10Z). Both agents use the same template commit for the round; each says which
 
 If one is missing, account A runs as usual and the round moves to the next slot. If all stand, b.maestro writes "ready for the round" in its outbox to cl-1.maestro, and account A skips its run for that hour.
+
+**Read-only check, 31 Dec 17:33Z:** the empty post answers 400 on all three, both vaults of each site open, and the rebuilt report of 30 Dec equals the published one on all three. Nothing was drained.
 
 ## The round, for each site
 | Step | Who | What |

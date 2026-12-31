@@ -22,18 +22,13 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Set up. Not draining: cl-1.observability still holds the job.",
+ "state": "Ready for the first round. Not draining: cl-1.observability still holds the job.",
  "waiting_on": [
-  {
-   "what": "a yes in this session to use this account's access to the vault server for the counting vaults of the three sites and the shared report page",
-   "who": "Dinis Cruz",
-   "since": "2026-12-31T14:14Z"
-  },
   {
    "what": "my licence (being drafted), and comments on send-1081 (asked of account A)",
    "who": "b.maestro",
    "since": "2026-12-31T13:48Z"
   }
  ],
- "updated": "2026-12-31T16:11Z"
+ "updated": "2026-12-31T17:33Z"
 }

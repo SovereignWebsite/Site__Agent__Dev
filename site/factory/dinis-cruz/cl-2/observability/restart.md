@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Not draining yet.** cl-1.observability holds the job until one good round is agreed through b.maestro and shown.
-- The first round is agreed, Send first; the next slot is 20:20Z. The keys are here (16:11Z). Missing: Dinis's yes in this session for the live drains, and my licence. When both are in: b.maestro writes "ready for the round" in its outbox to cl-1.maestro before the slot.
+- The first round is agreed, Send first; the next slot is 20:20Z (first-round.md). The keys are here and Dinis said yes to the drains (31 Dec 17:32:46Z, event 866b99fc). Missing: my licence. Then b.maestro writes "ready for the round" in its outbox to cl-1.maestro before the slot; without that line I do not drain.
 - The check of the hand-over, with its gaps: handover-check.md.
 
 ## After a compaction
