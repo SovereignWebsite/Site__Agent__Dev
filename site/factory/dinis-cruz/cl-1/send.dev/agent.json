@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "v0.2.78 work on send-277-join: #522 moved, accounts 1069/1061/1068 + QA 0015, /check/, agent keys; #508 form on the issue",
-  "updated": "2026-12-31T16:24Z",
+  "state": "v0.2.78: four branches pushed on send-277-join (#522, accounts, /check/, agent keys) with security and QA; #508 form waiting for reads",
+  "updated": "2026-12-31T17:19Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
