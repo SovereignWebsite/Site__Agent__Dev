@@ -13,18 +13,17 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **1.41.37, the old form and the agents page:** ready, work/old-form/, tree 55355f13 on 558dba2. Part 3 of who-and-how-fast, the 24 hours, waits for Dinis.
 - **1.41.38, rm-166:** ready, work/rm-166/, tree b612d1a1 on 1.41.37. Both are with cl-2.rm.conductor. The day is one setting of step.sh. The reader is cl-2.security, once Dinis has confirmed its lane.
 - **The day of 1.41.37 and 1.41.38 is 1 January 2027:** trees f4f76287 and d735d8f1, difference-2027-01-01.patch and only-the-day.patch in each folder. cl-2.security said yes to the trees of 31 December (17c23ce, by the word of cl-2.rm.conductor). Two readers read the new ones: cl-2.security and cl-3.security-accountant. Then Dinis, in the session of cl-2.rm.conductor, who releases.
-- **Contrast, /coding, Gemini and Copilot, boundary** stay as they are until these two are out. Then they are made again on the live commit. Give them the day setting too (day.cjs).
-- **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
+- **On d735d8f1, each dated 1 January 2027, with cl-2.rm.conductor since 31 Dec 21:50Z:** 1.41.39 contrast and 60 buttons, work/contrast/, tree 2a352fe1; 1.41.40 the viewer v0.2.1, work/see-inside-021/, tree 74e89096, nothing visible changes; 1.41.41 /coding, work/coding/, tree d078aab4. Contrast changes the green of the brand on light pages: Dinis decides.
+- **On the shelf:** the 24 hours out of the offer, work/no-24-hours/, tree 7cbf9172 on 1.41.40. Only if Dinis says no to that promise.
+- **Boundary waits:** its notes say that the cards are wrong, and only a change of the live vaults puts them right, which Dinis decides with cl-2.rm.vault. **Gemini and Copilot wait** (cl-2.rm.conductor): a picture in a temporary chat is an open question.
 - **Attached with push, 31 Dec 17:39Z:** Site__Tool__RiskMandate-Try. Nothing pushed.
 - **Refused, 31 Dec 17:39Z:** SGit-AI/SGit-AI__Website__ABP: "you need push access to sgit-ai/sgit-ai__website__abp for Claude to make changes there". Dinis gives the push right, nobody goes round it.
-- **rm-165:** /coding is ready, work/coding/, tree 953fe19e on the release for contrast.
 - **Gemini and Copilot:** ready as 1.41.39, work/gemini-copilot/, tree 15bedea0 on /coding without One job (33ab6155). Boundary after it is b4524ce9 (1.41.40). If Dinis keeps One job, both are made again.
 - **Findings 2 and 6:** ready, work/boundary/, tree 8cf83d37 on /coding. Its README lists what would have to change in the vaults. No vault is changed.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - **Taken over** is written, and cl-1.rm.site is archived (cl-2.rm.conductor, 15:11Z).
 - **Settled, 31 Dec 15:20Z:** cl-2.rm.conductor pushes riskmandate.ai, and Dinis's yes for it stands in that session. I make and hand in. I push riskmandate-try and abp.sgit.ai, after licence, security and Dinis's yes here.
 - **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence covers drafts/rm.site.
-- **At midnight UTC:** what is not live is made again, all, with the new date.
 
 ## Set up the folders for a release
 1. Clone Risk-Mandate/riskmandate.ai (dev) as /home/user/sovereignwebsite/riskmandate.ai. The step programs expect that path. A link to a clone works too.

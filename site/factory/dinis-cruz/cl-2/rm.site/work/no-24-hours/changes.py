@@ -1,0 +1,34 @@
+# changes.py <the site>: the 24 hours, and "a person writes back", out of the pages of the offer. Part 3 of ../who-and-how-fast/. Only if Dinis says that we do not promise it.
+# It stops when a sentence is not there as often as expected. DAY is the day of the release, from step.sh: until that day the pages said it. Code Apache 2.0
+import datetime, os, sys
+W = sys.argv[1]; D = datetime.date.fromisoformat(os.environ['DAY']); DAY = f'{D.day} {D:%B %Y}'
+def put(f, *pairs):
+    s = open(f'{W}/{f}').read()
+    for a, b, *n in pairs:
+        n = n[0] if n else 1
+        assert s.count(a) == n, (f, s.count(a), a[:120]); s = s.replace(a, b)
+    open(f'{W}/{f}', 'w').write(s)
+
+put('site/pricing.html',
+  ('A person writes back with the prompt and a reference for your behaviour policy.', 'You get the prompt and a reference for your behaviour policy.'),
+  ('Every way in starts with a follow-up from a person within 24 hours of your first message: the prompt step, the first meeting, the engagement letter. If the record says we cannot keep that, the number moves here first.', 'Every way in starts with an email to us. What follows depends on the way in: the prompt step, the first meeting, or the engagement letter.'))
+put('site/abp-reviewed.html',
+  ('<h3>A person replies within a day</h3>', '<h3>You agree the two sessions with us</h3>'),
+  ('<p>Not an automated mail: a reply from the reviewer or from us, naming who will run it, proposing two half-hour slots, and asking one question &mdash; which agent, in which deployment.', '<p>By email: who will run it, two half-hour slots, and one question &mdash; which agent, in which deployment.'),
+  ('<b>Us</b> &middot; within 24 hours of your first message &middot; <a href="pricing.html">the commitment, written down</a>', '<b>You and us</b> &middot; by mail'),
+  ('          <tr><td>First reply</td><td>Within 24 hours of your first message, from a person</td><td><a href="pricing.html">pricing.html</a>, this site</td></tr>\n', ''))
+put('site/paid-t1.html', ('Write to a person. <span class="g">Not a form.</span>', 'Write to us. <span class="g">By email.</span>'), ('A person reads it and sends the file.', 'We send you the file by email.'))
+for n, a, b in (('2', 'We follow up within 24 hours of the payment landing.', 'We follow up by email.'),
+                ('3', 'We follow up within 24 hours of the payment landing; the corrected vault follows what the prompt produced.', 'We follow up by email; the corrected vault follows what the prompt produced.'),
+                ('4', 'We follow up within 24 hours of the payment landing to book the first session; the vault after the second.', 'We book the first session with you by email; the vault after the second.')):
+    put(f'site/paid-t{n}.html', (a, b), ('Write to a person. <span class="g">Not a form.</span>', 'Write to us. <span class="g">By email.</span>'),
+        ('If nobody has followed up within 24 hours, email', 'If you have not heard from us, email'), (' A person reads it.</p>', '</p>'))
+put('site/after-payment.html',
+  ('A person follows up within 24 hours of the payment landing;', 'We follow up by email;'), ('A person follows up within 24 hours; the', 'We follow up by email; the'),
+  ('A person follows up within 24 hours to book the first session;', 'We book the first session by email;'),
+  ('The pages promise a person follows up within 24 hours. That person needs', 'The pages say that we follow up by email. Whoever does that needs'),
+  (', or the 24 hours starts without us.', '.'), ("the follow-up mailbox is a person's.", 'the pages name one mailbox for what follows.'),
+  ('<b>The wording is a commitment with a record.</b> Twenty-four hours is what the pages say. If it cannot be kept, the number moves on Pricing first, then on the pages, and the release note says so. The first orders will turn the commitment into a record.', f'<b>No time is promised now.</b> Until {DAY} these pages said that a person follows up within 24 hours. Nobody is named for that at the moment, so the pages do not say it.'),
+  ('Without it the 24-hour follow-up at levels 2, 3 and 4 has no start.', 'Without it the follow-up at levels 2, 3 and 4 has no start.'))
+put('site/summit-booth.html', (' Same day, usually within the hour.', ''))
+put('site/privacy.html', ('so that a person can write to you and deliver', 'so that we can write to you and deliver'))
