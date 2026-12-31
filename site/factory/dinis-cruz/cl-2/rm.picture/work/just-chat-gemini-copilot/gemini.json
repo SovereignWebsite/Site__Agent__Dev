@@ -1,0 +1,69 @@
+{
+ "app": "Gemini",
+ "maker": "Google",
+ "file": "gemini.html",
+ "other": null,
+ "colour": "#8A2A56",
+ "pale": "#F3DBE5",
+ "sentences": [
+  "Your Gemini can do more than talk. Ask it to just talk.",
+  "Just want to chat? Tell your Gemini so.",
+  "See what your Gemini could do, before you talk."
+ ],
+ "picture": {
+  "file": "just-a-chat__gemini.png",
+  "sha256": "ba15a796baa8296cd6d39cf28fa86833ffdcada646064fc4778ba619283df127",
+  "width": 1600,
+  "height": 1929
+ },
+ "read": "2026-12-31",
+ "could": "search the web, look into your other chats, run programs, and read, send or change things in the apps that you connected",
+ "card2": [
+  [
+   "Memory",
+   "recall other chats",
+   "what do you know about ..."
+  ],
+  [
+   "Web search",
+   "find and open pages",
+   "search the web for ..."
+  ],
+  [
+   "Mail",
+   "read, draft, reply, forward",
+   "look in my mail for ..."
+  ],
+  [
+   "Cloud files",
+   "read, rename, delete",
+   "open the file ..."
+  ],
+  [
+   "Programs",
+   "run code, make files",
+   "run this code"
+  ]
+ ],
+ "best": [
+  {
+   "title": "Start a temporary chat",
+   "how": "On gemini.google.com, press Temporary chat, next to New chat. Do it before your first message.",
+   "does": "It does not use your connected apps or what Gemini remembers of you, and it is not in your recent chats. Google still keeps it for around two months.",
+   "quote": "When using a temporary chat you can't: Use Gems. Use Connected Apps and other integrated services that require the Gemini Apps history setting to be turned on. Get personalized responses.",
+   "page": "https://support.google.com/gemini/answer/13275745"
+  },
+  {
+   "title": "Or disconnect an app",
+   "how": "On the side, press Customize, then Connectors. At the app, press More options, then Disconnect.",
+   "does": "Then Gemini does not use that app, in any chat. What it already said about it stays in your old chats.",
+   "quote": "To disconnect an app, click More options Disconnect .",
+   "page": "https://support.google.com/gemini/answer/13695044"
+  }
+ ],
+ "stays": {
+  "text": "Google Search stays, also in a temporary chat, by what we read. The page of the maker says that Gemini can always use it. We found no switch for it. So the web stays closed by words only.",
+  "quote": "Gemini can always use public information from Google Search, even if History is off or you’re signed out.",
+  "page": "https://support.google.com/gemini/answer/13695044"
+ }
+}

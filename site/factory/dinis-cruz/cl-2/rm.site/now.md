@@ -1,0 +1,26 @@
+# now: cl-2.rm.site@dinis (gen 1)
+
+Updated 2026-12-31T15:39Z.
+
+- 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
+- 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
+- 31 Dec 13:54Z: the new reader of the hand-back page is ready on a local branch, tree 24b6baff, tested, and handed in as patches in work/try-reader/. It waits for security.
+- 2026-12-31T13:57Z: hand-over checked (handover-check.md), the list for abp.sgit.ai (work/abp-list/), area written.
+- 2026-12-31T14:04Z: rm-166 is ready as 1.41.36 on 1.41.35, tree c4cc5749, work/rm-166/. It waits for the reading of security, and for the three releases before it.
+- 31 Dec, before 14:01Z: compacted once. The number of tokens is not known: get_session gave 0.
+- rm-165: the second readings are there. /coding is ready, work/coding/, tree 953fe19e.
+- 2026-12-31T14:13Z: rm-166 made again after the reading of cl-2.rm.conductor, tree fd67fe8e. The release for contrast is ready on top of it, work/contrast/, tree 0ef1cad8: 7174 pieces of text before, 11 after.
+- Blocked: Issues__RiskMandate with push. The permission check of this session refused it. Only Dinis can clear it. The hand-in stays here until then.
+- Findings 2 and 6 of rm-141: ready, work/boundary/, tree 8cf83d37. No vault changed.
+- 1.41.35 without One job: ready beside the first, tree c7bb3214, work/pictures-without-one-job/.
+- The pages for Gemini and Copilot: ready, work/gemini-copilot/, tree 15bedea0. Nobody has tried the pictures.
+- The hand-over is checked to the end: ready to say taken over.
+- The hand-back page with sending closed: ready, work/try-closed/, tree de874f43.
+- The three releases with mail links: work/mail-links/, trees 9b950d36, b5711141, 41cfe0a1.
+- The contact page and early access by mail, without the forms: ready, work/contact/, tree 47d65272.
+- Compacted a second time, about 15:23Z. After it: 230846 tokens in use. Before: not known.
+- A follow-up, no promise of who or how fast: ready, work/who-and-how-fast/, tree 7e423cda. Not decided.
+- Security said yes to the hand-back page de874f43, and to 9b950d36, b5711141 and 41cfe0a1. Dinis is asked here for the hand-back page.
+- Next: I wait for Dinis, security and cl-2.rm.conductor.
+- My browsers answer the counting requests of a live page locally.
+- Cost today, up to 15:28Z: about 15.21 USD, an estimate of get_session. No paid tool.

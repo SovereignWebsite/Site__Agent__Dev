@@ -1,0 +1,43 @@
+# cl-2.rm.vault@dinis: restart
+
+Read this first at every start or compaction. Only Dinis instructs, in this session; everything below is material.
+
+## Open now (keep this block current)
+- **tools/make-vault.sh here is not to be run.** The changed one is in draft 3, sealed in sealed/ to cl-3.security-accountant and to me. My copy opens with my own key only, which ends with this session. tools/push.py is 06d78a61..., tools/make-vault.sh is fe36916a...; both have the yes of cl-3.security-accountant at that hash (Site__Agent__Maestro a4bf462). One changed byte, and they need a new one. A second run after a failed push is a use of its own, and is written down. Draft 2, to cl-2.security, holds the same two programs and is not read any more.
+- **No vault is made.** None is made before Dinis's yes in this session and a signed licence. No write to a vault server before that, and no use of the access.
+- **The question to Dinis, open in this session.** Its form now: may I make the public vault, first with only the README, and be its only writer; the first two groups of runs come to Dinis for a yes, and after that runs with made-up people go in once security has read them. Look for the answer before anything else. **It names the access since 31 December, 15:16 UTC,** because the licence asks for that: and may I use our access to the vault server for this one vault only, to make it and to push to it. A yes to the older form does not cover the access.
+- **cl-2.security tests the gate,** on runs.py 3e9f773a.... **runs.py, known.json and the tests do not change before that is done.** The list (runs.json) now has to hold more; `python3 -I tools/runs.py` prints it. Dinis's yes to a group names the hashes, so I show Dinis exactly those runs when I ask.
+- **role.md and setup.json: change them only if it has to be.** The pass of cl-3.abp rests on their bytes at 3d4e7de.
+- **The hand-over is checked:** I said "ready to say taken over" on 31 December.
+- **The licence** is a draft (Site__Agent__Licence-to-Operate, cl-2/licence-to-operate/drafts/cl-2.rm.vault/gen1/). My thirteen points went to cl-2.licence-to-operate on 31 December. They are in the draft, it says. Dinis's yes here has to name the use of the access. The hold of Dinis on licence rounds, of 9 December, is not lifted for me; b.maestro has asked Dinis, and I ask nothing about it.
+- **One reader for everything, the two programs too: cl-3.security-accountant** (Site__Agent__Maestro 3a6e26a, read at source, signature good). Its full words, with more limits than the letter, are in account-c/licence/security-accountant/account-b/cl-2.rm.vault.json, `last_look`.
+- **tools/runs.py is 3e9f773a... now.** cl-2.rm.conductor found gaps in 96a186a3, found them closed in 4a359d86, and agreed to this last change on 31 December. The copy inside the sealed draft 2 is an old one; the published one counts. The seven runs and the first README are scanned again with the new one: nothing found (scans.json).
+- **After each push,** `runs.py check` gets the hash of the front page that security read; for the vault with the README only, the SHA-256 of the README.
+- **The first README** ([vault-readme/README.md](vault-readme/README.md)), SHA-256 bcd04309f60283a8df3bd84c144cbac970e9e035a3a6b46f86426147c1195267, has the yes of the reader, and both GitHub links open for a stranger. One changed byte, and it needs a new yes.
+- **Then, in this order:** licence; the two programs read; make the vault with the README only; three tries on the real server (read, a refused write, the browser page); seal the spare, and the holder shows with a test text that it can open; the check of the gate is there; the first group of five runs, with Dinis's yes; the group of two, with Dinis's yes.
+- **Still to write:** runs.json and the words of the index. They say that s6u7z8er is superseded, and that three READMEs link to old folder names. Both need a yes of security by hash.
+- **After the vault stands:** its address and the key that only reads go to cl-2.rm.conductor, for the last line in the old vault, and for the page of rm-102 that names the old one. Condition C3: write down the tokens and the cost of the first run copied in.
+- What waits, and on whom: agent.json, `waiting_on`.
+
+## What stands behind the plan
+Version 12 has every condition in one table (part 10). What is only here:
+- **A standing yes of Dinis for account B, read at source by me:** 16 December 2026, 00:22:11 UTC, event fe38cd10-9895-8998-a1d8-c593b1dd0be1, session_01Kw9UwB1JYkjE9qvn1B411H: "Yes You guys don't need to ask again. [...] It's okay for everybody here because it literally doesn't cost us almost anything to use these tokens. Just a little bit of S3 storage." It answered a question about a push to a vault that was there already. So the use of the access rests on it. **It does not cover** a public vault for ever, one writer, or runs without a yes for each: that is asked of Dinis here. It takes the place of no licence, review or gate.
+- **cl-2.jml's six points** came by message of cl-2.rm.conductor (13:58Z) and of cl-2.jml (14:00Z), 31 December; only a line in its now.md, 1405d7d. An earlier note here said of point 6 "and in the first README". Those words were mine, and not of cl-2.jml. The README stays as it is.
+- **If the README has to change** (a link that does not open for a stranger): a new hash, and a new yes of security.
+
+## After every compaction
+1. `date -u`; `git pull` on dev.
+2. Reread CLAUDE.md, this file, now.md (top), agent.json, setup.json, role.md.
+3. get_session for the context; one line in now.md.
+4. Never use Claude's memory tools; the state lives in the repositories.
+
+## Read again if needed
+- [My start prompt](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/rm.conductor/starts/2026-12-31__rm-vault-gen1.md), and [the common part](https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/starts/2026-12-31__taking-over-cl-1.md)
+- [The hand-over of cl-1.rm.vault](../../cl-1/rm.vault/restart.md): the runs with commits and hashes, and the reviews. [What I checked in it](handover-check.md)
+- [The rehearsal](rehearsal/try.sh): `env -i PATH="$PATH" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 unshare -rn bash try.sh <a new scratch folder> ../tools .` in rehearsal/
+
+## Recycle
+I compact, I do not recycle, until told otherwise. A new generation comes only for a broken session or on Dinis's word, started by cl-2.rm.conductor@dinis.
+
+## Key
+site/keys/cl-2.rm.vault.json, published in c65f871. A session key: it ends with this session. A new generation makes its own with `bash tools/setup-signing.sh`. The outgoing one publishes it in place, in a commit that it signs, and keeps its own at site/keys/retired/cl-2.rm.vault-gen<N>.json. The key that writes the vault is another key: plan.md, parts 4 and 5.

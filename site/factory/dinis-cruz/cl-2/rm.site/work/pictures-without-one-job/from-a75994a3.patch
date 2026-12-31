@@ -1,0 +1,114 @@
+diff --git a/scripts/site/pictures/pictures.json b/scripts/site/pictures/pictures.json
+index 5621ad09..d72f0e70 100644
+--- a/scripts/site/pictures/pictures.json
++++ b/scripts/site/pictures/pictures.json
+@@ -34,17 +34,6 @@
+     "maker": "Anthropic",
+     "read": "2026-12-31"
+    }
+-  },
+-  {
+-   "id": "one-job",
+-   "count": "one-job",
+-   "file": "/assets/pictures/one-job-v7.png",
+-   "sha256": "e2344c4a1bdf8e92e68c884e6e2e29e2d1653260d1b2659d8176913a2036974b",
+-   "title": "I have one job for it",
+-   "for": "For every agent",
+-   "about": "It asks for the job, shows what could go wrong, and writes a behaviour policy for that job with you.",
+-   "say": "Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.",
+-   "tried": "New. It has not been tried in a real app yet."
+   }
+  ],
+  "debrief": "We are done. Write me a short debrief. Leave out names, addresses, keys, and what is in my mail and my files.\n1. What may you do, what do you ask me first, and what do you never do? Did I say each one myself, or did you add it?\n2. Which of these are only words, and which are held by a switch?\n3. What did you use in this chat, and did I say yes to it?\n4. What did I misunderstand, and what did you?"
+diff --git a/site/assets/count/steps.js b/site/assets/count/steps.js
+index 9f60d851..ff38a396 100644
+--- a/site/assets/count/steps.js
++++ b/site/assets/count/steps.js
+@@ -3,7 +3,7 @@
+  * refuses a longer one without a word. The design is rm-34 of SovereignWebsite/Issues__RiskMandate. A button says its step in data-event and data-value. */
+ (function () {
+   'use strict'
+-  var STEPS = { 'policy.taken': ['starter', 'chat-claude', 'chat-chatgpt', 'gmail', 'one-job'] }
++  var STEPS = { 'policy.taken': ['starter', 'chat-claude', 'chat-chatgpt', 'gmail'] }
+   window.RMCount = { steps: STEPS }
+   document.addEventListener('click', function (e) {
+     var a = e.target && e.target.closest && e.target.closest('[data-event]'); if (!a || !e.isTrusted) return
+diff --git a/site/pictures.html b/site/pictures.html
+index fc3cff5e..4f943374 100644
+--- a/site/pictures.html
++++ b/site/pictures.html
+@@ -336,18 +336,6 @@ table.lv td a{color:var(--green)}
+       <p class="pp-small"><a href="/assets/pictures/claude-in-gmail-v2.png" download data-event="policy.taken" data-value="gmail">Save the file</a> &middot; <a href="/assets/pictures/claude-in-gmail-v2.png" target="_blank" rel="noopener">See the whole picture</a> &middot; <a href="/see-inside.html">See what is inside</a></p>
+       <p class="pp-small"><b>The real switch.</b> No mail in a chat at all? Press + in the message box of Claude, and turn off Gmail. Outside a project it then stays off in your new chats too, until you turn it on again. The maker says: &ldquo;To stop Claude from using a connector in a conversation, select + in the message box and turn off the connector's toggle. Outside a project, turning the toggle off also turns the connector off in your new chats until you turn it back on.&rdquo; <a href="https://claude.com/docs/connectors/getting-started" target="_blank" rel="noopener">Anthropic&rsquo;s page</a>, read on 31 December 2026.</p>
+     </li>
+-    <li class="pp-card" id="one-job">
+-      <p class="pp-for">For every agent</p>
+-      <h3>I have one job for it</h3>
+-      <p>It asks for the job, shows what could go wrong, and writes a behaviour policy for that job with you.</p>
+-      <button type="button" class="pp-im" data-src="/assets/pictures/one-job-v7.png" data-event="policy.taken" data-value="one-job"><img src="/assets/pictures/one-job-top.webp" width="720" height="673" alt="Copy the picture: I have one job for it"><span class="pp-tip">Copy the picture</span></button>
+-      <p class="pp-then">Paste it in a new chat. Then say:</p>
+-      <blockquote>Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.</blockquote>
+-      <button type="button" class="pp-b" data-copy>Copy the words</button>
+-      <p class="pp-said" role="status"></p>
+-      <p class="pp-tried"><b>How far we tried it.</b> New. It has not been tried in a real app yet.</p>
+-      <p class="pp-small"><a href="/assets/pictures/one-job-v7.png" download data-event="policy.taken" data-value="one-job">Save the file</a> &middot; <a href="/assets/pictures/one-job-v7.png" target="_blank" rel="noopener">See the whole picture</a> &middot; <a href="/see-inside.html">See what is inside</a></p>
+-    </li>
+   </ul>
+   <p class="pp-small">A picture that you copy brings its front, and that is enough to begin. The saved file also has small files inside, for your agent. If pasting does not work, as on some phones, save the file and add it to the chat.</p>
+ </div></section>
+diff --git a/site/pictures.md b/site/pictures.md
+index 6ac85710..980fb7a3 100644
+--- a/site/pictures.md
++++ b/site/pictures.md
+@@ -52,20 +52,6 @@ Paste it in a new chat. Then say:
+ 
+ **The real switch.** No mail in a chat at all? Press + in the message box of Claude, and turn off Gmail. Outside a project it then stays off in your new chats too, until you turn it on again. The maker says: “To stop Claude from using a connector in a conversation, select + in the message box and turn off the connector's toggle. Outside a project, turning the toggle off also turns the connector off in your new chats until you turn it back on.” [Anthropic’s page](https://claude.com/docs/connectors/getting-started), read on 31 December 2026.
+ 
+-For every agent
+-
+-### I have one job for it
+-
+-It asks for the job, shows what could go wrong, and writes a behaviour policy for that job with you.
+-
+-Paste it in a new chat. Then say:
+-
+-> Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.
+-
+-**How far we tried it.** New. It has not been tried in a real app yet.
+-
+-[Save the file](/assets/pictures/one-job-v7.png) · [See the whole picture](/assets/pictures/one-job-v7.png) · [See what is inside](/see-inside.html)
+-
+ A picture that you copy brings its front, and that is enough to begin. The saved file also has small files inside, for your agent. If pasting does not work, as on some phones, save the file and add it to the chat.
+ 
+ ## These are words, and not a lock
+diff --git a/site/privacy.html b/site/privacy.html
+index 35acc0aa..5c02324c 100644
+--- a/site/privacy.html
++++ b/site/privacy.html
+@@ -221,7 +221,7 @@ rm-menu{display:contents}
+       <ul class="plist" id="notes">
+         <li data-note="view"><strong>You open a page.</strong></li>
+         <li data-note="read"><strong>You leave it, or put it away.</strong> This note also says for how many seconds the page was in front of you, and how far down you got.</li>
+-        <li data-note="policy.taken" data-values="starter chat-claude chat-chatgpt gmail one-job"><strong>You take a picture</strong>, with a button on <a href="pictures.html">Pick a picture</a>, <a href="what-can-your-agent-do.html">What can your agent do?</a>, <a href="claude.html">Just a chat, for Claude</a>, or <a href="chatgpt.html">for ChatGPT</a>. It says which one, and not what you do with it.</li>
++        <li data-note="policy.taken" data-values="starter chat-claude chat-chatgpt gmail"><strong>You take a picture</strong>, with a button on <a href="pictures.html">Pick a picture</a>, <a href="what-can-your-agent-do.html">What can your agent do?</a>, <a href="claude.html">Just a chat, for Claude</a>, or <a href="chatgpt.html">for ChatGPT</a>. It says which one, and not what you do with it.</li>
+       </ul>
+       <p>When this site counts another moment, this list changes in the same release. A test of ours fails when the two differ.</p>
+       <h3>What is in a note</h3>
+diff --git a/site/versions/1.41.35.md b/site/versions/1.41.35.md
+index 6ed6165c..7b77e0e9 100644
+--- a/site/versions/1.41.35.md
++++ b/site/versions/1.41.35.md
+@@ -1,11 +1,11 @@
+ ## All our pictures, in one place
+ 
+ - **The page:** [Pick a picture. Give it to your AI.](pictures.html) Copy a picture, paste it in a new chat, and say the words beside it.
+-- **Two new ones:** one for a single job, and one for Claude in Gmail. Beside each picture stands how far we tried it.
++- **A new one:** for Claude in Gmail. Beside each picture stands how far we tried it.
+ - **Just a chat** leads to its own pages, because the real switch comes first there.
+ - **The interview** "takes a while". Our pages said ten minutes, and its list is longer than that.
+ - **At the end:** a question to paste, so that you can read what you agreed.
+ 
+-**Counting:** when you take one of the two new pictures, that is counted too. The [privacy page](privacy.html) says so.
++**Counting:** when you take the new picture, that is counted too. The [privacy page](privacy.html) says so.
+ 
+ It is a beta, and it is not in the menu.

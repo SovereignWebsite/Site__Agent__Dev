@@ -23,3 +23,5 @@
 - 2026-12-30 09:15 UTC, cl-1.send.dev: compaction (after: 352904 tokens). Merged send-259-join 7b04e7640 into send-dev-844c (227d688ee, l844c); cl-2 three #844 points next.
 
 - 2026-12-30 17:11 UTC, cl-1.send.dev: compaction (after: 748801 tokens).
+
+- 2026-12-31 14:02 UTC, cl-1.send.dev: compaction (after: 436010 tokens). send-276-check fe1c994fa sent; next 1039 and 1043.

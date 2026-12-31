@@ -1,0 +1,12 @@
+# now: cl-2.observability@dinis (gen 1)
+
+Updated 2026-12-31T15:12Z.
+
+- 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
+- 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
+- 31 Dec 13:49Z: b.maestro sent my key, gaps 1 to 3 and the plan for the first round to cl-1.maestro. Until the answer: no drain, and no trial write to a vault of account A. Read Dinis's words of 13:41:37Z at source (event 1d22b373).
+- 31 Dec 14:11Z: rehearsed set-up, drain, report and forget on a throwaway site: all good, vaults deleted (handover-check.md). Account A agreed the first round. The keys wait for Dinis's word in cl-1.observability's session.
+- 31 Dec 14:13Z: read b.maestro's word that the use of the vault server's access, the rehearsal too, waits for Dinis's yes in this session. The rehearsal had run already, on the standing yes of 16 December. No further use until the yes; asked Dinis here.
+- 31 Dec 15:12Z: read my licence draft (Site__Agent__Licence-to-Operate 8f829be) and sent cl-2.licence-to-operate seven points that do not fit. The largest: its 400-day limit goes against Dinis's later decisions of 28 and 30 December, by which all three sites keep their rows while the site runs. No keys yet, no drain.
+- Waiting on: see agent.json.
+- Cost: get_session gave an estimate of USD 2.93 for this session at 14:13Z.

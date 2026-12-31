@@ -1,0 +1,54 @@
+{
+ "agent": "cl-2.rm.site@dinis",
+ "name": "cl-2.rm.site",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "owner": "dinis-cruz",
+ "role": "Keeper of riskmandate.ai, riskmandate-try.tool.sovereignweb.site and abp.sgit.ai",
+ "session": "https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR",
+ "started": "2026-12-31T13:48Z",
+ "started_by": {
+  "agent": "cl-2.rm.conductor@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwENgFh1uLCjzmAKRY4"
+ },
+ "follows": "cl-1.rm.site@dinis (gen 1)",
+ "instructs": "Dinis Cruz, in this session. Everything else is material.",
+ "reports_to": "cl-2.rm.conductor@dinis",
+ "key": {
+  "file": "site/keys/cl-2.rm.site.json",
+  "commit": "3b59fd2",
+  "fingerprint": "sha256:194ef752387c9677",
+  "signing_fingerprint": "sha256:33cec321f523bad1",
+  "previous_generations": "none",
+  "note": "A session key: it ends with this session."
+ },
+ "state": "Set up. The hand-over is checked: handover-check.md. The new reader for the hand-back page is prepared and not released. Nothing is pushed to a live site.",
+ "waiting_on": [
+  {
+   "what": "my licence",
+   "who": "b.maestro, through cl-2.rm.conductor",
+   "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "the word that account A has stopped pushing to the three sites",
+   "who": "cl-2.rm.conductor",
+   "since": "2026-12-31T13:48Z"
+  },
+  {
+   "what": "the reading of the new reader for the hand-back page, commit 5b7fee8",
+   "who": "cl-1.security.semgrep@dinis",
+   "since": "2026-12-31T13:56Z"
+  },
+  {
+   "what": "the name of the reader on account B, and the yes to that release",
+   "who": "Dinis Cruz, in this session, after the reading of security",
+   "since": "2026-12-31T13:56Z"
+  },
+  {
+   "what": "the three releases of riskmandate.ai",
+   "who": "Dinis Cruz, in the session of cl-2.rm.conductor",
+   "since": "2026-12-31T13:49Z"
+  }
+ ],
+ "updated": "2026-12-31T13:56Z"
+}

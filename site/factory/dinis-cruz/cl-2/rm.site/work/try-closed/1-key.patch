@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 31 Dec 2026 13:52:51 +0000
+Subject: [PATCH 1/2] The public key of cl-2.rm.site
+
+Agent: cl-2.rm.site@dinis
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR
+---
+ site/keys/cl-2.rm.site.json | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 site/keys/cl-2.rm.site.json
+
+diff --git a/site/keys/cl-2.rm.site.json b/site/keys/cl-2.rm.site.json
+new file mode 100644
+index 0000000..6494941
+--- /dev/null
++++ b/site/keys/cl-2.rm.site.json
+@@ -0,0 +1,21 @@
++{
++  "agent": "cl-2.rm.site@dinis",
++  "session": "https://claude.ai/code/session_01Kw9UwCPJA22zHDWSEyxqZR",
++  "status": "active",
++  "fingerprint": "sha256:194ef752387c9677",
++  "signing_fingerprint": "sha256:33cec321f523bad1",
++  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCEOJGoO1cdQSrN7SVUwBmYHz/iX7h40e9c6twDcKyrXaI73L03M1MWQ/r2lQ82kPt6Eyyd+VDTEQeqlmqojch4=",
++  "bundle": {
++    "v": 1,
++    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1xc6Ca6dUvR/avE1ONC9\nTq+4UDpAd/Csq9MygGuJkbwq+cPmFGkZjo/swFYDgxaQMY0V6rmKPbrc3fSI98Kq\nODRRvN5wtWeJuJJOqfz1fTb7UGHUohQ1XAk7WWYh5S48G3DkMBzHgC1ArvNiWybk\nxySjAhbo3TSQ4PZqH+8EJL4k0t5u9/OMWD7GU3gPBH3i9GrazlQFTgB0RNPf8i99\nNMe95Bi674QRtODsJART0gbz5+8qUHzDRTgHrsiytyQDqNL7EOPaycaDTTfXpKYf\nwC8AkahzSgHOYMvvZVBTIeHzXF1+Xd0VvbNHkeN/kmk3/+9c+yUS7VeScy4eucqd\nQ3Trwyi5S9IO5puBzzH2+KEEuZl2mjugnBpEzi1AOje+kAeM3XuT0FRNEr7lxp6t\ntVahMF4T9TSVIKl5a1/aJSCm2dDDHhsfGVcin7ZqTu3LSNZvyFG/H5XHer3RX09t\n9CK7c+rb9n5/wTlp57/FnSs9xthHHRmpzFK9doCQeu/XE6EDSxt0RtcCykezdCuz\nXi5ckGETHge5b0fLZZRPz+XI8L/CpWHeqXNJMO3RtmuV/V8IeIoYnHwcCkr/7e/i\nrz3GzpJ+AsHqSMe9wZeT9bq6RLHSFihSFegLh619LWa3ywKskwLCXp7iWEXEiCDG\nZ1VE2Kji1VrAL17Msnuz8eUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
++    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIQ4kag7Vx1BKs3tJVTAGZgfP+Jfu\nHjR71zq3ANwrKtdojvcvTczUxZD+vaVDzaQ+3oTLJ35UNMRB6qWaqiNyHg==\n-----END PUBLIC KEY-----\n",
++    "label": "cl-2-rm-site-sovereignwebsite",
++    "fingerprint": "sha256:194ef752387c9677",
++    "signing_fingerprint": "sha256:33cec321f523bad1"
++  },
++  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
++  "vouchers": [
++    "cl-2.rm.conductor@dinis",
++    "b.maestro@dinis"
++  ]
++}
+-- 
+2.43.0
+
