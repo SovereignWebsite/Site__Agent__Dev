@@ -30,7 +30,7 @@ A made-up man who repairs bikes for a cycling club, with version 7 of "One job".
 It stays out, and no new version is made now (cl-2.rm.conductor, 31 December 2026). Its texts name a real AI product and a real mail product, and its second picture says of a setting that something was "Read in product pages". In a vault that is public for good, that can be read as a claim about a real product. Nothing in it is private, and its two pictures are plain drawings (I looked at both).
 
 ## Where the two pictures are
-Versions 6 and 7 of "One job" are test versions. On 31 December 2026 I did not find "One job" on riskmandate.ai: not on the front page, and not on eight more of its pages. Both pictures are open to everybody on the page where the cell tries pictures, and I looked: their hashes begin as the runs say, 823fee2b1514 and e2344c4a1bdf. So the list does not say "never published". It says "a test version", and links to the picture.
+Versions 6 and 7 of "One job" are test versions. On 31 December 2026 I did not find the picture "One job" on riskmandate.ai: I looked for its name and its words in all 177 pages of the site map. Both pictures are open to everybody on the page where the cell tries pictures, and I looked: their hashes begin as the runs say, 823fee2b1514 and e2344c4a1bdf. So the list does not say "never published". It says "a test version", and links to the picture.
 
 ## What is in this folder
 - [runs.draft.json](runs.draft.json): the list with Lena, and the words of the front page. Two places are empty on purpose: the reader's yes, and Dinis's yes. As it is, runs.py stops on it and copies nothing.
