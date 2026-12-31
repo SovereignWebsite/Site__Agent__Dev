@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "The kit Send as Picture is ready, and its first push waits for Dinis. The skill Use Send is being tested by other agents.",
- "updated": "2026-12-30T14:46Z",
+ "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Five agents tried the skill Use Send, and it says better now where they stopped. Now writing the page /agents/make/ for Send.",
+ "updated": "2026-12-31T11:41Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
@@ -30,6 +30,11 @@
   }
  ],
  "done": [
+  {
+   "when": "2026-12-31T11:41Z",
+   "text": "Five new agents tried the skill Use Send, and all did their tasks right. What they stumbled on is changed in 0.3.0",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.skill/work/use-send-trials.md"
+  },
   {
    "when": "2026-12-30T11:30Z",
    "text": "The kit's page is ready for send-as-picture.skill.send.sgit.ai, and security says yes to the first push",
@@ -49,11 +54,6 @@
    "when": "2026-12-29T12:20Z",
    "text": "Ten pictures for the test of what a picture can tell an agent (issue 816)",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Dev/tree/dev/site/factory/dinis-cruz/cl-1/send.skill/work/send-816"
-  },
-  {
-   "when": "2026-12-29T02:05Z",
-   "text": "The page for agents on Send says how to make a picture, and not only how to read one",
-   "url": "https://send.sgit.ai/agents/read/"
   }
  ]
 }

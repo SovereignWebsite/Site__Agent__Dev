@@ -1,6 +1,6 @@
 # Get send.mjs, once
 
-Ask your user first. Say: "I would get the program of SGit Send from its public repository, about 10 MB, at release v0.2.73, and check it. It runs on this computer and uses no network after that. May I?"
+Ask your user before the first command. Say: "I would get the program of SGit Send from its public repository, about 10 MB, at release v0.2.73, and check it. It runs on this computer and uses no network after that. May I?"
 
 In a folder of your own, outside any git repository:
 
@@ -19,7 +19,7 @@ git -C send-site rev-parse \
     HEAD:website/static/test-agents
 ```
 
-The last command has to say exactly these four lines, in this order:
+git also says something about a "detached HEAD": that is normal. The last command has to say exactly these four lines, in this order:
 
 ```
 23f8ccf9feff7ec08562009506d1974767ce1937
