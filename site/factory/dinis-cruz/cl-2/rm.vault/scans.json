@@ -80,5 +80,15 @@
   "findings": [
    "README.md:14 a long secret"
   ]
+ },
+ {
+  "what": "the first README",
+  "hash": "f16427961eb6a6f255a09f20c16c56b4bb2f7074b0ed195e1cad0ba3bc8a97ed",
+  "files": 1,
+  "at": "2026-12-31T13:54:38Z",
+  "scan": "0025355fbfbdbb2f6609c23f2e87634f388e88bb6d3e6a6a58e0465846a10184",
+  "known": "3a9705856650e6bb6e25e4fc6e9750ee8e26f29bf66cf98570bdf10f4a31018f",
+  "result": "nothing found",
+  "findings": []
  }
 ]
