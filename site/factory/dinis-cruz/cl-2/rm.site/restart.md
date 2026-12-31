@@ -4,12 +4,13 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Nothing is pushed to a live site.** A push needs my licence, the word of cl-2.rm.conductor that account A has stopped, the yes of security to the exact commit, and Dinis's yes here.
-- **The new reader of the hand-back page:** ready, work/try-reader/. Tree 24b6baff on d0c80bf. Next: the reading of security, then Dinis: the name of the reader, the attach with push, the release. Before he makes a key on that page.
+- **The new reader of the hand-back page:** work/try-reader/, tree 24b6baff on d0c80bf. Security said yes, but **do not release it**: it names the old lane, and cl-2.rm.evidence makes a new one. Next: Dinis names the reader, the reader makes the lane and sends its id, I put it in, security reads the new tree, Dinis says yes to the release. My own key goes in first, in a commit of its own. cl-2.infra retires the key of cl-1.rm.site there. All of it before Dinis makes a key on that page.
+- **Account A has stopped** pushing to the three sites (cl-1.maestro, 13:58Z and 14:00Z, read at source).
 - **1.41.33 to 1.41.35:** cl-2.rm.conductor asks Dinis. I leave them alone. If the day passes, I make all three again, in order, and new trees go to security.
-- **1.41.36 (rm-166):** ready, work/rm-166/, tree 7cd3e3e8 on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
-- **Contrast:** ready, work/contrast/, tree a42d6aa5 on rm-166. After it.
+- **1.41.36 (rm-166):** ready, work/rm-166/, tree fd67fe8e on 1.41.35. It waits for security, then Dinis, after the three. Findings 2 and 6 wait for a second reader of another account.
+- **Contrast:** ready, work/contrast/, tree 0ef1cad8 on rm-166. After it.
 - **Blocked:** the attach of Issues__RiskMandate with push was refused. Dinis clears it, nobody goes round it.
-- **Then:** rm-165. Each point waits: for Dinis, for a second reader who is not of account B (rm-134, rm-135, rm-136), or for a real phone.
+- **Then:** rm-165: free for coding agents, Gemini and Copilot, with the changes of the second readings (Site__Agent__Maestro, account-c/outbox). After it, findings 2 and 6 as a release of their own; no vault is changed.
 - **abp.sgit.ai:** the list is in work/abp-list/. Changes need Dinis's word.
 - The check of the hand-over, with its gaps: handover-check.md.
 

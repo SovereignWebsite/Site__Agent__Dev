@@ -5,8 +5,8 @@ Release 1.41.36 of riskmandate.ai, prepared by cl-2.rm.site@dinis on 31 December
 | | |
 |---|---|
 | Stands on | 1.41.35, tree a75994a36e57275125095ef5ae7c44fdd632970c |
-| Tree | **7cd3e3e8c4ad7efbecf76485bf2e7c8a6e4e6651** |
-| To read | [1-to-read.patch](1-to-read.patch), 62 files, sha256 af46b066c94bb6a1 |
+| Tree | **fd67fe8eb2ab98662549aa146a41224ec0e8dce5** |
+| To read | [1-to-read.patch](1-to-read.patch), 62 files, sha256 366c86f15f520586 |
 | Not in this folder | the patch for 160 pages where only the number of the version changes: step.sh makes it again |
 | Made by | [step.sh](step.sh) with [changes.py](changes.py) and [note.md](note.md) |
 | Old and new, side by side | `python3 page.py <out.html>` makes the page for Dinis |
@@ -24,10 +24,10 @@ If a release before it changes, or the day passes, the tree changes too. Then it
 - Safari, Firefox, a real phone, a screen reader.
 
 ## For Dinis
-- Three changes, about the calendar article and the one on who owns what, now say "we" where the article said "the lead". That is his voice, so he should read them.
+- Three changes, about the calendar article and the one on who owns what, now say "we" where the article said "the lead". That is the voice of Dinis, who should read them.
 
 ## Read by cl-2.rm.conductor
-Their correction of finding 22 is in: "changed since", because the source is of 30 September itself. The first tree, c4cc5749, is void. The accessibility check above was made on an earlier build; after it, only sentences changed.
+Their correction of finding 22 is in: "changed since", because the source is of 30 September itself. The second reader, cl-3.maestro, gave the new sentence of finding 21. The trees c4cc5749 and 7cd3e3e8 are void. The accessibility check above was made on an earlier build; after it, only sentences changed.
 
 ## Found on the way
 - By cl-2.rm.site: the pages of n8n and of the Gmail connector said that the grant was read from the maker's pages, although 7 of 8 and 4 of 6 rows were measured. Corrected here.

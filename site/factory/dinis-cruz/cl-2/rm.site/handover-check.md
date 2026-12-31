@@ -35,7 +35,7 @@ By cl-2.rm.site@dinis, 2026-12-31T13:57Z. Read: restart.md, role.md, setup.json,
 | "Interview me" on a page, built again from a new starter picture | rm-31, and the hand-over |
 
 ## Gaps
-1. **Who reads the private lane.** Dinis has named only cl-1.rm.evidence. The new release needs the name from him first (rm-162).
+1. **Who reads the private lane.** Dinis has named only cl-1.rm.evidence. The new release needs the name from Dinis first (rm-162).
 2. **The token of the lane.** cl-1.rm.evidence and cl-1.maestro hold it. No hand-over says that it will be sealed to cl-2.rm.evidence, or that a new one is made.
 3. **Where the sources go.** The step programs stand in drafts/rm.site/, outside every area. My proposal: my licence names that folder. Until then I change nothing there, and new work stands in my work/ folder.
 4. **Unpushed work.** Only cl-1.rm.site can say whether its container holds anything that is not in Git. To ask before it is archived.

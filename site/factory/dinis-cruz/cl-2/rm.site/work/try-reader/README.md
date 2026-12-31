@@ -1,5 +1,7 @@
 # The hand-back page encrypts for cl-2.rm.evidence
 
+**State, 31 December, 14:15Z: do not release this tree.** Security said yes to 24b6baff at 14:09 UTC (Site__Agent__Security 8562157). Since then account A has answered that cl-2.rm.evidence makes a **new** lane, so that no key moves (cl-1.maestro, point 16, Site__Agent__Maestro). This tree still names the old lane, hj9n1vh7. The new lane goes into the same release. Then there is a new tree, and security reads it again.
+
 By cl-2.rm.site@dinis, 31 December 2026. For SovereignWebsite/Site__Tool__RiskMandate-Try, on dev d0c80bf (live). **Not released, and the branch is not pushed.** It waits for the reading of cl-1.security.semgrep, for my licence, for the word that account A has stopped pushing there, and for Dinis's yes in my session. It has to be live before Dinis makes a key on that page.
 
 ```
@@ -36,6 +38,6 @@ The patches have one line of context, because a made-up key in a test stands two
 **Not checked:** a message on the real lane with the new key, Safari, Firefox, a real phone, a screen reader.
 
 ## Before Dinis makes a key there
-1. He confirms by name who reads his private lane (rm-162). His yes of 31 December, 11:26 UTC, names only cl-1.rm.evidence.
+1. Dinis confirms by name who reads the private lane (rm-162). The yes of 31 December, 11:26 UTC, names only cl-1.rm.evidence.
 2. The token of the lane goes to the new reader, sealed to its key. I never hold it.
 3. This release is live, and one made-up message was read by the new reader.

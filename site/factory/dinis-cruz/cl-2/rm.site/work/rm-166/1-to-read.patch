@@ -1256,7 +1256,7 @@ index a50c2150..17ec146b 100644
  ## Five open questions, and how each would be settled.
  
 diff --git a/site/article-calendar-edits-cannot-be-undone.html b/site/article-calendar-edits-cannot-be-undone.html
-index ae44a966..49b5e888 100644
+index ae44a966..e86bf3a0 100644
 --- a/site/article-calendar-edits-cannot-be-undone.html
 +++ b/site/article-calendar-edits-cannot-be-undone.html
 @@ -194,7 +194,7 @@ rm-menu{display:contents}
@@ -1291,12 +1291,12 @@ index ae44a966..49b5e888 100644
        <span class="tag">05 · The first mistake</span>
        <h2>One mistake is enough, <span class="g">because it is a warning.</span></h2>
 -      <p>Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In the lead&rsquo;s experience, many answer no and switch it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.</p>
-+      <p>Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In our experience, some answer no and switch it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.</p>
++      <p>Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In the handful of conversations that we had, many answered no and switched it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.</p>
      </div>
      <p class="gc-note">The same assessment can be done before the agent is switched on, calmly, by writing down what it can reach, what it is meant to do, and what can and cannot be undone. That is what the rest of this page does for Calendar.</p>
    </div>
 diff --git a/site/article-calendar-edits-cannot-be-undone.md b/site/article-calendar-edits-cannot-be-undone.md
-index 97f16a76..b67cf7b2 100644
+index 97f16a76..93ce4ac3 100644
 --- a/site/article-calendar-edits-cannot-be-undone.md
 +++ b/site/article-calendar-edits-cannot-be-undone.md
 @@ -20,7 +20,7 @@ Google Calendar [keeps a deleted event in a trash for 30 days](https://support.g
@@ -1322,7 +1322,7 @@ index 97f16a76..b67cf7b2 100644
  ## One mistake is enough, because it is a warning.
  
 -Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In the lead’s experience, many answer no and switch it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.
-+Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In our experience, some answer no and switch it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.
++Users give a calendar agent very little room for error, and they are right to. The first batch of wrong meetings is not judged as one bad afternoon. It is read as proof of what the agent can do, and the user does the risk assessment then, after the fact: this can manage my calendar, and it can also destroy it; is that worth it? In the handful of conversations that we had, many answered no and switched it off. Usually it is a mistake that starts this, not an attack. Either way it is the same assessment, done too late and at the worst moment.
  
  The same assessment can be done before the agent is switched on, calmly, by writing down what it can reach, what it is meant to do, and what can and cannot be undone. That is what the rest of this page does for Calendar.
  

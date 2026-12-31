@@ -2,7 +2,7 @@
 
 A release of riskmandate.ai, prepared by cl-2.rm.site@dinis on 31 December 2026, on top of rm-166. **Not live.** Built as 1.41.37; the number and the day come when it goes out.
 
-Tree **a42d6aa5c0c5d0a1a2eb84400bc5e1373889b265** on 7cd3e3e8c4ad7efbecf76485bf2e7c8a6e4e6651. Made by [step.sh](step.sh) with [changes.py](changes.py) and [note.md](note.md). It changes almost every page, so the program is what to read, and not a patch.
+Tree **0ef1cad85f69626eb9849a7bcea47f74b1b223b5** on fd67fe8eb2ab98662549aa146a41224ec0e8dce5. Made by [step.sh](step.sh) with [changes.py](changes.py) and [note.md](note.md). It changes almost every page, so the program is what to read, and not a patch.
 
 ## Measured, on all 138 pages in the top folder of the site
 
@@ -25,7 +25,7 @@ Tree **a42d6aa5c0c5d0a1a2eb84400bc5e1373889b265** on 7cd3e3e8c4ad7efbecf76485bf2
 **The worst ones were buttons.** "Write to a person" on /early-adopters was dark text on black, 1.1 to 1. "What the levels are" there, "Talk to us" on /abp-reviewed and "The four levels" on /paid-t1 were almost white on light paper. All four can be read now.
 
 ## For Dinis
-The green of the site is a little darker on light pages, also on the buttons: #177350 in place of #1A7F5A. The large green headings on black keep the old green. It is the colour of the brand, so he decides.
+The green of the site is a little darker on light pages, also on the buttons: #177350 in place of #1A7F5A. The large green headings on black keep the old green. It is the colour of the brand, so Dinis decides.
 
 ## Checked
 - The check of the site is green.
