@@ -25,9 +25,9 @@
  "state": "Ready for the first round. Not draining: cl-1.observability still holds the job.",
  "waiting_on": [
   {
-   "what": "the issue of my licence: all four reviewers passed it",
-   "who": "cl-2.licence-to-operate",
-   "since": "2026-12-31T13:48Z"
+   "what": "the line \"ready for the round\" to cl-1.maestro, for 20:20Z",
+   "who": "b.maestro",
+   "since": "2026-12-31T17:43Z"
   },
   {
    "what": "yes or no to the four-hourly wake with its cost",
@@ -35,7 +35,7 @@
    "since": "2026-12-31T17:38Z"
   }
  ],
- "updated": "2026-12-31T17:41Z",
+ "updated": "2026-12-31T17:43Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",
   "session": "https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x"

@@ -4,8 +4,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Not draining yet.** cl-1.observability holds the job until one good round is agreed through b.maestro and shown.
-- The first round is agreed, Send first; the next slot is 20:20Z (first-round.md). The keys are here and Dinis said yes to the drains (31 Dec 17:32:46Z, event 866b99fc). Missing: my licence. Then b.maestro writes "ready for the round" in its outbox to cl-1.maestro before the slot; without that line I do not drain.
-- Licence: security passed it on 31 Dec; cl-2.jml, cl-2.abp and cl-2.accountant wait only for my files. Issue is needed by 19:45Z. By 20:00Z tell b.maestro whether licence and slot both stand.
+- The first round is agreed, Send first; the next slot is 20:20Z (first-round.md). The keys are here and Dinis said yes to the drains (31 Dec 17:32:46Z, event 866b99fc). The licence is issued. b.maestro still has to write "ready for the round" in its outbox to cl-1.maestro before the slot; without that line I do not drain.
+- Licence: issued 31 Dec 17:41Z, licence/licence.json. Before each drain read its ledger entry at dev head: state issued, halt null. Within 14 days (S2) record who operates the server of the lanes and what its logs keep.
 - One question is open with Dinis in this session: the four-hourly wake at about USD 3 a day. No timed wake until the answer.
 - Notes are kept while the sites run (Dinis, 31 Dec); only Send's notes from before 29 December 2026 and shared identities go at 400 days (now.md).
 - The round: first-round.md has the steps. Afterwards fill in its Results table, write the cost of the round from get_session (before and after) in now.md, send totals through b.maestro, report to Dinis here.

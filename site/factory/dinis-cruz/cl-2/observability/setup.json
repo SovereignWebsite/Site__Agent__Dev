@@ -100,10 +100,10 @@
   "successor_started_by": "b.maestro@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": "",
-  "state": "passed by all four reviewers on 31 Dec 2026; not issued yet",
-  "draft": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dev/site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.observability/gen1/licence.draft.json (read at d4a8fc2)"
+  "file": "licence/licence.json",
+  "commit": "Site__Agent__Licence-to-Operate de13dfe",
+  "state": "issued 2026-12-31T17:41Z",
+  "issuer": "cl-2.licence-to-operate@dinis (gen 16)"
  },
  "credentials_used": {
   "used": [
@@ -115,7 +115,7 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T17:41Z",
+ "updated_at": "2026-12-31T17:43Z",
  "title": "🟢 ⏳ 📈 cl-2.observability@dinis (gen 1)",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",

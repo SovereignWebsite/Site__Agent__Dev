@@ -4,7 +4,7 @@ Aim: 31 Dec 2026, 20:20Z. Send first, then newsroom.sgit.ai, then riskmandate.ai
 
 ## Before 20:00Z, all four must stand
 - [x] Dinis's yes in my session to drain the three live sites and write their vaults: 31 Dec 17:32:46Z, event 866b99fc, "Yes yes please drain"
-- [ ] My licence, issued
+- [x] My licence, issued 31 Dec 17:41Z (licence/licence.json). Right before the drain: the ledger at dev head still says issued, with no halt
 - [x] The keys: opened, signatures good, each matches the public config of its site (31 Dec 16:11Z)
 - [x] The template at e87e8f1: tests pass here, client hashes match, and compare_day.py still agrees with it (31 Dec 17:10Z). Both agents use the same template commit for the round; each says which
 
