@@ -15,9 +15,14 @@
   "commit": "2a9099b",
   "signing_fingerprint": "sha256:52ec6de9fac04d46"
  },
- "state": "the cards of rm-117 handed in; waits for kind 9",
- "updated": "2026-12-30T17:11Z",
+ "state": "handed over to account B in restart.md; no new work; sleeps when account B has written \"taken over\"",
+ "updated": "2026-12-31T13:35Z",
  "waiting_on": [
+  {
+   "what": "\"taken over\", after the hand-over at the top of restart.md",
+   "who": "the successor on account B, through cl-1.rm.conductor@dinis",
+   "since": "2026-12-31"
+  },
   {
    "what": "kind 9 for a behaviour policy (work/rm-30/kind-9.md), after the first push of the picture skill (Dinis). The words are settled by cl-1.rm.conductor",
    "who": "cl-1.send.skill@dinis",
