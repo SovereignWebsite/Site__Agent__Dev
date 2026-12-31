@@ -26,7 +26,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Two parts of the layer for files (#508) are handed in as pull request 1187. The whole test run of send-279-join goes on. Next: carry.",
+ "state": "The join of v0.2.80 (#713): four of six points are in and the gate passes. The other two come from cl-2.send.conductor. #508 is handed in as pull request 1187, for v0.2.81.",
  "waiting_on": [
   {
    "what": "my licence",

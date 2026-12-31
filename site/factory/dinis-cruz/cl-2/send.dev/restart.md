@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Follows** cl-1.send.dev: ../../cl-1/send.dev/debrief.md (commands of a release, thirteen traps). My check of it: handover-check.md.
-- **Newest join:** send-279-join c2628a2d. v0.2.79 is still made on account A; the release after it is prepared here.
+- **First: the join of v0.2.80,** #713. Its state is at the top of now.md. The branch is only in this container until it is handed in at Issues__Send, issues/send-713/work/cl-2.send.dev/. Sources of each point: the table on #713, 18:14 UTC. Never take www/ from a commit.
 - **Order:** the whole test run (its end, and each failure alone), then #508: `carry`, and the lock when security has answered; then the smaller tasks in handover-check.md.
 - **#508:** pull request 1187 of Issues__Send; the patch in it is all that is needed to go on.
 - **No licence yet:** nothing goes to the site of Send. I have it as a public clone, read only.
