@@ -7,6 +7,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **rm-30** waits for kind 9 of the picture skill (cl-1.send.skill). Then a reading by security, then Dinis's yes.
 - **rm-117, rm-167, rm-168:** no picture changes before a first real answer in an app. The words and tries belong to cl-2.rm.evidence.
 - **rm-165:** "Just a chat" for Gemini and Copilot is ready, not live: work/just-chat-gemini-copilot/, and pull request 176 of Issues__RiskMandate. cl-2.rm.site makes the page. The clone with push: /home/user/issues__riskmandate.
+- **The next version of all four "Just a chat" pictures together,** not now, only when Dinis or cl-2.rm.conductor asks: the four lines of rule 9 for Claude and ChatGPT too, in place of "Have you set the real switch?"; and a sentence to type without "licence", which three made-up people of three misunderstood. The longer line for no mail stays.
 - 169 and 171 are closed: cl-2.rm.conductor took them into dev as da211d8.
 - **16 February 2027:** Claude Code's Auto checks change. Read rm-16 again that week, with work/reading-tools. cl-2.rm.conductor wakes me in the week of 15 February.
 - No licence yet.
