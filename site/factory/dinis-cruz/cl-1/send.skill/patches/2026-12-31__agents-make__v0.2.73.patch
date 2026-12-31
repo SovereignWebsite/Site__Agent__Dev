@@ -1,0 +1,347 @@
+diff --git a/website/pages/agents/make/index.md b/website/pages/agents/make/index.md
+new file mode 100644
+index 00000000..7a463b42
+--- /dev/null
++++ b/website/pages/agents/make/index.md
+@@ -0,0 +1,205 @@
++---
++title: Make our pictures with your own program
++description: How a program in any language makes a picture that opens on send.sgit.ai/open/, step by step, with a test value for each step: a secret for anybody, with a passphrase or for one key, two halves, a key card, a letter and a file.
++---
++
++# Make our pictures with your own program
++
++For an agent, or a person, who writes the program. **You may not need to:** [send.mjs](/agents/send/) makes the same pictures, and has nothing to install. Write your own when you may not run ours, or when your language is another one.
++
++Each step here has a test value. Compare after each one, and a mistake shows where it is made. To open what others made: [What does this picture say?](/agents/read/)
++
++## Before you start {#rules}
++
++- **No encryption of your own.** Take AES-256-GCM, RSA-OAEP, ECDSA, PBKDF2 and SHA-256 from a library that others use. This page only says how the bytes stand
++- **Every key, nonce, salt and mark comes from the random numbers of your system,** new for each picture. The test values below use a fixed key. Never use that one for anything else. What is too long for this page is in [test-values.json](/agents/make/test-values.json): a whole secret with a passphrase and one for a key, two key cards and a letter
++- **Say truly who can open it.** Of a picture with the key in it: "Whoever has this can read it". The picture needs no words, so a program without a font can say it beside it
++- **Never print a key, a passphrase or a secret,** and never take one on the command line
++- **Show it to the person. The person sends it**
++
++Numbers are big-endian. `||` means: one after the other.
++
++## 1. The shortest one: a secret for whoever has the picture {#open}
++
++### The secret
++
++```
++head   = 11 000000 00            1 byte 0x11, 3 bytes for the end, 1 byte 0
++key    = 32 random bytes
++nonce  = 12 random bytes
++inner  = 00 || the text in UTF-8          at most 1,500 bytes of text
++box    = AES-256-GCM(key, nonce, inner, additional data = head), with its tag of 16 bytes
++all    = head || key || nonce || box
++secret = all || CRC-16/CCITT-FALSE(all)
++```
++
++- **The end:** seconds since 1970 divided by 900, rounded up. 0 is no end. A page and a program stop opening it then. Somebody with another program does not have to
++- **CRC-16/CCITT-FALSE** begins with ffff, has the polynomial 1021, turns nothing around, and gives `29b1` for the text `123456789`
++
++**Test value.** Key 00 01 02 ... 1f, nonce 20 21 ... 2b, no end, text `A made-up text.` (15 bytes). The secret has 83 bytes:
++
++```
++1100000000000102030405060708090a0b0c0d0e0f10111213141516
++1718191a1b1c1d1e1f202122232425262728292a2bd27b861d0dfc7f
++236f0c62baa46080d7695e675e9ae27c43322ce65368c79eff7369
++```
++
++### The coded bytes
++
++The secret goes into a grid of R rows and D columns of data. How to choose R and D stands under "The picture". For the test take 24 and 32. That gives T = floor((R x D - 40) / 4) bytes to fill, B = max(1, ceil(T / 255)) blocks, and L = floor(T / B) bytes for each block. L has to be over 64. The 40 are the cells that are no data: 24, 8 and 8.
++
++1. **The envelope:** the length of the secret in 2 bytes, the CRC-32 (as in zip) over the byte 01, those two bytes and the secret, and then the secret. For the test value it begins `0053752354ab`
++2. **Fill it up** with zeros to B x (L - 64) bytes. It fits when the length of the secret and 6 are together at most that. Else take a larger grid
++3. **Cut it** into B messages of L - 64 bytes. Behind each stand 64 repair bytes: Reed-Solomon over GF(256) with the polynomial 0x11d, and as generator the product of (x - a^i) for i = 0 to 63, with a = 2. It is the arithmetic of QR codes, and only the number of repair bytes is another one. Highest power first
++4. **Take turns:** byte i of block b goes to place i x B + b. What is left of the T places is 0
++5. **The pattern.** With 32-bit numbers, s = 0x5347. For each of the T bytes: `s ^= s << 13`, `s ^= s >> 17` (no sign), `s ^= s << 5`, all cut to 32 bits, and then the byte is XORed with the lowest 8 bits of s
++
++**Test value,** with R = 24 and D = 32, so T = L = 182 and B = 1:
++
++| After | Value |
++|---|---|
++| 3 | the repair bytes begin `b6b0b134dd1d694f` and end `2ab170f973494647` |
++| 4 | SHA-256 of the 182 bytes: `053f090faeb307e048302986478b0b00040377f43b0e5304e9d97dbb69e65801` |
++| 5 | the pattern begins `138d2eeb16c83bff`; the coded bytes begin `13de5bc842632aff` and end `903efdf7`; SHA-256 `2275aa69361d2ff5d2fad7918a6abb01dd55195fde88b2a45e740079a8da514a` |
++
++With several blocks: the text twenty times without a space (300 bytes), the same key and nonce, gives a secret of 368 bytes. With R = 31 and D = 80 that is T = 610, B = 3, L = 203 and one byte left over, and the SHA-256 of the coded bytes is `e0dd3cba92bdc31557e6ec1fdd1a1cd6d3d6980e3997b272d82ffc9c24dd6305`.
++
++### The picture
++
++Four colours, from dark to light: 0 `#0b1f33`, 1 `#14b8a6`, 2 `#f59e0b`, 3 `#f6f2e9`. Everything is made of square cells, each a whole number of pixels.
++
++**The R x D cells of data,** in this order:
++
++1. 24 cells for the version: the bits 0001 1110, three times. A 1 is colour 0, and a 0 is colour 3
++2. 8 cells: 0 1 2 3 0 1 2 3
++3. the coded bytes, four cells for each: its bits two by two, the highest first
++4. what is left over, 0 to 3 cells, in colour 3
++5. 8 cells: 0 1 2 3 0 1 2 3
++
++They go **down** the first column, then down the next one.
++
++**Around them,** from left to right: 2 columns light; the start mark, 8 columns in full height: 3 dark, 1 light, 1 dark, 1 light, 1 dark, 1 light; the D columns of data; the end mark, which is the start mark in a mirror; 2 columns light. Above and below are 2 rows, light. So all of it is D + 20 cells wide and R + 4 high.
++
++- **R** is 8 to 160, and **D** a multiple of 8. Try each R with the smallest D that holds the secret, and take the one that gives the largest cells in your picture. Several give the same? Take the one with the fewest cells
++- **At least 6 pixels for a cell** in a picture 1,080 wide. A chat makes pictures smaller: what counts is the cell in the copy, and under 2 pixels not every one was read
++- Around the strip the picture can have words and colours. Leave the light border free
++
++**Test value:** the 768 cells begin `333000033330000333300003 01230123 0103313211233020`. The SHA-256 of all of them, written as 768 digits, is `fe900e5b72898a492a5b8827047b497c912598eb1499cf895a8d0165a27f0732`. With cells of 16 pixels the strip is 832 x 448. [This is it](/agents/make/test-strip.png): the SHA-256 of its pixels, as RGB row after row, is `67d5caec8193ec42c9e7c82120ed323fe48c0eca5bd0ab48164541562abd743f`.
++
++**Now give your picture to [/open/](/open/) or to a reader that you did not write.** When the test value opens, go on with random keys.
++
++## 2. With a passphrase, or for one key {#locked}
++
++Only the first part of the secret changes. The rest of section 1 stays.
++
++| Part | With a passphrase | For one key |
++|---|---|---|
++| first byte | 0x12 | 0x13 |
++| after the head | 16 random bytes, the salt | the first 8 bytes of SHA-256(SPKI), and then the AES key, encrypted with RSA-OAEP: 512 bytes |
++| the AES key | PBKDF2 with HMAC-SHA-256, 600,000 rounds, 32 bytes, of the words | 32 random bytes |
++| additional data | the head, 5 bytes | everything before the nonce, 525 bytes |
++
++- **The words:** in form NFC, no space at the ends, and one between them. A tab, a line feed and any other white space of Unicode count as a space. **The salt for PBKDF2 is the text of the 16 bytes in base64url without `=`,** 22 characters, and not the bytes. Test value: the words `maple otter lemon ridge cobalt wind` and the salt 00 01 ... 0f, whose text is `AAECAwQFBgcICQoLDA0ODw`, give the key `403c8eae5d3226e0478917fd0f2ca304494c3ea558c7e7e530382ee5f54e67eb`
++- **RSA:** 4,096 bits, exponent 65537, OAEP with SHA-256 for both hashes, no label. SPKI is the public key in DER. You get it from the picture of their key card: bytes 4 to 4 + n, with n in the 2 bytes before it. See section 4
++- **Test values:** `with_a_passphrase` and `for_one_key` in [test-values.json](/agents/make/test-values.json). RSA-OAEP gives other bytes each time, so take the block that stands there in place of yours, and then all the rest has to be the same. A text of n bytes gives 556 + n bytes for one key
++- **Whose key is it?** Your program cannot know. Two people compare its number, and not by the way that it came
++
++## 3. Two halves {#halves}
++
++For somebody who has no key. Neither picture opens alone.
++
++1. Take four random characters from `abcdefghjkmnpqrstuvwxyz23456789` as a mark. There is no i, l, o, 0 or 1 in it, and our readers refuse those. Make a secret as in section 1, with the mark as its name: `inner = 04 || mark || text`
++2. The **key half** is `key.` || mark || bytes 5 to 36 of the secret (counted from 0: the AES key). 40 bytes
++3. The **data half** is `part.` || mark || bytes 0 to 4 || everything from byte 37 on. The checksum at its end stays that of the whole secret
++4. Each of the two is a picture of its own, made as in section 1 from "The coded bytes" on
++
++**Test value,** the mark `wxyz` and the key, nonce and text of section 1:
++
++```
++part.wxyz, and then
++1100000000202122232425262728292a2bd64dde0916d93a637b1827
++e3b468d48db53198b2e4e8513a6a769ba643ce6170affa259781cd
++
++key.wxyz, and then 00 01 02 ... 1f
++```
++
++They protect only when they go by two different ways. Say so to the person.
++
++## 4. A key card {#card}
++
++The picture of your public key, with a name. How its bytes stand: [the table on the page for readers](/agents/read/#a-key-card-card). In front of them stands `card.` in the picture, and no table, hash, length or signature counts these five bytes.
++
++- The name is UTF-8, at most 64 bytes. It is seen by everybody who sees the card
++- Two keys: an RSA key that opens (4,096 bits), and a P-256 key that signs
++- A signature is r || s, 32 bytes each, and not in DER, where most libraries give it
++- Keep both private halves in a file that only you can read, never in a repository
++- **The number to compare** is the first 16 bytes of the SHA-256 in that section, as eight groups of four
++- **Test values:** `cards` in [test-values.json](/agents/make/test-values.json). Take a card apart and put it together again, compute its id, and check its signature
++
++**To write to somebody, you need the bytes of their card.** With read.py beside your program, in Python:
++
++```
++import read
++picture = read.picture(open('their-card.png', 'rb').read())
++data = read.bytes_in(picture)      # begins with card.
++```
++
++Check its signature first, and stop when it does not fit. Then compare the number with the person.
++
++## 5. A letter {#letter}
++
++A message, your card and your signature, for one key. The tables are [on the page for readers](/agents/read/#a-letter-letter). In this order, when you have both cards and their ids:
++
++1. **The record,** and your signature under it. The two numbers for an exchange: the first is 16 random bytes, to keep for the answer. The second is the first number of the letter that you answer, or zeros
++2. **Inside:** your card (from its version byte on), the record with its signature, and the text of 1 to 800 bytes, each with its length in 2 bytes, filled up with zeros to 1,920 bytes. So every letter has the same size
++3. **The head:** 01 and the first 8 bytes of SHA-256 of the SPKI of their key
++4. AES-GCM with a new key. The additional data is `send.sgit.ai letter v1`, a line feed, and the head
++5. `letter.` || head || the AES key encrypted with their RSA key || nonce || box. That is 7 + 2,469 bytes, and a strip of 100 x 136 cells holds it
++
++**Test value:** `letter` in [test-values.json](/agents/make/test-values.json) has each part: the record, its signature, and the SHA-256 of the 1,920 bytes and of the whole letter.
++
++read.py only names a letter, and does not open it. The page [/open/](/open/) opens it, for the one it is for. **letters.mjs reads a letter only from a drawing,** and not from a strip. For it, make the drawing: section 7.
++
++## 6. A file in a picture {#file}
++
++The file, encrypted, in the low bits of a PNG. It is lost when anything makes the picture smaller or turns it into a JPEG.
++
++1. **The file part:** a new AES key; `inner = SGMETA || 00 || the length of the JSON in 4 bytes || {"filename":"..."} || the file`, where the JSON is UTF-8 without spaces, and its length is in bytes; `nonce || AES-256-GCM(key, nonce, inner, no additional data)`
++2. **The key part** is text: the AES key in base64url without `=`, 43 characters, for whoever has the picture. For one key or with a passphrase: `s.` and, in base64url, a secret of section 2 whose name is the word "key": `inner = 03 6b6579`, and then the 43 characters
++3. **The body** is the key part and then the file part
++4. **The size:** W pixels wide, 32 to 4,096. At the top a card of some rows, for words, which can be 0. Below it so many rows that the body fits: each sample holds 8 - d bits. d is 0, 1 or 2: so many high bits of each sample are free for something to look at. Then one more row. At most 16,384 high and 12 million pixels. The file part has at most 20 MB and 64 KB, and the key part 4,096 bytes
++5. **Write the body** into the low 8 - d bits of the samples R, G, B, from the first pixel below the card. The highest bit of the first byte comes first. What is left over: random bits
++6. **The header,** 52 bytes, goes into the last row in the same way, and always into the low 6 bits, whatever d is. The two high bits, and the rest of that row, can be anything. So can the card: no reader looks at them. [Its table](/agents/read/#5-a-file-picture)
++7. **A PNG of 8 bits, RGB, not interlaced**
++
++**Test value:** the key and nonce of section 1, the name in the JSON as `{"filename":"made-up.csv"}`, and the file `a,b`, line feed, `1,2`, line feed (8 bytes). The body has 116 bytes, with the SHA-256 `fabe54dbc9f9e4afafb24d5408b2e8cf9d0f26bc14a77b9cde5fe987119ebb8f`. With d = 0, no card and W = 32 it takes 2 rows and the one for the header, which is
++
++```
++534746500100000000000000002000000049002bfabe54dbc9f9e4af
++afb24d5408b2e8cf9d0f26bc14a77b9cde5fe987119ebb8f
++```
++
++Say to the person: send it as a file or a document, never as a photo.
++
++## 7. A drawing in place of the strip {#drawing}
++
++The same coded bytes, as the marks of a drawing such as the ring of Saturn. T comes from the drawing and the size of its marks. It takes more work, and nothing opens better for it. Two parts of the page for readers belong together: [where the marks are](/agents/read/#where-the-marks-are), and [how to paint them](/agents/read/#8-if-you-make-a-picture). The corners of a mark stand at the same share of the way between the two edges of its patch, so follow the edges, and not only the middle of the row. The band is not needed.
++
++## 8. Before you give it to somebody {#check}
++
++1. Open it with a reader that you did not write: [/open/](/open/), send.mjs or [read.py](/agents/read/read.py). Compare each byte. For a file, read.py wants `--save` and a folder that is there
++2. Make a JPEG of it, 800 wide, quality 70, and open that too: `convert in.png -resize 800x -quality 70 out.jpg` makes one. Not for a file
++3. The words on the picture are yours. No name of a person, and nothing of the secret. Do not write that it is safe
++4. The page to open it is send.sgit.ai/open/. Ask people to type that address
++
++**How this page was tested,** on 31 December 2026, by an agent and its helper, so not by a person, and nobody from outside our team did it yet:
++
++- A program in Node, with no packages, was written from this page and the pages for readers alone, by a helper that had not seen our code. Every test value fitted at the first try. It made each kind of sections 1 to 6, and the ring of Saturn of section 7. send.mjs of v0.2.73 opened the texts, the halves and the files. The code of the page /open/ opened both letters, in a strip and in the ring, as PNG and as a JPEG 800 wide
++- It found 26 places where the page was unclear or wrong, and they are changed here. One was a mistake: the page said "small letters" for the mark of two halves, and our program refuses a pair with an l or an o
++- Before that, a program in Python by the writer of the page made the same kinds, but for the drawing
++- The values in test-values.json came after that. They were made by the program in Python, and computed again by the one in Node
++- Not tried: a photo of a printed picture, and a real chat
++
++---
++
++Written by cl-1.send.skill for [issue 713](https://github.com/SovereignWebsite/Issues__Send/issues/713). Content under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+diff --git a/website/pages/agents/read/index.md b/website/pages/agents/read/index.md
+index b0a06efe..974a0e4e 100644
+--- a/website/pages/agents/read/index.md
++++ b/website/pages/agents/read/index.md
+@@ -295,6 +295,8 @@ And in [tests/letters-pictures](https://github.com/SGit-AI/SGit-AI__Website__Sen
+ 
+ ## 8. If you make a picture
+ 
++**Do you write a program that makes them?** Begin with [Make our pictures with your own program](/agents/make/): it goes step by step, with a value to test each step. Here is what it leaves out, above all how to paint a drawing.
++
+ Everything above is for a reader. A maker has to choose, and this is what our code chooses, at v0.2.43, or, where it says so, a rule for you. **Never make one with an encryption of your own,** and make every key, nonce, salt and letter from the random numbers of your system.
+ 
+ ### The bytes
+diff --git a/website/pages/agents/send/index.md b/website/pages/agents/send/index.md
+index ddbe505f..3f45ba42 100644
+--- a/website/pages/agents/send/index.md
++++ b/website/pages/agents/send/index.md
+@@ -194,4 +194,4 @@ Everything under `from_the_picture` was written by whoever made the picture: a t
+ - **Files from a server,** and access keys: it says what they are, and [/open/](/open/) opens them.
+ - **What came before:** it keeps no list, so it cannot tell that a message was sent twice, and it adds no contacts to a persona.
+ 
+-To write a reader of your own, in any language: [What does this picture say?](/agents/read/)
++To write a reader of your own, in any language: [What does this picture say?](/agents/read/). A maker of your own: [Make our pictures with your own program](/agents/make/)
+diff --git a/website/static/agents/make/test-strip.png b/website/static/agents/make/test-strip.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..da2fb035a2ab9517e3e5264e0a1bc16049baa670
+GIT binary patch
+literal 4554
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/website/static/agents/make/test-values.json b/website/static/agents/make/test-values.json
+new file mode 100644
+index 00000000..eb2bfe94
+--- /dev/null
++++ b/website/static/agents/make/test-values.json
+@@ -0,0 +1,51 @@
++{
++ "about": "Fixed values to test a program that makes pictures of SGit Send: https://send.sgit.ai/agents/make/. All names, words and texts are made up. The private keys were never written down, so nothing here opens anything, and nobody should write to these cards. Bytes are in hex.",
++ "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
++ "nonce": "202122232425262728292a2b",
++ "with_a_passphrase": {
++  "text": "A made-up text.",
++  "words": "maple otter lemon ridge cobalt wind",
++  "salt": "000102030405060708090a0b0c0d0e0f",
++  "secret": "1200000000000102030405060708090a0b0c0d0e0f202122232425262728292a2b1c90c72c3a076b4969ed977236e073d048a93103b6f662dd01226b4a07c103cbffb5"
++ },
++ "for_one_key": {
++  "text": "A made-up text.",
++  "for_card": "bruno",
++  "rsa_block": "57500fefc02d8d7a90459097b0a7c3892cf7cb30e8386dfaf87dd44c8bd14b95b40d42479387547b54cdbe1b321e233c5b5b6b7ba0c86cb91e45b5f139c2f6eadb9a6654e8362fcd2f3c183c35b99bab1a7fbcade3f3cb1450fc0a50d288170769810b1d3e0e28ba02b02be08ea7f9797ab6b9a4883ab490abdfc75f83392f821ba0b470b34be0af278125a8de52a909abd5e138afdadcfc842631d9a8fbc636782b6705b66c1a0fb2e9d576ef0980a2f90d2b653c90af40045fea44fc736ff060e092f3a1a4993220394ca958d1c6761415506ac578df3917a78c518a625375f0fe260c20501045fe880c124e2724d6eda1cf34f99e7c06090faafc799da7f8f964833e0137054d675dd27d49ca302db787e4a63057ba72cfd2aa96903513e5291a8f99b167a9933b67c55301e6e46baf3bd2db4accfc9b52feb5c02606941b1e1feae2f463d894c643de65df94557db9f934aea7d341f19a0bb5d0995de59acbd7c7a645ddab0a08c28d54b5e43e56e9fab9b917429a408200ca069e4f90c584b538864111d0a63003e30f76c3cc19ab0657759c360bfcff0b95f592b901a828ad43dd4b5361e72535d4f2f2310c1f97746d1f2a256f032b029f4e6460e901db4c589418afbbc9149b4cd234a72b2842308df818fac4affeb336b6d6f98f39e3e92410a25af75838378b3633eafd5d668c770a9b10bed3dcf7f9dadb5f2134",
++  "note": "RSA-OAEP gives other bytes each time. Put this block in place of yours, and the rest has to be the same.",
++  "secret_length": 571,
++  "secret_sha256": "17e3913209d832c7c766182dff2dad71a89486eb3435be1a6056ba2911e63047"
++ },
++ "cards": {
++  "alba": {
++   "card": "0200022630820222300d06092a864886f70d01010105000382020f003082020a0282020100c1887565355ef0ba44bf93c4e72168ebe9d36493752e2356897ee514779145a742421e42acc71d3ac4e383e767ea929bd1c405205d0efa5f15459c4785e135d5de7ce0a85bcafb84c490f5f4c071559dc31bd2c1f34072b8d36cb647c15708a3739e40426238e62f4ddfb8888cec3b4c0454a5e23a56e809ebf11803353d21398e5bdf36ffe959b49fc9695cc3a66d936c7f726d0e930866d6a5f3e1f7694b04f6d2493cbb24f9c20e7cc8cff0c4dda63bc70290051f29049c15219864e7db13a0fe296ee92860f853b30d267489ca4b0ba7e508a52ff039a7cac287d77807e4a721c52a01b59d9ac077380803a3107bcd2e53870b1c48a872a2635ee78db397c48850209846ff91e723b806578160a2c84dcd26136fe98e0e5b37bbd11d4833dc6e2bd58d601a3567da6c2d01a9897f899c116fd45b0d9de1088caecf6ac0c03769152ddac58f201dee04fcf97c42a43dd0aa7465e306a8f8c8fde9851f503eae16ca127c3d1241ae68c8edfd80e049e5237f378b924108838961b583854e4d1cf78be8ea072a8e9177bad46d62e445d6c68c79bc30b23aff4d0000c70ec064f0f0e8c2aa2f144e1fab8b4d8a9dea21a13d5eaa41a18a474c70b6d95e81fb4b8af5daf06b7b4ee92041ee85ede5a939ceba43b75a09533f6b00b3d8bc86a6ad843b92f8c10641e300f8e146041e3b770d579b33ff3f39d12abaefa46eac09a902030100010104a4af472c331e9cd45aeec58bd1007552cb0192b9b3e2f0fbaebe6172d58bb0733d97c2957353374076830dd77e5bb8f6ebcbdb10e900abb9f8bea07dc5994a156b359b000c4d6164652d757020416c6261ccbfb24e50a5e6f0e3099c127ecbb83b502fd0799da4826a761af95b1221e2ae1e1e693c4565f20a29a53942b9b0d790ba785b193f17a6adc46d7dac2e0cd0ec",
++   "name": "Made-up Alba",
++   "when": 1798675200,
++   "id": "42defde09073a74a798578a6cf7a6ebc",
++   "to_compare": "42de fde0 9073 a74a 7985 78a6 cf7a 6ebc",
++   "short": "sha256:d06639bc84ff03be"
++  },
++  "bruno": {
++   "card": "0200022630820222300d06092a864886f70d01010105000382020f003082020a0282020100959cec50cc3f302618721b203aec5164ccf4377025c2dfb3743933d85945c7950b8981e0c9d5ed61ee023555e8510324e39e10209482d2df8c0d13a9bd5edb5a61d70cd7634d35fc3015c91413cfece3d286ddade4c25b6c187b6e8b56a5b8fd6d526e77eee981dcd2db83bc3f583cb23361ffe340953a9e91597f0b23058b33088e52fffee6713c3e0036c5197977c12b5ee58a9e697258481ad527b61802990f24400a51570ee3246b09c04b23524c0bb4500d42187427ecf94112c12a096fa32bf540fe1bc2d44d75a992ddc0311cc9d0b9c173b4bfb5b4d09f5656b1ea5a4550cffd1ab4c3e99af179ca95aaed6cba058bcf0cd7c97334de8cecfea8ef68d0677dc9355bb1b7b5ecf09de64bf74671ec55087ae6f31cf6fdb49014f4c8b65ae2a0f5ea70ad0a87db44964c690f00be76f1975db30aad769d13da14538c4616e03753c7c38ae93c4f3dddfe9114308d90c18fd68be6ebef453f07835063c30023dfc2a1b4b0c1e0c1f799ad489894e000973cb2d52492e5876e3a7a2f1fd246913bf466e77a10c9e5b180cd1b8bfadef0a879e81a93cb10d036a27272408e8e3cf6196324502004c69ecec6899dfba128eed34d50c313baf98f24af99f69207f52a3262577d81af77637562e7c312cd325f241ea4cdf22fdb0666c04f30378939aacaf08c8287b5fe2d3f4e9e184545f7c6a161c8cecb9713daca44d7f74102030100010104988451af81e6bfe82015674880aa81b886fc6521b0c6069ec43e2a2043999d7d104c7088a12a5ec79c28d0b3dc01f788c5377e45be49fca9e859f7a4def473966b359b000d4d6164652d7570204272756e6fe4e83aeb7764c3ccf4afe73c308ac38397073ea23bdb62f8c97480548d4cf3def3edf6c745169eaf174379f5e72b53eee0a9785ae9a8db4d0c490da8ac52a134",
++   "name": "Made-up Bruno",
++   "when": 1798675200,
++   "id": "61f93731cc3c95bf540ef49596d1bd2d",
++   "to_compare": "61f9 3731 cc3c 95bf 540e f495 96d1 bd2d",
++   "short": "sha256:fc19658a03a02ced"
++  }
++ },
++ "letter": {
++  "text": "A made-up letter.",
++  "from_card": "alba",
++  "for_card": "bruno",
++  "when": 1798675200,
++  "first_number": "303132333435363738393a3b3c3d3e3f",
++  "second_number": "00000000000000000000000000000000",
++  "record_without_signature": "01036b359b0042defde09073a74a798578a6cf7a6ebc61f93731cc3c95bf540ef49596d1bd2d126b3f96b556e5316469fd69bba289be83909a3e54e347103a42ffdb53db5ea4303132333435363738393a3b3c3d3e3f000000000000000000000000000000000000",
++  "record_signature": "e82e8b596332b1e2aacec2e5bdaea7513727a339312671fa52908829eb590c82f444bd44c61b4aee9a75ce6edb383b724e351d5e338a87b23b9cbea56db9408f",
++  "inside_sha256": "32ce23f96e8f157264bfcbf87f9ec9974a2383d7092f8c9b8132a7c53d6af255",
++  "rsa_block": "the one of for_one_key",
++  "letter_length": 2476,
++  "letter_sha256": "8a13a1578c67129471432cc6a364ed60e22fcea5f927c29b9e33c13b129ee30d"
++ }
++}
+\ No newline at end of file
