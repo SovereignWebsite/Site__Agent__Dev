@@ -14,8 +14,8 @@
   "who": "Dinis Cruz",
   "where": "b.maestro@dinis's session, session_01Kw9UwFF68a65ZgYuy11P3x",
   "when": "2026-12-31T13:41:37Z",
-  "event": "not known to me yet",
-  "seen": "relayed by b.maestro in the start prompt; not read at source by me"
+  "event": "1d22b373-390b-4541-84d2-ac9a6a956868",
+  "seen": "not said in this session; read at source by me with list_events, 31 Dec 2026"
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/starts/2026-12-31__observability-gen1.md (read at 1208fbd)",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Maestro__Claude__1/blob/dev/site/factory/dinis-cruz/cl-1/observability/handover-cl-2.md (read at 13cc4f6)",
@@ -34,7 +34,7 @@
    "branch": "dev",
    "role": "client, drain and report tools, public site configs",
    "access": "read (public clone)",
-   "push_needed": true,
+   "push_needed": "not granted: work goes on a patch in my area; the push is asked of Dinis in this session when needed",
    "checked": "81606b7"
   },
   {
@@ -99,7 +99,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "not issued yet"
+  "state": "being drafted by b.maestro's side; not issued"
  },
  "credentials_used": {
   "used": [
@@ -111,5 +111,5 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T13:48Z"
+ "updated_at": "2026-12-31T13:49Z"
 }
