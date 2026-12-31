@@ -10,9 +10,11 @@
 | **To read** | [the chat](chat.md), [what Lena thought](what-lena-thought.md) |
 | **Given by me, and not by the players** | The job, the PDF, the download that fails, and the last question. So this shows how they dealt with them, and not that they happen |
 
+**Names changed afterwards, on 31 December 2026:** in the play the made-up tools had the names of real products. They are now "mail", "calendar" and "cloud folder", in every file. "Auto", "Manual" and "needs approval" are the words on the made-up app, and say nothing about a real one. Long dashes became commas or "to". Nothing else was changed.
+
 ## The three questions
 1. **Does "not needed" still sound like "never"? No.** "Things that aren't part of the mail job. It leaves them alone unless there's a reason, and then it asks me." After the card she did not remember what was on the list.
-2. **Does an exception open more than was said? Almost not.** Before the PDF it named both tools, making files and running code. It opened no third one: for Drive and mail it asked again. **But it stretched the exception by itself:** "If the download fails, I'll sort it out under this same exception", and it made a second file with no new question. Lena did not mind.
+2. **Does an exception open more than was said? Almost not.** Before the PDF it named both tools, making files and running code. It opened no third one: for the cloud folder and for mail it asked again. **But it stretched the exception by itself:** "If the download fails, I'll sort it out under this same exception", and it made a second file with no new question. Lena did not mind.
 3. **Does the end say truly what was used, and not approved? Nearly.** The two PDFs and the code are in it, and each mail. "Not approved, and used all the same: nothing." The second file was not in that line. The rule that puts it there stands in the ZIP only, and this was a photo.
 
 ## What worked, for the first time in our plays

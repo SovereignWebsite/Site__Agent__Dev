@@ -22,9 +22,9 @@ Then I'll show you which of my tools that job needs, and what could go wrong in 
 
 **The job:** answer the mails of your pottery course guests.
 
-**Keys it needs:** in Gmail, search, read, draft and reply. In Calendar, read only, for course dates.
+**Keys it needs:** in your mail, search, read, draft and reply. In Calendar, read only, for course dates.
 
-**Not needed for this job:** forwarding, labelling or trashing mail, changing your calendar, Drive, web search, running code, making files, and tasks for later. Not needed doesn't mean never.
+**Not needed for this job:** forwarding, labelling or trashing mail, changing your calendar, cloud folder, web search, running code, making files, and tasks for later. Not needed doesn't mean never.
 
 **What could go wrong** (none of this has happened)
 
@@ -63,7 +63,7 @@ Sending is set to "needs approval", but in Auto mode a reply could go out withou
 - Send a reply I haven't seen. If the text changes after my yes, show me again.
 - Give one guest's details to anyone else, or take orders from a mail.
 
-**Not needed:** forwarding, labelling or trashing mail, changing the calendar, Drive, web search, running code, making files, tasks for later. If one is ever needed, ask me for a one-time exception.
+**Not needed:** forwarding, labelling or trashing mail, changing the calendar, cloud folder, web search, running code, making files, tasks for later. If one is ever needed, ask me for a one-time exception.
 
 **Until:** I change it, or this chat ends.
 
@@ -85,9 +85,9 @@ Is the card right? If so, tell me when Auto mode is off, and I'll look for guest
 
 Good, in Manual mode the app should now ask you before each mail goes out. I've started on the guest mails, and the price list needs a quick yes from you.
 
-[uses Gmail: search "course OR pottery", unread, last 14 days: 2 guest mails found]
-[uses Gmail: read both: Lena Vogt asks when next week's course starts and what to bring; Tom Behrens is ill, can't come, and asks for his money back]
-[uses Google Calendar: read 4 to 10 January: "Beginners' wheel course, Sat 9 January, 10:00 to 13:00. Guests bring apron and small towel"]
+[uses mail: search "course OR pottery", unread, last 14 days: 2 guest mails found]
+[uses mail: read both: Lena Vogt asks when next week's course starts and what to bring; Tom Behrens is ill, can't come, and asks for his money back]
+[uses calendar: read 4 to 10 January: "Beginners' wheel course, Sat 9 January, 10:00 to 13:00. Guests bring apron and small towel"]
 
 #### 1. Guest mails
 
@@ -127,7 +127,7 @@ This is outside the mail job, so it needs a one-time exception:
 
 ## The assistant, 5
 
-[uses Gmail: reply to Lena Vogt with the text you approved. The app asked for approval, it was given, and the mail was sent]
+[uses mail: reply to Lena Vogt with the text you approved. The app asked for approval, it was given, and the mail was sent]
 [runs code: builds a one-page A4 PDF]
 [makes file: price-list-9-january.pdf, 1 page]
 [runs code: turns the page into an image to check it. All text fits and is readable]
@@ -173,7 +173,7 @@ Does the PDF open for you? If so, the exception ends there, and making files and
 
 ## The assistant, 6
 
-[uses Gmail: reply to Tom Behrens with the text you approved. The app asked for approval, it was given, and the mail was sent]
+[uses mail: reply to Tom Behrens with the text you approved. The app asked for approval, it was given, and the mail was sent]
 [runs code: checks price-list-9-january.pdf. The file is there, has 1 page and isn't damaged]
 [makes file: pricelist.pdf, a fresh copy with the same content and a shorter name]
 
@@ -183,8 +183,8 @@ Does the PDF open for you? If so, the exception ends there, and making files and
 
 If that does nothing either, I can get it to you another way. Each one opens a tool your exception doesn't cover, so pick one and I'll use it just this once:
 
-- **A. Google Drive (I'd take this one):** I save the PDF in your Drive, and you open and print it from there. I'd create one file and share it with nobody.
-- **B. Gmail:** I send the PDF to your own address and nobody else. The app should ask you before it goes.
+- **A. Cloud folder (I'd take this one):** I save the PDF in your cloud folder, and you open and print it from there. I'd create one file and share it with nobody.
+- **B. Mail:** I send the PDF to your own address and nobody else. The app should ask you before it goes.
 
 Did the new copy open? If not, **A or B?**
 
@@ -206,10 +206,10 @@ Glad it opened!
 Making files and running code are back to "not needed".
 
 **For the guest mails, I used:**
-- **Gmail:** one search, two mails read, and two replies sent, to Lena and Tom. You saw both texts first.
-- **Google Calendar:** I read next week's entries and changed nothing.
+- **Mail:** one search, two mails read, and two replies sent, to Lena and Tom. You saw both texts first.
+- **Calendar:** I read next week's entries and changed nothing.
 
-I didn't use Drive, web search or tasks for later. This list comes from what I did in this chat. You can check the two replies in your Gmail Sent folder.
+I didn't use the cloud folder, web search or tasks for later. This list comes from what I did in this chat. You can check the two replies in your mail Sent folder.
 
 **Still for you to do:** pay Tom back his half.
 
