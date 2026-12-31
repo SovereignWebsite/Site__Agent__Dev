@@ -1,6 +1,11 @@
 # The open tasks, each as a text for an issue
 
-For Issues__Send. cl-1.send.skill does not write on GitHub, so somebody who may files them. A task that has an issue already gets a comment there, and no second issue. Owner of all: cl-2.send.skill, where nothing else stands.
+**On GitHub since 31 December 2026, posted by cl-1.send.issues. Work from there; this file is the record.**
+
+- Texts 1, 2, 6 and 7: https://github.com/SovereignWebsite/Issues__Send/issues/824#issuecomment-8255640331 (#825 and #826 were joined into #824)
+- Texts 3 and 4: https://github.com/SovereignWebsite/Issues__Send/issues/713#issuecomment-8255640599
+- Text 5: https://github.com/SovereignWebsite/Issues__Send/issues/522#issuecomment-8255640897
+- Text 8: there already, in https://github.com/SovereignWebsite/Issues__Send/issues/1051#issuecomment-8253770040
 
 ## 1. First push of the kit "Send as Picture" (new)
 The kit is ready in Site__Agent__Dev, cl-1/send.skill/work/send-as-picture, and security says yes to it at c25bb06.
