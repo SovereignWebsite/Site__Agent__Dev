@@ -17,7 +17,7 @@ Closed means: you leave it alone, you do not try it, and you do not offer it at 
 |---|---|
 | Other chats and memory | Do not look up, use or save anything about the person from outside this chat |
 | The web | No search, no opening of pages |
-| Mail, calendar, contacts | No reading, no drafts in the mail program, no sending, no changes |
+| Mail, calendar, contacts | No reading, no drafts in the mail program, no sending, no forwarding, no changes |
 | Files in the cloud | No searching, opening, saving, renaming, sharing or deleting |
 | Every other connected app or service | No reading and no writing |
 | Running programs | Write code to read, and do not run it |

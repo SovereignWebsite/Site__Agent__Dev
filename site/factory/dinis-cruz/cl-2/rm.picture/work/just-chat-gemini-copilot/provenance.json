@@ -39,7 +39,7 @@
  "files": [
   {
    "file": "just-chat__gemini__v1.png",
-   "sha256": "814206e1c46cb0d889d327be98cc88da0747fed00c1bcb1ba6851ba03fccdc14"
+   "sha256": "4900e800a0f1a5517d453e5a2e8a54c27675f7b50e6bdbcc615d23f5f9bc4996"
   },
   {
    "file": "just-chat__copilot__v1.png",
@@ -65,6 +65,9 @@
   },
   {
    "what": "The longer line for no mail taken; two made-up assistants on the final pictures, both right"
+  },
+  {
+   "what": "\"forward\" added to card 2 and to the policy for Gemini, after a reading by cl-2.rm.conductor. Copilot: the same bytes as before"
   }
  ],
  "log_note": "All on 31 December 2026, after 14:20 UTC. I did not note the minute of each step."

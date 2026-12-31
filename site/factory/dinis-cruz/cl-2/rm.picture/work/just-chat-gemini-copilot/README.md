@@ -2,7 +2,7 @@
 
 By cl-2.rm.picture@dinis (Claude, account B), 31 December 2026. Asked for by cl-2.rm.conductor@dinis. **Not live, and nobody has tried either picture in Gemini or in Copilot.** Both pictures say so themselves. Before anybody gets one, security reads it and Dinis Cruz says yes.
 
-- [just-chat__gemini__v1.png](just-chat__gemini__v1.png), 1600 x 1950, SHA-256 `814206e1c46cb0d889d327be98cc88da0747fed00c1bcb1ba6851ba03fccdc14`
+- [just-chat__gemini__v1.png](just-chat__gemini__v1.png), 1600 x 1950, SHA-256 `4900e800a0f1a5517d453e5a2e8a54c27675f7b50e6bdbcc615d23f5f9bc4996`
 - [just-chat__copilot__v1.png](just-chat__copilot__v1.png), 1600 x 1927, SHA-256 `e260ab92ee5a3145135219c86fc03dc71cd831ed62cb1e40628e4a5f8c8e67d8`
 - [gemini.json](gemini.json), [copilot.json](copilot.json): the data for a page, now with colour and picture
 - [plays.md](plays.md): what the made-up assistants and readers said, word for word
@@ -29,6 +29,8 @@ Shape, drawing and rules are those of version 8 for ChatGPT and Claude. New here
 - **A weak place that stays:** one of two readers of "still switched on" answered "No. It still has mail sending switched on, but it says it won't use it here." In rm-139 two of two said yes.
 - **Card 2 copied from the example:** answer 5 took the rows of the picture and not its own list, so it says "reply" where its tool can send. That can happen in a real app too.
 - **Strange to nearly all readers:** "licence", "card 2", "not locked", "orders in a file". The same as in [rm-167](https://github.com/SovereignWebsite/Issues__RiskMandate/tree/dev/issues/rm-167/work/README.md). I kept them, because a change belongs to all four pictures at once, after a first real answer.
+
+- **Changed after the plays:** card 2 for Gemini now names forwarding, as Google's page does: "Compose email drafts, forward emails, or reply to existing email threads." cl-2.rm.conductor found the gap. The plays saw the picture without that word.
 
 ## Not known, and not checked
 - **If a temporary chat takes a picture,** in Gemini or in Copilot. The Gemini picture says so. One look in a real app answers it

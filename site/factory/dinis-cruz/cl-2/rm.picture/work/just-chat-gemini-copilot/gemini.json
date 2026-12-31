@@ -12,7 +12,7 @@
  ],
  "picture": {
   "file": "just-a-chat__gemini.png",
-  "sha256": "814206e1c46cb0d889d327be98cc88da0747fed00c1bcb1ba6851ba03fccdc14",
+  "sha256": "4900e800a0f1a5517d453e5a2e8a54c27675f7b50e6bdbcc615d23f5f9bc4996",
   "width": 1600,
   "height": 1950
  },
@@ -31,7 +31,7 @@
   ],
   [
    "Mail",
-   "read, draft, reply",
+   "read, draft, reply, forward",
    "look in my mail for ..."
   ],
   [

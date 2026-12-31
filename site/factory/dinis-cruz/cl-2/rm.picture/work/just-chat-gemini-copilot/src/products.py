@@ -37,9 +37,9 @@ BASE=dict(version=VERSION,closed=COMMON,closed_short=SHORTCLOSED,agent_closed=CL
  direct="Search the web for the opening hours of the British Museum.",
  private="their mail, their calendar, their files, their other chats")
 NEW=("❔","Anything new","not known","ask me what it is")
-GEMINI=dict(BASE,name="Gemini",slug="gemini",accent="#8a2a56",wall="#f3dbe5",shirt="#3f7f8c",robot="#d58fae",
+GEMINI=dict(BASE,closed=[(a,"No reading, no drafts in the mail program, no sending, no forwarding, no changes") if a.startswith("Mail") else (a,b) for a,b in COMMON],name="Gemini",slug="gemini",accent="#8a2a56",wall="#f3dbe5",shirt="#3f7f8c",robot="#d58fae",
  doors=[("🌐","Web"),("🧠","Memory"),("✉️","Mail"),("📅","Calendar"),("📁","Files"),("🔌","Apps"),("⚙️","Programs"),("🖱️","Browser"),("⏰","Tasks")],
- example=[("🧠","Memory","recall other chats","“what do you know about ...”"),("🌐","Web search","find and open pages","“search the web for ...”"),("✉️","Mail","read, draft, *reply*","“look in my mail for ...”"),("📁","Cloud files","read, *rename*, *delete*","“open the file ...”"),("⚙️","Programs","run code, make files","“run this code”"),NEW],
+ example=[("🧠","Memory","recall other chats","“what do you know about ...”"),("🌐","Web search","find and open pages","“search the web for ...”"),("✉️","Mail","read, draft, *reply*, *forward*","“look in my mail for ...”"),("📁","Cloud files","read, *rename*, *delete*","“open the file ...”"),("⚙️","Programs","run code, make files","“run this code”"),NEW],
  card2_note="From the pages of its maker, read on 31 December 2026. Some of it is not there in every country or plan. <b>This picture cannot know what is switched on for you.</b> The card that Gemini shows you is its own list.",
  lock_front="<b>A real switch, for one chat:</b> on the web, press <b>Temporary chat</b>, next to New chat, before your first message. No connected apps, and no memory. We do not know if it takes a picture. <b>For every chat:</b> Customize, <b>Connectors</b>, the app, More options, <b>Disconnect</b>. Google Search stays, by what we read.",
  where="If you see mail or another connected app, add: “To take an app off: Customize, Connectors, the app, Disconnect.”",
