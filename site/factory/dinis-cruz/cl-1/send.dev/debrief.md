@@ -150,4 +150,4 @@ Move each onto the base of the version that takes it with cherry-pick, as above,
 
   I held them because auto mode blocked their push, and asked Dinis in this session whether sealed files may be pushed to my area. That was on 29 December, and the question has stood at the end of every reply since, with no answer. Without his yes they stay here, and they are lost when this container goes.
 
-  They may be overtaken: the conductor took the names work further on its own patches after that. The conductor can say whether anything in them is still missing from the site. If it is, the work can be made again from now.md's description.
+  They may be overtaken by later releases; I have not checked. The conductor can say whether anything in them is still missing from the site. If it is, the work can be made again from now.md's description.
