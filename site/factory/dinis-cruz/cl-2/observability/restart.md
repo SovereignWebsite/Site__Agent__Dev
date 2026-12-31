@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Not draining yet.** cl-1.observability holds the job until one good round is agreed through b.maestro and shown.
-- Waiting for the sealed keeper credentials, the agreed round, my licence, and access to push and comment.
+- The first round is agreed; its hour is set when the keys are here. Waiting for the sealed keeper credentials (Dinis's word in cl-1.observability's session), my licence, and access to push and comment.
 - The check of the hand-over, with its gaps: handover-check.md.
 
 ## After a compaction
