@@ -1,40 +1,49 @@
 diff --git a/skills/README.md b/skills/README.md
 new file mode 100644
-index 000000000..2b224f86f
+index 000000000..67a657e7c
 --- /dev/null
 +++ b/skills/README.md
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,16 @@
 +# Skills for AI agents
 +
 +Each folder here is a skill: `SKILL.md` says when an agent uses it and how. People get it as a zip from https://send.sgit.ai/skills/.
 +
 +- **use-send:** an agent opens and makes the pictures of SGit Send for its user
 +
-+The text and the folder are what is read for security. The zip in `website/static/skills/` holds the same files, byte for byte. After a change:
++The text and the folder are what is read for security. The zip in `website/static/skills/` holds the same files, byte for byte. Its SHA-256 stands in `SHA256SUMS` and on the page /skills/. After a change:
 +
 +```
-+python3 skills/pack.py           makes the zip again
++python3 skills/pack.py           makes the zip and SHA256SUMS again
 +python3 skills/pack.py --check   fails when the zip is not the folder
 +```
 +
++Then write the new SHA-256 into `website/pages/skills/index.md`: tests/test_skills.mjs says which.
++
 +`use-send` names one release of SGit Send and its hashes on purpose. So it can be older than the site, and it works on. A newer release goes into it only by hand, after a new reading by security.
+diff --git a/skills/SHA256SUMS b/skills/SHA256SUMS
+new file mode 100644
+index 000000000..4f96f25c5
+--- /dev/null
++++ b/skills/SHA256SUMS
+@@ -0,0 +1 @@
++2d4d9306877dbe03a4a72674d4292725d3bd1a7187773493b3b493ba12e55cd0  use-send.zip
 diff --git a/skills/pack.py b/skills/pack.py
 new file mode 100644
-index 000000000..1f47f2ed8
+index 000000000..57d4991c3
 --- /dev/null
 +++ b/skills/pack.py
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,39 @@
 +"""pack.py: one zip for each skill, website/static/skills/<name>.zip, the same bytes each time (Issues__Send #824).
 +
-+  python3 skills/pack.py           writes them
-+  python3 skills/pack.py --check   fails when a zip is not what the folder says
++  python3 skills/pack.py           writes them, and their SHA-256 into skills/SHA256SUMS
++  python3 skills/pack.py --check   fails when a zip, or its SHA-256, is not what the folder says
 +
 +In the zip is one folder with the name of the skill. Only plain files go in: no link, and nothing that begins with a dot."""
-+import io, sys, zipfile
++import hashlib, io, sys, zipfile
 +from pathlib import Path
 +
 +HERE = Path(__file__).resolve().parent
-+OUT = HERE.parent / 'website' / 'static' / 'skills'
++OUT, SUMS = HERE.parent / 'website' / 'static' / 'skills', HERE / 'SHA256SUMS'
 +
 +def pack(folder):
 +    out = io.BytesIO()
@@ -48,11 +57,14 @@ index 000000000..1f47f2ed8
 +    return out.getvalue()
 +
 +def main(check):
-+    skills = sorted(f.parent for f in HERE.glob('*/SKILL.md')); wrong = []
++    skills = sorted(f.parent for f in HERE.glob('*/SKILL.md')); wrong, sums = [], ''
 +    for folder in skills:
 +        to, data = OUT / f'{folder.name}.zip', pack(folder)
++        sums += f'{hashlib.sha256(data).hexdigest()}  {to.name}\n'
 +        if not check: OUT.mkdir(parents=True, exist_ok=True); to.write_bytes(data); print(f'{to.name}: {len(data)} bytes')
 +        elif not to.is_file() or to.read_bytes() != data: wrong.append(to.name)
++    if not check: SUMS.write_text(sums)
++    elif not SUMS.is_file() or SUMS.read_text() != sums: wrong.append(SUMS.name)
 +    if check: wrong += [f.name for f in OUT.glob('*') if f.stem not in {s.name for s in skills} or f.suffix != '.zip']
 +    if wrong: sys.exit(f'{", ".join(wrong)}: not what the folder says. Run python3 skills/pack.py')
 +    if check: print(f'{len(skills)} skills, and each zip is its folder')
@@ -1438,10 +1450,10 @@ index 8f995d22f..2e1ba74a9 100644
    {"file": "agents", "part": "agents", "seconds": 116, "pip": ["cryptography", "pillow", "pillow-heif==1.9.0"]},
 diff --git a/tests/test_skills.mjs b/tests/test_skills.mjs
 new file mode 100644
-index 000000000..a71955df7
+index 000000000..e225ae9fd
 --- /dev/null
 +++ b/tests/test_skills.mjs
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,41 @@
 +/* test_skills.mjs: the skills that agents load, skills/ and their zips on /skills/ (Issues__Send #824).
 + *
 + *   node --test tests/test_skills.mjs          needs python3. No browser and no network
@@ -1466,6 +1478,9 @@ index 000000000..a71955df7
 +        try { const u = py('-m', 'zipfile', '-e', path.join(ROOT, 'website/static/skills', `${s}.zip`), to); assert.equal(u.status, 0, u.stderr); assert.deepEqual(readdirSync(to), [s]); for (const f of files(s)) assert.ok(readFileSync(path.join(to, f)).equals(readFileSync(path.join(HERE, f))), f) } finally { rmSync(to, { recursive: true, force: true }) }
 +    }
 +})
++test('the page /skills/ shows the SHA-256 of each zip, in each language, and skills/SHA256SUMS has the same', () => {
++    for (const s of skills) { const sum = createHash('sha256').update(readFileSync(path.join(ROOT, 'website/static/skills', `${s}.zip`))).digest('hex'); assert.ok(read('SHA256SUMS').includes(`${sum}  ${s}.zip\n`), `write ${sum}`); for (const page of ['skills', 'pt/skills']) assert.ok(readFileSync(path.join(ROOT, 'www', page, 'index.html'), 'utf8').includes(sum), `/${page}/: write ${sum} into website/pages/skills/index.md`) }
++})
 +test('SKILL.md says its own name, when to use it, and its version', () => {
 +    assert.ok(skills.length); for (const s of skills) { const [, head] = read(`${s}/SKILL.md`).match(/^---\n([\s\S]*?)\n---\n/); assert.match(head, new RegExp(`^name: ${s}$`, 'm')); assert.match(head, /^description: .{80,1024}$/m); assert.match(head, /^ {2}version: "\d+\.\d+\.\d+"$/m) }
 +})
@@ -1481,7 +1496,7 @@ index 000000000..a71955df7
 +    const r = py('-I', at, path.join(set, 'p01.png')); assert.equal(r.status, 0, r.stderr); assert.ok(r.stdout.includes(text))
 +})
 diff --git a/website/lang/pt/skills.json b/website/lang/pt/skills.json
-index e53294a4f..21feb085e 100644
+index e53294a4f..43cd654d7 100644
 --- a/website/lang/pt/skills.json
 +++ b/website/lang/pt/skills.json
 @@ -2,7 +2,6 @@
@@ -1492,10 +1507,11 @@ index e53294a4f..21feb085e 100644
   "\"What does this picture say?\"": "\"O que diz esta imagem?\"",
   "\"Write letters with me\"": "\"Troca cartas comigo\"",
   ", open source, on GitHub": ", aberto, no GitHub",
-@@ -11,21 +10,37 @@
+@@ -11,21 +10,42 @@
   ": encrypt and decrypt in your own program": ": encriptar e desencriptar no teu programa",
   ": somebody to try it with, with keys that everybody has": ": alguém para experimentares, com chaves que toda a gente tem",
   ": what our server answers": ": o que o nosso servidor responde",
++ "A number beside the file alone finds only a broken download, because whoever changes this page can change both. So look in a second place: the same number is in": "Um número ao lado do ficheiro só mostra se a descarga se estragou, porque quem mudar esta página pode mudar os dois. Por isso, procura num segundo sítio: o mesmo número está em",
 + "A skill is a folder with instructions. Your agent loads it once, and then you only say what you want: no address, and no page.": "Uma skill é uma pasta com instruções. O teu agente carrega-a uma vez, e depois só dizes o que queres: sem endereço e sem página.",
   "A skill is a folder with instructions. Your agent loads it once, and then you only say what you want: no address, and no page. Three are being made, and you cannot get them yet:": "Uma skill é uma pasta com instruções. O teu agente carrega-a uma vez, e depois só dizes o que queres: sem endereço e sem página. Três estão a ser feitas, e ainda não as podes obter:",
   "All of it, step by step": "Tudo, passo a passo",
@@ -1503,9 +1519,11 @@ index e53294a4f..21feb085e 100644
   "First give your agent the picture of your public key, from": "Primeiro dá ao teu agente a imagem da tua chave pública, que está em",
 + "Get Use Send (.zip)": "Obter Usar o Send (.zip)",
 + "Get the skill": "Obtém a skill",
++ "Is it the zip that we made?": "É o zip que nós fizemos?",
 + "It asks you before it gets our program.": "Pergunta-te antes de ir buscar o nosso programa.",
   "It needs the picture of your public key. Make it once, in this browser, and give the picture to your agent.": "Ele precisa da imagem da tua chave pública. Faz a chave uma vez, neste navegador, e dá a imagem ao teu agente.",
 + "It sends nothing.": "Não envia nada.",
++ "Its SHA-256 is:": "O SHA-256 dele é:",
   "Make your key": "Faz a tua chave",
 + "Read all of it": "Lê-a toda",
   "Say it, and your agent does it": "Pede, e o teu agente faz",
@@ -1528,14 +1546,16 @@ index e53294a4f..21feb085e 100644
 + "Your AI agent can send, open and write with Send, when it can run programs. You need no account. Copy a sentence, and give it to your agent.": "O teu agente de IA pode enviar, abrir e escrever com o Send, se conseguir correr programas. Não precisas de conta. Copia uma frase e dá-a ao teu agente.",
 + "Your agent makes a picture, and you send it": "O teu agente faz uma imagem, e és tu que a envias",
 + "before you give it to your agent. That is a good habit with every skill.": "antes de a dares ao teu agente. É um bom hábito com qualquer skill.",
++ "in the same repository on GitHub. And": "no mesmo repositório, no GitHub. E",
 + "is the first one, and it is a draft. \"Put this report in a picture that only Ana can open.\"": "é a primeira, e é um rascunho. \"Põe este relatório numa imagem que só a Ana consiga abrir.\"",
++ "makes the same zip there again, from the files that you can read.": "volta a fazer lá o mesmo zip, a partir dos ficheiros que podes ler.",
 + "with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs": "com cinco agentes, todos da mesma empresa, e mudámos aquilo em que tropeçaram. Precisa de um agente que consiga correr programas"
  }
 diff --git a/website/pages/skills/index.md b/website/pages/skills/index.md
-index f45b68ead..d8bf8d25b 100644
+index f45b68ead..5798c178c 100644
 --- a/website/pages/skills/index.md
 +++ b/website/pages/skills/index.md
-@@ -28,11 +28,28 @@ First give your agent the picture of your public key, from [Keys](/keys/).
+@@ -28,11 +28,34 @@ First give your agent the picture of your public key, from [Keys](/keys/).
  
  <p class="row-actions"><a class="btn" href="/use/with-your-agent/">All of it, step by step</a> <a class="btn secondary" href="/use/agents/">The page for agents</a></p>
  
@@ -1556,6 +1576,12 @@ index f45b68ead..d8bf8d25b 100644
 +- **We tried the version before this one** with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs
 +
 +[Read all of it](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/v0.2.75/skills/use-send) before you give it to your agent. That is a good habit with every skill.
++
++**Is it the zip that we made?** Its SHA-256 is:
++
++`2d4d9306877dbe03a4a72674d4292725d3bd1a7187773493b3b493ba12e55cd0`
++
++A number beside the file alone finds only a broken download, because whoever changes this page can change both. So look in a second place: the same number is in `skills/SHA256SUMS` in the same repository on GitHub. And `python3 skills/pack.py` makes the same zip there again, from the files that you can read.
 +
  ## What is coming {#coming}
  

@@ -15,8 +15,8 @@
   "commit": "fcb69d5",
   "signing_fingerprint": "sha256:51be2501b7ee00ab"
  },
- "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Use Send 0.3.1 and the page /agents/make/ are handed over for Send v0.2.75, and security reads them.",
- "updated": "2026-12-31T12:30Z",
+ "state": "The kit Send as Picture is ready, and its first push waits for Dinis. Security says yes to Use Send 0.3.1, which is handed over for Send v0.2.75.",
+ "updated": "2026-12-31T12:37Z",
  "waiting_on": [
   {
    "what": "the yes to the first push of the kit Send as Picture, which also publishes its page",
@@ -29,7 +29,7 @@
    "since": "2026-12-28"
   },
   {
-   "what": "a reading of Use Send 0.3.1, of /agents/make/ and of the plan for issue 522",
+   "what": "a reading of /agents/make/, and of the last change to the page Skills",
    "who": "cl-1.security.semgrep",
    "since": "2026-12-31"
   }
