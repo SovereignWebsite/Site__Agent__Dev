@@ -15,8 +15,8 @@
     "commit": "a59d5d7",
     "signing_fingerprint": "sha256:71e854b72be7762f"
   },
-  "state": "send-274-panel-2 63f8ca42e for v0.2.74; next v0.2.75: #977 rebase, contacts update() helper (QA 0003-0005)",
-  "updated": "2026-12-31 12:25 UTC",
+  "state": "send-274-panel-2: QA 0007 repaired (join draft, the further state wins), suites running; then head to security, QA, conductor",
+  "updated": "2026-12-31T12:27Z",
   "waiting_on": "Dinis Cruz: may I push the sealed patches p-0229b and p-0229c to my area?",
   "done": [
     {
