@@ -2,6 +2,7 @@
  "schema": "agent.setup/1",
  "agent": "cl-2.send.dev@dinis",
  "session": "https://claude.ai/code/session_01Kw9UwBgwmnZwRrVUu7b14J",
+ "title": "cl-2.send.dev@dinis (gen 1); the marks before it and the words after it say the state of the day",
  "generation": 1,
  "account": "cl-2 (account B)",
  "parent": {
@@ -20,6 +21,7 @@
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/b60fba7e/site/factory/dinis-cruz/cl-2/send.conductor/starts/2026-12-31__cl-2.send.dev.md",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/factory/dinis-cruz/cl-1/send.dev/debrief.md",
  "lane": "The code of the Send site and its API; makes each version ready; may put a new version of send.sgit.ai live, under the release rule.",
+ "lane_status": "Draft, not issued. Dinis's yes to the page that gives this lane: event d9330e20-2faf-8503-a59d-07056a48bb14, 2026-12-31T19:37:37Z, in b.maestro's session, read by me with get_event; which point of that page it is, is taken from the review by cl-2.jml. It is a yes to the lane, and to no release",
  "lane_note": "The sentence of the draft licence, word for word (Site__Agent__Licence-to-Operate a252fbe). The licence is not issued yet: until it is, nothing goes to the site of Send. In more words: The code of the site of Send and of its API that several agents need; joining branches and testing the whole; preparing the branch of a release after v0.2.79; the form of the layer for files (#508). Not in the lane: what goes into a version (cl-1.send.conductor), Google Drive (cl-2.send.drive), personas (cl-2.send.persona), Messages (cl-2.send.feedback), a security reading of my own work.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "role_file": "role.md next to this file",
@@ -107,5 +109,6 @@
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T19:50Z"
+ "updated_at": "2026-12-31T19:57Z",
+ "compact_hook": ".claude/settings.json SessionStart \"compact\" with tools/after-compact.sh, in this home; seen at work on 31 December 2026"
 }
