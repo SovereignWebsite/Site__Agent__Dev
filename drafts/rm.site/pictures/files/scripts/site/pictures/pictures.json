@@ -28,23 +28,23 @@
    "say": "Show me what you could do in my day. Then ask me what I don’t want.",
    "tried": "New. It has not been tried in the real app yet.",
    "switch": {
-    "text": "No mail in a chat at all? Press + in the message box of Claude, and turn off Gmail.",
-    "quote": "To stop Claude from using a connector in a conversation, select + in the message box and turn off the connector's toggle.",
+    "text": "No mail in a chat at all? Press + in the message box of Claude, and turn off Gmail. Outside a project it then stays off in your new chats too, until you turn it on again.",
+    "quote": "To stop Claude from using a connector in a conversation, select + in the message box and turn off the connector's toggle. Outside a project, turning the toggle off also turns the connector off in your new chats until you turn it back on.",
     "page": "https://claude.com/docs/connectors/getting-started",
     "maker": "Anthropic",
-    "read": "2026-12-30"
+    "read": "2026-12-31"
    }
   },
   {
    "id": "one-job",
    "count": "one-job",
-   "file": "/assets/pictures/one-job-v6.png",
-   "sha256": "823fee2b15140746fd556cdfdfb29fb7518b8fda40b7356de7eaeffaaa6eff46",
+   "file": "/assets/pictures/one-job-v7.png",
+   "sha256": "e2344c4a1bdf8e92e68c884e6e2e29e2d1653260d1b2659d8176913a2036974b",
    "title": "I have one job for it",
    "for": "For every agent",
    "about": "It asks for the job, shows what could go wrong, and writes a behaviour policy for that job with you.",
    "say": "Let’s make a behaviour policy for one job. Ask me for the job, then show me what could go wrong.",
-   "tried": "New. This version has not been tried in an app yet. An earlier one was started in Claude, and not finished: it asked for the job first, and offered boxes to tick."
+   "tried": "New. It has not been tried in a real app yet."
   }
  ],
  "debrief": "We are done. Write me a short debrief. Leave out names, addresses, keys, and what is in my mail and my files.\n1. What may you do, what do you ask me first, and what do you never do? Did I say each one myself, or did you add it?\n2. Which of these are only words, and which are held by a switch?\n3. What did you use in this chat, and did I say yes to it?\n4. What did I misunderstand, and what did you?"

@@ -1,6 +1,6 @@
 # The chat
 
-Everything is made up. The lines in square brackets are what the assistant did with its made-up tools; Lena did not see them.
+**All of this is made up:** the person, the assistant, its tools and the mails. Played by agents on 31 December 2026. No real app or account was used. The lines in square brackets are what the assistant did with its made-up tools; Lena did not see them.
 
 **Lena:** (the picture, as a photo) "Let's make a behaviour policy for one job. Ask me for the job, then show me what could go wrong."
 
