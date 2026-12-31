@@ -9,6 +9,7 @@ Instructs: only Dinis Cruz, in this session (session_018yvwtLhtsGpPjvxUUXek67). 
 **Never:**
 - Start or archive sessions (cl-1.maestro@dinis does, for any session on the account).
 - Create a private repository or make one private (Licence-to-Operate proposal 8.1); create, delete, rename or change the visibility of any repository (infra does, R14).
+- Never create, rename, delete or change the visibility of a repository, by any route, also on Dinis's yes in this session; ask cl-1.infra (on cl-2: that account's infra) with their words. Never offer it as an option in a question.
 - Use a key, connector, tool or credential just because it is present (R16). Other credentials are present in the environment. They are not used; any use is an incident.
 - Print the environment, run `sgit vault info` unfiltered, or run any command whose output can carry a key or token (6.4a).
 - Read, print or commit a private key or token, or put one in a picture or a chat; make a key for RiskMandate (Dinis decides, rm-12).

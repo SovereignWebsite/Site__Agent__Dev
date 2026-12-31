@@ -46,3 +46,4 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Dev/blob/dev/site/fact
 - 2026-12-31 13:22 UTC: Dinis moves all work but Send to account B (read at source). 13:26 UTC: cl-1.rm.conductor asks for the hand-over within 40 minutes.
 - 2026-12-31 13:27 UTC: compacted. get_session shows 772,000 used tokens from before it, of 1,000,000. Cost so far, as get_session estimates it: 60.05 US dollars. Paid tools: none.
 - 2026-12-31 13:28 UTC: hand-over written at the top of restart.md, and the helpers of the readings saved in work/reading-tools. No new work. I wait for "taken over" from account B.
+- 2026-12-31 13:38 UTC: the amended licence, cc30af6 in Site__Agent__Maestro__Claude__1, signature verified, copied byte for byte. The rule on repositories is in role.md and in the hand-over.
