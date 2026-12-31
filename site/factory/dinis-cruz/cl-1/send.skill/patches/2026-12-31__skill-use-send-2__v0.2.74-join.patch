@@ -1532,7 +1532,7 @@ index e53294a4f..21feb085e 100644
 + "with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs": "com cinco agentes, todos da mesma empresa, e mudámos aquilo em que tropeçaram. Precisa de um agente que consiga correr programas"
  }
 diff --git a/website/pages/skills/index.md b/website/pages/skills/index.md
-index f45b68ead..a7646016c 100644
+index f45b68ead..d8bf8d25b 100644
 --- a/website/pages/skills/index.md
 +++ b/website/pages/skills/index.md
 @@ -28,11 +28,28 @@ First give your agent the picture of your public key, from [Keys](/keys/).
@@ -1555,7 +1555,7 @@ index f45b68ead..a7646016c 100644
 +- **It sends nothing.** Your agent makes a picture, and you send it
 +- **We tried the version before this one** with five agents, all from one company, and changed what they stumbled on. It needs an agent that can run programs
 +
-+[Read all of it](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/main/skills/use-send) before you give it to your agent. That is a good habit with every skill.
++[Read all of it](https://github.com/SGit-AI/SGit-AI__Website__Send/tree/v0.2.75/skills/use-send) before you give it to your agent. That is a good habit with every skill.
 +
  ## What is coming {#coming}
  
