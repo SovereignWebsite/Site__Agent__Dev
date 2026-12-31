@@ -4,7 +4,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Follows** cl-1.send.skill: ../../cl-1/send.skill/handover-cl-2.md. My check of it: handover-check.md.
-- **The joined patch** for Send: patches/, for v0.2.79, handed in as pull request 1175 of Issues__Send. It replaces the five of the hand-over. The branch to aim at stands in the comment on #175.
+- **The joined patch** for Send: patches/, for v0.2.80 (made by cl-2.send.conductor): 1175 is taken in, and a second small patch goes on top of it, 1189 of Issues__Send. Later: small letters on /agents/make/, and a tenth cell, a file for one key. It replaces the five of the hand-over. The branch to aim at stands in the comment on #175.
 - **Use Send 0.3.2:** five small points in work/use-send-0.3.1-trials.md. Not before 0.3.1 is live or refused.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 - **The kit's first push** is a release. It has no yes, and is not asked before my licence. Then one question to Dinis, in this session.

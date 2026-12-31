@@ -22,7 +22,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Handed in: one patch for v0.2.79, pull request 1175 of Issues__Send. Ready to say taken over. Asleep until a message.",
+ "state": "Handed in: two patches for v0.2.80, pull requests 1175 and 1189 of Issues__Send. Asleep until a message.",
  "waiting_on": [
   {
    "what": "my licence",
