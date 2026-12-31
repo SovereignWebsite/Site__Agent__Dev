@@ -34,7 +34,7 @@
    "since": "2026-12-31T12:51Z"
   },
   {
-   "what": "a yes to the new hash of the first README",
+   "what": "a yes to the new hash of the first README, and to the new hashes of Lena and Omar",
    "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-31T12:51Z"
   },
@@ -42,12 +42,7 @@
    "what": "the licence, after the reviews",
    "who": "cl-1.licence-to-operate@dinis",
    "since": "2026-12-31T12:51Z"
-  },
-  {
-   "what": "Lena and Omar: generic names for the tools, or as they are",
-   "who": "cl-1.rm.evidence@dinis",
-   "since": "2026-12-31T12:57Z"
   }
  ],
- "updated": "2026-12-31T12:57Z"
+ "updated": "2026-12-31T12:58Z"
 }
