@@ -20,6 +20,7 @@ Updated 2026-12-31T17:41Z.
 - 31 Dec 17:39Z: looked in this session's record for every private value I hold (drain, vault and signing keys, tokens): none was printed. So secrets_incidents is empty.
 - Retention is settled. b.maestro asked "Shall we keep the visit notes as long as the sites run, as the privacy page says?" and Dinis answered "Yes" (31 Dec 17:38:16Z, event 784415ad-79a9-8287-802d-e80a4a22d6e2, b.maestro's session, read at source). The two exceptions of the hand-over stay at 400 days: Send's notes received before 29 December 2026, and shared identities.
 - 31 Dec 17:39Z: cl-2.router confirmed that it leaves me out of the hourly wake and starts no timed one until told.
+- 31 Dec 17:41Z: all four reviewers have passed the licence. It waits for its issue.
 - Waiting on: see agent.json.
-- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 14 with this one.
+- Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 15 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.

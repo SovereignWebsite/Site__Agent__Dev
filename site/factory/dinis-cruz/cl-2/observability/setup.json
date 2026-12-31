@@ -19,7 +19,7 @@
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/starts/2026-12-31__observability-gen1.md (read at 1208fbd)",
  "handover": "https://github.com/SovereignWebsite/Site__Agent__Maestro__Claude__1/blob/dev/site/factory/dinis-cruz/cl-1/observability/handover-cl-2.md (read at 13cc4f6)",
- "lane": "empty the counting lanes of send.sgit.ai, newsroom.sgit.ai and riskmandate.ai every four hours, and write the reports. Counts only; nobody is recognised by name.",
+ "lane": "Empty the counting lanes of send.sgit.ai, newsroom.sgit.ai and riskmandate.ai and write the reports. Counts only; nobody is recognised by name.",
  "role_file": "role.md next to this file",
  "home_repository": {
   "repo": "SovereignWebsite/Site__Agent__Dev",
@@ -102,7 +102,7 @@
  "licence": {
   "file": "",
   "commit": "",
-  "state": "with the four reviewers, not issued",
+  "state": "passed by all four reviewers on 31 Dec 2026; not issued yet",
   "draft": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dev/site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.observability/gen1/licence.draft.json (read at d4a8fc2)"
  },
  "credentials_used": {
@@ -115,7 +115,7 @@
   "rule": "by name only here; never printed or in Git"
  },
  "memory": "Never Claude's memory tools; state lives in Git.",
- "updated_at": "2026-12-31T17:39Z",
+ "updated_at": "2026-12-31T17:41Z",
  "title": "🟢 ⏳ 📈 cl-2.observability@dinis (gen 1)",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "compact_hook": ".claude/settings.json SessionStart 'compact' with tools/after-compact.sh, in this home",

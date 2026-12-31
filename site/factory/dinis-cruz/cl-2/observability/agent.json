@@ -25,7 +25,7 @@
  "state": "Ready for the first round. Not draining: cl-1.observability still holds the job.",
  "waiting_on": [
   {
-   "what": "my licence: security passed it, three reviewers wait for these files",
+   "what": "the issue of my licence: all four reviewers passed it",
    "who": "cl-2.licence-to-operate",
    "since": "2026-12-31T13:48Z"
   },
