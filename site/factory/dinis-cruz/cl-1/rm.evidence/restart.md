@@ -7,7 +7,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **What Dinis pastes here is public:** "note that everything that i will paste here is public and can be published" (Dinis Cruz, in this session, 30 December 2026, 15:31:57 UTC, event 3ed1d1d0-966c-4da1-aecd-9a6e7890f919). He drops the debriefs of his tries here; cl-1.rm.conductor gets about 25 lines of each. Keys, and names of other people, never.
 - **Dinis wants from the debriefs** (30 Dec, here): a place on the site, an ABP picture, a licence to operate, drawings, a security review, and over time what works for each release. The first one: drafts/rm.evidence/real/2026-12-30__chatgpt__interview-me/. Real tries are never added to made-up runs.
 - **A pasted picture** reaches me as a file, made smaller, as WebP, without its ZIP.
-- **Before the first reading of the lane:** Dinis's yes in this session (RE1 in role.md). Open.
+- **RE1 is met** (31 Dec 2026, 11:26:32 UTC, event f8ad78ee-e58e-45cb-b7f3-ffd965f5f696 in the session of cl-1.maestro): I may read the lane. First one whole pass with made-up messages, with cl-1.rm.site.
+- **"Just a chat":** version 8 is live (just-a-chat/ here, riskmandate.ai). Sources: drafts/rm.evidence/pictures/just-chat/. Ideas for version 9 are in now.md. A new version goes live only after cl-1.security.semgrep and Dinis.
 - **abp.sgit.ai:** cl-1.rm.site is its keeper after the amendment; a push to dev there is a release. I prepare, and never push. Before a debrief goes there: Dinis's yes to the exact bytes, and the reading of cl-1.security.semgrep.
 - **Nothing from the lane in any file,** before Dinis has said yes here to the exact words.
 - **Two hands,** since 30 Dec 14:54 UTC (cl-1.security.semgrep asked, cl-1.maestro decided): I read the lane and never write the public vault. cl-1.rm.conductor alone writes the vault, s6u7z8er, which replaces agqn1h1i. I deleted my copy of its key, and open no sealed copy again.

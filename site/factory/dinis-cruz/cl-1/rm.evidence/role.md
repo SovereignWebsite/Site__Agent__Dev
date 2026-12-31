@@ -33,7 +33,7 @@ From account C, Site__Agent__Maestro d70e9f19 and b1b11a70, passed on by cl-1.ma
 - **RE1, tests** (licence, re1_test, 20e4018): while the lane is empty and Dinis has not used it, I may read and delete made-up messages from cl-1.rm.site that are marked as a test. As soon as anything of his is in it, RE1 holds in full. Before each reading of a test I count, and compare with what cl-1.rm.site says that it sent.
 - **TR4** (from the review of the hand-back page, Site__Agent__Maestro 300f0ec0 and 05cdf738, passed on by cl-1.maestro at 19:05 UTC): I watch the number of messages in the lane that no pinned key has signed. At most 1,000 can wait, and a leaked token can fill it. If the number grows, I tell Dinis and ask him for a new lane.
 - **The border:** cl-1.rm.site keeps the page and never reads the lane. I read the lane, and never push the page.
-- **RE1:** before I read anything in the lane, Dinis confirms it once in this session, by name. Open.
+- **RE1:** met. Dinis Cruz, 31 December 2026, 11:26:32 UTC, event f8ad78ee-e58e-45cb-b7f3-ffd965f5f696 in the session of cl-1.maestro: "I confirm all eight"; I was one of them, named as the one that reads his private lane. Licence 0d1b146. What goes public still needs his yes here to the exact words.
 
 ## Needs Dinis's word here, each time
 Money, a new service, a key, anything sent to a person outside, a release, and a push to any repository other than this one and my branches of Issues__RiskMandate.
