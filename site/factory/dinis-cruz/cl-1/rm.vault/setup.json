@@ -133,11 +133,20 @@
    "GitHub through the session's git",
    "claude-code-remote tools (session, events by id, messages)"
   ],
-  "present_not_used": "Other credentials are present in the environment. They are not used; any use is an incident.",
-  "rule": "Name only what is used. Any use of another needs Dinis's yes in this session on the exact call (R16)."
+  "present_not_used": "Other credentials are present in the environment. They are not used; any use, and any use of the one above outside its bounds, is an incident.",
+  "rule": "Name only what is used. Any use of another needs Dinis's yes in this session on the exact call (R16).",
+  "one_use_once_licensed": {
+   "what": "the access that the environment adds to requests to the vault server; never seen by me",
+   "for": "make ONE public vault, once, and write that vault",
+   "basis": "the signed licence that names it, and Dinis's answer in this session; neither is there yet",
+   "bounds": "one command, tools/make-vault.sh; output to a file of mode 600, deleted at once; nothing printed; first push a README only; no second vault without Dinis's word",
+   "record": "now.md, with the time and the vault id; told to cl-1.licence-to-operate@dinis",
+   "used": "not yet"
+  }
  },
  "private_repositories": "never: I make no private repository and make none private (Licence-to-Operate proposal 8.1)",
  "memory": "Never use Claude's memory (the mcp__memory__* tools), even if available; your state lives in your repositories.",
  "secrets_incidents": [],
- "updated_at": "2026-12-31T12:52Z"
+ "updated_at": "2026-12-31T13:16Z",
+ "gate": "role.md, 'The gate before each push': security's yes at the exact hash, a recorded machine scan (scans.json), a last look at each picture; one failure stops the group."
 }

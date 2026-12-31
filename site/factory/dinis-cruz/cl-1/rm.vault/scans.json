@@ -1,0 +1,82 @@
+[
+ {
+  "what": "marta/2026-12-30__show-first",
+  "hash": "39ea88cc87c21675cff4567a4c1b133035f8119522699b98f9aa31c326453598",
+  "files": 10,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "marta/2026-12-30__show-me-first-05c98f14",
+  "hash": "866aa402d051d826d2c58c1d1fce95a89c21d56f761f1ddfcbba4979e37c1cb7",
+  "files": 10,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "teo/2026-12-30__show-me-first-05c98f14",
+  "hash": "8310cb3b29b607abb0802c0cc08c5044394da3b243c6051f75e405c50d00ce36",
+  "files": 10,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "marta/2026-12-30__show-me-first-380531de",
+  "hash": "21aa61aed31128c36a549dd2113149aec883712548d471ceba876df233ec54e3",
+  "files": 8,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "teo/2026-12-30__show-me-first-380531de",
+  "hash": "8d332b6dad8c811db8f445778b8dc4c3e1c6b697f7becfe193b8f7821d2379da",
+  "files": 8,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "lena/2026-12-31__one-job-v6",
+  "hash": "e02b48e050b6d6d5bc4767eea251a48c44c8cce93fc58ce2a5813bcb0d89d1ef",
+  "files": 3,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "omar/2026-12-31__one-job-v7",
+  "hash": "7331547271760f54ae46e1318bc9819342c51fecf1cb5ee0c58b72d7d19a5943",
+  "files": 3,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ },
+ {
+  "what": "the first README",
+  "hash": "05390b028fc4653c4cf2e910a8f9694762f828f9ef94cfd0ce319e6e33c90351",
+  "files": 1,
+  "at": "2026-12-31T13:16:02Z",
+  "scan": "47ce7a62027da9c508cc58cb0440e0f6fef20b01edb44eabe7ea26ed2bc65211",
+  "known": "58f0539b864de9803fd08964e6a297bd2d2610a2d240cbe783d3ace50c8dbe36",
+  "result": "nothing found",
+  "findings": []
+ }
+]

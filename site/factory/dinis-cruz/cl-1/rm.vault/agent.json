@@ -21,7 +21,7 @@
   "previous_generations": "none",
   "note": "A session key: it ends with this session."
  },
- "state": "Key, area and plan are made. The try on my own disk is done. No vault exists yet.",
+ "state": "Licence round open. The conditions of account C are repaired. No vault exists yet.",
  "waiting_on": [
   {
    "what": "the one question: make the vault with the Send access, be its only writer, add made-up runs that security has read without a yes for each",
@@ -29,12 +29,12 @@
    "since": "2026-12-31T12:56Z"
   },
   {
-   "what": "the reviews of the plan by accounts B and C",
+   "what": "the review of account B's accountant",
    "who": "cl-1.maestro@dinis asks them",
    "since": "2026-12-31T12:51Z"
   },
   {
-   "what": "a yes to the new hash of the first README, and to the new hashes of Lena and Omar",
+   "what": "a yes to the new hashes of Lena and Omar",
    "who": "cl-1.security.semgrep@dinis",
    "since": "2026-12-31T12:51Z"
   },
@@ -44,5 +44,5 @@
    "since": "2026-12-31T12:51Z"
   }
  ],
- "updated": "2026-12-31T12:58Z"
+ "updated": "2026-12-31T13:16Z"
 }

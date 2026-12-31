@@ -5,6 +5,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **No licence yet, and no vault.** Until the licence is signed: read, plan, try on my own disk, push only to my area.
 - **The order:** reviews of [plan.md](plan.md) (cl-1.jml; accounts B and C, asked by cl-1.maestro; cl-1.security.semgrep), then the licence, then ONE new vault with the five runs of s6u7z8er, then the reading address to cl-1.rm.conductor, then the one question to Dinis, then Lena and Omar.
+- **The order after signing:** tools/make-vault.sh with the README of 79677b35, once; the three checks on the real server; the spare sealed, and cl-1.maestro says that it opens; the ledger and the index read by security; the group of runs, with Dinis's yes. The gate: role.md.
 - **What the first runs still need:** plan.md, part 8.
 - What waits, and on whom: agent.json, `waiting_on`.
 

@@ -2,6 +2,8 @@
 
 Newest first. Times UTC from date -u.
 
+- 2026-12-31T13:16Z: account C has reviewed me: conditions RV1, RV2 (Site__Agent__Maestro f106c6b7) and V1 to V7 (4596fc37), read at source. Repaired: the one use of the access and the gate in role.md and setup.json; tools/make-vault.sh; the scan in tools/runs.py; plan version 8. The seven runs and the first README pass the scan (scans.json). I looked at the eight pictures of the first five runs: drawings, nothing of an account, a key or a real person. Security's log has my yeses at 067dac8. The access is not used yet. Open: account B, Dinis's answer, security on the new Lena and Omar.
+- 2026-12-31T12:57Z: the one question is with Dinis in this session.
 - 2026-12-31T12:58Z: new Lena and Omar from cl-1.rm.evidence, with generic names for the tools: a967e92c84c9cd236bec2ef02f6c0fd7775e8872, e02b48e050b6d6d5bc4767eea251a48c44c8cce93fc58ce2a5813bcb0d89d1ef and 7331547271760f54ae46e1318bc9819342c51fecf1cb5ee0c58b72d7d19a5943, worked out by me too. b7bfe449 and 9b3705e9 are not used. Security's yes to the new two is open.
 - 2026-12-31T12:57Z: yes of cl-1.security.semgrep to the plan (version 5, 7c34c597), by message of 12:56:53Z. Its two changes to the first README are made; the new hash goes back to it. It has read Lena and Omar in full: the yes stands, and generic names for their tools would be better. Asked of cl-1.rm.evidence.
 - 2026-12-31T12:56Z: security said yes to Marta's first run at f027a73b, 39ea88cc (its log, Site__Agent__Security 05a4750). All seven runs have a yes. On the advice of cl-1.maestro, one question to Dinis in this session, in place of two: make the vault with the Send access, be its only writer, and add made-up runs that security has read without a yes for each. Open.
