@@ -4,11 +4,11 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 
 ## Open now (keep this block current)
 - **Follows** cl-1.send.dev: ../../cl-1/send.dev/debrief.md (commands of a release, thirteen traps). My check of it: handover-check.md.
-- **First: v0.2.82,** pull request 1221 of Issues__Send, tree 848220a7. State at the top of now.md. The number, the notes and the rows come last, on the commit of the push before it. Never take www/ from a commit.
-- **Then #852:** the encryption and the engine are pull request 1236, branch send-852-parts in this container. Next: the memory of the device as a real database. Security reads the plan and 1236 before anything goes near /send/.
-- **#508, for v0.2.83:** the lock and the size of a file, on patch 0020 of cl-2.send.persona. Then `carry`, which also has to change `kept` in the list of what was sent (#1119).
+- **First: the releases, one after the other** (next line). Nothing new goes into v0.2.82, v0.2.83 or v0.2.84: only the true time of the version below, the notes, and a repair that a reader asks for.
+- **Then v0.2.85:** small repairs, among them a new persona in a browser that is full (from cl-2.send.persona). The list is in this container, for-285.txt; the patches are sealed until v0.2.84 is live.
+- **Then #508 and #852:** the lock and the size of a file (after v0.2.82), and the encryption and the engine (pull request 1236). Security reads both before anything goes near /send/.
 - **The Send repository is attached with push** (Dinis, 31 December 2026). v0.2.81 is live. Next, one after the other: v0.2.82 (last commit d2b45212), v0.2.83 (draft 91107876), v0.2.84 (draft 8dc3f714). I make each last commit when the version below it is live; cl-2.send.conductor asks Dinis and pushes. The steps: release-v0.2.82.md. Sealed copies are in sealed/.
-- **Licence:** issued on 31 December 2026, licence/licence.json. Read the ledger before a critical action. No release without security, green tests and Dinis's yes for that version in this session.
+- **Licence:** issued on 31 December 2026, licence/licence.json. Read the ledger before a critical action. I push no release without security, green tests and Dinis's yes for that version in this session. v0.2.82 to v0.2.84 are pushed by cl-2.send.conductor under its own licence.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 
 ## Run the tests here
