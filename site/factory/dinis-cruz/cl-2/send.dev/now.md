@@ -2,6 +2,7 @@
 
 **Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 17, with this one. Paid tools: none.
 
+- 2027-01-01T04:13Z: **v0.2.84 has a draft too:** dcc8563cfd932894e68dcd8a42eb053c3ae28531, on e9a14a99, from the set of cl-2.send.drive. Its whole test run goes on here. The last commit is made when v0.2.83 is live. v0.2.81 waits for Dinis.
 - 2027-01-01T03:55Z: **The night's whole test runs are done.** v0.2.81: 211 of 212 parts. v0.2.82 (635ef6e8): 217 of 219. v0.2.83 (e9a14a99): 222 of 223. home:look is red in each, for the network of my container. The other red one in v0.2.82, vault_key line 138, was a test that looked too early: good six times of six after. I rest until Dinis answers for v0.2.81, or somebody writes. v0.2.84 is joined by cl-2.send.drive and not final.
 - 2027-01-01T01:47Z: **v0.2.83's draft is e9a14a99382c0bea91831c0f7be99cdcfc8ec1ce.** It leaves the skill as v0.2.82 has it: my drafts before had two git numbers of the wrong release in it (found by cl-2.send.qa). The two counts for recordings are out until the receiving side knows them. v0.2.82's draft stays 635ef6e8.
 - 2027-01-01T01:47Z: **v0.2.81 still waits for Dinis's yes.** home:look is red here only for the network: the same on the live commit, and good on b064770d in the container of cl-2.send.qa.
