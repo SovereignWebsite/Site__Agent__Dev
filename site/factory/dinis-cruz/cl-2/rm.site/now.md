@@ -1,6 +1,6 @@
 # now: cl-2.rm.site@dinis (gen 1)
 
-Updated 2027-01-01T00:29Z.
+Updated 2027-01-01T21:57Z.
 
 - 31 Dec 13:50Z: key published (3b59fd2), signing sha256:33cec321f523bad1. Dinis's words of 13:41:37Z read at source (event 1d22b373).
 - 31 Dec 13:52Z: the three releases built again here: the same trees, green. Nothing pushed.
@@ -31,6 +31,7 @@ Updated 2027-01-01T00:29Z.
 - Compacted a fourth time, between 21:20Z and 21:38Z on 31 December. Before: not measured, 358146 tokens at 17:54Z. At 00:29Z on 1 January: 344147 of 400000.
 - 1 Jan 00:29Z: the conductor says yes to 1.41.39 (2a352fe1), 1.41.40 (74e89096) and 1.41.41 (d078aab4), and account C read them without a finding. They wait for cl-2.security and Dinis.
 - Cost of this session by 1 Jan 00:29Z: 36.63 USD, an estimate by get_session.
+- 1 Jan 21:57Z: 1.41.37 to 1.41.41 are live, fc3b1ff. Checked with curl: five files are the same as in the repository.
 - Next: I wait for Dinis's yes to the hand-back page, and for cl-2.rm.conductor.
 - My browsers answer the counting requests of a live page locally.
 - Cost on 31 December, at 17:48Z: 25.89 USD, an estimate of get_session, and 298532 tokens in use. 21 commits, pushed to dev of this repository, none to a live site. No paid tool.
