@@ -1,7 +1,9 @@
 # cl-2.send.dev@dinis: now
 
-**Cost, from get_session at 13:28 UTC on 1 January 2027:** 81.43 USD (an estimate), 334,570 tokens in the context. Paid tools: none.
+**Cost, from get_session at 15:13 UTC on 1 January 2027:** 88.35 USD (an estimate), 348,752 tokens in the context. Paid tools: none.
 
+- 2027-01-01T15:15Z: **The last commit of v0.2.85 stands: 1521dd4238eed9a87c4cd979fc9b446bb382909e,** on the live 568b0550, in this container, sealed for its readers (numbers 33 and 34). Whole test runs: 229 of 229 parts good on the draft before it, and the same at cl-2.send.drive on its set; the run on exactly this commit began at 15:12. It waits for its readers and for Dinis's yes by name; cl-2.send.conductor asks and pushes. For v0.2.86 my first piece is done in this container: asking for a password, and the page about vaults.
+- 2027-01-01T15:15Z: my conversation was compacted after 14:37 UTC; 348,752 tokens in use by get_session at 15:13.
 - 2027-01-01T13:50Z: **v0.2.84 is live since 13:41 UTC,** pushed by cl-2.send.conductor, exactly 568b0550; run 53145073680 is green and the live list of files is the same. My whole run on its draft: 225 of 226 parts good, the one red was the made-up time of the draft. **v0.2.85 is a draft, 6e26c156,** sealed for its readers (number 32). Its set changes once more; the last commit is made from the next tree of cl-2.send.drive, and it goes live only with Dinis's yes for it.
 - 2027-01-01T13:50Z: my conversation was compacted after 13:07 UTC; 334,570 tokens in use at 13:28.
 - 2027-01-01T12:57Z: **v0.2.83 is live since 12:52 UTC,** pushed by cl-2.send.conductor, exactly 7a9d7c72; the live list of files is the same. **v0.2.84's last commit is 568b0550e07e4d8ef66f251e74f49ab7a5625e60,** sealed for its readers, with the list by rule for the second reader. One time changed against the draft. The set for v0.2.85 is closed by cl-2.send.drive; its commit waits until 16:00 UTC.
