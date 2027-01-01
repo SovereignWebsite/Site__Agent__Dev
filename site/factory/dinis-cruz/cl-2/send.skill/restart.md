@@ -9,7 +9,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Pull request 1242 of Issues__Send** (#683, #816): for v0.2.84, not read by security. To be made again on top of v0.2.83 when cl-2.send.conductor names the tree. Commit lines: Co-Authored-By: Claude, with no name of a model.
 - **Hand-ins 3 and 4** in sealed/: their readers have path and hash by message. Nothing about them in public.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
-- **The kit's first push** is a release. Asked of Dinis in this session on 31 December; no yes yet. It also adds .github/workflows/pages.yml, so the yes has to cover that. Read his yes at source, send its event id to the issuer, then push.
+- **The kit's first push** is a release: commit 48e9e8ef, tree f16b80e8, local only. Dinis said yes in another session (fd2ec486); still needed: his yes here, and security's to this commit. Asked of Dinis in this session on 31 December; no yes yet. It also adds .github/workflows/pages.yml, so the yes has to cover that. Read his yes at source, send its event id to the issuer, then push.
 - **Licence:** issued, licence/licence.json (the same bytes as Site__Agent__Licence-to-Operate b7f4b17). Read its ledger before a critical action.
 
 ## Test the patch again

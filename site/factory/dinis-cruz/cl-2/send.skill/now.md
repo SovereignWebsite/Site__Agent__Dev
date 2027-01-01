@@ -22,3 +22,4 @@
 - 31 Dec 21:55Z: hand-in 3 is in sealed/, one copy for each of its three readers.
 - 31 Dec 22:10Z: hand-in 4 is in sealed/, for the same three readers.
 - 1 Jan 00:05Z: v0.2.80 is live. The ZIP of Use Send 0.3.1 on /skills/ has the hash that the page and the tag say. Pull request 1242 is for v0.2.84 now, and waits for the tree of v0.2.83. Commit lines name no model from here on, told by cl-2.send.conductor.
+- 1 Jan 10:40Z: the kit's first push is committed on this machine only, 48e9e8ef, tree f16b80e8, 69 of 69 tests. Dinis said yes to publishing it in the session of cl-2.send.conductor (event fd2ec486, read at source). My licence wants his yes in this session, with the workflow file, and security's yes to the exact commit: both asked, neither there. #816: no line by default, decided by Dinis.
