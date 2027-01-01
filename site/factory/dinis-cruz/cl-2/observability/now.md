@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2027-01-01T04:12Z.
+Updated 2027-01-01T08:12Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -33,6 +33,7 @@ Updated 2027-01-01T04:12Z.
 - Found in it: on 31 December, 28 reads on Send counted as people have no page view, 24 of them after 20:20Z, in bursts at 21:10Z to 21:16Z and 23:21Z to 23:33Z, mostly on a phone-sized screen, 0 to 5 seconds, each with a new visitor code. From 27 to 30 December there was none. They look like a test of ours without the mark for synthetic checks. Views are not touched (87). The published totals hold 25 of the 28 (112 page loads, 87 views), so reads are 93 as published and 68 without them. b.maestro is asked who ran it.
 - Cost: USD 15.93 at 00:10Z before the run, USD 17.96 once it was only started. The session had slept for three hours, so its whole memory (about 285,000 tokens) had to be stored again at the first step. A smaller session makes each wake cheaper. The figure for the whole run follows.
 - 2027-01-01T04:10Z to 04:12Z: run of all three sites, 292 notes kept, 0 unreadable or rejected, 34 not kept as rows (a flood on the newsroom: one page load with 34 notes, where 30 is the limit), 0 alerts, reports equal to the rows.
+- 2027-01-01T08:10Z to 08:12Z: run of all three sites, 348 notes kept, 0 unreadable or rejected, 52 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
