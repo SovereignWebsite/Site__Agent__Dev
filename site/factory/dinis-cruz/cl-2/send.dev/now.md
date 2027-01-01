@@ -2,7 +2,7 @@
 
 **Cost, from get_session at 11:04 UTC on 1 January 2027:** 66.12 USD (an estimate), 355,174 tokens in the context. Paid tools: none.
 
-- 2027-01-01T11:04Z: **v0.2.82 waits for the reader of account C.** cl-2.security and cl-2.send.qa said yes to d2b45212. The reader found nothing bad and asked for the whole difference from the draft that it had read; it has it since 11:05 UTC, with both forms in one bundle. v0.2.84's draft 8dc3f714: 226 of 226 parts good.
+- 2027-01-01T11:04Z: **v0.2.82 waits for the reader of account C.** cl-2.security and cl-2.send.qa said yes to d2b45212. The reader found nothing bad and asked for the whole difference from the draft that it had read; it was sealed and pushed at 11:04 UTC, with both forms in one bundle. v0.2.84's draft 8dc3f714: 226 of 226 parts good.
 - 2027-01-01T11:04Z: my conversation was compacted a second time in the morning, after 10:28 UTC; the tokens right before it were not read. 355,174 in use at 11:04.
 - 2027-01-01T10:52Z: **v0.2.81 is live since 10:49 UTC.** Dinis said yes in the session of cl-2.send.conductor, which pushed b064770d. The check of the signature was green at GitHub in its first run, and the whole run 53126498160 ended green. For v0.2.82 to v0.2.84 I make the commits, and cl-2.send.conductor asks Dinis and pushes.
 - 2027-01-01T10:52Z: **The last commit of v0.2.82 stands: d2b45212f748cf02be0d8e265205a0559c93e455.** One time differs from the tested draft. It is with its four readers, sealed. When v0.2.82 is live, the last commit of v0.2.83 is made the same way.
