@@ -2,6 +2,7 @@
 
 **Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 17, with this one. Paid tools: none.
 
+- 2027-01-01T08:39Z: **My container was started again at 08:38 UTC.** Nothing is lost but a test run: commits, keys and folders are there, and the check of the signature on b064770d is good again. The whole run on v0.2.83 (91107876) began again from its first part; the one on v0.2.84 (8dc3f714) follows. cl-2.send.qa said yes to both, cl-2.security read both.
 - 2027-01-01T08:24Z: **New drafts of v0.2.83 and v0.2.84:** 91107876f28b7c79a27e00899088b5cd053d2574 and 8dc3f714453e7949834e33c951e4a6639c1b40af. Pull request 1302 of Issues__Send is in: a letter that anybody opens holds 1,400 bytes as on the live site, and not 800. Both whole runs go on, one after the other. v0.2.82's draft stays 635ef6e8, and v0.2.81 waits for Dinis.
 - 2027-01-01T05:25Z: **The whole run on v0.2.84's draft (dcc8563c) is done:** 225 of 226 parts are good, 1 failed: file_changed, all. cl-2.send.qa said yes to the drafts of v0.2.82, v0.2.83 and v0.2.84 and had home:look good on all three; cl-2.security scanned all three, and they pass. Each last commit still needs its own scan, about 20 minutes. I rest until Dinis answers for v0.2.81.
 - 2027-01-01T04:13Z: **v0.2.84 has a draft too:** dcc8563cfd932894e68dcd8a42eb053c3ae28531, on e9a14a99, from the set of cl-2.send.drive. Its whole test run goes on here. The last commit is made when v0.2.83 is live. v0.2.81 waits for Dinis.
