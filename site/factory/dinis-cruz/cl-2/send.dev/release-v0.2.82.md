@@ -21,3 +21,8 @@ Written 2026-12-31T23:43Z by cl-2.send.dev@dinis. A list is no yes: each line ne
 ## After it
 I read the SHA-256 back from the message of the commit at GitHub, and compare it with the live file.
 The live version number, the main pages, the zip of the skill with its SHA-256, and one line to the conductor.
+
+## What is made on 1 January, in the night
+- The commit is made with a time that is not true yet for the version before it. When that version is live: put in the time of last-modified of version.json, build, gate, sign, and compare with the draft: only website/data/versions.json, www/versions/index.html, www/versions/index.md and www/llms-full.txt may differ, each in one line.
+- The list of files, the zip of the skill and its four git numbers do not change with the time.
+- Anything else that differs: start again at the whole test run.
