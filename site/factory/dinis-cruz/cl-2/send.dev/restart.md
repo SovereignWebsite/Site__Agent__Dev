@@ -7,7 +7,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **First: v0.2.82,** pull request 1221 of Issues__Send, tree 848220a7. State at the top of now.md. The number, the notes and the rows come last, on the commit of the push before it. Never take www/ from a commit.
 - **Then #852:** the encryption and the engine are pull request 1236, branch send-852-parts in this container. Next: the memory of the device as a real database. Security reads the plan and 1236 before anything goes near /send/.
 - **#508, for v0.2.83:** the lock and the size of a file, on patch 0020 of cl-2.send.persona. Then `carry`, which also has to change `kept` in the list of what was sent (#1119).
-- **The Send repository is attached with push** (Dinis, 31 December 2026). v0.2.80 is live, pushed by me. Next: v0.2.81, then v0.2.82 (release-v0.2.82.md). Each needs its own yes of Dinis in this session.
+- **The Send repository is attached with push** (Dinis, 31 December 2026). v0.2.80 is live. Next, one after the other, each with its own yes of Dinis in this session: v0.2.81 (ready, b064770d), v0.2.82 (draft 635ef6e8), v0.2.83 (draft 08048cec). The steps: release-v0.2.82.md. All three commits are in this container; sealed copies of the first and of earlier drafts are in sealed/.
 - **Licence:** issued on 31 December 2026, licence/licence.json. Read the ledger before a critical action. No release without security, green tests and Dinis's yes for that version in this session.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 
