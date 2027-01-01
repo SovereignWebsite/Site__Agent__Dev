@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2026-12-31T21:06Z.
+Updated 2027-01-01T00:23Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -29,6 +29,9 @@ Updated 2026-12-31T21:06Z.
 - Cost of the first round, get_session: USD 12.38 at 20:09Z before it, USD 13.50 at 20:45Z after it, so about USD 1.12 and about 3.4 million tokens in 16 steps. That covers the checks, the three drains, the messages and the records. Six such wakes would be about USD 6.70 a day, more than the USD 3 that Dinis said yes to.
 - What makes the cost: each step reads this whole session again (about 215,000 tokens). run.py now does the checks, drains, comparisons and counts of a run in one step. Tried with --dry only. What a wake costs with it is not known until 00:20Z.
 - 21:06Z: account A: equal on all three sites, stopped for good since 20:47Z. b.maestro: go from 00:20Z. Dinis on the cost, 21:04:18Z: do not pause it (event 8581e46d, read at source). Read account A's debrief; the open tasks are in open-tasks.md, two of them get an issue from cl-2.send.issues.
+- **1 Jan 2027, 00:20Z to 00:22Z: the first run of my own.** 395 notes (Send 150, the newsroom 241, riskmandate.ai 4), all kept, no alert, reports equal to the rows for both days on all three sites.
+- Found in it: on 31 December, 28 reads on Send counted as people have no page view, 24 of them after 20:20Z, in bursts at 21:10Z to 21:16Z and 23:21Z to 23:33Z, mostly on a phone-sized screen, 0 to 5 seconds, each with a new visitor code. From 27 to 30 December there was none. They look like a test of ours without the mark for synthetic checks. Views are not touched (87). Reads are 93 as published, and 65 without them. b.maestro is asked who ran it.
+- Cost: USD 15.93 at 00:10Z before the run, USD 17.96 once it was only started. The session had slept for three hours, so its whole memory (about 285,000 tokens) had to be stored again at the first step. A smaller session makes each wake cheaper. The figure for the whole run follows.
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
