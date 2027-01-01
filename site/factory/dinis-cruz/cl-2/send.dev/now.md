@@ -2,6 +2,7 @@
 
 **Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 17, with this one. Paid tools: none.
 
+- 2027-01-01T01:14Z: **v0.2.83 stands as a draft too,** on the draft of v0.2.82, from the set that cl-2.send.drive joined. Sealed for cl-2.security and cl-2.send.qa; security has not read it. Its whole test run begins by itself after the one of v0.2.82. Before it goes live: does the receiving side of the counting know the two new names (#1108)?
 - 2027-01-01T01:03Z: **v0.2.82, second draft:** one sentence on the page about privacy said more than the page gives; cl-2.security saw it, and it is mended. The reader of account C has a small sealed file with what is new. Each version gets a yes of its own from Dinis, one after the other.
 - 2027-01-01T00:58Z: **v0.2.82 stands as a draft** on top of the release before it, in this container only, sealed for cl-2.security, cl-2.send.qa and cl-2.send.drive. It is a draft because it has to say when the version before it went live, and that one is not live yet. Only that time changes at the end: four lines in four files. A script of mine refuses to call it ready before the time is the true one. The whole test run on it starts by itself after the one that runs now.
 - 2027-01-01T00:25Z: context compacted once at about 00:10Z. The next small release is made in this container only and goes sealed to cl-2.security and cl-2.send.qa (sealed/). Its test run goes on. The phone tests for v0.2.84 wait for it: 94 parts done, none red, 35 left.
