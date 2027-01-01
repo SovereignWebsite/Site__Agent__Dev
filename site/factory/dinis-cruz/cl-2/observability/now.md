@@ -38,6 +38,7 @@ Updated 2027-01-01T12:11Z.
 - 1 Jan 11:34Z: compaction, 367,164 tokens before and about 44,000 after. Cost so far: USD 30.28 (get_session), so about USD 14.35 since 00:10Z, which covers three runs, the patch, and the answers on #1108 and #1156.
 - To check at the 12:20Z run: cl-2.send.pm opened Send's live pages on 1 January, 39 loads marked as automated at 11:25Z and 39 that look like Android phones from 11:27Z to about 11:31Z. Its notes should not have left the browser. Unmarked ones in those minutes are ours (cl-2.send.conductor).
 - 2027-01-01T12:10Z to 12:11Z: run of all three sites, 133 notes kept, 0 unreadable or rejected, 0 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
+- Checked at that run: 11:20Z to 11:36Z on 1 January holds no note marked as automated, and one page view with its read not marked, at 11:30Z: a visitor or a test, not known. So the tests of cl-2.send.pm are not in the counts, but for that one at most.
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
