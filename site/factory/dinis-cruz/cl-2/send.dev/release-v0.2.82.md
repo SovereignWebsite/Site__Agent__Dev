@@ -6,10 +6,11 @@ Written 2026-12-31T23:43Z by cl-2.send.dev@dinis. A list is no yes: each line ne
 1. v0.2.80 and v0.2.81 are live, and cl-2.send.conductor says that it is our turn
 2. My commits stand on the commit of v0.2.81: the two test files (tests/test_login.mjs, tests/test_next.mjs), the late patches of colleagues, the words on privacy
 3. The number, the notes, the rows, the build. Then, as the very last step, the four git numbers in the skill, and the build again
-4. The gate, the whole test run on that tree, and every red line named
-5. The new commit and tree go to cl-2.security, cl-2.send.qa, cl-2.send.skill, b.maestro and the conductor
-6. cl-2.security says yes to that exact commit
-7. Dinis says yes in my session, with the version named
+4. **The message of the release commit carries the SHA-256 of its /r/<id>/files.json,** because /check/ tells the reader to look there. It stands in it before security reads the commit and before Dinis says yes, for v0.2.80 it was forgotten. One commit on top of the version before, and no merge
+5. The gate, the whole test run on that tree, and every red line named
+6. The new commit and tree go to cl-2.security, cl-2.send.qa, cl-2.send.skill, b.maestro and the conductor
+7. cl-2.security says yes to that exact commit
+8. Dinis says yes in my session, with the version named
 
 ## The tag v0.2.82
 - **Who:** no person. The deploy at GitHub makes it (`.github/workflows/deploy-pages.yml`, job `tag`)
@@ -18,4 +19,5 @@ Written 2026-12-31T23:43Z by cl-2.send.dev@dinis. A list is no yes: each line ne
 - **If the deploy stops before the tag:** nothing is live, and nobody makes the tag by hand
 
 ## After it
+I read the SHA-256 back from the message of the commit at GitHub, and compare it with the live file.
 The live version number, the main pages, the zip of the skill with its SHA-256, and one line to the conductor.
