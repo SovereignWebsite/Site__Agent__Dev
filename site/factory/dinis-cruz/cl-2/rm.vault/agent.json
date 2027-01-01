@@ -30,7 +30,7 @@
  "state": "Licensed; the gate is tested, both programs and the first two runs are read. Waiting for Dinis's yes. Plan version 21. No vault made, nothing sent to a vault server.",
  "waiting_on": [
   {
-   "what": "one yes that names each part: the use of the access for this one vault, the front page, Lena e02b48e0 and Omar 73315472",
+   "what": "one yes that names each part: the use of the access for this one vault (to make it, to push to it, and to read it back for the checks, with one look in the browser page), the front page, Lena e02b48e0 and Omar 73315472",
    "who": "Dinis",
    "since": "2026-12-31T13:53Z, in this wider form since 2026-12-31T21:20Z"
   }

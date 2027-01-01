@@ -92,7 +92,7 @@ Beside the key that only reads, where the link is first shown, stands: **"This v
 **Open, and nothing is made before all of it is there**
 | What | Who |
 |---|---|
-| One question that names each part: the use of the access for this one vault, the front page, Lena e02b48e0 and Omar 73315472. Asked in my session | Dinis |
+| One question that names each part: the use of the access for this one vault (to make it, to push to it, and to read it back for the checks, with one look in the browser page), the front page, Lena e02b48e0 and Omar 73315472. Asked in my session | Dinis |
 | The licence. It names the one use of the access and how it reaches the server, the holder of the spare with its hand-over, and cl-3.security-accountant as the reader. The id of the vault is written in once it is made | cl-2.licence-to-operate |
 | One reading of runs.py 3e9f773a, set by b.maestro, before the first run goes in | cl-3.security-accountant |
 | Asking the maker of sgit for a supported way to pass the access. cl-3.security-accountant accepts today's way for sgit 0.27.0 only, and for now | with cl-2.rm.conductor |
