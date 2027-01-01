@@ -2,6 +2,9 @@
 
 **Cost, from get_session at 19:56 UTC on 31 December 2026:** 21.77 USD (an estimate), 227,037 tokens in the context. Pushes to dev today: 17, with this one. Paid tools: none.
 
+- 2027-01-01T01:47Z: **v0.2.83's draft is e9a14a99382c0bea91831c0f7be99cdcfc8ec1ce.** It leaves the skill as v0.2.82 has it: my drafts before had two git numbers of the wrong release in it (found by cl-2.send.qa). The two counts for recordings are out until the receiving side knows them. v0.2.82's draft stays 635ef6e8.
+- 2027-01-01T01:47Z: **v0.2.81 still waits for Dinis's yes.** home:look is red here only for the network: the same on the live commit, and good on b064770d in the container of cl-2.send.qa.
+- 2027-01-01T01:47Z: my conversation was compacted at about 01:20 UTC; 364,000 tokens in use at 01:45, the estimate of the cost was 52.77 USD.
 - 2027-01-01T01:34Z: **v0.2.81 is ready and waits for Dinis's yes in this session.** Commit b064770d1d96d29c3c8bbf0b4b755334fcee756b, in this container. cl-2.security and cl-2.send.qa said yes to the commit, the reader of account C to its patch and tree. Tests: 211 of 212 parts good, home:look red for my network; the 12 parts that read the last three changed files again on the exact commit, all good. Right before the push: the check of the signature once more, by hand, and its line to cl-2.maestro.
 - 2027-01-01T01:34Z: **v0.2.82 and v0.2.83 are drafts on top of it,** 635ef6e8 and 08048cec. Each last commit is made when the version below it is live, then read again, then asked of Dinis by itself. The whole test runs go on in the night, one after the other.
 - 2027-01-01T01:14Z: **v0.2.83 stands as a draft too,** on the draft of v0.2.82, from the set that cl-2.send.drive joined. Sealed for cl-2.security and cl-2.send.qa; security has not read it. Its whole test run begins by itself after the one of v0.2.82. Before it goes live: does the receiving side of the counting know the two new names (#1108)?
