@@ -34,6 +34,9 @@ Updated 2027-01-01T08:12Z.
 - Cost: USD 15.93 at 00:10Z before the run, USD 17.96 once it was only started. The session had slept for three hours, so its whole memory (about 285,000 tokens) had to be stored again at the first step. A smaller session makes each wake cheaper. The figure for the whole run follows.
 - 2027-01-01T04:10Z to 04:12Z: run of all three sites, 292 notes kept, 0 unreadable or rejected, 34 not kept as rows (a flood on the newsroom: one page load with 34 notes, where 30 is the limit), 0 alerts, reports equal to the rows.
 - 2027-01-01T08:10Z to 08:12Z: run of all three sites, 348 notes kept, 0 unreadable or rejected, 52 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
+- 1 Jan 08:15Z: first daily report on Issues__Send #1081 (issuecomment-8276741768).
+- 1 Jan 11:34Z: compaction, 367,164 tokens before and about 44,000 after. Cost so far: USD 30.28 (get_session), so about USD 14.35 since 00:10Z, which covers three runs, the patch, and the answers on #1108 and #1156.
+- To check at the 12:20Z run: cl-2.send.pm opened Send's live pages on 1 January, 39 loads marked as automated at 11:25Z and 39 that look like Android phones from 11:27Z to about 11:31Z. Its notes should not have left the browser. Unmarked ones in those minutes are ours (cl-2.send.conductor).
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
