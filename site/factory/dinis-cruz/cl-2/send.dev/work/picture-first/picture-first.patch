@@ -1,0 +1,210 @@
+diff --git a/tests/test_google.mjs b/tests/test_google.mjs
+index dcd4ae9dd..2607ad864 100644
+--- a/tests/test_google.mjs
++++ b/tests/test_google.mjs
+@@ -17,6 +17,7 @@ import { pretend, SCOPE, CLIENT, KEY, UNIT } from './pretend-google.mjs'
+ import { oldLink } from './old-link.mjs'
+ import { parts } from './stop.mjs'
+ import { CODE } from './code.mjs'
++import { pt } from './lang.mjs'
+ import { start, end, visitor as someone, choice, openAndSave, look, countSteps, pin, origin, send as api, ROOT, WWW, stepsNow, keyFromBackup } from './browser.mjs'
+ 
+ process.env.LC_ALL ??= 'C.UTF-8'          // Chromium reads the names of files on the disk with it
+@@ -57,12 +58,12 @@ before(start)
+ after(async () => { for (const f of cleanup) f(); await end() })
+ 
+ describe('google: a file through the sender\'s own Google Drive', { concurrency: 4, skip: parts('google').skip('google') }, () => {
+-    for (const width of [390, 1280]) test(`from the home page, ${width} px: drop a file, Google is chosen already, sign in, the card shows who, send, and another browser opens it (#385)`, async () => {
++    for (const width of [390, 1280]) test(`from the home page, ${width} px: drop a file, choose Google, sign in, the card shows who, send, and another browser opens it (#385)`, async () => {
+         const file = fileOf(900), g = await pretendGoogle({ size: lockedSize(file) }), a = await visitor(g, { viewport: { width, height: 900 } }), { page } = a, at = `home-${width}`
+         await countSteps(a.context)      // the steps, written down (#385)
+         await page.goto(origin + '/'); await page.waitForLoadState('networkidle'); await look(page, `${at}-1-start`)
+         await page.setInputFiles('#send-form #file', file); await page.waitForFunction(() => document.querySelector('#send-form').dataset.stage === 'file', null, { timeout: 30000 })
+-        assert.ok(await page.isChecked('input[name=via][value=google]'), 'no access key: Google is chosen already'); assert.ok(await page.isHidden('#token-notice'), 'no brown box for somebody new'); await look(page, `${at}-2-file`)
++        assert.ok(await page.isChecked('input[name=via][value=picture]'), 'no access key, and it fits: a picture stands first (Dinis, 1 January 2027)'); assert.ok(await page.isHidden('#token-notice'), 'no brown box for somebody new'); await page.check('input[name=via][value=google]');  await look(page, `${at}-2-file`)
+         assert.deepEqual(elsewhere(a).filter(o => o === g.base), [], 'Google is asked nothing before the press')
+         assert.equal(await page.innerText('#go'), 'Sign in with Google and send'); assert.ok(await page.isHidden('#google-sign-in'), 'one main button')
+         const [p] = await Promise.all([page.waitForEvent('popup'), page.click('#go')]); await p.waitForSelector('#yes'); await p.click('#yes')      // one press, then it encrypts and sends by itself
+@@ -72,6 +73,20 @@ describe('google: a file through the sender\'s own Google Drive', { concurrency:
+         const b = await visitor(g); await b.page.goto(link); await b.page.waitForSelector('#get'); const d = await openAndSave(b.page); assert.ok(d.body.equals(file.buffer), 'byte for byte')
+         assert.deepEqual(a.faults, []); assert.deepEqual(b.faults, [])
+     })
++    test('a file that fits in a picture goes in a picture first, with "Sign in with Google" in sight under it; a larger one, and a Drive that is connected, go to Google first; and what the person chose stays (Dinis, 1 January 2027)', async () => {
++        const chosen = page => page.evaluate(() => [document.querySelector('input[name=where]:checked').value, document.querySelector('#go').textContent]), size = mb => ({ name: 'made-up.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(mb * 1048576, 7) })
++        for (const lang of ['', '/pt']) {
++            const t = x => lang ? pt(x) : x, file = size(1), v = await visitor(await pretendGoogle({ size: lockedSize(file) }), { viewport: { width: 390, height: 844 }, ...lang && { locale: 'pt-PT' } }), { page } = v; await page.goto(origin + lang + '/send/'); await page.waitForSelector('input[name=where][value=google]:enabled', { state: 'attached' })
++            await page.setInputFiles('#file', file); await page.waitForSelector('#google-next'); assert.deepEqual(await chosen(page), ['picture', t('Make the picture')]); assert.ok(await page.isEnabled('#go')); await page.waitForFunction(() => document.querySelector('#google-door').getBoundingClientRect().bottom <= innerHeight, null, { timeout: 15000 })          // on the first screen, with its sentence, once the small picture of the file is there
++            const [go, door] = await page.evaluate(() => ['#go', '#google-next'].map(x => document.querySelector(x).getBoundingClientRect().toJSON())); assert.ok(door.top >= go.bottom && door.top - go.bottom < 40, 'right under the large button'); assert.ok(door.height >= 44 && go.width > door.width)
++            assert.equal(await page.innerText('#google-next'), t('Sign in with Google')); assert.equal(await page.innerText('#google-brings'), t('Your own Google Drive takes files up to 100 MB, and you can take them back.')); await look(page, `picture-first${lang.replace('/', '-')}`)
++            await page.setInputFiles('#file', size(21)); await page.waitForFunction(() => document.querySelector('input[name=where][value=google]').checked); assert.deepEqual(await chosen(page), ['google', t('Sign in with Google and send')]); assert.ok(await page.isHidden('#google-door'), 'one button for Google, not two'); assert.ok(await page.isEnabled('#go'))
++            await page.setInputFiles('#file', file); await page.waitForFunction(() => document.querySelector('input[name=where][value=picture]').checked); assert.ok(await page.isVisible('#google-next'))
++            const [p] = await Promise.all([page.waitForEvent('popup'), page.click('#google-next')]); await p.waitForSelector('#yes'); await p.click('#yes'); await page.waitForSelector('#signed-as:not(.hidden)', { state: 'attached' }); await page.waitForFunction(t => document.querySelector('#go').textContent === t, t('Encrypt and send')); assert.equal((await chosen(page))[0], 'google'); assert.equal(await page.locator('#sent-note').count(), 0, 'signing in sends nothing')
++            await page.check('input[name=via][value=picture]'); await page.setInputFiles('#file', size(2)); await page.waitForFunction(() => document.querySelector('#picked').textContent.includes('2.')); assert.equal((await chosen(page))[0], 'picture', 'what the person chose stays, also with a Drive that is connected'); assert.ok(await page.isHidden('#google-door'), 'signed in: nothing to offer')
++            await page.reload(); await page.waitForSelector('input[name=where][value=google]:enabled', { state: 'attached' }); await v.context.close()
++        }
++    })
+     for (const remembers of [false, true]) test(`offline just before the press, 390 px${remembers ? ', in a browser that never asks again for a module that failed once, as Chromium 153' : ''}: the page says so in plain words, opens no Google window, and the file is still there; back online, one press goes on`, async () => {
+         const file = fileOf(400), g = await pretendGoogle({ size: lockedSize(file) }), a = await visitor(g, { lost: true, viewport: { width: 390, height: 844 } }), { page } = a
+         let windows = 0, gone = false; const dead = new Set(), line = async off => { gone = off; await a.context.setOffline(off) }; a.context.on('page', () => windows++)
+@@ -83,7 +98,7 @@ describe('google: a file through the sender\'s own Google Drive', { concurrency:
+         })
+         await page.goto(origin + '/send/'); await page.waitForSelector('#google-sign-in', { state: 'attached' }); await page.waitForLoadState('networkidle'); await line(true)
+         await page.evaluate(() => document.querySelector('#google-sign-in').click()); await says(page, '#google-says', /^There is no connection now\. Connect again, and press once more\.$/)          // the box's own button, with no file: no file is spoken of
+-        await line(false); await page.setInputFiles('#send-form #file', file); await page.waitForFunction(() => document.querySelector('#send-form').dataset.stage === 'file', null, { timeout: 30000 })
++        await line(false); await page.setInputFiles('#send-form #file', file); await page.waitForFunction(() => document.querySelector('#send-form').dataset.stage === 'file', null, { timeout: 30000 }); await page.check('input[name=via][value=google]')
+         await line(true); await page.click('#go'); await says(page, '#google-says', /^There is no connection now\. Your file is still here: connect again, and press once more\.$/)
+         assert.equal(windows, 0, 'no Google window, which would show only an error of the browser'); assert.match(await page.innerText('#picked'), /quarterly-tulips/, 'the file is still chosen')
+         await line(false); const [p] = await Promise.all([page.waitForEvent('popup'), page.click('#go')]); await p.waitForSelector('#yes'); await p.click('#yes')
+@@ -364,7 +379,7 @@ describe('google: a file through the sender\'s own Google Drive', { concurrency:
+         const file = fileOf(3000), g = await pretendGoogle({ size: lockedSize(file) }), a = await visitor(g), b = await visitor(g), c = await visitor(g), { page } = b
+         await keyFromBackup(page);          // a key outside of a persona, from its backup (#843 c)
+         await page.waitForSelector('#receive-key', { state: 'attached' }); const theirs = await page.textContent('#receive-key'), compare = await page.innerText('.compare')
+-        await a.page.goto(`${origin}/send/#${theirs}`); await a.page.waitForSelector('#their-print'); assert.equal(await a.page.innerText('#their-key-says .compare'), compare); await a.page.setInputFiles('#file', file); assert.ok(await a.page.isChecked('input[name=via][value=google]')); assert.ok(await a.page.isHidden('#token-notice')); await signIn(a); const link = await send(a); assert.match(link, /#g\.[\w-]+\/s\.[\w-]+$/)
++        await a.page.goto(`${origin}/send/#${theirs}`); await a.page.waitForSelector('#their-print'); assert.equal(await a.page.innerText('#their-key-says .compare'), compare); await a.page.setInputFiles('#file', file); await a.page.check('input[name=via][value=google]'); assert.ok(await a.page.isHidden('#token-notice')); await signIn(a); const link = await send(a); assert.match(link, /#g\.[\w-]+\/s\.[\w-]+$/)
+         assert.match(await a.page.innerText('#result'), /Only the owner of the key[\s\S]*For somebody who has only the text of this key, compare this/); await page.goto(link); await page.waitForSelector('#get-row:not(.hidden), #get:visible'); const d = await openAndSave(page); assert.ok(d.body.equals(file.buffer))
+         await c.page.goto(link); await c.page.waitForSelector('#no-key'); assert.ok(await c.page.isHidden('#get')); assert.deepEqual(elsewhere(c), []); assert.deepEqual([...a.faults, ...b.faults, ...c.faults], [])
+     })
+@@ -546,7 +561,7 @@ describe('google: a file through the sender\'s own Google Drive', { concurrency:
+         const at = await folderOf('Beach 2026', { ...files, '.DS_Store': Buffer.from('names of other files'), 'many/._1.txt': Buffer.from('x') }), g = await pretendGoogle({}), a = await visitor(g), { page } = a; await zipSize(a); const zipAsked = []; page.on('request', r => { if (/\/(several|zip)\.js/.test(r.url())) zipAsked.push(r.url()) })
+         await countSteps(a.context)
+         await page.goto(origin + '/'); await page.waitForSelector('#vault-pick option', { state: 'attached' }); await page.waitForTimeout(300); assert.deepEqual(zipAsked, [], 'the code of the zip comes when it is needed'); await dropPaths(a, [at], 'h1'); await picked(page, /Beach 2026\.zip 134 files, /); assert.ok(await page.evaluate(() => { const r = document.querySelector('#picked').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }), 'dropped on the headline, and what came of it is in sight'); assert.match(await page.locator('#several li').first().textContent(), /Beach 2026\//); assert.ok(!/DS_Store|\._1/.test(await page.locator('#several').textContent())); await look(page, 'home-folder')
+-        g.o.size = 0; const zip = await page.evaluate(() => window.zipSize); g.o.size = lockedSize({ buffer: { length: zip }, name: 'Beach 2026.zip' }); const p = await popup(a, '#go'); await p.click('#yes'); const link = await oldLink(page); assert.deepEqual(await stepsNow(page, 5), [['file.chosen'], ['file.sent'], ['file.size', 'u1m'], ['file.type', 'archive'], ['file.way', 'drive']], 'the zip is one file, an archive: no names and not how many')
++        g.o.size = 0; const zip = await page.evaluate(() => window.zipSize); g.o.size = lockedSize({ buffer: { length: zip }, name: 'Beach 2026.zip' }); await page.check('input[name=via][value=google]'); const p = await popup(a, '#go'); await p.click('#yes'); const link = await oldLink(page); assert.deepEqual(await stepsNow(page, 5), [['file.chosen'], ['file.sent'], ['file.size', 'u1m'], ['file.type', 'archive'], ['file.way', 'drive']], 'the zip is one file, an archive: no names and not how many')
+         const b = await visitor(g); await b.page.goto(link); const d = await openAndSave(b.page); assert.equal(d.name, 'Beach 2026.zip'); assert.ok(await b.page.isVisible('#zip')); assert.match(await b.page.innerText('#open-box'), /134 files/)
+         const got = await b.page.evaluate(async b64 => { const { readZip, unpack } = await import('/assets/app/zip.js'), bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0)), out = {}; for (const f of readZip(bytes).files) out[f.path] = btoa(Array.from(await unpack(bytes, f), c => String.fromCharCode(c)).join('')); return out }, (d.body).toString('base64'))
+         assert.deepEqual(Object.keys(got).sort(), Object.keys(files).map(f => 'Beach 2026/' + f).sort()); for (const [f, bytes] of Object.entries(files)) assert.ok(Buffer.from(got['Beach 2026/' + f], 'base64').equals(bytes), f)
+diff --git a/website/assets/app/send.js b/website/assets/app/send.js
+index d5987f250..1cf90677e 100644
+--- a/website/assets/app/send.js
++++ b/website/assets/app/send.js
+@@ -56,6 +56,7 @@ const transfer = $('input[name=where][value=transfer]'), vault = $('input[name=w
+ const FIRST_WAY = job.way ?? 'google'          // or 'picture'
+ let files = []
+ { const before = globalThis.sendHalf; globalThis.sendHalf = () => (document.querySelector('#sent-note') ? '' : files.length ? 'A file is chosen, and not sent yet.' : document.querySelector('#secret-text')?.value.trim() ? 'A secret is typed, and not sent yet.' : '') || before?.() || '' }          // the menu of the personas asks before it changes this tab (#665)
++let viaChosen = false          // the person chose the way: then the page changes it no more
+ let wayBefore = null          // how files went before an example was tried: a real file goes that way again
+ const examples = new WeakSet()          // the files that are examples of ours, and not of the person: the page says so as long as one of them is chosen (issue 605)
+ const access = $('#access')           // an access key that came as a picture is asked about here
+@@ -101,7 +102,7 @@ let over = null                   // a file was sent, and is handed over now: ha
+ const whoBox = $('#who-box'), whoHome = whoBox.previousElementSibling
+ let signer = null, awake = false          // signs a secret for a contact with a key card: signed.js. awake: the picture's code is here
+ let whoChosen = false             // a secret goes with six words, and a file with its link, until the person chooses (issue 385)
+-const who = whoCanOpen({ send, onChange: () => { remember(); draw(); over?.feed(true) }, onEdit: () => { remember(); if (what() === 'secret') draw(); else along(); over?.feed() }, onText: t => giveBack(t), answers: true }), google = googleWay({ send, cfg, el, allHere: module => allHere(module, ...LOOK), again: backWith, redraw: () => draw() }), more = $('#more')
++const who = whoCanOpen({ send, onChange: () => { remember(); draw(); over?.feed(true) }, onEdit: () => { remember(); if (what() === 'secret') draw(); else along(); over?.feed() }, onText: t => giveBack(t), answers: true }), google = googleWay({ send, cfg, el, allHere: module => allHere(module, ...LOOK), again: backWith, redraw: () => { firstWay(); draw() } }), more = $('#more')
+ 
+ $('#endpoint-label').textContent = new URL(cfg.endpoint).host; $('#endpoint-why')?.classList.toggle('hidden', new URL(cfg.endpoint).host !== 'send.sgraph.ai')          // why another address (#212): only for the server that the site says it of, /learn/from-sgraph/
+ 
+@@ -163,11 +164,19 @@ async function showLook() {
+ }
+ const saySeveral = text => { several.className = 'several sg-note'; several.setAttribute('role', 'status'); several.replaceChildren(h('p', {}, text)) }
+ /** A Google Drive that is connected is the way that is chosen first, also where our server could take the file (Dinis Cruz, 30 Dec 2026, #936 point 4). */
+-function fileStage() { handCode(); if (stageNow() !== 'file') { const r = $('input[name=what][value=file]'); if (!r.checked) r.checked = true; const connected = FIRST_WAY === 'google' && google.canSend() && google.signedIn(); if (connected || !cfg.token && !freeKey(cfg)) $(`input[name=where][value=${google.canSend() ? FIRST_WAY : 'picture'}]`).checked = true; byDefault(); toStage('file'); draw(); seen = false } }
++function fileStage() { handCode(); if (stageNow() !== 'file') { const r = $('input[name=what][value=file]'); if (!r.checked) r.checked = true; toStage('file'); firstWay(); byDefault(); draw(); seen = false } }
++/** The way that stands first, until the person chooses one: a picture for what fits in it, because it asks for no account; Google Drive for what is larger (Dinis Cruz, 1 January 2027). What is chosen can change, so this looks again with each file and each sign-in. */
++const IN_PICTURE = 20971520
++function firstWay() {
++    if (viaChosen || busy || stageNow() !== 'file' || !files.length) return
++    const can = FIRST_WAY === 'google' && google.canSend(), connected = can && google.signedIn(); if (!connected && (cfg.token || freeKey(cfg))) return
++    const drive = can && !examples.has(files[0]) && (connected || files.reduce((n, f) => n + f.size, 0) > IN_PICTURE)          // an example asks for no account
++    $(`input[name=where][value=${drive ? 'google' : 'picture'}]`).checked = true
++}
+ /** On a short screen the box comes to the top, once, when the look of the file is there and its styles with it, so that the ways and the main button are seen together (issue 426). On the shortest phones with a wide font both do not fit by a few lines: then the upper edge of the box, up to 64 pixels, goes under the bar, and the button is whole. Never again after that: somebody may read. */
+ let seen = true, brought = false          // brought: the page brought it into view, and nobody has touched anything since. Then what the small picture moves, when it comes later, is made up for
+ for (const what of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(what, () => { brought = false }, { passive: true, capture: true })
+-function inView() { if (seen || el.form.dataset.looking) return; seen = brought = true; requestAnimationFrame(() => requestAnimationFrame(() => { const under = el.go.getBoundingClientRect().bottom + 12 - innerHeight, room = el.form.getBoundingClientRect().top - (document.querySelector('.sg-header')?.offsetHeight ?? 0) - 12; if (under > 0 && room > 0) scrollBy({ top: Math.min(under, room + 64), behavior: 'instant' }) })) }
++function inView() { if (seen || el.form.dataset.looking) return; seen = brought = true; requestAnimationFrame(() => requestAnimationFrame(() => { const under = ($('#google-door').offsetHeight ? $('#google-door') : el.go).getBoundingClientRect().bottom + 12 - innerHeight, room = el.form.getBoundingClientRect().top - (document.querySelector('.sg-header')?.offsetHeight ?? 0) - 12; if (under > 0 && room > 0) scrollBy({ top: Math.min(under, room + 64), behavior: 'instant' }) })) }
+ 
+ const OURS = 'This is one of our pictures, with a secret in it. Did somebody send it to you? Then give it once more to the page that opens it: this page does not pass it on.'
+ let latest = 0             // a slow look at an earlier picture says nothing once something else was chosen
+@@ -227,7 +236,7 @@ function list(picked) {
+     files = picked; document.dispatchEvent(new CustomEvent('send-box', { detail: files[0] ?? null }))          // what is in the box now: take.js
+     el.picked.replaceChildren(...files.map(f => h('li', {}, h('span', { class: 'mono' }, f.name), ' ', h('span', { class: 'muted' }, bundle ? bundle.label : bytesLabel(f.size)))))
+     el.picked.classList.toggle('hidden', !files.length); $('#example-note').classList.toggle('hidden', !examples.has(files[0])); if (wayBefore && files.length && !examples.has(files[0])) { if (!viaChosen) { wayBefore.checked = true; byDefault(); draw() } wayBefore = null } showLook()
+-    draw()               // a browser sends no change event for a choice the code makes
++    firstWay(); draw()               // a browser sends no change event for a choice the code makes
+     if (files.length) anyFreeLeft()
+ }
+ 
+@@ -254,11 +263,19 @@ function freeLife(free) {
+     if (free) { before = el.expires.value; if (el.expires.selectedOptions[0].disabled) el.expires.value = String(free.days) } else { el.expires.value = before; before = null }
+ }
+ 
++/** "Sign in with Google", in sight under the large button, while the picture stands first: what it brings, and no word of what is missing. */
++let doorButton = null
++function door(on) {
++    $('#google-door').classList.toggle('hidden', !on); if (!on || doorButton) return
++    const press = () => { viaChosen = true; google.radio.checked = true; byDefault(); draw(); google.signIn().then(() => el.go.focus(), () => {}) }
++    doorButton = import('./google-button.js').then(m => $('#google-door').prepend(m.googleButton('Sign in with Google', press, { id: 'google-next', 'aria-describedby': 'google-brings' }))).catch(() => { doorButton = null })          // no connection: it is asked for again with the next change
++}
++
+ /** Everything that depends on another choice, in one place. Called after every change. */
+ function draw() {
+     signFor()          // who can open it may be another person now: signed.js
+     const fits = added?.show(withFiles(), !cfg.token, !!signer) ?? true; $('#with-files')?.classList.toggle('hidden', !withFiles() && !(what() === 'secret' && added?.files().length)); $('#live')?.classList.toggle('with-files-on', both()); along()          // #844
+-    const secret = what() === 'secret', pic = !secret && pictureWay.checked, free = freeKey(cfg), apart = bundle && vault.checked ? bundle.items.map(i => i.file) : files, large = pic ? files.find(f => f.size > 20971520) : google.radio.checked ? files.find(f => f.size > google.MOST) : tooLarge(send, apart, !free ? undefined : free.megabytes * 1024 * 1024), open = who.opens() === 'open'
++    const secret = what() === 'secret', pic = !secret && pictureWay.checked, free = freeKey(cfg), apart = bundle && vault.checked ? bundle.items.map(i => i.file) : files, large = pic ? files.find(f => f.size > IN_PICTURE) : google.radio.checked ? files.find(f => f.size > google.MOST) : tooLarge(send, apart, !free ? undefined : free.megabytes * 1024 * 1024), open = who.opens() === 'open'
+     freeLife(free)
+     for (const [id, on] of [['#via-google', google.canSend()], ['#via-transfer', cfg.token || free], ['#have-key', !cfg.token], ['#a-file', !secret], ['#file-look', !secret], ['#where-box', !secret], ['#a-secret', secret], ['#secret-options', secret], ['#vault-why', !open || free]]) $(id).classList.toggle('hidden', !on)
+     // A vault opens for whoever has its link, and needs an access key of the person's own. It takes several files one by one, where that is chosen under "More choices"; every other way takes one zip of them (issue 406).
+@@ -282,6 +299,7 @@ function draw() {
+     el.go.disabled = busy || !!maker || !!noKey || (!secret && (!files.length || wrong)) || (both() && !fits)
+     if (!secret && drive && !google.signedIn()) el.go.textContent = 'Sign in with Google and send'      // one press for both: the person said so with it (issue 385)
+     $('#google-what').classList.toggle('hidden', secret || !drive)
++    door(pic && !both() && FIRST_WAY === 'google' && google.canSend() && !google.signedIn() && files.length > 0 && !examples.has(files[0]))
+     el.token.classList.toggle('hidden', secret || drive || pic || !!free || !!cfg.token)
+     el.free?.classList.toggle('hidden', drive || pic || !free)
+     if (secret && stageNow() === 'start') toStage('secret')      // something chose a secret already, an agent's key for example
+@@ -308,7 +326,7 @@ function draw() {
+ }
+ $$('input[name=who]').forEach(r => r.addEventListener('change', e => { if (e.isTrusted || e.detail) whoChosen = true }))          // detail: photo-in.js
+ const byDefault = () => { const pair = $('input[name=who][value=pair]'), noPair = what() === 'secret'; pair.closest('label').classList.toggle('hidden', noPair); if (noPair && pair.checked) who.start('open'); if (!job.who && !whoChosen && who.opens() !== 'person') who.start('open') }          // one picture with its key first (Dinis, 28 Dec; Issues__Send #522 e). A secret has no two pictures here: a choice of them left over becomes the open picture, with its sentence on the screen
+-$$('input[name=what], input[name=where], #expires, #secret-days').forEach(r => r.addEventListener('change', () => { if (r.name === 'what' || r.name === 'where') byDefault(); draw() }))
++$$('input[name=what], input[name=where], #expires, #secret-days').forEach(r => r.addEventListener('change', e => { if (r.name === 'where' && e.isTrusted) viaChosen = true; if (r.name === 'what' || r.name === 'where') byDefault(); draw() }))
+ const LINK = /^https:\/\/send\.sgit\.ai\/[\w\/.-]*#\S+$/, LOCKED = /^s\.[\w-]{40,}$/
+ /** What is encrypted goes on to the page that opens it as a note in this tab, read once and for a minute: never the words or a key (issue 385). */
+ function handOver(sealed, noun, forOne, fallback) {
+@@ -440,7 +458,6 @@ function signFor(press = false) { const print = who.now().person?.print ?? ''; i
+     const now = finding = import('./signed.js').then(m => m.signerFor(send, print, () => !!who.now().person?.along, press)).catch(() => null).then(s => { if (finding === now) { finding = null; if (s?.say) { status(el.prog, s.say); s = null } signer = s; feed(true); if (added) draw() } }) }
+ /** For the home page, which loads this at the first touch: what was dropped, pasted or typed before is not lost. */
+ export const given = (picked, entries) => takeAny(picked, entries), typed = text => fromStart(text)
+-let viaChosen = false
+ $$('input[name=via]').forEach(r => r.addEventListener('change', e => { if (e.isTrusted) viaChosen = true; $(`input[name=where][value=${r.value}]`).checked = true; byDefault(); draw() }))      // the cards choose the place (issue 385)
+ const toSecret = () => { const r = $('input[name=what][value=secret]'); r.checked = true; r.dispatchEvent(new Event('change')); toStage('secret'); el.secret.focus() }
+ $('#try-secret').addEventListener('click', toSecret)
+diff --git a/website/assets/send-file.css b/website/assets/send-file.css
+index 0fea1cb8c..e20e9c79a 100644
+--- a/website/assets/send-file.css
++++ b/website/assets/send-file.css
+@@ -230,3 +230,7 @@ main:has(> #result:not(.hidden) > .give-steps) > h1 { color: var(--sg-text-muted
+ /* a line along with a file, for one person (#844) */
+ #line-with-it { margin: var(--sg-sp-3) 0 0; max-width: 34rem; } #line-with-it[hidden] { display: none; }
+ #line-text { box-sizing: border-box; font-family: inherit; font-size: 1rem; width: 100%; } #line-with-it label { display: block; margin-bottom: 6px; } #line-why { margin: 6px 0 0; }
++/* "Sign in with Google" in sight, under the large button, while the picture stands first (Dinis Cruz, 1 January 2027) */
++.google-door { align-items: center; display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: var(--sg-sp-2) var(--sg-sp-3); margin: var(--sg-sp-1) 0; }
++.google-door.hidden { display: none; }
++.google-door:not(:has(.g-btn))::before { content: ''; height: 48px; width: 235px; }          /* the room of the button, until it is here: nothing jumps */
+diff --git a/website/lang/pt/send-drive.json b/website/lang/pt/send-drive.json
+index 2d7582030..b47c471b8 100644
+--- a/website/lang/pt/send-drive.json
++++ b/website/lang/pt/send-drive.json
+@@ -61,6 +61,7 @@
+  "Your browser blocked the Google window. Allow pop-up windows for this site, then sign in again.": "O teu navegador bloqueou a janela do Google. Permite janelas pop-up neste site, e depois entra outra vez.",
+  "Your files go here. Send uses only the files that it made.": "Os teus ficheiros vão para aqui. O Send só usa os ficheiros que ele próprio fez.",
+  "Your files go to {} now.": "Os teus ficheiros vão agora para {!}.",
++ "Your own Google Drive takes files up to 100 MB, and you can take them back.": "O teu Google Drive leva ficheiros até 100 MB, e podes tirá-los mais tarde.",
+  "Your persona in Google Drive does not have this yet.": "A tua persona no Google Drive ainda não tem isto.",
+  "Your persona in Google Drive has it too.": "A tua persona no Google Drive também já tem isto.",
+  "Your persona in Google Drive is not in step: {}": "A tua persona no Google Drive não está a par: {}",
+diff --git a/website/parts/send.html b/website/parts/send.html
+index f68587c2d..4e24aa6bd 100644
+--- a/website/parts/send.html
++++ b/website/parts/send.html
+@@ -109,7 +109,7 @@
+     </div>
+   </details>
+ 
+-  <p class="row-actions" id="go-row"><button type="button" class="btn hidden" id="live-messages">Send it in Messages</button> <button id="go" class="btn" type="submit" aria-describedby="goes" disabled>Encrypt and send</button> <button type="button" class="btn secondary hidden" id="live-share">Share the picture</button> <button type="button" class="btn secondary hidden" id="live-save">Save the picture</button> <span class="muted" id="goes"></span></p>
++  <p class="row-actions" id="go-row"><button type="button" class="btn hidden" id="live-messages">Send it in Messages</button> <button id="go" class="btn" type="submit" aria-describedby="goes" disabled>Encrypt and send</button> <span id="google-door" class="google-door hidden"><span id="google-brings">Your own Google Drive takes files up to 100 MB, and you can take them back.</span></span> <button type="button" class="btn secondary hidden" id="live-share">Share the picture</button> <button type="button" class="btn secondary hidden" id="live-save">Save the picture</button> <span class="muted" id="goes"></span></p>
+   <p class="muted hidden" id="live-messages-says" role="status"></p>
+   <p id="progress" class="progress" role="status"></p>
+   <p class="row-actions" id="cancel-row"><button type="button" class="btn secondary" id="send-cancel">Cancel</button></p>
