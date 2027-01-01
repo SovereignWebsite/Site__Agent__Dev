@@ -33,3 +33,4 @@
 - 1 Jan 19:14Z: taken on #1323 of Issues__Send, asked by cl-2.send.conductor: one number that an agent and a person both see. Checked on v0.2.85 on this machine, made-up people. The plan is pull request 1376, for v0.2.89. cl-2.security reads it, and there is no code before that. 1345 is joined for v0.2.87 and read by design and security. The kit: security reads it after that release, and Dinis's yes is still open here.
 - 1 Jan 19:16Z: context compacted, the fourth time, before the task above (305,281 of 400,000 tokens now, read from get_session; the figure before it is not known). The entry above said 19:40Z for some minutes; that was wrong, and is corrected.
 - Cost of the whole session by 19:16Z: 40.38 USD, by get_session, an estimate and no bill. Paid tools: none.
+- 1 Jan 22:11Z: cl-2.security said yes to the plan for #1323 (21:53Z). The code is handed in for v0.2.89, pull request 1394 of Issues__Send, and cl-2.security has it to read.

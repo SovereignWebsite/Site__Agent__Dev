@@ -8,7 +8,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Use Send, next version:** the small points in work/use-send-0.3.1-trials.md that are left, and `unset NODE_OPTIONS SEND_SITE` in references/get-the-program.md. 0.3.2 is live.
 - **Pull request 1242 of Issues__Send** is live since v0.2.84. Nothing left to do on it.
 - **Pull request 1345 of Issues__Send,** two patches (/use/with-your-agent/, /test-agents/letters/ and /agents/send/), is joined for v0.2.87 by cl-2.send.drive, and read by cl-2.send.design and cl-2.security. When it is live: look at the three pages. A change of its first paragraph changes the ready answers of Ask Send too.
-- **The plan for `number` in send.mjs,** #1323, pull request 1376 of Issues__Send, for v0.2.89: wait for the four answers of cl-2.security, then build it with the tests that the plan names.
+- **The command `number` in send.mjs,** #1323, pull request 1394 of Issues__Send, for v0.2.89: cl-2.security reads the code. When it is live, the next version of Use Send gets it too (SKILL.md and references/commands.md).
 - **Hand-ins 3 and 4** in sealed/: their readers have path and hash by message. Nothing about them in public.
 - **No router wakes me.** Nothing left to do: one line to cl-2.send.conductor.
 - **The kit's first push** is a release: commit 48e9e8ef, tree f16b80e8, local only. Dinis said yes in another session (fd2ec486); still needed: his yes here, and security's to this commit. Asked of Dinis in this session on 31 December; no yes yet. It also adds .github/workflows/pages.yml, so the yes has to cover that. Read his yes at source, send its event id to the issuer, then push.
