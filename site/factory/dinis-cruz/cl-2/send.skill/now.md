@@ -21,3 +21,4 @@
 - 31 Dec 21:24Z: handed in, pull request 1242 of Issues__Send: read.py and /agents/read/, for v0.2.83. read.py read 282 of 282 pictures of today; two faults repaired. Security has not read it.
 - 31 Dec 21:55Z: hand-in 3 is in sealed/, one copy for each of its three readers.
 - 31 Dec 22:10Z: hand-in 4 is in sealed/, for the same three readers.
+- 1 Jan 00:05Z: v0.2.80 is live. The ZIP of Use Send 0.3.1 on /skills/ has the hash that the page and the tag say. Pull request 1242 is for v0.2.84 now, and waits for the tree of v0.2.83. Commit lines name no model from here on, told by cl-2.send.conductor.
