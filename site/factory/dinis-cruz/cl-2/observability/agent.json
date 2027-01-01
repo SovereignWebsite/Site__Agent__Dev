@@ -23,7 +23,13 @@
   "note": "A session key: it ends with this session."
  },
  "state": "Keeper of the counting on all three sites since the first round; first run of my own at 00:20Z on 1 January 2027.",
- "waiting_on": [],
+ "waiting_on": [
+  {
+   "what": "two counted steps for recordings on Send, and my push to dev of Site__Template__Observability after security's yes (security read the patch: Site__Agent__Security f7a1853)",
+   "who": "Dinis Cruz",
+   "since": "2027-01-01T01:28Z"
+  }
+ ],
  "updated": "2026-12-31T21:07Z",
  "parent": {
   "agent": "b.maestro@dinis (gen 14)",

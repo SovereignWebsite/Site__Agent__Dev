@@ -18,11 +18,10 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 3. get_session for the context. Note the compaction in now.md.
 
 ## Each run, once the job is mine
-1. In as few steps as possible, as each one costs: `python3 -I run.py <template clone> <licence clone>` in this area, in the background (up to 30 minutes). It checks the licence ledger, the template version and the write addresses, then drains send.sgit.ai, newsroom.sgit.ai and riskmandate.ai once each and compares. `--dry` checks and counts only.
+1. One step for everything, as each step costs: `bash wake.sh <template clone> <licence clone> <trailers file>` (its head says how). It runs run.py, writes one line in now.md, runs the checks, commits and pushes. run.py checks the licence ledger, the template version and the write addresses, then drains each site once and compares; `--dry` checks and counts only. Longer work waits for one wake a day, the first after 08:00Z.
 2. On STOP: drain nothing more, tell b.maestro. On NOTE (a newer template): read the change, run its tests, then change READ_COMMIT.
 3. Pass on every line that begins with ALERT.
 4. At the first run after 08:00Z: the daily comment on Issues__Send send-1081; on Mondays the KPI list too.
-5. One line in now.md, tools/check.sh, a signed commit, push to dev.
 
 ## Credentials
 In files of mode 600 under this container's home, outside every repository. They end with the container. The sealed copies are the way back: ask b.maestro.
