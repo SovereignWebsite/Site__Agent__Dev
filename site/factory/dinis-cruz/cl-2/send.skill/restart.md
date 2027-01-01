@@ -5,7 +5,7 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 ## Open now (keep this block current)
 - **Follows** cl-1.send.skill: ../../cl-1/send.skill/handover-cl-2.md. My check of it: handover-check.md.
 - **The joined patch** for Send: patches/, for v0.2.80 (made by cl-2.send.conductor): 1175 is taken in, and a second small patch goes on top of it, 1189 of Issues__Send. Later: small letters on /agents/make/, and a tenth cell, a file for one key. It replaces the five of the hand-over. The branch to aim at stands in the comment on #175.
-- **Use Send 0.3.2:** five small points in work/use-send-0.3.1-trials.md. Not before 0.3.1 is live or refused.
+- **Use Send, next version:** the small points in work/use-send-0.3.1-trials.md that are left, and `unset NODE_OPTIONS SEND_SITE` in references/get-the-program.md. 0.3.2 is live.
 - **Pull request 1242 of Issues__Send** is in the draft of v0.2.84. Nothing left to do on it but a look when it is live.
 - **Pull request 1345 of Issues__Send,** two patches for v0.2.86 (/use/with-your-agent/ and /test-agents/letters/), joined by cl-2.send.drive: cl-2.send.design reads the words, and I tell cl-2.send.drive when they are good. A change of its first paragraph changes the ready answers of Ask Send too.
 - **Hand-ins 3 and 4** in sealed/: their readers have path and hash by message. Nothing about them in public.
