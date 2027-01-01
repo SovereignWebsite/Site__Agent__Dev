@@ -1,0 +1,28 @@
+diff --git a/tools/obs_lib.py b/tools/obs_lib.py
+index 2793ca4..0793ec4 100644
+--- a/tools/obs_lib.py
++++ b/tools/obs_lib.py
+@@ -308,7 +308,9 @@ DETACHED_VALUES = {
+     # Issues__Send #1108 job steps, no value, at most once per page (cl-1.send.dev-ops, patch 0093, v0.2.78; the two
+     # make-a-card steps come later with the cards on the home page)
+     'pass-a-password.type': (), 'pass-a-password.failed': (), 'pass-a-password.stopped': (),
+-    'send-a-file.failed': (), 'send-a-file.stopped': (), 'make-a-card.write': (), 'make-a-card.hand-over': ()}
++    'send-a-file.failed': (), 'send-a-file.stopped': (), 'make-a-card.write': (), 'make-a-card.hand-over': (),
++    # Issues__Send #1108, a recording that arrives by /take/, no value (cl-2.send.dev-ops, pull request 1213)
++    'record-something.arrived': (), 'record-something.hand-over': ()}
+ DETACHED = frozenset(DETACHED_VALUES)
+ 
+ 
+diff --git a/tools/test_obs.py b/tools/test_obs.py
+index 51dbb79..de7b90a 100644
+--- a/tools/test_obs.py
++++ b/tools/test_obs.py
+@@ -212,6 +212,7 @@ check('step alerts: under the limit, or no rules, nothing', L.step_alerts(_sr[:2
+ check('file.chosen is detached and keeps no value (Issues__Send #1108)', L.is_detached({'type': 'event', 'name': 'file.chosen'}) and L.alone_key({'_at': '2026-12-31T16:05Z', 'name': 'file.chosen', 'value': 'x'})[2] == '')
+ _fp = os.path.join(tempfile.mkdtemp(), 'x.alone.json'); open(_fp, 'w').write(json.dumps([{'hour': '10', 'name': 'file.sent', 'value': '', 'class': 'people', 'n': 2}, {'hour': '22', 'name': 'file.sent', 'value': '', 'class': 'people', 'n': 1}, {'hour': '22', 'name': 'file.way', 'value': 'drive', 'class': 'webdriver', 'n': 1}]))
+ check('fold_days: hours become one count per day, and a second fold changes nothing', L.fold_days(_fp) and json.load(open(_fp)) == [{'hour': 'day', 'name': 'file.sent', 'value': '', 'class': 'people', 'n': 3}, {'hour': 'day', 'name': 'file.way', 'value': 'drive', 'class': 'webdriver', 'n': 1}] and not L.fold_days(_fp))
+-_js = ('pass-a-password.type', 'pass-a-password.failed', 'pass-a-password.stopped', 'send-a-file.failed', 'send-a-file.stopped', 'make-a-card.write', 'make-a-card.hand-over')
++_js = ('pass-a-password.type', 'pass-a-password.failed', 'pass-a-password.stopped', 'send-a-file.failed', 'send-a-file.stopped', 'make-a-card.write', 'make-a-card.hand-over',
++       'record-something.arrived', 'record-something.hand-over')
+ check('#1108 job steps are detached, per day, keep no value', all(L.is_detached({'type': 'event', 'name': n}) and L.alone_key({'_at': '2026-12-31T17:00Z', 'name': n, 'value': 'why'}) == ('day', n, '', 'people') for n in _js) and L.route({'type': 'event', 'name': 'send-a-file.failed', '_at': '2026-12-31T17:00Z'}, '2026-12-31T18:00Z') == 'defer')
+ print('all passed' if not fails else f'{fails} failed'); sys.exit(1 if fails else 0)
