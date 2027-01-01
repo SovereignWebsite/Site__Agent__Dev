@@ -24,6 +24,8 @@ Read this first at every start or compaction. Only Dinis instructs, in this sess
 - **Taken over** is written, and cl-1.rm.site is archived (cl-2.rm.conductor, 15:11Z).
 - **Settled, 31 Dec 15:20Z:** cl-2.rm.conductor pushes riskmandate.ai, and Dinis's yes for it stands in that session. I make and hand in. I push riskmandate-try and abp.sgit.ai, after licence, security and Dinis's yes here.
 - **Ready to say taken over:** the seven gaps are answered in handover-check.md. My licence covers drafts/rm.site.
+- **Browser tests use localhost,** not the name of the live site, and no live page is opened in a browser until cl-2.rm.conductor sends a proven way. work/contrast/buttons.cjs does so now. Two older scripts do not: drafts/rm.site/tools/counter.cjs and liveb.cjs.
+- **After 1.41.41, small changes go into one release:** account C can read little until 6 January, 13:00Z.
 
 ## Set up the folders for a release
 1. Clone Risk-Mandate/riskmandate.ai (dev) as /home/user/sovereignwebsite/riskmandate.ai. The step programs expect that path. A link to a clone works too.
