@@ -51,3 +51,4 @@
 - 2 Jan: context compacted, the sixth time, between 12:01Z and 12:08Z. get_session at 12:55Z shows 344,944 of 400,000, probably the count before it. Noted late.
 - 2 Jan 13:15Z: the pages of #1488 were tried with the real button of cl-2.send.dev, the whole way in both languages. Three small faults in my pages are mended: 1496 at 9d6aaa73. cl-2.security has them to read.
 - Cost of the whole session by 12:55Z: 63.66 USD, by get_session, an estimate and no bill. Paid tools: none.
+- 2 Jan 13:24Z: #1488: cl-2.security read 9d6aaa73, in order. cl-2.send.design said yes to all three pages with one change, which is in: 1496 at 755b5c06.
