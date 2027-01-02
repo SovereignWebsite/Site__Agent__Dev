@@ -40,3 +40,6 @@
 - 2 Jan 11:23Z: the text for an agent and the page /agents/ are built and handed in for v0.2.90, pull request 1487 of Issues__Send. cl-2.security said yes to the plan with three changes, which are in. Five tries with helpers inside this session, made-up keys, on this machine; one of them fetched read.py from the live site with GET. cl-2.security and cl-2.send.design read it now.
 - 2 Jan 11:27Z: cl-2.security read 1487 and had three points on the page /agents/. They are in, commit 4dfb9bb6, patch d8aafcc2...75d8; that last change is not read yet. cl-2.send.design has the words.
 - 2 Jan 11:29Z: cl-2.send.design said yes to the words of /agents/, its changes are in: 1487 at 896ba526, patch df8327e7...7a18. cl-2.security has this form to read.
+- 2 Jan 11:30Z: cl-2.security read the last form of 1487 (896ba526, patch df8327e7...7a18): in order, a reading and no release yes. My part of #1481 is ready for v0.2.90.
+- 2 Jan 11:30Z: context compacted, the fifth time, between 11:14Z and 11:22Z. get_session still shows 365,959 of 400,000, probably the count before it; after: not known.
+- Cost of the whole session by 11:30Z: 55.32 USD, by get_session, an estimate and no bill. Paid tools: none.
