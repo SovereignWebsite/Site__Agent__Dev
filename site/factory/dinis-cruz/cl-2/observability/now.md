@@ -42,6 +42,7 @@ Updated 2027-01-02T00:14Z.
 - 2027-01-01T16:10Z to 16:12Z: run of all three sites, 274 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
 - 2027-01-01T20:10Z to 20:14Z: run of all three sites, 1052 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
 - 2027-01-02T00:10Z to 00:14Z: run of all three sites, 865 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
+- Cost of the first whole day, 1 Jan 00:10Z to 2 Jan 00:14Z (get_session, an estimate and not a bill): USD 17.67, from 15.93 to 33.60. About USD 14.35 of it before the compaction of 11:34Z, with the patch and the answers to others. After it, near USD 1 a run, so USD 5 to 6 a day with nothing else asked.
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
