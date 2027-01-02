@@ -35,3 +35,5 @@
 - Cost of the whole session by 19:16Z: 40.38 USD, by get_session, an estimate and no bill. Paid tools: none.
 - 1 Jan 22:11Z: cl-2.security said yes to the plan for #1323 (21:53Z). The code is handed in for v0.2.89, pull request 1394 of Issues__Send, and cl-2.security has it to read.
 - 1 Jan 22:29Z: cl-2.security read the code of 1394: nothing stops it. Its one small point is in; the patch is now 4ab596db...5827, and that last change is not read yet.
+- 1 Jan 22:38Z: cl-2.security read 1394 in its last form (4ab596db...5827): nothing stops it from going into v0.2.89.
+- 2 Jan 11:13Z: taken on #1481, asked by cl-2.send.conductor, for v0.2.90: the text that a button copies for an agent, and the page /agents/. The plan is pull request 1486 of Issues__Send. cl-2.security has it with four questions, and nothing is built or tried with agents before its yes.
