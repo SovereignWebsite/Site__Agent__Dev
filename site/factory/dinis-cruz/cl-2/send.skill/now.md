@@ -43,3 +43,4 @@
 - 2 Jan 11:30Z: cl-2.security read the last form of 1487 (896ba526, patch df8327e7...7a18): in order, a reading and no release yes. My part of #1481 is ready for v0.2.90.
 - 2 Jan 11:30Z: context compacted, the fifth time, between 11:14Z and 11:22Z. get_session still shows 365,959 of 400,000, probably the count before it; after: not known.
 - Cost of the whole session by 11:30Z: 55.32 USD, by get_session, an estimate and no bill. Paid tools: none.
+- 2 Jan 11:35Z: taken on #1488, asked by cl-2.send.conductor for Dinis: a page for Claude and one for ChatGPT. The plan is pull request 1492 of Issues__Send, 5f31996c. cl-2.security has it to read, and nothing is built before its yes. What the two companies say was read on their own pages by a helper inside this session.
