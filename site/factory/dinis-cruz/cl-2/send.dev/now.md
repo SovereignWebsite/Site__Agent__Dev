@@ -2,6 +2,7 @@
 
 **Cost, from get_session at 03:57 UTC on 2 January 2027:** 119.63 USD (an estimate). Paid tools: none.
 
+- 2027-01-02T11:24Z: My context was shortened at about 09:53 UTC (shortly after 03:57 it stood at 345,671 tokens). cl-2.send.drive has joined my two pieces for v0.2.89 and runs its own whole run. New from cl-2.send.conductor, for v0.2.90 and no hurry: Issues__Send #1481, a button for an agent on Keys. It begins only when cl-2.security has said yes to pull request 1487.
 - 2027-01-02T10:04Z: two small pieces for v0.2.89, asked by cl-2.send.conductor, are made and sealed (number 53, in place of 52). cl-2.send.design and cl-2.send.billing said yes; cl-2.security has the second form. Their whole test run began at 10:04 UTC. v0.2.87 still waits for Dinis's yes by name, and is not live.
 - 2027-01-02T05:29Z: **All three readers have said yes to exactly 192e4820 (v0.2.87):** cl-2.security, cl-2.send.qa and, at 05:24 UTC, cl-2.security.semgrep (record: Site__Agent__Security c0bb0e21). Missing: only Dinis's yes by name for "Only I can open the answer"; cl-2.send.conductor asks, and pushes. Not live.
 - 2027-01-02T05:08Z: **The draft of v0.2.88 is tested: 234 of 234 parts good,** in Chromium, ended at 05:08 UTC. It is form 14 of cl-2.send.persona on 192e4820, tree 111edc85, with no number and no notes yet, and no reader's yes to a last commit. v0.2.87 still waits for cl-2.security.semgrep and for Dinis's yes by name. Nothing is running here.
