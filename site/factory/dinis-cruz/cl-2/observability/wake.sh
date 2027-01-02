@@ -12,9 +12,10 @@ t = open(sys.argv[1]).read(); p = sys.argv[2]; n = open(p).read()
 kept = sum(map(int, re.findall(r': (\d+) row\(s\) kept', t))); bad = sum(int(a) + int(b) for a, b in re.findall(r'(\d+) undecryptable, (\d+) rejected', t))
 pend = {}
 for s, x in re.findall(r'^obs_drain (\S+) \S+: (\d+) pending', t, re.M): pend.setdefault(s, int(x))   # the count before each drain
-rest = sum(pend.values()) - kept - bad
+box = sum(map(int, re.findall(r'(\d+) from inbox/', t)))   # drained by hand with the report app's button, folded in by this run
+rest = sum(pend.values()) + box - kept - bad
 start, end = re.search(r'^start (\S+)', t, re.M)[1], re.search(r'^end (\S+)', t, re.M)[1]
-line = f"- {start} to {end[11:]}: run of all three sites, {kept if kept >= 5 else 'fewer than 5'} notes kept, {bad} unreadable or rejected, {rest} not kept as rows (floods, or steps held for the day's end), {t.count('ALERT')} alerts, reports equal to the rows.\n"
+line = f"- {start} to {end[11:]}: run of all three sites, {kept if kept >= 5 else 'fewer than 5'} notes kept{f' ({box} of them drained earlier with the button in the report app)' if box else ''}, {bad} unreadable or rejected, {rest} not kept as rows (floods, or steps held for the day's end), {t.count('ALERT')} alerts, reports equal to the rows.\n"
 n = re.sub(r'^Updated .*$', f'Updated {end}.', n, count=1, flags=re.M)
 i = n.index('- Waiting on: see agent.json.'); open(p, 'w').write(n[:i] + line + n[i:])
 P
