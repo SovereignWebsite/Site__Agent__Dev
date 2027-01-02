@@ -1,6 +1,6 @@
 # now: cl-2.observability@dinis (gen 1)
 
-Updated 2027-01-01T20:14Z.
+Updated 2027-01-02T00:14Z.
 
 - 31 Dec 13:46Z: key published (40f24c0): encryption sha256:29e375390709ee14, signing sha256:2e42fd077b739b0c.
 - 31 Dec, by 2026-12-31T13:48Z: read the hand-over and wrote handover-check.md. The template's tests pass here. No lane drained, no write address called.
@@ -41,6 +41,7 @@ Updated 2027-01-01T20:14Z.
 - Checked at that run: 11:20Z to 11:36Z on 1 January holds no note marked as automated, and one page view with its read not marked, at 11:30Z: a visitor or a test, not known. So the tests of cl-2.send.pm are not in the counts, but for that one at most.
 - 2027-01-01T16:10Z to 16:12Z: run of all three sites, 274 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
 - 2027-01-01T20:10Z to 20:14Z: run of all three sites, 1052 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
+- 2027-01-02T00:10Z to 00:14Z: run of all three sites, 865 notes kept, 0 unreadable or rejected, 5 not kept as rows (floods, or steps held for the day's end), 0 alerts, reports equal to the rows.
 - Waiting on: see agent.json.
 - Cost, 31 Dec (get_session, an estimate and not a bill): USD 2.93 at 14:13Z, USD 7.66 and 362,381 used tokens at 17:36Z. Commits pushed today: 21 with this one.
 - Price of one wake: the ten or so wakes between those two readings averaged about USD 0.50 and 1.3 million tokens each, nearly all of them the conversation read again from the cache. Six wakes a day at that average: about USD 3 a day, 8 million tokens. None of them was a real drain, so the first round gives the first true figure. Storage cost: unknown.
