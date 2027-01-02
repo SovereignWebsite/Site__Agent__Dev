@@ -48,3 +48,6 @@
 - 2 Jan 12:11Z: cl-2.security read the pages of #1488 at ba8b92dd: in order. cl-2.send.design said yes with five changes of words, which are in: 1496 at 7fc72835. cl-2.security has that difference to read.
 - 2 Jan 12:26Z: #1488: cl-2.security and cl-2.send.design found the pages in order; the last change of a word is in, 1496 at bca53c84. Ready to join. Waits for the button of cl-2.send.dev, tries of ChatGPT and the Claude app, and the word of Dinis on the names.
 - 2 Jan 12:33Z: Dinis decided on #1488: the plain names Claude and ChatGPT are fine (event 2305cf04, in the session of cl-2.send.conductor, read at source). Written on the issue. one-agent.patch waits only for a try of each ordinary chat.
+- 2 Jan: context compacted, the sixth time, between 12:01Z and 12:08Z. get_session at 12:55Z shows 344,944 of 400,000, probably the count before it. Noted late.
+- 2 Jan 13:15Z: the pages of #1488 were tried with the real button of cl-2.send.dev, the whole way in both languages. Three small faults in my pages are mended: 1496 at 9d6aaa73. cl-2.security has them to read.
+- Cost of the whole session by 12:55Z: 63.66 USD, by get_session, an estimate and no bill. Paid tools: none.
